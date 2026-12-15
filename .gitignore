@@ -1,0 +1,13 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.key
+.env*
+.DS_Store
+*.gguf
+*.safetensors
+*.jsonl
+installed-apps.json
+last-stats.json
+inference-queue.json

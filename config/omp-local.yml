@@ -1,0 +1,11 @@
+# Keep the last real turn as the reusable prefix in the phone's single worker.
+composer:
+  predictions: false
+# The phone launcher uses the Termux backend. Hide bundled web and tiny
+# runners that OMP's chat-only --models scope would otherwise still show.
+disabledProviders: [local, web]
+# Only the bounded extension can run without a separate confirmation.
+tools:
+  approval:
+    bash: prompt
+    workbench: allow

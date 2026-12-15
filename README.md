@@ -1,0 +1,98 @@
+# omp-mobile
+
+Use [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) on Android to check battery and storage, find recent camera photos, or edit and test a small Python project. Run inference on the same phone with an OpenAI-compatible server. The plugin works in **Debian inside Termux** and leaves the OMP executable alone.
+
+**Experimental · tested with OMP 19.6.1.** Bring a running inference server and your own model. This repository contains the OMP plugin, launcher, and bounded phone workspace. It includes no model weights, native inference binaries or private server credentials.
+
+## Where this came from
+
+Thanks to **[Petrus Pennanen (@ThinkOffApp)](https://github.com/ThinkOffApp)** and the [TensorFold for Android / LocalFrontier contributors](https://github.com/ThinkOffApp/tensorfold-android). Their Android work and the [0.4.4 release](https://github.com/ThinkOffApp/tensorfold-android/releases/tag/v0.4.4) made the original on-device Qwen4 35B experiment possible. LocalFrontier already provides chat and [TensorFold Connect](https://github.com/ThinkOffApp/tensorfold-android/blob/main/connect/README.md) for OpenAI-compatible access.
+
+The engine comes from [Ash and the TensorFold contributors](https://github.com/ashhart/TensorFold) via [ThinkOffApp's Android fork](https://github.com/ThinkOffApp/TensorFold). The OPPO development setup used a separate extended-context build based on the [engine pinned by 0.4.4](https://github.com/ThinkOffApp/tensorfold-android/blob/v0.4.4/engine-pin.json). Its 32K window is specific to that build. Installing this plugin does not extend a server's context.
+
+**What this project adds** is the OMP integration. It starts a small tool set, requests approval for Bash, provides bounded file operations and handles some common failures of small models. It can also display queue and timing data from the development adapter. It is independent of the Android app and engine.
+
+## Quick start with your own server
+
+1. In native Termux, grant shared storage access with `termux-setup-storage` if you want photos. For battery data, install the matching Termux:API companion and the `termux-api` package. Check `termux-battery-status` there first.
+2. Start your on-device server on loopback. It needs streaming OpenAI chat completions and tool calling. Check its model ID, port, context limit and key. Keep the server running.
+3. Enter a Debian PRoot shell with OMP available on PATH. Use a regular user. Install Git, Bash, Python 3 and libseccomp2 using Debian's package manager. Then run the following in Debian.
+
+```bash
+git clone https://github.com/jensenloke/omp-mobile.git
+cd omp-mobile
+mkdir -p ~/.local/bin ~/projects/phone-lab
+ln -s "$PWD/bin/omp-mobile" ~/.local/bin/omp-mobile
+export PATH="$HOME/.local/bin:$PATH"
+omp plugin install "$PWD"
+omp plugin list
+```
+
+The linked checkout must stay in place. The launcher explicitly loads this extension with `-e` and disables unrelated extensions for that session. The plugin manager link makes `/phone` help available in ordinary OMP sessions. You can skip the manager link if you only want the launcher.
+
+```bash
+# Replace these examples with values from the server.
+export OMP_MOBILE_MODEL=my-model
+export OMP_MOBILE_PORT=8080
+export OMP_MOBILE_CONTEXT=8192
+# Only if the server requires authentication
+read -rs -p 'Local server key: ' OMP_MOBILE_KEY
+export OMP_MOBILE_KEY
+
+omp-mobile local
+```
+
+The general profile connects to `http://127.0.0.1:PORT/v1`. Use a simple model ID containing letters, digits, periods, underscores, colons or hyphens. The launcher reserves up to 1,024 output tokens. Keep the declared context within the real server limit. If the server has no key, skip the two key lines. Avoid putting secrets in your shell history.
+
+## Try it offline
+
+After setup, switch on airplane mode, turn off Wi-Fi, disconnect USB and start a fresh `omp-mobile local` session. A local model can work without Tailscale. Model downloads, remote inference and SSH require connectivity.
+
+- Ask “Check my battery charge and temperature.” Compare the result with Termux:API.
+- Ask “Find my five most recent camera photos and show their filenames and sizes in bytes.” Verify the actual tool result. The lookup reads metadata, ordered by modification time. It does not inspect image contents.
+- Try `/phone photos 5` to list names and bytes directly in the OMP UI without inference.
+- Ask “In phone-lab write a small Fibonacci function and test_fib.py. Run the tests and report the outcome.”
+
+A printed command is not proof that OMP executed it. Check the tool output. For some read-only requests the plugin asks the model to try once more if it only promised a check. It never runs a command extracted from chat prose.
+
+## Profiles
+
+| Shell command | Requires |
+| --- | --- |
+| `omp-mobile local` | Your own loopback server as described above |
+| `omp-mobile phone` | Existing development adapter on port 18765 and extended Qwen4 35B 32K worker |
+| `omp-mobile assistant` | Same adapter with a Qwen3 4B 8K worker, ephemeral session |
+| `omp-mobile dgx` | Separately configured remote OMP provider `dgx/dgx-current` |
+
+The two development profiles expect `omp_api.py` and `omp.key` under the native Termux home in `.local/share/local-ai-mobile/`. That adapter and its inference workers are separate from this release. They use one queued model slot. Switching models can incur a cold load. `/phone stats` shows the adapter's last measurement across sessions. A tool-only turn may leave it unchanged.
+
+If an existing launcher already defines both development models under the `phone` provider, it can set `OMP_MOBILE_USE_EXISTING=1` for those profiles to preserve prior session IDs and avoid duplicate picker entries. Only use this with a verified loopback provider. The generic local profile always registers its own loopback endpoint.
+
+Use `/phone status` to see the selected profile. Start a new session to change profiles. The plugin never automatically switches to DGX. When you choose DGX, prompts and tool results can reach the remote server. OMP's `--offline` startup flag does not shut off network access for a provider or Bash.
+
+## Access and limitations
+
+- Only the launcher enables the mobile tools. Ordinary OMP sessions get a help command. The plugin does not edit shell startup files, replace the OMP binary or rewrite the user's provider registry.
+- The workbench can automatically read a limited set of device facts and photo metadata, count PDFs in Download, and query a dated optional app inventory. Android permissions still apply. It cannot inspect arbitrary private app storage.
+- Workspace operations can create and edit files under `~/projects/phone-lab` without a separate confirmation. Start with disposable files. The Python test runner uses Linux seccomp and resource limits. It fails closed if unavailable. Treat this as an experimental tool for trusted projects.
+- Bash has the permissions of the Debian/Termux user and can reach beyond the workspace. Review every approval. A local model can still make mistakes.
+- OMP may persist prompts and tool results on the device. Keep personal files, keys and session data out of issues.
+
+## Development and removal
+
+```bash
+# From the checkout, with Node.js and Python 3 installed
+bash tests/run.sh
+# Also exercise approvals and recovery in headless OMP with Git installed
+PHONE_APPROVAL_TEST=1 bash tests/run.sh
+# Integration test with stock OMP and a temporary loopback server
+python3 tests/smoke.py
+```
+
+The integration test installs the plugin in a temporary home, requests a workspace listing and verifies the result on the next model turn. Linux-only isolation tests skip on macOS.
+
+To remove the plugin manager link run `omp plugin uninstall omp-mobile`. Remove the launcher symlink you created in `~/.local/bin` and restart OMP. Model files, workspaces and any separately installed server remain in place.
+
+## License
+
+[MIT](LICENSE) covers this repository's plugin code. Upstream projects retain their own licenses. See [LocalFrontier's licensing notes](https://github.com/ThinkOffApp/tensorfold-android#license) for the AGPL-3.0 Android app and Apache-2.0 TensorFold engine. No app code, engine patches, logos or model files are bundled here.

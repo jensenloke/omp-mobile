@@ -1,0 +1,127 @@
+import {readFileSync} from "node:fs";
+const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
+
+// Loaded for phone models only. Keep Android diagnostics focused and bound
+// legacy Bash output on replay without modifying the saved session journal.
+const fields = ["ro.product.manufacturer", "ro.product.model", "ro.soc.model",
+                "ro.build.version.release", "ro.build.version.sdk"];
+const summary = 'for key in ' + fields.join(" ") +
+    '; do printf "%s = " "$key"; getprop "$key"; done';
+
+export default function phoneOutput(api) {
+  let timer, ui;
+  const clear = () => {
+    if (timer) clearInterval(timer);
+    timer = undefined;
+    ui?.setStatus("local-queue", undefined);
+    ui = undefined;
+  };
+  api.on("after_provider_response", (event, ctx) => {
+    clear();
+    const id = Number(event.headers?.["x-phone-job"] ?? event.headers?.["X-Phone-Job"]);
+    if (!ctx.hasUI || !Number.isSafeInteger(id) || id < 1) return;
+    ui = ctx.ui;
+    const update = () => {
+      try {
+        const {jobs, started} = JSON.parse(readFileSync(state, "utf8"));
+        const index = jobs.findIndex(job => job[0] === id);
+        if (index < 0) return clear();
+        const seconds = Math.max(0, Math.floor(Date.now()/1000 - started));
+        ui.setStatus("local-queue", index
+          ? "Local #" + id + " waiting · " + index + " ahead"
+          : "Local #" + id + " active " + seconds + "s · " + (jobs.length-1) + " waiting");
+      } catch { clear(); }
+    };
+    timer = setInterval(update, 1500);
+    timer.unref?.();
+    update();
+  });
+  for (const event of ["turn_end", "agent_end", "session_shutdown"]) api.on(event, clear);
+
+  // One OMP-native continuation for a read that ended with an unfulfilled
+  // promise. Never parse commands from prose, or replay a tool/denial.
+  let retryRead = false, retryUsed = false;
+  const messageText = msg => typeof msg?.content === "string" ? msg.content :
+    (msg?.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
+  api.on("session_stop", event => {
+    retryRead = false;
+    const last = event.last_assistant_message;
+    if (event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
+    const index = event.messages.findLastIndex(m => m.role === "user");
+    if (index < 0 || event.messages.slice(index + 1).some(m =>
+        m.role === "toolResult" || (Array.isArray(m.content) && m.content.some(c => c.type === "toolCall")))) return;
+    const request = messageText(event.messages[index]);
+    if (!/\b(check|show|give|list|which|what|find|read|look up|tell|how (?:much|many))\b/i.test(request) ||
+        !/\b(phone-lab|my (?:phone|device)|this (?:phone|device)|installed|storage|battery|ram|available memory|downloads|on here)\b/i.test(request) ||
+        /\b(no|not|never|don.t|without|avoid|example|pretend|explain|write|replace|edit|fix|execute|remove|delete|send|upload|install|modify)\b/i.test(request)) return;
+    if (!/\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/i.test(messageText(last))) return;
+    retryRead = true;
+    retryUsed = false;
+    return {continue:true, additionalContext:
+      "No command ran. For the last request call one read-only workbench tool now. Use a real tool call, no prose. If unavailable, say the reading is unverified."};
+  });
+
+  api.on("tool_call", event => {
+    if (retryRead) {
+      const {op,command} = event.input || {};
+      const safe = event.toolName === "workbench" && (
+        (["list","read"].includes(op) && command === undefined) ||
+        (op === undefined && (["free -h","df -h /sdcard","git --version","gh --version","python3 --version","termux-battery-status"].includes(command) ||
+          fields.some(k => command === "getprop " + k))));
+      if (retryUsed || !safe) return {block:true,reason:"Automatic recovery only allows one verified read. Stop and report what was unavailable."};
+      retryUsed = true;
+    }
+    // Workbench already starts inside phone-lab. Strip only an exact workspace
+    // prefix, never resolve traversal, interpolate shell variables or widen access.
+    if (event.toolName === "workbench" && typeof event.input?.path === "string" &&
+        ["list","read","test","write","replace","mkdir"].includes(event.input.op)) {
+      const path = event.input.path;
+      const roots = ["phone-lab","~/projects/phone-lab",process.env.HOME + "/projects/phone-lab"];
+      for (const root of roots) {
+        if (path !== root && !path.startsWith(root + "/")) continue;
+        const relative = path.slice(root.length + 1);
+        if (!relative && event.input.op !== "list") return;
+        if (relative && relative.split("/").some(p => !p || p === "." || p === "..")) return;
+        return {input:{...event.input,path:relative || "."}};
+      }
+      return;
+    }
+    if (event.toolName !== "bash" || typeof event.input?.command !== "string") return;
+    if (/^(?:\/system\/bin\/)?getprop$/.test(event.input.command.trim())) {
+      // OMP validates and prompts approval for this exact replacement.
+      return {input: {...event.input, command: summary}};
+    }
+  });
+
+  api.on("context", event => {
+    const dumps = new Set();
+    let changed = false;
+    const messages = event.messages.map(m => {
+      if (!Array.isArray(m.content)) return m;
+      if (m.role === "assistant") {
+        for (const c of m.content) {
+          if (c.type === "toolCall" && c.name === "bash" && c.id &&
+              /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
+            dumps.add(c.id);
+          }
+        }
+      }
+      if (m.role !== "toolResult" || m.toolName !== "bash" ||
+          !m.content.every(c => c.type === "text" && typeof c.text === "string")) return m;
+      const text = m.content.map(c => c.text).join("\n");
+      if (text.length <= 4096) return m;
+      changed = true;
+      let preview;
+      if (dumps.has(m.toolCallId)) {
+        const rows = text.split("\n").filter(row => fields.some(k => row.startsWith("[" + k + "]: ")));
+        preview = "[Earlier getprop output limited to basic device fields]\n" +
+                  rows.slice(0, fields.length).map(row => row.slice(0, 160)).join("\n");
+      } else {
+        preview = text.slice(0, 1024) + "\n[Long Bash output shortened. Narrow the command to check omitted lines.]\n" +
+                  text.slice(-2048);
+      }
+      return {...m, content: [{type: "text", text: preview}]};
+    });
+    if (changed) return {messages};
+  });
+}

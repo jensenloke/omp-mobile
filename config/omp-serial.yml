@@ -1,0 +1,14 @@
+# Local inference shares one accelerator worker. Summaries run at a safe
+# boundary. DGX does not load this overlay.
+compaction:
+  asyncEnabled: false
+  thresholdPercent: 75
+# Preserve full Bash output as an OMP artifact, send a short preview.
+tools:
+  artifactSpillThreshold: 4
+  artifactHeadBytes: 1
+  artifactTailBytes: 2
+  artifactTailLines: 50
+# The adapter already queues local work. Don't replay a failed turn 10 times.
+retry:
+  maxRetries: 1

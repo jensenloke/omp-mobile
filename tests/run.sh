@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bash -n bin/omp-mobile
+env -u OMP_MOBILE_PORT node tests/plugin.mjs
+node tests/test_phone_output.mjs
+PYTHONPATH=runtime python3 -B -m unittest discover -s tests
