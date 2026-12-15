@@ -6,10 +6,12 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+import sys
 import threading
 
 ROOT = Path(__file__).resolve().parents[1]
 seen = []
+script = [{"op":"list","path":"."}]
 
 
 class Fixture(BaseHTTPRequestHandler):
@@ -23,17 +25,18 @@ class Fixture(BaseHTTPRequestHandler):
     def do_POST(self):
         req = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
         seen.append(req)
-        first = len(seen) == 1
-        delta = {"role": "assistant", "content": "MOBILE_OK"}
-        if first:
+        action = script.pop(0) if script else "MOBILE_OK"
+        if isinstance(action, dict):
             delta = {"role": "assistant", "tool_calls": [{
-                "index": 0, "id": "call_01", "type": "function",
-                "function": {"name": "workbench", "arguments": '{"op":"list","path":"."}'}
+                "index": 0, "id": f"call_{len(seen)}", "type": "function",
+                "function": {"name": "workbench", "arguments": json.dumps(action)}
             }]}
+        else:
+            delta = {"role": "assistant", "content": action}
         self.send_response(200)
         self.send_header("Content-Type", "text/event-stream")
         self.end_headers()
-        for content, stop in [(delta, None), ({}, "tool_calls" if first else "stop")]:
+        for content, stop in [(delta, None), ({}, "tool_calls" if "tool_calls" in delta else "stop")]:
             chunk = {"id": "test", "object": "chat.completion.chunk", "model": "fixture",
                      "choices": [{"index": 0, "delta": content, "finish_reason": stop}]}
             self.wfile.write(("data: " + json.dumps(chunk) + "\n\n").encode())
@@ -45,6 +48,10 @@ with tempfile.TemporaryDirectory() as home, ThreadingHTTPServer(("127.0.0.1", 0)
     lab = Path(home) / "projects" / "phone-lab"
     lab.mkdir(parents=True)
     (lab / "unique_fixture.py").touch()
+    inventory = Path(home) / ".local/state/omp-mobile/installed-apps.json"
+    inventory.parent.mkdir(parents=True)
+    inventory.write_text(json.dumps({"time": 1704067200, "apps": [
+        {"name": "Gallery", "id": "org.example.gallery"}, {"name": "Maps", "id": "org.example.maps"}]}))
     env = dict(HOME=home, PATH=os.environ["PATH"], PI_CODING_AGENT_DIR=home + "/agent",
                OMP_MOBILE_MODEL="fixture", OMP_MOBILE_PORT=str(server.server_port),
                OMP_MOBILE_BIN=os.environ.get("OMP_MOBILE_BIN", shutil.which("omp") or "omp"))
@@ -62,5 +69,44 @@ with tempfile.TemporaryDirectory() as home, ThreadingHTTPServer(("127.0.0.1", 0)
     assert {t["function"]["name"] for t in seen[0]["tools"]} == {"workbench", "bash"}
     assert "unique_fixture.py" in json.dumps(seen[1]["messages"])
     assert "MOBILE_OK" in output
+    def ask(prompt, actions):
+        seen.clear()
+        script.extend(actions)
+        return run(str(ROOT / "bin" / "omp-mobile"), "local", "-p", prompt)
+
+    ask("Which apps do I have installed? Tell me when the inventory was last updated.",
+        [{"op":"apps", "query":"all"}])
+    assert len(seen) == 2
+    apps = seen[-1]["messages"][-1]["content"]
+    assert "2024-01-01" in apps and "(not live). 2 entries." in apps, apps[:120]
+    print("Broad inventory request returned a dated count")
+
+    prompt = "Create a Python function in phone-lab, write a unit test and run it."
+    src = {"op":"write","path":"inc.py","content":"def inc(n): return n + 1"}
+    prose = 'Next I will write the tests. {"op":"write","path":"bad.py","content":"bad"}'
+    suite = {"op":"write","path":"test_inc.py","content":
+             "import unittest, inc\nclass Test(unittest.TestCase):\n    def test_inc(self): self.assertEqual(inc.inc(1),2)"}
+    ask(prompt, [src, prose, suite, {"op":"test","path":"test_inc.py"}])
+    assert len(seen) == 5, len(seen)
+    assert "op=write path=test_inc.py" in str(seen[2]["messages"])
+    assert not (lab / "bad.py").exists()
+    assert (lab / "test_inc.py").read_text() == suite["content"]
+    report = json.loads(seen[-1]["messages"][-1]["content"])
+    if sys.platform.startswith("linux"):
+        assert report["ok"] and "Ran 1 test" in report["output"], report
+    else:
+        assert not report["ok"] and "requires Linux" in report["error"], report
+    print("Recovered missing test tool call and verified isolated runner result")
+
+    ask(prompt, [dict(src, path="other.py"), prose, dict(suite, path="wrong.py")])
+    assert len(seen) == 4 and "Recovery is limited" in str(seen[-1]["messages"])
+    assert not (lab / "wrong.py").exists()
+    print("Blocked a different target on retry")
+    (lab / "test_keep.py").write_text("previous work")
+    ask(prompt, [dict(src, path="keep.py"), prose, dict(suite, path="test_keep.py"),
+                 {"op":"test","path":"test_keep.py"}])
+    assert (lab / "test_keep.py").read_text() == "previous work"
+    assert len(seen) == 5 and "Recovery is limited" in str(seen[-1]["messages"])
+    print("Preserved existing test and blocked execution after failed write")
     server.shutdown()
     print("Installed plugin, tool execution, result delivery and final answer passed")

@@ -3,12 +3,12 @@
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 const base = fileURLToPath(new URL("../runtime/", import.meta.url));
-export default function(api) {
+export default function(api, createOnly = () => false) {
   const versions = new Map();
   api.on("session_start", () => { versions.clear(); });
   api.registerTool({
     name: "workbench", label: "Phone workspace",
-    description: 'For latest photos and sizes use command ls -t /sdcard/DCIM/Camera | head -5 (1 to 10). Use one fixed command (termux-battery-status, df -h /sdcard, free -h, gh --version, getprop ro.product.model) or op=apps query=app name for a dated snapshot. In ~/projects/phone-lab only, use op=list/read/mkdir/write/replace/test, relative path. Read before editing. To continue a partial read, set offset to next_offset. Partial reads permit only literal replace. replace takes old,new literal strings. write takes content. test runs a test_name.py unittest with sibling modules in isolation. Other commands require bash.',
+    description: 'For latest photos and sizes use command ls -t /sdcard/DCIM/Camera | head -5 (1 to 10). Use one fixed command (termux-battery-status, df -h /sdcard, free -h, gh --version, getprop ro.product.model) or op=apps query=--count for the dated installed app total. Use query=app name for a specific app. In ~/projects/phone-lab only, use op=list/read/mkdir/write/replace/test, relative path. Read before editing. To continue a partial read, set offset to next_offset. Partial reads permit only literal replace. replace takes old,new literal strings. write takes content. test runs a test_name.py unittest with sibling modules in isolation. Other commands require bash.',
     parameters: {type:"object",additionalProperties:false,properties:Object.fromEntries(
       ["op","path","old","new","content","command","query","offset"].map(k=>[k,{type:"string"}]))},
     async execute(id, params) {
@@ -18,7 +18,7 @@ export default function(api) {
       if (input.op === "write" && prior?.partial)
         return result("Partial read. Use a unique literal replace instead of overwriting this file.",true);
       if (["replace","write"].includes(input.op))
-        input.expected_sha256 = prior?.sha ?? null;
+        input.expected_sha256 = createOnly() ? null : prior?.sha ?? null;
       const run=spawnSync("/usr/bin/python3",["-IB",base+"/workbench.py"],{
         cwd:"/",input:JSON.stringify(input),encoding:"utf8",timeout:21000,maxBuffer:65536,
       });

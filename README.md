@@ -54,10 +54,40 @@ After setup, switch on airplane mode, turn off Wi-Fi, disconnect USB and start a
 
 - Ask “Check my battery charge and temperature.” Compare the result with Termux:API.
 - Ask “Find my five most recent camera photos and show their filenames and sizes in bytes.” Verify the actual tool result. The lookup reads metadata, ordered by modification time. It does not inspect image contents.
+- Ask “Which apps do I have installed? Tell me when the inventory was last updated.” With an optional snapshot, `/phone apps` shows its count and UTC timestamp directly. For names ask about one app at a time.
 - Try `/phone photos 5` to list names and bytes directly in the OMP UI without inference.
 - Ask “In phone-lab write a small Fibonacci function and test_fib.py. Run the tests and report the outcome.”
 
 A printed command is not proof that OMP executed it. Check the tool output. For some read-only requests the plugin asks the model to try once more if it only promised a check. It never runs a command extracted from chat prose.
+
+## Optional offline app inventory
+
+In Debian, the plugin reads `~/.local/state/omp-mobile/installed-apps.json` first. It falls back to the development setup's `~/.local/share/local-ai-mobile/installed-apps.json` in **native Termux**. No snapshot means no verified count. The plugin never refreshes it automatically. Keep this file private.
+
+If you already have an authorized ADB connection from Debian to your phone, you can create a snapshot inside Debian. The following records third-party packages and uses package IDs as names. It excludes system apps. Run it again to refresh. If ADB runs elsewhere, transfer its package list privately and pipe that file into the same Python command in Debian.
+
+```bash
+adb shell pm list packages -3 | python3 -c '
+import json, os, time, sys
+from pathlib import Path
+rows = [line.strip() for line in sys.stdin if line.strip()]
+if not rows or not all(row.startswith("package:") and len(row) > 8 for row in rows):
+    sys.exit("No valid package list. Snapshot unchanged.")
+apps = [{"name": row[8:], "id": row[8:]} for row in sorted(set(rows))]
+os.umask(0o077)
+root = Path.home() / ".local/state/omp-mobile"
+root.mkdir(parents=True, exist_ok=True)
+(root / "installed-apps.json").write_text(json.dumps({"time": time.time(), "apps": apps}))
+'
+```
+
+The timestamp is the import time in Unix seconds. A count describes the saved rows, which can differ from what's installed today. In local profiles a broad app question routes a workbench app lookup to the count instead of searching for the word “all”.
+
+## When a local model stops mid-task
+
+Try “Create a Python function in phone-lab, write a unit test and run it.” If the model writes `inc.py` and then prints a proposed action, the plugin can request one fresh continuation. It checks the tool call ID and successful write receipt first. During that continuation only a new sibling `test_inc.py` and a test run on that file are allowed. If both files were already written, only the test run is allowed. The extension never executes code extracted from the assistant's prose. A model can still fail to issue the call. Check the runner output before relying on a pass.
+
+This works with the generic loopback profile and requires no private adapter. DGX keeps its normal turn handling. Use a fresh OMP session after updating the plugin.
 
 ## Profiles
 
@@ -93,7 +123,7 @@ PHONE_APPROVAL_TEST=1 bash tests/run.sh
 python3 tests/smoke.py
 ```
 
-The integration test installs the plugin in a temporary home, requests a workspace listing and verifies the result on the next model turn. Linux-only isolation tests skip on macOS.
+The integration test installs the plugin in a temporary home, checks a workspace listing and a synthetic app snapshot, then reproduces a missed test call and a wrong-target retry using a scripted provider. Linux-only isolation tests skip on macOS.
 
 To remove the plugin manager link run `omp plugin uninstall omp-mobile`. Remove the launcher symlink you created in `~/.local/bin` and restart OMP. Model files, workspaces and any separately installed server remain in place.
 

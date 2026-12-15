@@ -41,14 +41,19 @@ function metrics() {
     fields.filter(k => Number.isFinite(stats[k])).map(k => k + " " + stats[k].toFixed(2)).join(" · ");
 }
 
-function photos(n) {
+function lookup(request) {
   const path = fileURLToPath(new URL("../runtime/workbench.py", import.meta.url));
   const out = spawnSync("/usr/bin/python3", ["-IB", path], {
     cwd: "/", timeout: 12000, encoding: "utf8",
-    input: JSON.stringify({command: "ls -t /sdcard/DCIM/Camera | head -" + n})
+    input: JSON.stringify(request)
   });
-  if (out.status !== 0) throw new Error("Camera directory unavailable");
-  return JSON.parse(out.stdout).map(row =>
+  if (out.status !== 0) throw new Error("Lookup unavailable");
+  return out.stdout.trim();
+}
+
+function photos(n) {
+  const listing = lookup({command:"ls -t /sdcard/DCIM/Camera | head -" + n});
+  return JSON.parse(listing).map(row =>
     JSON.stringify(row.name).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "?") +
     "  " + row.bytes + " bytes").join("\n") || "No matching photos";
 }
@@ -57,29 +62,31 @@ export default function mobile(api) {
   const profile = process.env.OMP_MOBILE_PROFILE;
   const active = ["phone", "assistant", "local", "dgx"].includes(profile);
   api.registerCommand("phone", {
-    description: "Mobile profile, adapter stats or latest camera filenames and sizes",
+    description: "Mobile profile, adapter stats, app count or recent photos",
     handler: async (args, ctx) => {
       const notify = text => ctx.ui.notify(text, "info");
       if (!active) return notify("Start a fresh shell session with omp-mobile local, phone, assistant or dgx.");
       const input = args.trim();
       try {
         if (input === "stats" && ["phone", "assistant"].includes(profile)) return notify(metrics());
+        if (input === "apps") return notify(lookup({op:"apps", query:"--count"}));
         const match = /^photos(?: ([1-9]|10))?$/.exec(input);
         if (match) return notify(photos(match[1] || 5));
         const help = ["phone", "assistant"].includes(profile) ? " · /phone stats" : "";
-        notify("Profile " + profile + " · /phone photos [1-10]" + help);
+        notify("Profile " + profile + " · /phone apps · /phone photos [1-10]" + help);
       } catch (err) {
         ctx.ui.notify("Mobile data unavailable. Check local permissions or adapter state.", "warning");
       }
     }
   });
   if (!active) return;
+  let createOnly;
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.
     if (profile === "local" || process.env.OMP_MOBILE_USE_EXISTING !== "1") {
       api.registerProvider("mobile", localProvider(profile));
     }
-    phoneOutput(api);
+    createOnly = phoneOutput(api);
   }
-  workbench(api);
+  workbench(api, createOnly);
 }

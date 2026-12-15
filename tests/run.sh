@@ -4,4 +4,5 @@ cd "$(dirname "$0")/.."
 bash -n bin/omp-mobile
 env -u OMP_MOBILE_PORT node tests/plugin.mjs
 node tests/test_phone_output.mjs
+node tests/test_recovery.mjs
 PYTHONPATH=runtime python3 -B -m unittest discover -s tests

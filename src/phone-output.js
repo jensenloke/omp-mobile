@@ -1,4 +1,5 @@
 import {readFileSync} from "node:fs";
+import {messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
 // Loaded for phone models only. Keep Android diagnostics focused and bound
@@ -38,19 +39,35 @@ export default function phoneOutput(api) {
   });
   for (const event of ["turn_end", "agent_end", "session_shutdown"]) api.on(event, clear);
 
-  // One OMP-native continuation for a read that ended with an unfulfilled
-  // promise. Never parse commands from prose, or replay a tool/denial.
+  // One OMP-native continuation per request. Never replay a tool or denial.
+  // A hidden continuation also fires before_agent_start, so keep its gate
+  // until session_stop, even when the model attempts a second call.
   let retryRead = false, retryUsed = false;
-  const messageText = msg => typeof msg?.content === "string" ? msg.content :
-    (msg?.content || []).filter(c => c.type === "text").map(c => c.text).join("\n");
+  let gate, inventory = false;
+  api.on("session_start", () => {
+    gate = undefined;
+    retryRead = false;
+    inventory = false;
+  });
+  api.on("tool_result", event => gate?.result(event));
   api.on("session_stop", event => {
     retryRead = false;
+    gate = undefined;
     const last = event.last_assistant_message;
     if (event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
     const index = event.messages.findLastIndex(m => m.role === "user");
-    if (index < 0 || event.messages.slice(index + 1).some(m =>
-        m.role === "toolResult" || (Array.isArray(m.content) && m.content.some(c => c.type === "toolCall")))) return;
+    if (index < 0) return;
     const request = messageText(event.messages[index]);
+    const history = event.messages.slice(index+1);
+    if (history.at(-1)?.role === "assistant" && history.at(-1).stopReason === "stop") history.pop();
+    const step = inventoryQuestion(request) && !history.length ? {op:"apps"} : pendingTest(request,history);
+    if (step && (step.op === "apps" || step.op === "test" ||
+        /"op"\s*:|\b(?:let me|i.ll|i will|next i|going to)\b/i.test(messageText(last)))) {
+      gate = recoveryGate(step);
+      return {continue:true, additionalContext:recoveryPrompt(step)};
+    }
+    if (history.some(m => m.role === "toolResult" ||
+        (Array.isArray(m.content) && m.content.some(c => c.type === "toolCall")))) return;
     if (!/\b(check|show|give|list|which|what|find|read|look up|tell|how (?:much|many))\b/i.test(request) ||
         !/\b(phone-lab|my (?:phone|device)|this (?:phone|device)|installed|storage|battery|ram|available memory|downloads|on here)\b/i.test(request) ||
         /\b(no|not|never|don.t|without|avoid|example|pretend|explain|write|replace|edit|fix|execute|remove|delete|send|upload|install|modify)\b/i.test(request)) return;
@@ -62,6 +79,9 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", event => {
+    if (gate) return gate.call(event);
+    if (inventory && event.toolName === "workbench" && event.input?.op === "apps" && !retryRead)
+      return {input:{op:"apps",query:"--count"}};
     if (retryRead) {
       const {op,command} = event.input || {};
       const safe = event.toolName === "workbench" && (
@@ -94,6 +114,8 @@ export default function phoneOutput(api) {
   });
 
   api.on("context", event => {
+    const user = event.messages.findLast(m => m.role === "user");
+    inventory = inventoryQuestion(messageText(user));
     const dumps = new Set();
     let changed = false;
     const messages = event.messages.map(m => {
@@ -124,4 +146,5 @@ export default function phoneOutput(api) {
     });
     if (changed) return {messages};
   });
+  return () => Boolean(gate);
 }
