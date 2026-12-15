@@ -58,6 +58,14 @@ export default function phoneOutput(api) {
     completed = report;
     return {additionalContext:"Task complete. End the turn now. Reply with only " + report};
   });
+  // With a confirmed runner receipt the remaining turn is presentation only.
+  // Keep the journal intact and remove tools from this one model request.
+  api.on("before_provider_request", ({payload}) => {
+    if (!completed || !Array.isArray(payload?.messages)) return;
+    const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
+    const instructions = request.messages.filter(m => ["system","developer"].includes(m.role));
+    return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
+  });
   api.on("assistant_message", ({message}) => {
     if ((!listing && !completed) || message.stopReason !== "stop" ||
         !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;

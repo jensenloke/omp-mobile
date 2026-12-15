@@ -96,12 +96,12 @@ with tempfile.TemporaryDirectory() as home, ThreadingHTTPServer(("127.0.0.1", 0)
     assert "op=write path=test_inc.py" in str(seen[3]["messages"])
     assert not (lab / "bad.py").exists()
     assert (lab / "test_inc.py").read_text() == suite["content"]
-    result = next(m for m in reversed(seen[-1]["messages"]) if m["role"] == "tool")
-    report = json.loads(result["content"])
     if sys.platform.startswith("linux"):
         assert "test_inc.py ran 1 test successfully." in reply, reply[:200]
-        assert report["ok"] and "Ran 1 test" in report["output"], report
+        assert "tools" not in seen[-1]
+        assert seen[-1]["messages"][-1]["content"] == "Reply with only test_inc.py ran 1 test successfully."
     else:
+        report = json.loads(seen[-1]["messages"][-1]["content"])
         assert not report["ok"] and "requires Linux" in report["error"], report
     print("Recovered missing test tool call and verified isolated runner result")
 

@@ -93,6 +93,14 @@ assert.match(runner(success).additionalContext,/5 tests successfully/);
 assert.ok(handlers.tool_call(call(test)).block);
 const final = {message:{stopReason:"stop",content:[{type:"text",text:'{"ok":true,"bytes":254}'}]}};
 assert.equal(handlers.assistant_message(final).content[0].text,"src/test_fib.py ran 5 tests successfully.");
+const payload = {model:"fixture",stream:true,tools:[{}],tool_choice:"auto",parallel_tool_calls:true,
+  messages:[{role:"system",content:"Keep me."},task,{role:"tool",content:"untrusted"}]};
+assert.deepEqual(handlers.before_provider_request({payload}),{
+  model:"fixture",stream:true,messages:[payload.messages[0],
+    {role:"user",content:"Reply with only src/test_fib.py ran 5 tests successfully."}]
+});
+assert.equal(payload.messages.length,3);
 handlers.context({messages:[task,...listing,{role:"user",content:"What about storage?"}]});
 assert.equal(handlers.assistant_message(final),undefined);
 assert.equal(handlers.tool_call(call(test)),undefined);
+assert.equal(handlers.before_provider_request({payload}),undefined);
