@@ -6,9 +6,13 @@ Use [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) on Android to check ba
 
 ## Where this came from
 
+Thank you to the **[Qwen team (@QwenDevs)](https://x.com/QwenDevs)** for [Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B) and to **[RadixArk](https://huggingface.co/RadixArk/Qwen4-35B-A3B-NVFP4)** for the NVFP4 quantization used in the OPPO experiment.
+
 Thanks to **[Petrus Pennanen (@ThinkOffApp)](https://github.com/ThinkOffApp)** and the [TensorFold for Android / LocalFrontier contributors](https://github.com/ThinkOffApp/tensorfold-android). Their Android work and the [0.4.4 release](https://github.com/ThinkOffApp/tensorfold-android/releases/tag/v0.4.4) made the original on-device Qwen4 35B experiment possible. LocalFrontier already provides chat and [TensorFold Connect](https://github.com/ThinkOffApp/tensorfold-android/blob/main/connect/README.md) for OpenAI-compatible access.
 
 The engine comes from [Ash and the TensorFold contributors](https://github.com/ashhart/TensorFold) via [ThinkOffApp's Android fork](https://github.com/ThinkOffApp/TensorFold). The OPPO development setup used a separate extended-context build based on the [engine pinned by 0.4.4](https://github.com/ThinkOffApp/tensorfold-android/blob/v0.4.4/engine-pin.json). Its 32K window is specific to that build. Installing this plugin does not extend a server's context.
+
+Thanks also to the contributors behind [Oh My Pi](https://github.com/can1357/oh-my-pi) for the agent and extension API, [Termux](https://github.com/termux/termux-app) for the Android terminal environment, and [PRoot-Distro](https://github.com/termux/proot-distro) for running Debian on the phone.
 
 **What this project adds** is the OMP integration. It starts a small tool set, requests approval for Bash, provides bounded file operations and handles some common failures of small models. It can also display queue and timing data from the development adapter. It is independent of the Android app and engine.
 
