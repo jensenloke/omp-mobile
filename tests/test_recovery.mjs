@@ -56,3 +56,43 @@ const failed = recoveryGate(write);
 failed.call(fresh);
 failed.result({...suite[1],toolCallId:"ok",isError:true});
 assert.ok(failed.call(call(test)).block);
+
+const task = {role:"user",content:"Create a Python Fibonacci function in phone-lab, write a unit test and run it."};
+const list = {op:"list",path:"."};
+const listing = [
+  {role:"assistant",content:[{type:"toolCall",name:"workbench",id:"one",arguments:list}]},
+  {role:"toolResult",toolName:"workbench",toolCallId:"one",content:'{"ok":true,"entries":[]}'}
+];
+handlers.session_start();
+const staged = handlers.context({messages:[task]}).messages;
+assert.match(staged[0].content[0].text,/Reply with only/);
+assert.ok(task.content.startsWith("Create a Python"));
+assert.ok(handlers.tool_call(fresh).block);
+assert.ok(handlers.tool_call(call({op:"list",path:"sub"})).block);
+assert.deepEqual(handlers.tool_call(call(list)).input,list);
+const missed = handlers.assistant_message({message:{stopReason:"stop",content:[{type:"text",text:plan.content}]}});
+assert.match(missed.content[0].text,/no tests ran/);
+assert.equal(handlers.assistant_message({message:{stopReason:"toolUse",content:listing[0].content}}),undefined);
+const next = handlers.context({messages:[task,...listing]}).messages;
+assert.ok(next[0].content[0].text.includes(task.content));
+assert.equal(handlers.tool_call(fresh),undefined);
+assert.deepEqual(pendingTest(task.content,[...listing,...src,...suite]),test);
+assert.equal(pendingTest(task.content,[listing[0],{...listing[1],isError:true},...src]),undefined);
+assert.equal(handlers.context({messages:[{...task,content:task.content+" Do not run it."}]}),undefined);
+const success = {ok:true,exit_code:0,timeout:false,output_limited:false,output:"Ran 5 tests in 0.001s\n\nOK\n"};
+function runner(data, overrides={}) {
+  return handlers.tool_result({...call(test),isError:false,content:JSON.stringify(data),...overrides});
+}
+handlers.context({messages:[task,...listing,...src,...suite]});
+for (const data of [{ok:true,bytes:247},{...success,ok:false},{...success,timeout:true},
+    {...success,exit_code:1},{...success,output:"Ran 0 tests in 0.000s\n\nOK"}])
+  assert.equal(runner(data),undefined);
+assert.equal(runner(success,{isError:true}),undefined);
+assert.equal(runner(success,{toolName:"bash"}),undefined);
+assert.match(runner(success).additionalContext,/5 tests successfully/);
+assert.ok(handlers.tool_call(call(test)).block);
+const final = {message:{stopReason:"stop",content:[{type:"text",text:'{"ok":true,"bytes":254}'}]}};
+assert.equal(handlers.assistant_message(final).content[0].text,"src/test_fib.py ran 5 tests successfully.");
+handlers.context({messages:[task,...listing,{role:"user",content:"What about storage?"}]});
+assert.equal(handlers.assistant_message(final),undefined);
+assert.equal(handlers.tool_call(call(test)),undefined);

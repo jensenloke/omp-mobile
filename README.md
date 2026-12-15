@@ -85,7 +85,9 @@ The timestamp is the import time in Unix seconds. A count describes the saved ro
 
 ## When a local model stops mid-task
 
-Try “Create a Python function in phone-lab, write a unit test and run it.” If the model writes `inc.py` and then prints a proposed action, the plugin can request one fresh continuation. It checks the tool call ID and successful write receipt first. During that continuation only a new sibling `test_inc.py` and a test run on that file are allowed. If both files were already written, only the test run is allowed. The extension never executes code extracted from the assistant's prose. A model can still fail to issue the call. Check the runner output before relying on a pass.
+Try “Create a Python function in phone-lab, write a unit test and run it.” For short, explicit requests like this the first model call asks only for a workbench listing of the workspace root. The plugin blocks other actions during that step. The next call gets the original request and the listing, with guidance to preserve matching files and run their existing tests. A text-only response to the first step gets a failure message. The original user prompt stays in OMP history. After a successful isolated run, the plugin reports the test path and count from the runner summary and blocks duplicate calls for that turn.
+
+If the model writes `inc.py` and then prints a proposed action, the plugin can request one fresh continuation. It checks the tool call ID and successful write receipt first. During that continuation only a new sibling `test_inc.py` and a test run on that file are allowed. If both files were already written, only the test run is allowed. The extension never executes code extracted from the assistant's prose. A model can still fail to issue the call. Check the runner output before relying on a pass.
 
 This works with the generic loopback profile and requires no private adapter. DGX keeps its normal turn handling. Use a fresh OMP session after updating the plugin.
 

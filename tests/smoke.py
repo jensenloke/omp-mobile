@@ -86,27 +86,34 @@ with tempfile.TemporaryDirectory() as home, ThreadingHTTPServer(("127.0.0.1", 0)
     prose = 'Next I will write the tests. {"op":"write","path":"bad.py","content":"bad"}'
     suite = {"op":"write","path":"test_inc.py","content":
              "import unittest, inc\nclass Test(unittest.TestCase):\n    def test_inc(self): self.assertEqual(inc.inc(1),2)"}
-    ask(prompt, [src, prose, suite, {"op":"test","path":"test_inc.py"}])
-    assert len(seen) == 5, len(seen)
-    assert "op=write path=test_inc.py" in str(seen[2]["messages"])
+    listing = {"op":"list","path":"."}
+    skipped = ask(prompt, [prose])
+    assert len(seen) == 1 and "no tests ran" in skipped and not (lab / "bad.py").exists()
+    reply = ask(prompt, [listing, src, prose, suite, {"op":"test","path":"test_inc.py"}])
+    assert len(seen) == 6, len(seen)
+    assert "Reply with only" in str(seen[0]["messages"])
+    assert prompt in str(seen[1]["messages"])
+    assert "op=write path=test_inc.py" in str(seen[3]["messages"])
     assert not (lab / "bad.py").exists()
     assert (lab / "test_inc.py").read_text() == suite["content"]
-    report = json.loads(seen[-1]["messages"][-1]["content"])
+    result = next(m for m in reversed(seen[-1]["messages"]) if m["role"] == "tool")
+    report = json.loads(result["content"])
     if sys.platform.startswith("linux"):
+        assert "test_inc.py ran 1 test successfully." in reply, reply[:200]
         assert report["ok"] and "Ran 1 test" in report["output"], report
     else:
         assert not report["ok"] and "requires Linux" in report["error"], report
     print("Recovered missing test tool call and verified isolated runner result")
 
-    ask(prompt, [dict(src, path="other.py"), prose, dict(suite, path="wrong.py")])
-    assert len(seen) == 4 and "Recovery is limited" in str(seen[-1]["messages"])
+    ask(prompt, [listing, dict(src, path="other.py"), prose, dict(suite, path="wrong.py")])
+    assert len(seen) == 5 and "Recovery is limited" in str(seen[-1]["messages"])
     assert not (lab / "wrong.py").exists()
     print("Blocked a different target on retry")
     (lab / "test_keep.py").write_text("previous work")
-    ask(prompt, [dict(src, path="keep.py"), prose, dict(suite, path="test_keep.py"),
+    ask(prompt, [listing, dict(src, path="keep.py"), prose, dict(suite, path="test_keep.py"),
                  {"op":"test","path":"test_keep.py"}])
     assert (lab / "test_keep.py").read_text() == "previous work"
-    assert len(seen) == 5 and "Recovery is limited" in str(seen[-1]["messages"])
+    assert len(seen) == 6 and "Recovery is limited" in str(seen[-1]["messages"])
     print("Preserved existing test and blocked execution after failed write")
     server.shutdown()
     print("Installed plugin, tool execution, result delivery and final answer passed")

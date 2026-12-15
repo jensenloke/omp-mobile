@@ -17,10 +17,28 @@ export function writeConfirmed(result) {
   } catch { return false; }
 }
 
+export function testRequest(request) {
+  return /\bphone-lab\b/i.test(request) &&
+    /\b(?:write|create|add) (?:a |the )?(?:unit )?tests? (?:and |then )?run (?:it|them|the tests?)\b/i.test(request) &&
+    !/\b(?:no|not|never|don.t|without|avoid|only|example|pretend|explain|instead|unless|if|skip|wait|before|except|stop)\b/i.test(request);
+}
+
+export function startTask(request) {
+  return request.length <= 500 && !/[\n`]/.test(request.trim()) && testRequest(request) && /\bpython\b/i.test(request) &&
+    /^(?:please )?(?:create|write|implement|make|add)\b/i.test(request.trim());
+}
+
+export const firstAction = 'For phone-lab call workbench now. Reply with only {"op":"list","path":"."}';
+
 export function pendingTest(request, history) {
-  if (![2,4].includes(history.length) || !/\bphone-lab\b/i.test(request) ||
-      !/\b(?:write|create|add) (?:a |the )?(?:unit )?tests? (?:and |then )?run (?:it|them|the tests?)\b/i.test(request) ||
-      /\b(?:no|not|never|don.t|without|avoid|only|example|pretend|explain|instead|unless|if|skip|wait|before|except|stop)\b/i.test(request)) return;
+  if (!testRequest(request)) return;
+  const [first, result] = history;
+  const calls = Array.isArray(first?.content) ? first.content.filter(c => c.type === "toolCall") : [];
+  if (first?.role === "assistant" && calls.length === 1 && calls[0].name === "workbench" &&
+      calls[0].arguments?.op === "list" && calls[0].arguments.path === "." &&
+      result?.role === "toolResult" && !result.isError && result.toolName === "workbench" &&
+      calls[0].id && calls[0].id === result.toolCallId) history = history.slice(2);
+  if (![2,4].includes(history.length)) return;
   let path;
   for (let i = 0; i < history.length; i += 2) {
     const a = history[i], r = history[i+1];
@@ -75,4 +93,20 @@ export function recoveryGate(step) {
       if (step) return {additionalContext:recoveryPrompt(step)};
     }
   };
+}
+
+// Only the isolated runner result can establish success. Do not let arbitrary
+// test output, an assistant claim, or an earlier write stand in for that result.
+export function testSummary(event) {
+  if (event.toolName !== "workbench" || event.input?.op !== "test" || event.isError ||
+      !/^(?:[A-Za-z0-9_-]+\/)*test_[A-Za-z0-9_]+\.py$/.test(event.input.path)) return;
+  try {
+    const data = JSON.parse(messageText(event));
+    if (data.ok !== true || data.exit_code !== 0 || data.timeout !== false || data.output_limited !== false) return;
+    const match = /(?:^|\n)Ran ([1-9][0-9]*) tests? in [^\n]+\n\s*OK(?: (\([^\n]+\)))?\s*$/.exec(data.output);
+    if (!match) return;
+    const suffix = match[2] ? " (see runner details)" : "";
+    return event.input.path + " ran " + match[1] + (match[1] === "1" ? " test" : " tests") +
+      " successfully" + suffix + ".";
+  } catch { return; }
 }

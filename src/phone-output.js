@@ -1,5 +1,5 @@
 import {readFileSync} from "node:fs";
-import {messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
+import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
 // Loaded for phone models only. Keep Android diagnostics focused and bound
@@ -43,13 +43,32 @@ export default function phoneOutput(api) {
   // A hidden continuation also fires before_agent_start, so keep its gate
   // until session_stop, even when the model attempts a second call.
   let retryRead = false, retryUsed = false;
-  let gate, inventory = false;
+  let completed, coding = false;
+  let gate, inventory = false, listing = false;
   api.on("session_start", () => {
     gate = undefined;
     retryRead = false;
-    inventory = false;
+    completed = undefined;
+    coding = inventory = listing = false;
   });
-  api.on("tool_result", event => gate?.result(event));
+  api.on("tool_result", event => {
+    const next = gate?.result(event);
+    const report = coding && testSummary(event);
+    if (!report) return next;
+    completed = report;
+    return {additionalContext:"Task complete. End the turn now. Reply with only " + report};
+  });
+  api.on("assistant_message", ({message}) => {
+    if ((!listing && !completed) || message.stopReason !== "stop" ||
+        !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;
+    let shown = false;
+    return {content:message.content.map(c => {
+      if (c.type !== "text") return c;
+      const text = shown ? "" : completed || "The model skipped the workspace lookup. No files were changed and no tests ran.";
+      shown = true;
+      return {...c,text};
+    })};
+  });
   api.on("session_stop", event => {
     retryRead = false;
     gate = undefined;
@@ -79,6 +98,12 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", event => {
+    if (completed) return {block:true,reason:"The tests already succeeded. Return the result without more calls."};
+    if (listing) {
+      if (event.toolName !== "workbench" || event.input?.op !== "list" || event.input.path !== ".")
+        return {block:true,reason:"The first step only allows a phone-lab directory listing."};
+      return {input:{op:"list",path:"."}};
+    }
     if (gate) return gate.call(event);
     if (inventory && event.toolName === "workbench" && event.input?.op === "apps" && !retryRead)
       return {input:{op:"apps",query:"--count"}};
@@ -116,9 +141,22 @@ export default function phoneOutput(api) {
   api.on("context", event => {
     const user = event.messages.findLast(m => m.role === "user");
     inventory = inventoryQuestion(messageText(user));
+    if (user === event.messages.at(-1)) completed = undefined;
+    coding = startTask(messageText(user)) &&
+      (typeof user.content === "string" || user.content.every(c => c.type === "text"));
+    const task = coding && !gate && !retryRead;
+    listing = task && user === event.messages.at(-1);
     const dumps = new Set();
     let changed = false;
     const messages = event.messages.map(m => {
+      if (m === user && task) {
+        changed = true;
+        // Keep the saved user request intact. Stage the read-only listing
+        // separately so a small model sees only one operation at a time.
+        const text = listing ? firstAction :
+          messageText(m) + "\nKeep existing files. If source and tests already exist, run the matching tests. Use one workbench call per response. No narration.";
+        return {...m,content:[{type:"text",text}]};
+      }
       if (!Array.isArray(m.content)) return m;
       if (m.role === "assistant") {
         for (const c of m.content) {

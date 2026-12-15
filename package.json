@@ -1,6 +1,6 @@
 {
   "name": "omp-mobile",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "An opt-in Android workspace and local model profiles for Oh My Pi in Termux and Debian",
   "type": "module",
   "license": "MIT",
