@@ -66,16 +66,30 @@ with tempfile.TemporaryDirectory() as home, ThreadingHTTPServer(("127.0.0.1", 0)
     assert "omp-mobile" in run(env["OMP_MOBILE_BIN"], "plugin", "list")
     output = run(str(ROOT / "bin" / "omp-mobile"), "local", "-p", "List phone-lab")
     assert len(seen) == 2 and all(r["model"] == "fixture" for r in seen)
-    assert {t["function"]["name"] for t in seen[0]["tools"]} == {"workbench", "bash"}
+    assert {t["function"]["name"] for t in seen[0]["tools"]} == {"workbench"}, str(seen[0])[:350]
+    assert seen[0]["tool_choice"] == "required"
+    assert "tools" not in seen[1]
     assert "unique_fixture.py" in json.dumps(seen[1]["messages"])
-    assert "MOBILE_OK" in output
+    assert "unique_fixture.py" in output and "MOBILE_OK" not in output, output
     def ask(prompt, actions):
         seen.clear()
         script.extend(actions)
         return run(str(ROOT / "bin" / "omp-mobile"), "local", "-p", prompt)
 
+    guessed = ask("List phone-lab", ["It contains guessed.py", {"op":"list","path":"."}, "wrong.txt"])
+    assert "unique_fixture.py" in guessed and "guessed.py" not in guessed and "wrong.txt" not in guessed
+    assert len(seen) == 3 and seen[1]["tool_choice"] == "required"
+    print("Recovered one prose-only guess and used the verified listing")
+
+    missed = ask("List phone-lab", ["guess.py", "still-guessing.py"])
+    assert len(seen) == 2 and "couldn't verify" in missed and ".py" not in missed
+    blocked = ask("List phone-lab", [{"op":"write","path":"oops.py","content":"bad"}, "success"])
+    assert "couldn't verify" in blocked and len(seen) == 2 and not (lab / "oops.py").exists()
+    assert "tools" not in seen[-1]
+    print("Rejected unverified claims and blocked a write during a read")
+
     ask("Which apps do I have installed? Tell me when the inventory was last updated.",
-        [{"op":"apps", "query":"all"}])
+        [{"op":"apps", "query":"--count"}])
     assert len(seen) == 2
     apps = seen[-1]["messages"][-1]["content"]
     assert "2024-01-01" in apps and "(not live). 2 entries." in apps, apps[:120]

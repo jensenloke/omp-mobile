@@ -58,7 +58,13 @@ After setup, switch on airplane mode, turn off Wi-Fi, disconnect USB and start a
 - Try `/phone photos 5` to list names and bytes directly in the OMP UI without inference.
 - Ask “In phone-lab write a small Fibonacci function and test_fib.py. Run the tests and report the outcome.”
 
-A printed command is not proof that OMP executed it. Check the tool output. For some read-only requests the plugin asks the model to try once more if it only promised a check. It never runs a command extracted from chat prose.
+### Verified phone lookups
+
+On local profiles, short requests such as “List phone-lab”, “What’s my battery percentage?”, “Show my phone stats”, “How much storage do I have left?” and “Show my last 5 camera photos” select one fixed, read-only workbench action. The same applies to the dated app count above. Phone-lab listings show the files and directories visible to the workspace. Battery health comes from Android’s status field and does not measure remaining maximum capacity.
+
+The first request uses a compact prompt and a single function with fixed arguments and `tool_choice: "required"`. The server must support that option. OMP checks the action, arguments and result ID before displaying the reading. If the model replies with prose alone, the plugin requests a tool call once more. It never replays a denied or failed action. The final answer comes from the workbench result, even if the model guesses something else. A connection error or unsupported API can still stop the turn.
+
+Longer, mixed requests and DGX sessions keep their usual tool flow. Check the tool output for those requests. The extension never runs a command extracted from chat prose.
 
 ## Optional offline app inventory
 

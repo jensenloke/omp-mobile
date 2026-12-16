@@ -1,5 +1,6 @@
 import {readFileSync} from "node:fs";
 import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
+import {readIntent, verifiedRead} from "./verified-read.js";
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
 // Loaded for phone models only. Keep Android diagnostics focused and bound
@@ -43,15 +44,19 @@ export default function phoneOutput(api) {
   // A hidden continuation also fires before_agent_start, so keep its gate
   // until session_stop, even when the model attempts a second call.
   let retryRead = false, retryUsed = false;
+  let lookup, continuing = false;
   let completed, coding = false;
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
+    lookup = undefined;
+    continuing = false;
     gate = undefined;
     retryRead = false;
     completed = undefined;
     coding = inventory = listing = false;
   });
   api.on("tool_result", event => {
+    if (lookup) return lookup.result(event);
     const next = gate?.result(event);
     const report = coding && testSummary(event);
     if (!report) return next;
@@ -61,18 +66,19 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
+    if (lookup && Array.isArray(payload?.messages)) return lookup.request(payload);
     if (!completed || !Array.isArray(payload?.messages)) return;
     const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
     const instructions = request.messages.filter(m => ["system","developer"].includes(m.role));
     return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
   });
   api.on("assistant_message", ({message}) => {
-    if ((!listing && !completed) || message.stopReason !== "stop" ||
+    if ((!lookup && !listing && !completed) || !(message.stopReason === "stop" || (lookup && message.stopReason === "length")) ||
         !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;
     let shown = false;
     return {content:message.content.map(c => {
       if (c.type !== "text") return c;
-      const text = shown ? "" : completed || "The model skipped the workspace lookup. No files were changed and no tests ran.";
+      const text = shown ? "" : lookup?.report() || completed || "The model skipped the workspace lookup. No files were changed and no tests ran.";
       shown = true;
       return {...c,text};
     })};
@@ -81,6 +87,14 @@ export default function phoneOutput(api) {
     retryRead = false;
     gate = undefined;
     const last = event.last_assistant_message;
+    if (lookup) {
+      if (event.messages) lookup.observe(event.messages.slice(event.messages.findLastIndex(m => m.role === "user")+1));
+      continuing = !event.stop_hook_active && !event.signal?.aborted && last?.stopReason === "stop" &&
+        !last.content?.some?.(c => c.type === "toolCall") && lookup.retry();
+      if (continuing) return {continue:true,additionalContext:"Use the required read-only workbench lookup once."};
+      lookup = undefined;
+      return;
+    }
     if (event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
     const index = event.messages.findLastIndex(m => m.role === "user");
     if (index < 0) return;
@@ -106,6 +120,7 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", event => {
+    if (lookup) return lookup.call(event);
     if (completed) return {block:true,reason:"The tests already succeeded. Return the result without more calls."};
     if (listing) {
       if (event.toolName !== "workbench" || event.input?.op !== "list" || event.input.path !== ".")
@@ -146,8 +161,18 @@ export default function phoneOutput(api) {
     }
   });
 
-  api.on("context", event => {
+  api.on("context", (event,ctx) => {
     const user = event.messages.findLast(m => m.role === "user");
+    const provider = ctx?.model?.provider;
+    if (provider && !["mobile","phone"].includes(provider)) {
+      lookup = undefined;
+      continuing = false;
+    } else if (!continuing && user && user === event.messages.at(-1)) {
+      const plain = typeof user.content === "string" || (user.content?.length === 1 && user.content[0].type === "text");
+      const args = plain && !gate && !retryRead && readIntent(messageText(user));
+      lookup = args ? verifiedRead(args) : undefined;
+    }
+    if (lookup && user) lookup.observe(event.messages.slice(event.messages.lastIndexOf(user)+1));
     inventory = inventoryQuestion(messageText(user));
     if (user === event.messages.at(-1)) completed = undefined;
     coding = startTask(messageText(user)) &&

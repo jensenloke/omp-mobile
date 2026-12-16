@@ -1,3 +1,4 @@
+import * as reads from "../src/verified-read.js";
 import * as recovery from "../src/recovery.js";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
@@ -7,10 +8,10 @@ let refresh, status;
 const jobs = [[2,"35B"],[3,"4B"]];
 const code = readFileSync("src/phone-output.js","utf8")
   .replace('import {readFileSync} from "node:fs";','')
-  .replace(/^import .*recovery.js";$/m,"")
+  .replace(/^import .*(?:recovery|verified-read).js";$/gm,"")
   .replace("export default function phoneOutput","function phoneOutput");
 runInNewContext(code+"\nphoneOutput(api);", {
-  ...recovery,
+  ...recovery, ...reads,
   process: {env:{HOME:"/home/probe"}},
   api: {on: (name, fn) => handlers[name] = fn},
   setInterval: fn => { refresh=fn; return 1; },
