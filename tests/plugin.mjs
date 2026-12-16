@@ -4,17 +4,19 @@ import plugin, {localProvider} from "../src/index.js";
 function load(profile) {
   if (profile) process.env.OMP_MOBILE_PROFILE = profile;
   else delete process.env.OMP_MOBILE_PROFILE;
-  const events = [], tools = [], providers = [], commands = {};
+  const shortcuts = [], events = [], tools = [], providers = [], commands = {};
   plugin({
+    registerShortcut: name => shortcuts.push(name),
     registerCommand: (k, v) => commands[k] = v,
     registerTool: t => tools.push(t.name),
     registerProvider: (name, p) => providers.push([name, p]),
     on: event => events.push(event)
   });
-  return {events, tools, providers, commands};
+  return {shortcuts, events, tools, providers, commands};
 }
 const stock = load();
 assert.deepEqual(stock.tools, []);
+assert.deepEqual(stock.shortcuts, []);
 assert.deepEqual(stock.events, []);
 assert.deepEqual(stock.providers, []);
 let message;
@@ -28,6 +30,8 @@ assert.ok(!dgx.events.includes("session_stop"));
 process.env.OMP_MOBILE_MODEL = "fixture";
 const local = load("local");
 assert.deepEqual(local.tools, ["workbench"]);
+assert.deepEqual(local.shortcuts, ["f12"]);
+assert.ok(local.commands.hex);
 assert.ok(local.events.includes("session_stop"));
 assert.equal(local.providers[0][0], "mobile");
 assert.equal(local.providers[0][1].baseUrl, "http://127.0.0.1:8080/v1");

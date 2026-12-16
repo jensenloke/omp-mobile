@@ -48,6 +48,15 @@ omp-mobile local
 
 The general profile connects to `http://127.0.0.1:PORT/v1`. Use a simple model ID containing letters, digits, periods, underscores, colons or hyphens. The launcher reserves up to 1,024 output tokens. Keep the declared context within the real server limit. If the server has no key, skip the two key lines. Avoid putting secrets in your shell history.
 
+## Optional Hex dictation in the current conversation
+
+With the Android bridge installed, tap **Hex** in Termux's extra keys or type `/hex` in a mobile OMP session. Speak, tap ✓ in Hex, then review the draft and press Enter yourself. Back or ✕ cancels. The key maps to F12, so other terminal apps still receive F12. Sending a prompt in a remote profile such as DGX sends the text to that profile as usual.
+
+1. Install [Hex for Android](https://github.com/anomalyco/hex) with its offline model. Enable **Labs → Keyboard → Answer apps’ speech requests**. The bridge checks the OPPO Fix package first and the Preview package second. It uses Hex's [speech request activity](https://github.com/anomalyco/hex/blob/b174c41f60c4e06052a89055d2693eea7f366658/android/app/src/main/java/ly/anoma/hex/SpeechRequest.kt). The plugin does not use Vosk, the clipboard or an online recognition fallback.
+2. With JDK 17, Android SDK 36 (build tools 36.0.0), `ANDROID_HOME` and your own standard Android debug keystore, run `bash android/hex/build.sh /tmp/OMP-Hex-Bridge.apk`. Install the resulting APK yourself on the phone. This source build requests no Android permissions. Hex handles microphone access. The bridge returns its result through a temporary local socket and checks the Termux UID.
+3. Add `{key: F12, display: 'Hex'}` to one existing row of `extra-keys` in the active Termux properties file. Run `termux-reload-settings` and start a fresh mobile OMP session. Termux must be visible when you tap. The shortcut uses the Termux `am` executable and Python 3 in Debian.
+4. To check the bridge from a foreground Debian shell without recording, run `python3 -IB runtime/hex.py --check` from the checkout. Look for `READY` and a Hex package name.
+
 ## Try it offline
 
 After setup, switch on airplane mode, turn off Wi-Fi, disconnect USB and start a fresh `omp-mobile local` session. A local model can work without Tailscale. Model downloads, remote inference and SSH require connectivity.

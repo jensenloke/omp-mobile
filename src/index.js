@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import {registerHex} from "./hex.js";
 import workbench from "./workbench.js";
 import phoneOutput from "./phone-output.js";
 
@@ -80,6 +81,7 @@ export default function mobile(api) {
     }
   });
   if (!active) return;
+  registerHex(api);
   let createOnly;
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.

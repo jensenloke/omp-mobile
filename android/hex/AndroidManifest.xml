@@ -1,0 +1,16 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.ompmobile.hex" android:versionCode="1" android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="28" android:targetSdkVersion="36" />
+    <queries>
+        <package android:name="com.termux" />
+        <package android:name="ly.anoma.hex.herdrfix" />
+        <package android:name="ly.anoma.hex.preview" />
+    </queries>
+    <application android:label="OMP Hex Bridge" android:allowBackup="false"
+        android:theme="@android:style/Theme.Translucent.NoTitleBar">
+        <activity android:name=".Dictate" android:exported="true"
+            android:excludeFromRecents="true" android:taskAffinity=""
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode|density|fontScale"
+            android:windowSoftInputMode="stateUnchanged|adjustNothing" />
+    </application>
+</manifest>
