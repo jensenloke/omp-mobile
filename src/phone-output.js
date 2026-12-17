@@ -1,6 +1,7 @@
 import {readFileSync} from "node:fs";
 import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
 import {readIntent, verifiedRead} from "./verified-read.js";
+import {approvalQuestion, approvalStatus, falseApproval, publicQuestion} from "./approval.js";
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
 // Loaded for phone models only. Keep Android diagnostics focused and bound
@@ -43,15 +44,20 @@ export default function phoneOutput(api) {
   // One OMP-native continuation per request. Never replay a tool or denial.
   // A hidden continuation also fires before_agent_start, so keep its gate
   // until session_stop, even when the model attempts a second call.
-  let retryRead = false, retryUsed = false;
+  let retryRead = false, retryUsed = false, missedRead = false;
   let lookup, continuing = false;
+  let clarification, local = false, chatOnly = false, history = [], requestText = "";
   let completed, coding = false;
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
+    clarification = undefined;
+    local = chatOnly = false;
+    history = [];
+    requestText = "";
     lookup = undefined;
     continuing = false;
     gate = undefined;
-    retryRead = false;
+    missedRead = retryRead = false;
     completed = undefined;
     coding = inventory = listing = false;
   });
@@ -66,6 +72,15 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
+    if (chatOnly && Array.isArray(payload?.messages)) {
+      const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
+      // A clarification must never submit a command, including on a resumed chat.
+      if (clarification) return {...base,max_tokens:8,messages:[{role:"user",content:"Reply with only OK."}]};
+      const year = new Date().getFullYear();
+      return {...base,messages:[{role:"system",content:"It is " + year +
+        ". Answer from offline knowledge only. Consider recent transitions and election winners. Give just names and offices. If unsure, say so."},
+        {role:"user",content:requestText}]};
+    }
     if (lookup && Array.isArray(payload?.messages)) return lookup.request(payload);
     if (!completed || !Array.isArray(payload?.messages)) return;
     const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
@@ -73,18 +88,31 @@ export default function phoneOutput(api) {
     return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
   });
   api.on("assistant_message", ({message}) => {
-    if ((!lookup && !listing && !completed) || !(message.stopReason === "stop" || (lookup && message.stopReason === "length")) ||
+    if (!["stop","length"].includes(message.stopReason) || !Array.isArray(message.content) ||
         !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;
+    const reply = messageText(message);
+    const rawCommand = /"command"\s*:/.test(reply) &&
+      !/\b(example|explain|format|schema|json|show me how|template)\b/i.test(requestText);
+    const unverified = local && (falseApproval(reply) || rawCommand);
+    // session_stop sees the corrected answer, not the original provider text.
+    // Preserve only the missed-call signal for its one read-only retry.
+    missedRead = unverified && !lookup && !chatOnly && !history.length;
+    const replacement = clarification || lookup?.report() || completed ||
+      (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
+      (unverified && approvalStatus(history)) ||
+      (chatOnly && "Offline answer · not verified live\n" + reply);
+    if (!replacement) return;
     let shown = false;
     return {content:message.content.map(c => {
       if (c.type !== "text") return c;
-      const text = shown ? "" : lookup?.report() || completed || "The model skipped the workspace lookup. No files were changed and no tests ran.";
+      const text = shown ? "" : replacement;
       shown = true;
       return {...c,text};
     })};
   });
   api.on("session_stop", event => {
-    retryRead = false;
+    const missed = missedRead;
+    missedRead = retryRead = false;
     gate = undefined;
     const last = event.last_assistant_message;
     if (lookup) {
@@ -95,7 +123,7 @@ export default function phoneOutput(api) {
       lookup = undefined;
       return;
     }
-    if (event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
+    if (chatOnly || event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
     const index = event.messages.findLastIndex(m => m.role === "user");
     if (index < 0) return;
     const request = messageText(event.messages[index]);
@@ -112,7 +140,7 @@ export default function phoneOutput(api) {
     if (!/\b(check|show|give|list|which|what|find|read|look up|tell|how (?:much|many))\b/i.test(request) ||
         !/\b(phone-lab|my (?:phone|device)|this (?:phone|device)|installed|storage|battery|ram|available memory|downloads|on here)\b/i.test(request) ||
         /\b(no|not|never|don.t|without|avoid|example|pretend|explain|write|replace|edit|fix|execute|remove|delete|send|upload|install|modify)\b/i.test(request)) return;
-    if (!/\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/i.test(messageText(last))) return;
+    if (!missed && !/\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/i.test(messageText(last))) return;
     retryRead = true;
     retryUsed = false;
     return {continue:true, additionalContext:
@@ -120,6 +148,7 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", event => {
+    if (chatOnly) return {block:true,reason:"This question needs no device action."};
     if (lookup) return lookup.call(event);
     if (completed) return {block:true,reason:"The tests already succeeded. Return the result without more calls."};
     if (listing) {
@@ -164,7 +193,14 @@ export default function phoneOutput(api) {
   api.on("context", (event,ctx) => {
     const user = event.messages.findLast(m => m.role === "user");
     const provider = ctx?.model?.provider;
-    if (provider && !["mobile","phone"].includes(provider)) {
+    local = !provider || ["mobile","phone"].includes(provider);
+    missedRead = false;
+    requestText = messageText(user);
+    history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
+    clarification = local && user && !history.length && !gate && !retryRead && !continuing
+      ? approvalQuestion(event.messages) : undefined;
+    chatOnly = local && Boolean(clarification || publicQuestion(requestText));
+    if (!local) {
       lookup = undefined;
       continuing = false;
     } else if (!continuing && user && user === event.messages.at(-1)) {

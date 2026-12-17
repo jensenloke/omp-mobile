@@ -40,8 +40,8 @@ PDFS = re.compile(
 )
 
 
-def latest_photos(folder, limit):
-    """Newest by filesystem modification time, with a stable tie break."""
+def latest_photos(folder, limit, *, largest=False):
+    """Top camera files by modification time or byte size, with a stable tie break."""
     import heapq
     import stat
     if not 1 <= limit <= 10:
@@ -58,7 +58,7 @@ def latest_photos(folder, limit):
             except FileNotFoundError:
                 continue
             if stat.S_ISREG(info.st_mode):
-                yield info.st_mtime_ns, entry.name, info.st_size
+                yield info.st_size if largest else info.st_mtime_ns, entry.name, info.st_size
 
     fd = os.open(folder, os.O_DIRECTORY | os.O_NOFOLLOW | os.O_RDONLY)
     try:
@@ -126,6 +126,8 @@ def device_stats():
 def dispatch(req):
     if not isinstance(req, dict):
         raise ValueError("Expected an object")
+    if req == {"op": "list", "path": "/sdcard/DCIM/Camera", "query": "largest"}:
+        return json.dumps(latest_photos("/sdcard/DCIM/Camera", 10, largest=True))
     if req == {"op": "device_stats"}:
         return device_stats()
     if req.get("op") == "device_stats":

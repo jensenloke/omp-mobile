@@ -106,3 +106,61 @@ const denied = {role:"toolResult",isError:true,content:"Tool call denied by user
 h.context({messages:[prompt,denied]});
 assert.equal(h.before_provider_request({payload}).tools,undefined);
 assert.equal(h.session_stop({messages:[prompt,denied,guess],last_assistant_message:guess}),undefined);
+
+const combined = "Can you tell me what is my phone storage and battery health like right now?";
+const biggest = "ok now give me a list of the largest photos on my phone";
+const camera = {op:"list",path:"/sdcard/DCIM/Camera",query:"largest"};
+assert.deepEqual(readIntent(combined),stats);
+assert.deepEqual(readIntent("Check my battery health and storage"),stats);
+assert.deepEqual(readIntent(biggest),camera);
+for (const avoid of ["Never check my storage and battery health","Check my storage and battery and remove old files",
+  biggest+" and delete them",biggest+" from last Tuesday","List largest photos in /data"])
+  assert.equal(readIntent(avoid),undefined);
+assert.match(readSummary(camera,JSON.stringify([{name:"large.jpg",bytes:42},{name:"small.jpg",bytes:2}])),/42 bytes\n"small.jpg"  2 bytes/);
+assert.equal(readSummary(camera,JSON.stringify([{name:"small.jpg",bytes:1},{name:"other",bytes:2}])),undefined);
+assert.equal(readSummary(camera,'[{"name":"../hidden","bytes":13}]'),undefined);
+
+const user = content => ({role:"user",content});
+const response = text => ({role:"assistant",content:[{type:"text",text}],stopReason:"stop"});
+const complaint = user("i dont see thw approval");
+const repeat = user("i still dont see it");
+const claim = response("The Bash command has been submitted. Please approve it to run and get the storage and battery information.");
+const narration = response('Let me try submitting the command again:\n\n{"command":"df -h /sdcard && termux-battery-status"}');
+const local = {model:{provider:"phone"}};
+const textOf = m => h.assistant_message({message:m})?.content[0].text;
+const bashCall = {role:"assistant",stopReason:"toolUse",content:[{type:"toolCall",name:"bash",id:"id",arguments:{command:"printf test"}}]};
+const bashReceipt = {role:"toolResult",toolName:"bash",toolCallId:"id",isError:true,content:"declined"};
+const statsCall = {...bashCall,content:[{...bashCall.content[0],name:"workbench",arguments:stats}]};
+const statsReceipt = {...bashReceipt,toolName:"workbench",isError:false,content:data};
+h.session_start();
+h.context({messages:[user("Inspect my phone free space.")]},local);
+assert.match(textOf(claim),/no Bash tool call/);
+assert.match(textOf(narration),/no Bash tool call/);
+assert.equal(textOf(bashCall),undefined);
+assert.equal(textOf(response("Bash uses an approval prompt.")),undefined);
+for (const [prior,expected] of [
+  [[claim],/no Bash tool call/],
+  [[bashCall,bashReceipt],/declined or failed/],
+  [[bashCall,{...bashReceipt,isError:false}],/already returned/],
+  [[bashCall,{...bashReceipt,toolCallId:"other"}],/can't verify/],
+  [[statsCall,statsReceipt,guess],/No Bash approval was needed/]
+]) {
+  for (const tail of [[complaint],[complaint,narration,repeat]]) {
+    h.context({messages:[user(combined),...prior,...tail]},local);
+    assert.equal(h.before_provider_request({payload}).tools,undefined);
+    assert.equal(h.tool_call({toolName:"bash",input:{command:"echo test"}}).block,true);
+    assert.match(textOf(narration),expected);
+    assert.equal(h.session_stop({last_assistant_message:narration}),undefined);
+  }
+}
+h.context({messages:[user("Can you tell me who is the Prime Minister of Singapore?")]},local);
+assert.equal(h.before_provider_request({payload}).tools,undefined);
+assert.equal(h.tool_call({toolName:"bash",input:{command:"echo words"}}).block,true);
+h.context({messages:[user("Please run printf test with Bash")]},local);
+assert.equal(h.before_provider_request({payload}),undefined);
+assert.equal(h.tool_call({toolName:"bash",input:{command:"printf test"}}),undefined);
+h.context({messages:[user("Show a JSON example")]},local);
+assert.equal(textOf(response('{"command":"printf test"}')),undefined);
+h.context({messages:[user(combined),claim,complaint]},{model:{provider:"dgx"}});
+assert.equal(h.before_provider_request({payload}),undefined);
+assert.equal(textOf(claim),undefined);

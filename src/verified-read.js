@@ -8,6 +8,12 @@ export function readIntent(text) {
   const q = text.toLowerCase().trim().replace(/’/g,"'").replace(/ +/g," ")
     .replace(/^(?:please )?(?:(?:can|could|would) you |are you able to )?/, "")
     .replace(/(?: (?:right now|now|please))?[.?!]*$/, "");
+  // Match the entire question. Combining two approved reads must never
+  // turn an embedded command or a negated request into a lookup.
+  if (/^(?:(?:tell me )?(?:what(?:'s| is| are)|how(?:'s| is| are)) |(?:check|show(?: me)?|tell me about|give me) )?(?:(?:my|the|this) )?(?:phone(?:'s)? )?(?:(?:storage(?: space)?|free space) (?:and|&) (?:my )?battery(?: health| status| level)?|battery(?: health| status| level)? (?:and|&) (?:my )?(?:storage(?: space)?|free space))(?: like)?$/.test(q))
+    return {op:"device_stats"};
+  if (/^(?:ok(?:ay)? )?(?:now )?(?:give me a list of|list|show(?: me)?|find) (?:the |my )?(?:10 )?(?:largest|biggest) (?:camera )?photos(?: on my phone)?$/.test(q))
+    return {op:"list",path:"/sdcard/DCIM/Camera",query:"largest"};
   if (/^(?:list|show) (?:the |my )?(?:phone-lab )?workspace(?: using (?:workbench|the available function))?$/.test(q) ||
       /^(?:(?:list|show|check)(?: me)? (?:the )?(?:(?:files|contents|directory|files and folders) (?:in|of) )?|what(?:'s|s| is| files are) in )(?:my )?phone-lab(?: directory| folder)?$/.test(q))
     return {op:"list",path:"."};
@@ -60,6 +66,15 @@ export function readSummary(args, text) {
         mem ? "RAM " + mem[2] + " available of " + mem[1] : "RAM unavailable", disk || "Storage unavailable"].join("\n");
     }
     if (args.op === "apps" && /^App snapshot [\dT:+.-]+ \(not live\)\. \d+ entr(?:y|ies)\.$/.test(text)) return text;
+    if (args.op === "list" && args.query === "largest") {
+      const rows = JSON.parse(text);
+      if (!Array.isArray(rows) || rows.length > 10 || !rows.every((r,i) =>
+        typeof r?.name === "string" && !/[\/]/.test(r.name) && Number.isSafeInteger(r.bytes) &&
+        r.bytes >= 0 && (!i || rows[i-1].bytes >= r.bytes))) return;
+      return rows.length ? "Largest photos in DCIM/Camera (up to 10)\n" + rows.map(r =>
+        JSON.stringify(r.name).replace(/[\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,"?") + "  " + r.bytes + " bytes").join("\n")
+        : "No matching photos in DCIM/Camera.";
+    }
     if (args.op === "list") {
       const data = JSON.parse(text);
       if (data.ok !== true || !Array.isArray(data.entries) ||

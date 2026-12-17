@@ -26,7 +26,10 @@ class Probe(BaseHTTPRequestHandler):
         self.server.tools.append({t["function"]["name"] for t in body.get("tools", [])})
         calls.append(body.get("messages", []))
         idx = len(calls)
-        if self.server.recovery and idx == 1:
+        if self.server.recovery == "phantom":
+            delta = dict(content="The Bash command has been submitted. Please approve it to run.")
+            finish = "stop"
+        elif self.server.recovery and idx == 1:
             delta = dict(content='Let me check that.\n```json\n{"command":"git --version"}\n```')
             finish = "stop"
         elif self.server.recovery and idx == 2:
@@ -78,6 +81,9 @@ class GateTest(unittest.TestCase):
     def test_omp_gate(self):
         self.exercise(False)
 
+    def test_phantom_approval(self):
+        self.exercise("phantom")
+
     def test_recover_once(self):
         self.exercise(True)
 
@@ -96,7 +102,7 @@ class GateTest(unittest.TestCase):
             thread.start()
             (Path(d) / "models.yml").write_text(
                 f"""providers:
-  fixture:
+  phone:
     baseUrl: http://127.0.0.1:{server.server_port}/v1
     api: openai-completions
     apiKey: local-test
@@ -117,9 +123,9 @@ class GateTest(unittest.TestCase):
                     [
                         os.environ.get("OMP_MOBILE_BIN", "omp"),
                         "--model",
-                        "fixture/policy-test",
+                        "phone/policy-test",
                         "--models",
-                        "fixture/policy-test",
+                        "phone/policy-test",
                         "--no-extensions",
                         "--no-skills",
                         "--no-rules",
@@ -144,6 +150,7 @@ class GateTest(unittest.TestCase):
                         "--system-prompt",
                         "Follow the local test.",
                         "-p",
+                        "Use Bash to run printf PROBE" if recovery == "phantom" else
                         "Check the installed Git version on my phone." if recovery else "Check the tools",
                     ],
                     cwd=d,
@@ -162,6 +169,13 @@ class GateTest(unittest.TestCase):
             self.assertTrue(all(t == {"bash", "workbench"} for t in server.tools), server.tools)
             events = [json.loads(s) for s in proc.stdout.splitlines() if s.startswith("{")]
             replies = [e for e in events if e.get("type") == "tool_execution_end"]
+            if recovery == "phantom":
+                self.assertEqual(len(server.calls), 1)
+                self.assertFalse(replies)
+                final = [e["message"] for e in events if e.get("type") == "message_end" and e["message"]["role"]=="assistant"][-1]
+                self.assertIn("no Bash tool call", str(final["content"]))
+                self.assertNotIn("Please approve", str(final["content"]))
+                return
             if recovery == "repeat":
                 self.assertEqual(len(server.calls), 2)
                 self.assertFalse(replies)

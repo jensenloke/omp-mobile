@@ -67,7 +67,13 @@ After setup, switch on airplane mode, turn off Wi-Fi, disconnect USB and start a
 - Try `/phone photos 5` to list names and bytes directly in the OMP UI without inference.
 - Ask “In phone-lab write a small Fibonacci function and test_fib.py. Run the tests and report the outcome.”
 
+### Bash approvals
+
+Only the OMP approval control can request permission for Bash. A model's reply cannot submit a command. If the reply claims an approval is pending or prints a command instead of calling the tool, the local plugin checks the recorded calls and results before presenting the final answer. Ask “I don't see the approval” to check what happened. This question never retries the command. A read-only Phone workspace result needs no Bash approval.
+
 ### Verified phone lookups
+
+Ask “Check my storage and battery health” to get both readings in one call. “List the largest photos on my phone” returns up to ten files from DCIM/Camera sorted by byte size. The metadata lookup reads no image contents. It excludes other albums and cloud items.
 
 On local profiles, short requests such as “List phone-lab”, “What’s my battery percentage?”, “Show my phone stats”, “How much storage do I have left?” and “Show my last 5 camera photos” select one fixed, read-only workbench action. The same applies to the dated app count above. Phone-lab listings show the files and directories visible to the workspace. Battery health comes from Android’s status field and does not measure remaining maximum capacity.
 
