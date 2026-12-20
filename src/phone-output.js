@@ -2,6 +2,14 @@ import {readFileSync} from "node:fs";
 import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
 import {readIntent, verifiedRead} from "./verified-read.js";
 import {approvalQuestion, approvalStatus, falseApproval, publicQuestion} from "./approval.js";
+const cleanFileText = (value, multiline = false) => String(value).replace(multiline
+  ? /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g
+  : /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "?");
+const namedPath = (text, path) => {
+  if (typeof path !== "string" || !path || path.length > 512) return false;
+  const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(?:^|[^\\p{L}\\p{N}_./-])" + escaped + "(?=$|[^\\p{L}\\p{N}_./-])", "iu").test(text);
+};
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
 // Loaded for phone models only. Keep Android diagnostics focused and bound
@@ -48,6 +56,7 @@ export default function phoneOutput(api) {
   let lookup, continuing = false;
   let clarification, local = false, chatOnly = false, history = [], requestText = "";
   let completed, coding = false;
+  let fileCall, fileReceipt, fileArgs;
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
     clarification = undefined;
@@ -60,8 +69,28 @@ export default function phoneOutput(api) {
     missedRead = retryRead = false;
     completed = undefined;
     coding = inventory = listing = false;
+    fileCall = fileReceipt = fileArgs = undefined;
   });
   api.on("tool_result", event => {
+    if (fileCall && !fileReceipt && event.toolName === "workbench" && event.toolCallId === fileCall) {
+      try {
+        if (event.isError !== false || JSON.stringify(event.input) !== fileArgs) throw Error();
+        const data = JSON.parse(messageText(event));
+        const args = JSON.parse(fileArgs);
+        if (data.ok !== true || data.op !== args.op || data.path !== args.path) throw Error();
+        if (data.op === "find") {
+          if (!Array.isArray(data.matches) || data.matches.length > 20 || data.matches.some(x =>
+              typeof x.path !== "string" || !Number.isSafeInteger(x.bytes) || x.bytes < 0)) throw Error();
+          fileReceipt = "Verified files in " + cleanFileText(data.path) + ":\n" +
+            (data.matches.map(x => cleanFileText(x.path) + "  " + x.bytes + " bytes").join("\n") || "No matches") +
+            (data.truncated ? "\nSearch was truncated." : "");
+        } else {
+          if (typeof data.text !== "string") throw Error();
+          fileReceipt = "Verified text from " + cleanFileText(data.path) + ":\n" +
+            (cleanFileText(data.text, true) || "No matching text") + (data.truncated ? "\nText was truncated." : "");
+        }
+      } catch { fileReceipt = "File lookup failed. File unavailable or unreadable. No result verified."; }
+    }
     if (lookup) return lookup.result(event);
     const next = gate?.result(event);
     const report = coding && testSummary(event);
@@ -72,6 +101,10 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
+    if (fileCall && Array.isArray(payload?.messages)) {
+      const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
+      return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
+    }
     if (chatOnly && Array.isArray(payload?.messages)) {
       const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
       // A clarification must never submit a command, including on a resumed chat.
@@ -97,7 +130,7 @@ export default function phoneOutput(api) {
     // session_stop sees the corrected answer, not the original provider text.
     // Preserve only the missed-call signal for its one read-only retry.
     missedRead = unverified && !lookup && !chatOnly && !history.length;
-    const replacement = clarification || lookup?.report() || completed ||
+    const replacement = clarification || lookup?.report() || fileReceipt || (fileCall && "File lookup did not return a verified result.") || completed ||
       (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
       (unverified && approvalStatus(history)) ||
       (chatOnly && "Offline answer · not verified live\n" + reply);
@@ -111,6 +144,7 @@ export default function phoneOutput(api) {
     })};
   });
   api.on("session_stop", event => {
+    if (fileCall) return;
     const missed = missedRead;
     missedRead = retryRead = false;
     gate = undefined;
@@ -147,7 +181,50 @@ export default function phoneOutput(api) {
       "No command ran. For the last request call one read-only workbench tool now. Use a real tool call, no prose. If unavailable, say the reading is unverified."};
   });
 
-  api.on("tool_call", event => {
+  api.on("tool_call", (event, ctx) => {
+    if (fileCall) return {block:true,reason:"File lookup already attempted. Return its receipt."};
+    if (process.env.OMP_COMPACT_TOOLS === "1" && event.toolName === "workbench" &&
+        ["write","replace","mkdir","test"].includes(event.input?.op))
+      return {block:true,reason:"Compact workspace is read-only. Use a normal session for changes."};
+    if (event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)) {
+      if (process.env.OMP_COMPACT_TOOLS !== "1" || chatOnly || lookup || completed || listing || gate || retryRead)
+        return {block:true,reason:"File lookup unavailable during this action."};
+      if (!event.toolCallId) return {block:true,reason:"A verified tool call ID is required."};
+      const {op, path} = event.input;
+      const q = requestText.toLowerCase();
+      const validPath = typeof path === "string" && path.length <= 512 && !/[\x00-\x1f\x7f]/.test(path) &&
+        (op === "find" ? [".","Download","Documents","DCIM/Camera"].includes(path) :
+          path.split("/").length <= 12 && path.split("/").every(p => p && p !== "." && p !== ".." && p.length <= 255));
+      const external = path === "Download" || path === "Documents" || path === "DCIM/Camera" || /^(Download|Documents)\//.test(path || "");
+      const lab = /\bphone[ -]lab\b/i.test(q);
+      const place = op === "find" && path === "." ? lab :
+        (external && namedPath(requestText, path)) ||
+        (!external && lab && (namedPath(requestText, path) || namedPath(requestText, "phone-lab/" + path)));
+      const query = event.input.query;
+      const pdf = /\bpdfs?\b/i.test(q);
+      const explicit = validPath && place && /\b(find|search|list|read|extract|show|open)\b/i.test(q) &&
+        !/\b(?:no|not|never|without|don.t|do not|avoid)\s+(?:(?:please|ever|actually|to)\s+){0,2}(?:find|search|list|read|extract|show|open|finding|searching|listing|reading|extracting|showing|opening)\b/i.test(q) &&
+        (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf)))) &&
+        !(op === "find" && pdf && (query || "").toLowerCase() !== ".pdf");
+      if (!explicit) {
+        fileCall = event.toolCallId;
+        fileReceipt = "Please specify the file or search and its location. No lookup ran.";
+        return {block:true,reason:fileReceipt};
+      }
+      if (external) {
+        const scope = JSON.stringify({op, path, query:event.input.query || "", order:event.input.order, limit:event.input.limit});
+        fileCall = event.toolCallId; fileArgs = JSON.stringify(event.input);
+        return (async () => {
+          let approved = false;
+          try { approved = Boolean(ctx?.hasUI && ctx.ui?.confirm && await ctx.ui.confirm("Allow phone file read?", scope)); } catch {}
+          if (!approved) {
+            fileReceipt = "File lookup not approved. No file was read.";
+            return {block:true,reason:fileReceipt};
+          }
+        })();
+      }
+      fileCall = event.toolCallId; fileArgs = JSON.stringify(event.input);
+    }
     if (chatOnly) return {block:true,reason:"This question needs no device action."};
     if (lookup) return lookup.call(event);
     if (completed) return {block:true,reason:"The tests already succeeded. Return the result without more calls."};
@@ -210,7 +287,7 @@ export default function phoneOutput(api) {
     }
     if (lookup && user) lookup.observe(event.messages.slice(event.messages.lastIndexOf(user)+1));
     inventory = inventoryQuestion(messageText(user));
-    if (user === event.messages.at(-1)) completed = undefined;
+    if (user === event.messages.at(-1)) { completed = undefined; fileCall = fileReceipt = fileArgs = undefined; }
     coding = startTask(messageText(user)) &&
       (typeof user.content === "string" || user.content.every(c => c.type === "text"));
     const task = coding && !gate && !retryRead;

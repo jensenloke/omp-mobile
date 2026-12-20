@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from workspace import Workspace, WorkspaceError
 from inventory import apps
+from file_search import find, extract
 
 BIN = "/data/data/com.termux/files/usr/bin/"
 READS = {
@@ -126,6 +127,8 @@ def device_stats():
 def dispatch(req):
     if not isinstance(req, dict):
         raise ValueError("Expected an object")
+    if req.get("op") in ("find", "extract"):
+        return json.dumps(find(req) if req["op"] == "find" else extract(req))
     if req == {"op": "list", "path": "/sdcard/DCIM/Camera", "query": "largest"}:
         return json.dumps(latest_photos("/sdcard/DCIM/Camera", 10, largest=True))
     if req == {"op": "device_stats"}:
