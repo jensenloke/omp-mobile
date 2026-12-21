@@ -232,7 +232,9 @@ export default function phoneOutput(api) {
         fileReceipt = "Please specify the file or search and its location. No lookup ran.";
         return {block:true,reason:fileReceipt};
       }
-      if (external) {
+      if (event.input.review !== undefined && event.input.review !== "confirm")
+        return {block:true, reason:"Invalid file review request."};
+      if (external || event.input.review === "confirm") {
         const scope = JSON.stringify({op, path, query:event.input.query || "", order:event.input.order, limit:event.input.limit});
         fileCall = event.toolCallId; fileArgs = JSON.stringify(event.input);
         return (async () => {

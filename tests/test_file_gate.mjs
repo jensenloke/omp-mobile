@@ -110,3 +110,22 @@ const replay = handlers.context({messages:[
 ]}, {model:{provider:"phone"}});
 assert.ok(!JSON.stringify(replay.messages).includes("MALICIOUS"));
 assert.equal(replay.messages.at(-1).content,"Tell me a joke");
+
+// Inferred workspace operations require review even inside phone-lab.
+const proposal={...lab,input:{...lab.input,review:"confirm"}};
+for (const ui of [undefined, {confirm:async()=>false}]) {
+  context('Search phone-lab for PDF files');
+  assert.equal((await handlers.tool_call(proposal,{hasUI:!!ui,ui})).block,true);
+}
+context('Search phone-lab for PDF files');
+let shown;
+assert.equal(await handlers.tool_call(proposal,{hasUI:true,ui:{confirm:async (_,details)=>{
+  shown=JSON.parse(details);
+  return true;
+}}}),undefined);
+assert.equal(shown.path,".");
+assert.equal(shown.limit,"2");
+assert.equal(shown.order,"largest");
+assert.equal(shown.query,".pdf");
+context('Search phone-lab for PDF files');
+assert.equal(handlers.tool_call({...proposal,input:{...proposal.input,review:"skip"}}).block,true);
