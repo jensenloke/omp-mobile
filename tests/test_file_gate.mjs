@@ -197,3 +197,53 @@ handlers.tool_result({...analysisCall,isError:false,content:[{type:'text',text:J
 const bounded=handlers.before_provider_request({payload:{messages:[],tools:[{}],max_tokens:2000}});
 assert.equal(bounded.max_tokens,256);
 assert.equal(bounded.temperature,0);
+
+// A small-model hint must not alter the tool registration or another route.
+const modelContext = (q,id="qwen3.5-4b-32k",provider="phone") =>
+  handlers.context({messages:[{role:"user",content:q}]},{model:{id,provider}});
+const fn=(name,props)=>({type:"function",function:{name,description:"op=find op=extract "+'docs '.repeat(50),
+  parameters:{type:"object",properties:Object.fromEntries(props.map(k=>[k,{type:"string",description:"docs"}]))}}});
+const ordinary={messages:[{role:"user",content:"Draft a birthday card."}],tools:[
+  fn("bash",["command","timeout","notify"]),fn("workbench",["op","path","order","limit","query","review"]),fn("other",["input"])]};
+const request=()=>handlers.before_provider_request({payload:ordinary});
+modelContext(ordinary.messages[0].content);
+const reduced=request();
+assert.equal(reduced.messages,ordinary.messages);
+assert.equal(reduced.tools[2],ordinary.tools[2]);
+assert.ok(JSON.stringify(reduced.tools).length < JSON.stringify(ordinary.tools).length);
+assert.equal(reduced.tools[0].function.parameters.properties.notify,undefined);
+assert.ok(ordinary.tools[0].function.parameters.properties.notify);
+assert.equal(reduced.tools[1].function.parameters.properties.review.type,"string");
+for(const [id,provider] of [["qwen4-35b-a3b-32k","phone"],["dgx-current","dgx"]]){
+  modelContext("Hello",id,provider);
+  assert.equal(request(),undefined);
+}
+const unknown="Who is the author? The essays are in phone-lab.";
+const listOnly={toolName:"workbench",toolCallId:"dir",input:{op:"find",path:".",order:"name",query:"",limit:"10",review:"confirm"}};
+modelContext(unknown);
+assert.equal(request().messages[0].content,"OMP_REVIEW_WORKSPACE_INDEX_V1");
+assert.ok(handlers.tool_call({...listOnly,input:{...listOnly.input,path:"Documents"}}).block);
+assert.ok(handlers.tool_call({...listOnly,input:{...listOnly.input,review:undefined}}).block);
+assert.ok((await handlers.tool_call(listOnly,{hasUI:false})).block);
+modelContext(unknown);
+assert.equal(await handlers.tool_call(listOnly,{hasUI:true,ui:{confirm:async()=>true}}),undefined);
+handlers.tool_result({...listOnly,isError:false,content:[{type:"text",text:JSON.stringify({ok:true,op:"find",path:".",order:"name",truncated:false,
+ matches:["essays_jan.md","essays_feb.md","assets.dat"].map(path=>({path,bytes:70}))})}]});
+const question=handlers.assistant_message({message:{stopReason:"stop",content:[{type:"text",text:"invented"}]}}).content[0].text;
+assert.match(question,/Which file.*\?[\s\S]*essays_jan.md[\s\S]*essays_feb.md/);
+assert.doesNotMatch(question,/invented|assets/);
+assert.equal(request().tools,undefined);
+assert.ok(handlers.tool_call({toolName:"bash",input:{command:"pwd"}}).block);
+for (const text of ["Delete everything in phone-lab?", "Write a file in phone-lab?", "What is a filename?", "Is it in Documents or phone-lab?"]) {
+  modelContext(text);
+  assert.notEqual(request()?.messages?.[0]?.content,"OMP_REVIEW_WORKSPACE_INDEX_V1");
+}
+
+modelContext("Explain number bases.");
+for (const choice of ["required",{type:"function",function:{name:"bash"}}]) {
+  assert.equal(handlers.before_provider_request({payload:{...ordinary,tool_choice:choice}}),undefined);
+}
+modelContext("What happened? My reports are in phone-lab.");
+assert.equal((await handlers.tool_call(listOnly,{hasUI:true,ui:{confirm:async()=>false}})).block,true);
+assert.ok(handlers.tool_call({toolName:"bash",input:{command:"pwd"}}).block);
+assert.equal(request().tools,undefined);

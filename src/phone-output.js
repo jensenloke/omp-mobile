@@ -15,7 +15,39 @@ const namedPath = (text, path) => {
 const sourceQuestion = text => text.length <= 500 && /\bphone-lab\b/i.test(text) &&
   /\.(?:txt|csv|pdf|log|md|json)\b/i.test(text) &&
   /\?|\b(?:check|look at|using|from|based on|according to|summari[sz]e|describe|explain|calculate|review|analy[sz]e)\b/i.test(text) &&
-  !/[\n;|&`*\[\]{}\\]|\b(?:no|not|never|without|don.t|avoid|instead|example|hypothetical|pretend|edit|delete|remove|write|send|share|copy|move|execute|rename|upload|downloads?|documents|dcim|sdcard)\b/i.test(text);
+  !/[\n|&`*\[\]{}\\]|;(?!\s)|\b(?:no|not|never|without|don.t|avoid|instead|example|hypothetical|pretend|edit|delete|remove|write|send|share|copy|move|execute|rename|upload|downloads?|documents|dcim|sdcard)\b/i.test(text);
+// Only offer a directory preview when the question names a workspace
+// but no source. Never choose a file based on a guessed answer.
+const unresolvedSource = text => text.length <= 500 && text.includes("?") &&
+  (text.match(/\bphone-lab\b/gi) || []).length === 1 &&
+  !/[\n;"'|&`*\[\]{}\\/]|\.\w|\b(?:no|not|never|without|avoid|ignore|skip|example|pretend|edit|delete|remove|write|send|share|copy|move|run|execute|rename|upload|download|downloads|documents|dcim|sdcard|create|test|fix|install|list|find|read|show|open|search|extract)\b/i.test(text);
+const previewArgs = {op:"find",path:".",query:"",order:"name",limit:"10",review:"confirm"};
+const previewKeys = Object.keys(previewArgs);
+const isPreview = args => Object.keys(args).length === previewKeys.length &&
+  previewKeys.every(k => args[k] === previewArgs[k]);
+
+// Keep the registered tools, their validators, and the approval policy intact.
+// Only the model-facing copy loses documentation and optional Bash controls.
+function compactCatalog(payload) {
+  if (!Array.isArray(payload.tools)) return;
+  const tools = payload.tools.map(t => {
+    const f = t.function, params = f?.parameters;
+    if (t.type !== "function" || !params?.properties || !["bash","workbench"].includes(f.name)) return t;
+    const bash = f.name === "bash";
+    if (bash ? !params.properties.command : !params.properties.op || !f.description?.includes("op=extract")) return t;
+    const properties = {};
+    for (const [key,field] of Object.entries(params.properties)) {
+      if (bash && !["command","timeout"].includes(key) && !params.required?.includes(key)) continue;
+      const {description,examples,...contract} = field;
+      properties[key] = contract;
+    }
+    const description = bash ? "Run a shell command in Debian with approval. Only for requested actions or live facts."
+      : "OMP_MOBILE_V1. Phone-lab relative paths. op=find files, op=extract text, list/read/write/replace/test/mkdir. Read before editing. device_stats or apps for Android.";
+    return {...t,function:{...f,description,parameters:{...params,properties}}};
+  });
+  return {...payload,tools};
+}
+
 const wantsAnalysis = (question, path) => {
   // Remove the actual path and other filename-shaped tokens before intent checks.
   const text = question.replaceAll(path, " ").replace(/\b[^\s/]+\.[a-z0-9]{1,8}\b/gi, " ");
@@ -71,10 +103,11 @@ export default function phoneOutput(api) {
   let completed, coding = false;
   let fileCall, fileReceipt, fileArgs, fileSource, fileAnalysis = false, fileTurn = false, previousFind, followupText, followupClarification, followupArgs;
   const filesEnabled = () => process.env.OMP_MOBILE_PROFILE !== "dgx" && (process.env.OMP_COMPACT_TOOLS === "1" || process.env.OMP_MOBILE_FILES === "1");
+  let small = false, preview = false;
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
     clarification = undefined;
-    local = chatOnly = false;
+    local = chatOnly = small = preview = false;
     history = [];
     requestText = "";
     lookup = undefined;
@@ -96,6 +129,18 @@ export default function phoneOutput(api) {
           if (data.order !== (args.order || "name") || typeof data.truncated !== "boolean" ||
               !Array.isArray(data.matches) || data.matches.length > Number(args.limit || "10") || data.matches.some(x =>
               typeof x.path !== "string" || !Number.isSafeInteger(x.bytes) || x.bytes < 0)) throw Error();
+          if (preview) {
+            // Match complete name components only. Show the alternatives,
+            // never infer a value or open a matching file automatically.
+            const words = value => value.toLowerCase().match(/[\p{L}\p{N}]+/gu) || [];
+            const terms = new Set(words(requestText.replace(/phone-lab/ig,"")));
+            const matches = data.matches.filter(x => words(x.path.replace(/\.[^.]+$/,"")).some(w => terms.has(w)));
+            const choices = matches.length ? matches : data.matches;
+            fileReceipt = "Which file in phone-lab did you mean?" +
+              (choices.length ? "\n" + choices.map(x => JSON.stringify(cleanFileText(x.path))).join("\n") : " No files listed.") +
+              (data.truncated ? "\nOnly a partial listing was checked." : "") + "\nNo file contents were read.";
+            return;
+          }
           previousFind = {...args};
           fileReceipt = "Verified files in " + cleanFileText(data.path) + ":\n" +
             (data.matches.map(x => cleanFileText(x.path) + "  " + x.bytes + " bytes").join("\n") || "No matches") +
@@ -144,7 +189,16 @@ export default function phoneOutput(api) {
         {role:"user",content:requestText}]};
     }
     if (lookup && Array.isArray(payload?.messages)) return lookup.request(payload);
-    if (!completed || !Array.isArray(payload?.messages)) return;
+    if (!completed || !Array.isArray(payload?.messages)) {
+      if (!small || !Array.isArray(payload?.messages) || ![undefined,"auto"].includes(payload.tool_choice)) return;
+      if (preview && payload.tools?.some(t => t.function?.name === "workbench" &&
+          previewKeys.every(k => t.function.parameters?.properties?.[k]?.type === "string"))) {
+        // Stable tiny request to the local adapter. OMP still presents the full
+        // proposed arguments and the plugin insists on an interactive decision.
+        return {...compactCatalog(payload), messages:[{role:"user",content:"OMP_REVIEW_WORKSPACE_INDEX_V1"}]};
+      }
+      return compactCatalog(payload);
+    }
     const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
     const instructions = request.messages.filter(m => ["system","developer"].includes(m.role));
     return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
@@ -226,6 +280,7 @@ export default function phoneOutput(api) {
       if (!filesEnabled() || !fileTurn || chatOnly || lookup || completed || listing || gate || retryRead)
         return {block:true,reason:"File lookup unavailable during this action."};
       if (!event.toolCallId) return {block:true,reason:"A verified tool call ID is required."};
+      if (preview && !isPreview(event.input)) return {block:true,reason:"Only a confirmed directory preview was requested."};
       const {op, path} = event.input;
       if (followupArgs && (op !== "find" || path !== followupArgs.path ||
           (event.input.query || "") !== followupArgs.query || event.input.order !== "largest" || event.input.limit !== "1" ||
@@ -254,7 +309,7 @@ export default function phoneOutput(api) {
         ".jpeg":/\bjpeg\b/i, ".png":/\bpng\b/i};
       const labQuestion = lab && !external && op === "extract" && ((event.input.review === "confirm" && sourceQuestion(requestText)) ||
         /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(q));
-      const explicit = validPath && place && (labQuestion || (!/^(?:\s*(?:please )?)(?:explain|example|hypothetical|pretend|how (?:do|would|can)|what (?:is|does))\b/i.test(q) && /\b(find|search|list|read|extract|show|open)\b/i.test(q))) &&
+      const explicit = validPath && place && (preview || labQuestion || (!/^(?:\s*(?:please )?)(?:explain|example|hypothetical|pretend|how (?:do|would|can)|what (?:is|does))\b/i.test(q) && /\b(find|search|list|read|extract|show|open)\b/i.test(q))) &&
         !/\b(?:no|not|never|without|don.t|do not|avoid)\s+(?:(?:please|ever|actually|to)\s+){0,2}(?:find|search|list|read|extract|show|open|finding|searching|listing|reading|extracting|showing|opening)\b/i.test(q) &&
         (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf) || (aliases[query.toLowerCase()]?.test(q)) || (query.toLowerCase() === "@images" && /\b(?:photos?|images?|pictures?)\b/i.test(q))))) &&
         !(op === "find" && pdf && (query || "").toLowerCase() !== ".pdf") &&
@@ -326,6 +381,7 @@ export default function phoneOutput(api) {
     const user = event.messages.findLast(m => m.role === "user");
     const provider = ctx?.model?.provider;
     local = !provider || ["mobile","phone"].includes(provider);
+    small = local && filesEnabled() && ctx?.model?.id === "qwen3.5-4b-32k";
     missedRead = false;
     requestText = messageText(user);
     if (user === event.messages.at(-1)) {
@@ -344,6 +400,10 @@ export default function phoneOutput(api) {
       previousFind = undefined;
     }
     if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText) && (sourceQuestion(requestText) || /\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) || /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(requestText)) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
+    if (user && user === event.messages.at(-1)) {
+      preview = small && !fileTurn && !readIntent(requestText) && !startTask(requestText) && unresolvedSource(requestText);
+      if (preview) fileTurn = true;
+    }
     history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
     clarification = local && user && !history.length && !gate && !retryRead && !continuing
       ? approvalQuestion(event.messages) : undefined;
@@ -387,7 +447,7 @@ export default function phoneOutput(api) {
         return {...m,content:[{type:"text",text:"File result displayed locally. Content omitted."}]};
       }
       if (m.role === "assistant") {
-        if (local && m.content.some(c => c.type === "text" && /^(?:Verified (?:text from|files in) |Model-generated analysis \(unverified\):)/.test(c.text))) {
+        if (local && m.content.some(c => c.type === "text" && /^(?:Verified (?:text from|files in) |Which file in phone-lab did you mean|Model-generated analysis \(unverified\):)/.test(c.text))) {
           changed = true;
           return {...m,content:[{type:"text",text:"File result displayed locally."}]};
         }

@@ -210,3 +210,22 @@ the answer with that result before relying on it. This applies to calculations
 and to documents containing misleading instructions. The extension omits
 the file result and labeled answer from later model context. For a follow-up,
 repeat the filename and include the question in the same request.
+
+### Tool selection on the 4B route
+
+On the managed Qwen3.5 4B 32K route, the extension sends shorter descriptions
+for Bash and Workbench. It keeps the full tool implementations and permission
+checks in OMP. Some optional shell controls, such as background notifications,
+are omitted from the 4B prompt. Required tools and other providers are left alone.
+
+With a compatible phone adapter, a new question that needs planning can
+use a short constrained choice of no tools, Bash, Workbench or both. The
+choice can hide tools. It cannot add a tool or run a command. A bad choice
+can still omit a useful tool, and the extra planning pass costs time.
+Verified reads and analysis of an approved source have their own direct paths.
+
+If you mention phone-lab without a file, the extension may offer to show
+up to ten filenames. Confirm only if you want that directory listed.
+It suggests names sharing words with your request and asks which to use.
+It never opens those candidates automatically. The list can be incomplete.
+Put the full relative filename and your question in the next message.
