@@ -189,3 +189,20 @@ Text and PDF extraction accepts files up to 2 MiB and shows at most 8,000
 characters. PDFs need a text layer and Debian's `pdftotext` from
 `poppler-utils`. These excerpts may contain sensitive or misleading text.
 The session journal can retain displayed results.
+
+### Asking about a file
+
+Try “Read itinerary.txt in phone-lab. Which stop comes after the museum?”
+Use a file you have and check the path in any confirmation dialog.
+
+A plain read shows the verified excerpt. When a question calls for analysis,
+the extension gives the local model the original question and the matching
+excerpt in a separate request with no tools. Further tool calls in that turn
+are blocked. A failed, empty or truncated extract cannot produce an analysis.
+The original workbench result remains available in the tool view.
+
+The label “Model-generated analysis (unverified)” means you should compare
+the answer with that result before relying on it. This applies to calculations
+and to documents containing misleading instructions. The extension omits
+the file result and labeled answer from later model context. For a follow-up,
+repeat the filename and include the question in the same request.
