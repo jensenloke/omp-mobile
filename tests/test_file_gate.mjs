@@ -130,6 +130,19 @@ assert.equal(shown.query,".pdf");
 context('Search phone-lab for PDF files');
 assert.equal(handlers.tool_call({...proposal,input:{...proposal.input,review:"skip"}}).block,true);
 
+const scoped={toolName:"workbench",toolCallId:"source",input:{op:"extract",path:"price.csv",review:"confirm"}};
+const sourceQ="Based on price.csv in phone-lab, is the item on sale?";
+context(sourceQ);
+assert.equal(handlers.tool_call({...scoped,input:{op:"extract",path:"price.csv"}}).block,true);
+context(sourceQ);
+assert.equal((await handlers.tool_call(scoped, {hasUI:false})).block,true);
+context(sourceQ);
+assert.equal(await handlers.tool_call(scoped,{hasUI:true,ui:{confirm:async(_,details)=>JSON.parse(details).path==="price.csv"}}),undefined);
+handlers.tool_result({...scoped,isError:false,content:[{type:"text",text:JSON.stringify({ok:true,op:"extract",path:"price.csv",text:"sale,true",truncated:false})}]});
+assert.match(handlers.before_provider_request({payload:{messages:[],tools:[]}}).messages[0].content,/OMP_VERIFIED_FILE_ANALYSIS_V1/);
+context("Do not check price.csv in phone-lab.");
+assert.equal((await handlers.tool_call(scoped,{hasUI:true,ui:{confirm:async()=>true}}))?.block,true);
+
 // Analysis is a separate tools-free request after a verified extract. Raw source remains visible.
 context('Read report.txt in phone-lab and summarize its findings');
 const analysisCall={toolName:'workbench',toolCallId:'analysis',input:{op:'extract',path:'report.txt'}};

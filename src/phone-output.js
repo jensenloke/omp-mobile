@@ -10,10 +10,17 @@ const namedPath = (text, path) => {
   const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
   return new RegExp("(?:^|[^\\p{L}\\p{N}_./-])" + escaped + "(?=$|[^\\p{L}\\p{N}_./-]|\\.(?=$|\\s))", "iu").test(text);
 };
+// This broader intent can only propose an interactive, single workspace read.
+// File checks below independently require the actual requested path.
+const sourceQuestion = text => text.length <= 500 && /\bphone-lab\b/i.test(text) &&
+  /\.(?:txt|csv|pdf|log|md|json)\b/i.test(text) &&
+  /\?|\b(?:check|look at|using|from|based on|according to|summari[sz]e|describe|explain|calculate|review|analy[sz]e)\b/i.test(text) &&
+  !/[\n;|&`*\[\]{}\\]|\b(?:no|not|never|without|don.t|avoid|instead|example|hypothetical|pretend|edit|delete|remove|write|send|share|copy|move|execute|rename|upload|downloads?|documents|dcim|sdcard)\b/i.test(text);
 const wantsAnalysis = (question, path) => {
   // Remove the actual path and other filename-shaped tokens before intent checks.
   const text = question.replaceAll(path, " ").replace(/\b[^\s/]+\.[a-z0-9]{1,8}\b/gi, " ");
-  return /\b(?:summari[sz]e|analy[sz]e|review|interpret|compare|identify|describe|explain|calculate|assess|total|sum|count|what|which|why|how|findings|insights|key points)\b/i.test(text) ||
+  return /\?\s*$/.test(text) && !/^\s*(?:(?:could|can) you )?(?:please )?(?:read|open|extract)\s+(?:in |from )?phone-lab\s*\?\s*$/i.test(text) ||
+    /\b(?:summari[sz]e|analy[sz]e|review|interpret|compare|identify|describe|explain|calculate|assess|total|sum|count|what|which|why|how|findings|insights|key points)\b/i.test(text) ||
     /\b(?:read|open|extract|show)\b[\s\S]*\b(?:and|then)\s+(?!show\b|read\b|open\b|extract\b)\w+/i.test(text);
 };
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
@@ -245,8 +252,8 @@ export default function phoneOutput(api) {
         ".txt":/\btext files?\b/i, ".json":/\bjson(?: files?)?\b/i,
         ".log":/\blog(?:s| files?)?\b/i, ".jpg":/\bjpe?g\b/i,
         ".jpeg":/\bjpeg\b/i, ".png":/\bpng\b/i};
-      const labQuestion = lab && !external && op === "extract" &&
-        /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(q);
+      const labQuestion = lab && !external && op === "extract" && ((event.input.review === "confirm" && sourceQuestion(requestText)) ||
+        /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(q));
       const explicit = validPath && place && (labQuestion || (!/^(?:\s*(?:please )?)(?:explain|example|hypothetical|pretend|how (?:do|would|can)|what (?:is|does))\b/i.test(q) && /\b(find|search|list|read|extract|show|open)\b/i.test(q))) &&
         !/\b(?:no|not|never|without|don.t|do not|avoid)\s+(?:(?:please|ever|actually|to)\s+){0,2}(?:find|search|list|read|extract|show|open|finding|searching|listing|reading|extracting|showing|opening)\b/i.test(q) &&
         (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf) || (aliases[query.toLowerCase()]?.test(q)) || (query.toLowerCase() === "@images" && /\b(?:photos?|images?|pictures?)\b/i.test(q))))) &&
@@ -336,7 +343,7 @@ export default function phoneOutput(api) {
       }
       previousFind = undefined;
     }
-    if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText) && (/\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) || /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(requestText)) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
+    if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText) && (sourceQuestion(requestText) || /\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) || /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(requestText)) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
     history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
     clarification = local && user && !history.length && !gate && !retryRead && !continuing
       ? approvalQuestion(event.messages) : undefined;

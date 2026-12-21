@@ -194,6 +194,10 @@ The session journal can retain displayed results.
 
 Try “Read itinerary.txt in phone-lab. Which stop comes after the museum?”
 Use a file you have and check the path in any confirmation dialog.
+With the companion adapter, questions such as “According to itinerary.txt
+in phone-lab, when is check-in?” can propose a single read for review.
+These proposals need an interactive session. Quote names containing spaces.
+When a question goes unrecognized, try the explicit “Read” form above.
 
 A plain read shows the verified excerpt. When a question calls for analysis,
 the extension gives the local model the original question and the matching
