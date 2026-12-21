@@ -45,6 +45,14 @@ def parts(path):
         raise ValueError('Invalid relative path')
     return p
 
+def matches_query(name, query):
+    name, query = name.casefold(), query.casefold()
+    if query == '@images':
+        return name.endswith(('.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.gif', '.bmp'))
+    if re.fullmatch(r'\.[a-z0-9]{1,10}', query):
+        return name.endswith(query)
+    return query in name
+
 def find(req):
     if set(req) - {'op', 'path', 'query', 'order', 'limit'}:
         raise ValueError('Unexpected argument')
@@ -69,7 +77,7 @@ def find(req):
                 try:
                     st = e.stat(follow_symlinks=False)
                     name = prefix + e.name
-                    if stat.S_ISREG(st.st_mode) and query.casefold() in e.name.casefold():
+                    if stat.S_ISREG(st.st_mode) and matches_query(e.name, query):
                         rows.append((name, st.st_size, st.st_mtime_ns))
                     elif stat.S_ISDIR(st.st_mode) and depth < 8:
                         child = os.open(e.name, DIR, dir_fd=d)

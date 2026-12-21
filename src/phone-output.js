@@ -8,7 +8,7 @@ const cleanFileText = (value, multiline = false) => String(value).replace(multil
 const namedPath = (text, path) => {
   if (typeof path !== "string" || !path || path.length > 512) return false;
   const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  return new RegExp("(?:^|[^\\p{L}\\p{N}_./-])" + escaped + "(?=$|[^\\p{L}\\p{N}_./-])", "iu").test(text);
+  return new RegExp("(?:^|[^\\p{L}\\p{N}_./-])" + escaped + "(?=$|[^\\p{L}\\p{N}_./-]|\\.(?=$|\\s))", "iu").test(text);
 };
 const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
 
@@ -56,7 +56,8 @@ export default function phoneOutput(api) {
   let lookup, continuing = false;
   let clarification, local = false, chatOnly = false, history = [], requestText = "";
   let completed, coding = false;
-  let fileCall, fileReceipt, fileArgs;
+  let fileCall, fileReceipt, fileArgs, fileTurn = false, previousFind, followupText, followupClarification, followupArgs;
+  const filesEnabled = () => process.env.OMP_MOBILE_PROFILE !== "dgx" && (process.env.OMP_COMPACT_TOOLS === "1" || process.env.OMP_MOBILE_FILES === "1");
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
     clarification = undefined;
@@ -69,7 +70,7 @@ export default function phoneOutput(api) {
     missedRead = retryRead = false;
     completed = undefined;
     coding = inventory = listing = false;
-    fileCall = fileReceipt = fileArgs = undefined;
+    fileCall = fileReceipt = fileArgs = previousFind = followupText = followupClarification = followupArgs = undefined;
   });
   api.on("tool_result", event => {
     if (fileCall && !fileReceipt && event.toolName === "workbench" && event.toolCallId === fileCall) {
@@ -79,13 +80,15 @@ export default function phoneOutput(api) {
         const args = JSON.parse(fileArgs);
         if (data.ok !== true || data.op !== args.op || data.path !== args.path) throw Error();
         if (data.op === "find") {
-          if (!Array.isArray(data.matches) || data.matches.length > 20 || data.matches.some(x =>
+          if (data.order !== (args.order || "name") || typeof data.truncated !== "boolean" ||
+              !Array.isArray(data.matches) || data.matches.length > Number(args.limit || "10") || data.matches.some(x =>
               typeof x.path !== "string" || !Number.isSafeInteger(x.bytes) || x.bytes < 0)) throw Error();
+          previousFind = {...args};
           fileReceipt = "Verified files in " + cleanFileText(data.path) + ":\n" +
             (data.matches.map(x => cleanFileText(x.path) + "  " + x.bytes + " bytes").join("\n") || "No matches") +
             (data.truncated ? "\nSearch was truncated." : "");
         } else {
-          if (typeof data.text !== "string") throw Error();
+          if (typeof data.text !== "string" || typeof data.truncated !== "boolean") throw Error();
           fileReceipt = "Verified text from " + cleanFileText(data.path) + ":\n" +
             (cleanFileText(data.text, true) || "No matching text") + (data.truncated ? "\nText was truncated." : "");
         }
@@ -101,7 +104,7 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
-    if (fileCall && Array.isArray(payload?.messages)) {
+    if ((fileCall || followupClarification) && Array.isArray(payload?.messages)) {
       const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
       return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
     }
@@ -130,7 +133,7 @@ export default function phoneOutput(api) {
     // session_stop sees the corrected answer, not the original provider text.
     // Preserve only the missed-call signal for its one read-only retry.
     missedRead = unverified && !lookup && !chatOnly && !history.length;
-    const replacement = clarification || lookup?.report() || fileReceipt || (fileCall && "File lookup did not return a verified result.") || completed ||
+    const replacement = followupClarification || clarification || lookup?.report() || fileReceipt || (fileCall && "File lookup did not return a verified result.") || completed ||
       (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
       (unverified && approvalStatus(history)) ||
       (chatOnly && "Offline answer · not verified live\n" + reply);
@@ -144,7 +147,7 @@ export default function phoneOutput(api) {
     })};
   });
   api.on("session_stop", event => {
-    if (fileCall) return;
+    if (fileCall || fileTurn || followupClarification) return;
     const missed = missedRead;
     missedRead = retryRead = false;
     gate = undefined;
@@ -182,30 +185,48 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", (event, ctx) => {
+    if (followupClarification) return {block:true,reason:followupClarification};
     if (fileCall) return {block:true,reason:"File lookup already attempted. Return its receipt."};
+    if (fileTurn && !(event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)))
+      return {block:true,reason:"This file request permits only the requested file lookup."};
     if (process.env.OMP_COMPACT_TOOLS === "1" && event.toolName === "workbench" &&
         ["write","replace","mkdir","test"].includes(event.input?.op))
       return {block:true,reason:"Compact workspace is read-only. Use a normal session for changes."};
     if (event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)) {
-      if (process.env.OMP_COMPACT_TOOLS !== "1" || chatOnly || lookup || completed || listing || gate || retryRead)
+      if (!filesEnabled() || !fileTurn || chatOnly || lookup || completed || listing || gate || retryRead)
         return {block:true,reason:"File lookup unavailable during this action."};
       if (!event.toolCallId) return {block:true,reason:"A verified tool call ID is required."};
       const {op, path} = event.input;
+      if (followupArgs && (op !== "find" || path !== followupArgs.path ||
+          (event.input.query || "") !== followupArgs.query || event.input.order !== "largest" || event.input.limit !== "1" ||
+          Object.keys(event.input).some(k => !["op","path","query","order","limit"].includes(k)))) {
+        fileCall = event.toolCallId;
+        fileReceipt = "Follow-up lookup did not match the previous search. No lookup ran.";
+        return {block:true,reason:fileReceipt};
+      }
       const q = requestText.toLowerCase();
       const validPath = typeof path === "string" && path.length <= 512 && !/[\x00-\x1f\x7f]/.test(path) &&
         (op === "find" ? [".","Download","Documents","DCIM/Camera"].includes(path) :
           path.split("/").length <= 12 && path.split("/").every(p => p && p !== "." && p !== ".." && p.length <= 255));
       const external = path === "Download" || path === "Documents" || path === "DCIM/Camera" || /^(Download|Documents)\//.test(path || "");
       const lab = /\bphone[ -]lab\b/i.test(q);
+      const locationText = requestText.replace(/\bDownloads\b/gi, "Download");
       const place = op === "find" && path === "." ? lab :
-        (external && namedPath(requestText, path)) ||
+        (external && (namedPath(locationText, path) ||
+          (op === "extract" && namedPath(locationText, path.split("/")[0]) &&
+           namedPath(locationText, path.split("/").slice(1).join("/"))))) ||
         (!external && lab && (namedPath(requestText, path) || namedPath(requestText, "phone-lab/" + path)));
       const query = event.input.query;
       const pdf = /\bpdfs?\b/i.test(q);
-      const explicit = validPath && place && /\b(find|search|list|read|extract|show|open)\b/i.test(q) &&
+      const aliases = {".csv":/\bcsv(?:s| files?)?\b/i, ".md":/\bmarkdown(?: files?)?\b/i,
+        ".txt":/\btext files?\b/i, ".json":/\bjson(?: files?)?\b/i,
+        ".log":/\blog(?:s| files?)?\b/i, ".jpg":/\bjpe?g\b/i,
+        ".jpeg":/\bjpeg\b/i, ".png":/\bpng\b/i};
+      const explicit = validPath && place && !/\b(?:explain|example|hypothetical|pretend|how (?:do|would|can)|what (?:is|does))\b/i.test(q) && /\b(find|search|list|read|extract|show|open)\b/i.test(q) &&
         !/\b(?:no|not|never|without|don.t|do not|avoid)\s+(?:(?:please|ever|actually|to)\s+){0,2}(?:find|search|list|read|extract|show|open|finding|searching|listing|reading|extracting|showing|opening)\b/i.test(q) &&
-        (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf)))) &&
-        !(op === "find" && pdf && (query || "").toLowerCase() !== ".pdf");
+        (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf) || (aliases[query.toLowerCase()]?.test(q)) || (query.toLowerCase() === "@images" && /\b(?:photos?|images?|pictures?)\b/i.test(q))))) &&
+        !(op === "find" && pdf && (query || "").toLowerCase() !== ".pdf") &&
+        !(op === "find" && /\b(?:photos?|images?|pictures?)\b/i.test(q) && (query || "").toLowerCase() !== "@images" && !/^\.[a-z0-9]{1,10}$/i.test(query || ""));
       if (!explicit) {
         fileCall = event.toolCallId;
         fileReceipt = "Please specify the file or search and its location. No lookup ran.";
@@ -273,6 +294,22 @@ export default function phoneOutput(api) {
     local = !provider || ["mobile","phone"].includes(provider);
     missedRead = false;
     requestText = messageText(user);
+    if (user === event.messages.at(-1)) {
+      followupText = followupClarification = followupArgs = undefined;
+      const followup = /^(?:please )?(?:show|find|list) (?:me )?(?:only )?(?:the )?largest (?:one|file)(?: please)?[.!?]*$/i.test(requestText.trim());
+      if (followup && filesEnabled() && local) {
+        const prior = previousFind;
+        const kind = prior?.query === ".pdf" ? "PDF files" : prior?.query === "@images" ? "photos" : !prior?.query ? "of all files" : undefined;
+        if (prior && kind) {
+          const place = prior.path === "." ? "phone-lab" : prior.path;
+          followupText = `Find the one largest ${kind} in ${place}`;
+          followupArgs = {op:"find",path:prior.path,query:prior.query || "",order:"largest",limit:"1"};
+          requestText = followupText;
+        } else followupClarification = "Please specify the file search and its location.";
+      }
+      previousFind = undefined;
+    }
+    if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText) && /\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
     history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
     clarification = local && user && !history.length && !gate && !retryRead && !continuing
       ? approvalQuestion(event.messages) : undefined;
@@ -292,9 +329,13 @@ export default function phoneOutput(api) {
       (typeof user.content === "string" || user.content.every(c => c.type === "text"));
     const task = coding && !gate && !retryRead;
     listing = task && user === event.messages.at(-1);
+    // Keep full receipts in the local journal, but never replay untrusted
+    // extracted text, filenames or model-facing instructions on later turns.
+    const fileIds = new Set();
     const dumps = new Set();
     let changed = false;
     const messages = event.messages.map(m => {
+      if (m === user && followupText) { changed = true; return {...m,content:[{type:"text",text:followupText}]}; }
       if (m === user && task) {
         changed = true;
         // Keep the saved user request intact. Stage the read-only listing
@@ -304,8 +345,18 @@ export default function phoneOutput(api) {
         return {...m,content:[{type:"text",text}]};
       }
       if (!Array.isArray(m.content)) return m;
+      if (local && m.role === "toolResult" && fileIds.has(m.toolCallId)) {
+        changed = true;
+        return {...m,content:[{type:"text",text:"File result displayed locally. Content omitted."}]};
+      }
       if (m.role === "assistant") {
+        if (local && m.content.some(c => c.type === "text" && /^Verified (?:text from|files in) /.test(c.text))) {
+          changed = true;
+          return {...m,content:[{type:"text",text:"File result displayed locally."}]};
+        }
         for (const c of m.content) {
+          if (c.type === "toolCall" && c.name === "workbench" && c.id &&
+              ["find","extract"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);

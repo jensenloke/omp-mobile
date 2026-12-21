@@ -34,3 +34,11 @@ class SearchTest(unittest.TestCase):
         with self.assertRaises(ValueError): fs.extract({'op':'extract', 'path':'big.txt'})
 
 if __name__ == '__main__': unittest.main()
+
+class QueryMatchingTests(unittest.TestCase):
+    def test_extension_and_images(self):
+        self.assertTrue(fs.matches_query('Invoice.PDF', '.pdf'))
+        self.assertFalse(fs.matches_query('invoice.pdf.bak', '.pdf'))
+        self.assertTrue(fs.matches_query('photo.JPEG', '@images'))
+        self.assertFalse(fs.matches_query('photo.jpg.txt', '@images'))
+        self.assertTrue(fs.matches_query('invoice.pdf', 'voice'))

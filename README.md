@@ -154,29 +154,38 @@ To remove the plugin manager link run `omp plugin uninstall omp-mobile`. Remove 
 
 [MIT](LICENSE) covers this repository's plugin code. Upstream projects retain their own licenses. See [LocalFrontier's licensing notes](https://github.com/ThinkOffApp/tensorfold-android#license) for the AGPL-3.0 Android app and Apache-2.0 TensorFold engine. No app code, engine patches, logos or model files are bundled here.
 
-## Experimental file lookups
+## File lookups in daily sessions
 
-An opt-in launcher can set `OMP_COMPACT_TOOLS=1` for a local profile. It must
-supply an OpenAI-compatible provider that can produce structured workbench
-calls. The separate OPPO adapter uses a JSON schema for 4B and a checked Qwen
-XML call for 35B. The plugin validates requests and displays the matching
-tool result. It does not need changes to OMP itself.
+Set `OMP_MOBILE_FILES=1` in the launcher for a fresh local session. The
+provider must support structured workbench calls. The OPPO adapter can map
+explicit file requests to a single call without waking the model. Other local
+providers may need to generate that call. DGX keeps its existing tools.
+The older `OMP_COMPACT_TOOLS=1` experiment also disables workspace edits
+and tests. Daily sessions retain the regular workspace and Bash approvals.
 
-Try a specific request with a known location.
+Try these requests with a known location.
 
 - “Find the two largest PDF files in phone-lab and show sizes.”
+- “Show only the largest one.”
 - “Read notes.txt in phone-lab.”
 - “Extract text from Documents/itinerary.pdf.”
 
-Workspace paths are relative to `~/projects/phone-lab`. Searching `Download`,
-`Documents`, or `DCIM/Camera` needs an interactive confirmation for each call.
-Extraction outside the workspace is limited to Download and Documents.
-The phone must already allow Termux to read the location. Without an approval
-UI, external lookups are declined. The compact workspace disables edits and
-test execution. Bash retains its separate approval policy.
+The workspace is `~/projects/phone-lab`. A new external search in `Download`,
+`Documents` or `DCIM/Camera` needs an on-screen confirmation each time.
+External text extraction is limited to Download and Documents. The phone
+must grant Termux access. Without a confirmation UI the external lookup
+is declined. The existing fixed camera metadata commands keep their own policy.
 
-Search is bounded to 5,000 entries, eight directory levels and 20 returned
-files. The query is a literal filename substring. Text and PDF extraction
-accept regular files up to 2 MiB and display at most 8,000 characters.
-PDFs need Debian's `pdftotext` from `poppler-utils`. Scans need a text layer.
-Listings and extracts are data and may include sensitive or misleading text.
+A lookup turn permits one file lookup. The plugin checks the request, call ID,
+arguments and result before displaying a receipt. A denial or error ends that
+lookup. The largest-file follow-up can repeat the immediately preceding
+verified PDF, photo or all-files search. External follow-ups ask again.
+
+Search examines at most 5,000 entries down to eight directory levels and
+returns up to 20 regular files. Extension filters like `.pdf` match suffixes
+case-insensitively. Other searches use a literal filename substring. Image
+search groups common image extensions. No image content is analysed.
+Text and PDF extraction accepts files up to 2 MiB and shows at most 8,000
+characters. PDFs need a text layer and Debian's `pdftotext` from
+`poppler-utils`. These excerpts may contain sensitive or misleading text.
+The session journal can retain displayed results.
