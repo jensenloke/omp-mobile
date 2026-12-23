@@ -30,13 +30,14 @@ export function readIntent(text) {
   }
 }
 
-function battery(text) {
+function battery(text, power = false) {
   const b = JSON.parse(text);
   if (!b || b.present === false || b.error || !Number.isFinite(b.percentage) ||
       b.percentage < 0 || b.percentage > 100) return;
   const label = v => typeof v === "string" && /^[A-Z_]{1,32}$/.test(v)
     ? v.toLowerCase().replaceAll("_"," ") : "unavailable";
-  return b.percentage + "% charged · " + label(b.status) +
+  const plugged = power && b.plugged ? " · " + label(b.plugged) : "";
+  return b.percentage + "% charged · " + label(b.status) + plugged +
     (Number.isFinite(b.temperature) ? " · " + b.temperature + "°C" : "") +
     "\nAndroid battery health " + label(b.health) + ". Maximum capacity is unavailable here.";
 }
@@ -49,9 +50,9 @@ function storage(text) {
   }
 }
 
-export function readSummary(args, text) {
+export function readSummary(args, text, power = false) {
   try {
-    if (args.command === "termux-battery-status") return battery(text);
+    if (args.command === "termux-battery-status") return battery(text, power);
     if (args.command === "df -h /sdcard") return storage(text);
     if (args.op === "device_stats") {
       const data = JSON.parse(text);
@@ -91,7 +92,7 @@ export function readSummary(args, text) {
 const failure = "I couldn't verify this lookup. Check the Phone workspace result.";
 const denied = {block:true, reason:"Only the requested read-only workbench lookup is allowed once."};
 
-export function verifiedRead(args) {
+export function verifiedRead(args, power = false) {
   let id, answer, attempted = false, retried = false;
   const keys = Object.keys(args);
   const matches = input => input && Object.keys(input).length === keys.length && keys.every(k => args[k] === input[k]);
@@ -132,7 +133,7 @@ export function verifiedRead(args) {
     },
     result(event) {
       if (!id || answer || event.toolName !== "workbench" || event.toolCallId !== id) return;
-      answer = !event.isError && matches(event.input) && readSummary(args,messageText(event)) || failure;
+      answer = !event.isError && matches(event.input) && readSummary(args,messageText(event),power) || failure;
     },
     report() { return answer || failure; },
     retry() {

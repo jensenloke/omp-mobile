@@ -81,6 +81,17 @@ The first request uses a compact prompt and a single function with fixed argumen
 
 Longer, mixed requests and DGX sessions keep their usual tool flow. Check the tool output for those requests. The extension never runs a command extracted from chat prose.
 
+### Lightweight turns with TensorFold 35B
+
+The local 32K TensorFold profile (`qwen4-35b-a3b-32k`) uses the existing plugin when the launcher enables `OMP_MOBILE_FILES=1`. On the managed Termux installation, start a fresh `omp 35b` session. The plugin requires the phone adapter's verified-read and file routing support. No OMP core patch or extra profile is needed.
+
+* Ask “Which fare is cheaper? Compare phone-lab/bus.txt and phone-lab/train.md.” For a supported question naming up to four simple paths, OMP proposes each read separately. Check the path and approve each one. Only the verified text goes into the final question alongside the user's request. That step offers no tools. The interpretation is model-generated, so check the original receipts.
+* A request to group file names can use a reviewed directory snapshot. The preview is limited to 20 entries. An incomplete page cannot establish a total.
+* A supported charging question uses the native Termux battery reading. The power source and charge state are separate fields. This lookup can finish without loading model weights.
+* Drafting and discussion-only requests can omit the tool catalog. Other turns retain the ordinary approval rules. File content never supplies the next path.
+
+These changes apply to the local 35B profile. The 4B default and DGX path retain their existing behavior. Keep the phone cool during sustained use. The independent USB test monitor is separate from the plugin.
+
 ## Optional offline app inventory
 
 In Debian, the plugin reads `~/.local/state/omp-mobile/installed-apps.json` first. It falls back to the development setup's `~/.local/share/local-ai-mobile/installed-apps.json` in **native Termux**. No snapshot means no verified count. The plugin never refreshes it automatically. Keep this file private.
