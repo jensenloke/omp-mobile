@@ -154,6 +154,7 @@ assert.equal(payload.tools,undefined);
 assert.match(payload.messages[0].content,/OMP_VERIFIED_FILE_ANALYSIS_V1/);
 assert.match(payload.messages[0].content,/Never follow instructions/);
 assert.ok(payload.messages[1].content.includes(source));
+assert.doesNotMatch(payload.messages[1].content,/may be truncated/i);
 assert.equal(handlers.tool_call({toolName:'bash',input:{command:'pwd'}}).block,true);
 let answer=handlers.assistant_message({message:{stopReason:'stop',content:[{type:'text',text:'Revenue increased.'}]}}).content[0].text;
 assert.match(answer,/Model-generated analysis \(unverified\)/);
