@@ -175,3 +175,28 @@ for name, row in review.items():
         assert times[name]['all']['n'] == times[name]['reviewed']['n'] + times[name]['bypass']['n'] == 320
         assert abs(times[name]['all']['median'] - row['ms'][0]) < 1e-6
 print('Verified single-answer reviewer counts, timing and no substitutions')
+
+whole = json.loads((root / 'whole/summary.json').read_text())
+routes = json.loads((root / 'whole/methods.json').read_text())
+latency = json.loads((root / 'whole/timing.json').read_text())
+assert len(routes) == 14 and len(whole) == 17
+for name, row in whole.items():
+    assert name in routes or name in ('probe_previous', 'probe_updated', 'probe_updated2')
+    assert row['all']['n'] == (992 if name.startswith('probe_') else 1696)
+    for section, parts in {
+        'both': ('same','cross'), 'partial': ('both','extra'), 'single': ('reject','mention'),
+        'ordinary': ('clean','typo'), 'cancelled': ('cancel','withdraw'),
+        'all': ('partial','single','only','keep','switch','restore','ordinary','cancelled','guard')
+    }.items():
+        for metric in ('n','correct','wrong','unwanted','checks','uncheckedBad'):
+            assert row[section][metric] == sum(row[x][metric] for x in parts), (name,section,metric)
+    assert row['triples'] <= min(row['reject']['correct'],row['mention']['correct'],288-row['both']['unwanted'])
+    if name in ('checkAll','priorAll','checkAll2'):
+        assert row['all']['uncheckedBad'] == 0
+    if name in ('previous','updated','updated2','strict','agree'):
+        for section in ('all','partial','single','both'):
+            assert row[section]['checks'] == whole['previous'][section]['checks']
+            assert row[section]['uncheckedBad'] == whole['previous'][section]['uncheckedBad']
+for name, timeset in latency.items():
+    assert timeset['all']['n'] == timeset['reviewed']['n'] + timeset['bypass']['n'] == 320
+print('Verified completeness routing, fixed proposals and bypass counts')

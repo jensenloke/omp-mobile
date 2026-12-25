@@ -77,3 +77,7 @@ __pycache__/
 !whole/methods.json
 !whole/lessons.txt
 !whole/extra.txt
+!whole/summary.json
+!whole/timing.json
+!whole/intervals.json
+!whole/tools.json

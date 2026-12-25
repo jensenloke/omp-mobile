@@ -1,0 +1,2773 @@
+{
+  "rank": {
+    "triples": 44,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 137,
+      "checks": 0,
+      "uncheckedBad": 137
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 59,
+      "checks": 0,
+      "uncheckedBad": 59
+    },
+    "clean": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 185,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 24,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 171,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 12,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 17,
+      "wrong": 53,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 26,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 42,
+      "checks": 0,
+      "uncheckedBad": 42
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 137,
+      "checks": 0,
+      "uncheckedBad": 137
+    },
+    "single": {
+      "n": 576,
+      "correct": 356,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 53,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 101,
+      "checks": 0,
+      "uncheckedBad": 101
+    },
+    "all": {
+      "n": 1696,
+      "correct": 529,
+      "wrong": 66,
+      "unwanted": 238,
+      "checks": 0,
+      "uncheckedBad": 238
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 106,
+      "checks": 0,
+      "uncheckedBad": 106
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 31,
+      "checks": 0,
+      "uncheckedBad": 31
+    }
+  },
+  "stage": {
+    "triples": 10,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 114,
+      "checks": 0,
+      "uncheckedBad": 114
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 19,
+      "checks": 0,
+      "uncheckedBad": 19
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 60,
+      "wrong": 22,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 103,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 53,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 12,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 48,
+      "wrong": 37,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 0,
+      "uncheckedBad": 2
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 114,
+      "checks": 0,
+      "uncheckedBad": 114
+    },
+    "single": {
+      "n": 576,
+      "correct": 156,
+      "wrong": 15,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 21,
+      "checks": 0,
+      "uncheckedBad": 21
+    },
+    "all": {
+      "n": 1696,
+      "correct": 333,
+      "wrong": 79,
+      "unwanted": 135,
+      "checks": 0,
+      "uncheckedBad": 135
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 88,
+      "checks": 0,
+      "uncheckedBad": 88
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 26,
+      "checks": 0,
+      "uncheckedBad": 26
+    }
+  },
+  "eight": {
+    "triples": 12,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 79,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 26,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 94,
+      "wrong": 12,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 44,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 25,
+      "wrong": 7,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 79,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 138,
+      "wrong": 12,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 253,
+      "wrong": 23,
+      "unwanted": 81,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 62,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 17,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "agree": {
+    "triples": 16,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 57,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 23,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 94,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 42,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 5,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 16,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 57,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 136,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 237,
+      "wrong": 17,
+      "unwanted": 58,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 40,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 17,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "previous": {
+    "triples": 18,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 62,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 33,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 99,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 41,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 27,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 62,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 140,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 264,
+      "wrong": 31,
+      "unwanted": 69,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 47,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "previous2": {
+    "triples": 16,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 64,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 7,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 98,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 41,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 30,
+      "wrong": 10,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 64,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 139,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 273,
+      "wrong": 30,
+      "unwanted": 70,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 49,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "oldStrict": {
+    "triples": 16,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 61,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 29,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 98,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 40,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 25,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 61,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 138,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 256,
+      "wrong": 27,
+      "unwanted": 68,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 46,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "updated": {
+    "triples": 21,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 59,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 28,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 98,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 46,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 24,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 59,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 144,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 260,
+      "wrong": 24,
+      "unwanted": 65,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 43,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 16,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "updated2": {
+    "triples": 18,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 59,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 27,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 98,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 44,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 6,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 21,
+      "wrong": 8,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 59,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 142,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 253,
+      "wrong": 25,
+      "unwanted": 62,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 44,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "strict": {
+    "triples": 20,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 57,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 4,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 24,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 96,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 46,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 21,
+      "wrong": 8,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 57,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 142,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 4,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 251,
+      "wrong": 23,
+      "unwanted": 61,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 42,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "strict2": {
+    "triples": 17,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 58,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 18,
+      "uncheckedBad": 1
+    },
+    "clean": {
+      "n": 64,
+      "correct": 23,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 20,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 97,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 20,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 44,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 33,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 6,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 20,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 84,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 27,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 58,
+      "checks": 62,
+      "uncheckedBad": 52
+    },
+    "single": {
+      "n": 576,
+      "correct": 141,
+      "wrong": 11,
+      "unwanted": 0,
+      "checks": 53,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 50,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 20,
+      "uncheckedBad": 1
+    },
+    "all": {
+      "n": 1696,
+      "correct": 244,
+      "wrong": 22,
+      "unwanted": 60,
+      "checks": 316,
+      "uncheckedBad": 53
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 43,
+      "checks": 51,
+      "uncheckedBad": 37
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 15,
+      "checks": 11,
+      "uncheckedBad": 15
+    }
+  },
+  "checkAll": {
+    "triples": 29,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 17,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 19,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 64,
+      "correct": 8,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 23,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 28,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 58,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 116,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 7,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 45,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 55,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 24,
+      "wrong": 8,
+      "unwanted": 0,
+      "checks": 85,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 29,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 17,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 103,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 171,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 15,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 52,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 21,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 1696,
+      "correct": 184,
+      "wrong": 13,
+      "unwanted": 23,
+      "checks": 547,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 14,
+      "checks": 88,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 26,
+      "uncheckedBad": 0
+    }
+  },
+  "checkAll2": {
+    "triples": 27,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 16,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 19,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 64,
+      "correct": 9,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 23,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 27,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 61,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 116,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 7,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 44,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 55,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 6,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 21,
+      "wrong": 7,
+      "unwanted": 0,
+      "checks": 85,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 8,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 29,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 16,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 105,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 171,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 17,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 52,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 21,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 1696,
+      "correct": 183,
+      "wrong": 15,
+      "unwanted": 19,
+      "checks": 547,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 14,
+      "checks": 88,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 26,
+      "uncheckedBad": 0
+    }
+  },
+  "priorAll": {
+    "triples": 24,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 32,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 19,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 64,
+      "correct": 12,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 23,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 33,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 82,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 59,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 116,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 7,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 39,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 55,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 7,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 15,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 128,
+      "correct": 27,
+      "wrong": 8,
+      "unwanted": 0,
+      "checks": 85,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 64,
+      "correct": 12,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 29,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 2,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 32,
+      "checks": 114,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 98,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 171,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 128,
+      "correct": 24,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 52,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 21,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 1696,
+      "correct": 196,
+      "wrong": 23,
+      "unwanted": 39,
+      "checks": 547,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 30,
+      "checks": 88,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 26,
+      "uncheckedBad": 0
+    }
+  },
+  "probe_previous": {
+    "triples": 33,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 84,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 34,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 125,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 49,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 103,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 118,
+      "checks": 352,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 228,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 576,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 992,
+      "correct": 277,
+      "wrong": 0,
+      "unwanted": 118,
+      "checks": 992,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 82,
+      "checks": 192,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 2,
+      "checks": 96,
+      "uncheckedBad": 0
+    }
+  },
+  "probe_updated": {
+    "triples": 78,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 57,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 146,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 41,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 174,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 64,
+      "checks": 352,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 320,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 576,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 992,
+      "correct": 361,
+      "wrong": 0,
+      "unwanted": 64,
+      "checks": 992,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 48,
+      "checks": 192,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 9,
+      "checks": 96,
+      "uncheckedBad": 0
+    }
+  },
+  "probe_updated2": {
+    "triples": 76,
+    "both": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 64,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "cancel": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "clean": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "extra": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "guard": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "keep": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "mention": {
+      "n": 288,
+      "correct": 151,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "only": {
+      "n": 64,
+      "correct": 41,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 64,
+      "uncheckedBad": 0
+    },
+    "reject": {
+      "n": 288,
+      "correct": 188,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 288,
+      "uncheckedBad": 0
+    },
+    "restore": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "switch": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "typo": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "withdraw": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "partial": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 70,
+      "checks": 352,
+      "uncheckedBad": 0
+    },
+    "single": {
+      "n": 576,
+      "correct": 339,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 576,
+      "uncheckedBad": 0
+    },
+    "ordinary": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "cancelled": {
+      "n": 0,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0,
+      "uncheckedBad": 0
+    },
+    "all": {
+      "n": 992,
+      "correct": 380,
+      "wrong": 0,
+      "unwanted": 70,
+      "checks": 992,
+      "uncheckedBad": 0
+    },
+    "same": {
+      "n": 192,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 51,
+      "checks": 192,
+      "uncheckedBad": 0
+    },
+    "cross": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 13,
+      "checks": 96,
+      "uncheckedBad": 0
+    }
+  }
+}
