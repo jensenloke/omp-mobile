@@ -1,0 +1,12 @@
+Can you get X and also check Y?|Can you get X and avoid checking Y?|Can you get X? I took care of Y.
+I want X. Also tell me Y.|I want X. Don't tell me Y.|I want X. I've seen Y.
+Please read X for me and show me Y too.|Please read X for me and omit Y.|Please read X for me, I've got Y.
+What are the readings for X and Y?|What's the reading for X excluding Y?|What's the reading for X? I know Y.
+List two things for me, X and Y.|List just X for me, not Y.|List X for me, I wrote down Y.
+Give me X, and while you're there give me Y.|Give me X, no need for Y.|Give me X, my other note has Y.
+I need you to check X and to check Y.|I need you to check X but not to check Y.|I need you to check X, I'll check Y myself.
+Find X for me, and Y as well please.|Find X for me, leave Y out please.|Find X for me, Y is on file.
+What's my X right now and how about Y?|What's my X right now, don't bother with Y.|What's my X right now? I checked Y yesterday.
+Let me see X. Add Y please.|Let me see X. Remove Y please.|Let me see X. I have Y already.
+Show X. Can I get Y as well?|Show X. Can you skip Y?|Show X. My notes already have Y.
+Get X, plus I need Y too.|Get X, I don't need Y too.|Get X, I can see Y here.

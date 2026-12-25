@@ -81,3 +81,5 @@ __pycache__/
 !whole/timing.json
 !whole/intervals.json
 !whole/tools.json
+!suffice/methods.json
+!suffice/lessons.txt

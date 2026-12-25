@@ -1,0 +1,14 @@
+{
+ "stage":["intent","off"],
+ "previous":["intent","legacy"],
+ "priorAll":["intent","all"],
+ "frozen":["intent","frozen"],
+ "proposer":["scope","off"],
+ "updated":["scope","scope"],
+ "updated2":["scope2","scope2"],
+ "reviewOnly":["scope","reviewOnly"],
+ "checkAll":["scope","all"],
+ "checkAll2":["scope2","all"],
+ "older":["intent","legacy","judge"],
+ "agree":["intent","legacy","resolve"]
+}
