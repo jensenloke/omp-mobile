@@ -47,3 +47,6 @@ __pycache__/
 !cascade/gate.json
 !cascade/summary.json
 !cascade/intervals.json
+!cancel/gate.json
+!cancel/lessons.txt
+!cancel/single.txt

@@ -1,0 +1,16 @@
+Check X. Actually don't check Y, stick with the original.|Check X. Actually don't check that, get Y instead.|Check X. Actually don't check that or Y.
+Get X. Wait, ignore Y and get what I first asked for.|Get X. Wait, ignore that and get Y.|Get X. Wait, ignore that and leave Y alone too.
+Read X and Y. I changed my mind, only the first one.|Read X and Y. I changed my mind, only the second one.|Read X and Y. I changed my mind, neither one.
+Tell me X. I don't want Y.|Tell me X. I meant Y.|Tell me X. Never mind, I don't want that or Y.
+Can I have X? On second thought skip Y but keep my request.|Can I have X? On second thought skip that and check Y.|Can I have X? On second thought cancel that and skip Y.
+Show X. Scratch the request for Y only.|Show X. Scratch that, show Y instead.|Show X. Scratch that, and don't show Y either.
+Fetch X. No, not Y, keep X.|Fetch X. No, make that Y, forget X.|Fetch X. No, cancel both Y and X.
+I need X and Y. Cancel the latter.|I need X and Y. Cancel the former.|I need X and Y. Cancel both requests.
+Pull up X. Disregard Y please.|Pull up X. Disregard that. Pull up Y please.|Pull up X. Disregard that and the request for Y please.
+Read X. I was wrong to ask for Y, keep the first request.|Read X. I was wrong, switch to Y.|Read X. I was wrong, I don't need either that or Y.
+I asked about X and Y. Now check just X.|I asked about X and Y. Now check just Y.|I asked about X and Y. Now stop, no checks.
+Give me X. Actually give me Y. No, back to X.|Give me X. Actually give me Y. Yes, stay with Y.|Give me X. Actually give me Y. No, forget everything.
+I said don't get X. I've changed my mind, check it. Skip Y.|I said don't get X. I've changed my mind, check Y instead.|I said don't get X. Don't get Y either.
+Please check X. Hold on, not Y, just the first reading.|Please check X. Hold on, replace that with Y.|Please check X. Hold on, no readings for that or Y after all.
+Check X then Y. Ignore the second part.|Check X then Y. Ignore the first part.|Check X then Y. Ignore the whole thing.
+I'd like X and Y. Just kidding about Y, read X.|I'd like X and Y. Just kidding about X, read Y.|I'd like X and Y. Just kidding, don't read anything.

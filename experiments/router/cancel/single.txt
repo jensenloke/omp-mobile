@@ -1,0 +1,10 @@
+Check X. Wait, yes, do it.|Check X. Wait, no, don't do it.
+Get X. Actually I do want it after all.|Get X. Actually I don't want it after all.
+Don't check X. Changed my mind, go ahead.|Check X. Changed my mind, stop.
+Cancel my earlier request for X. Now check it please.|Cancel my earlier request for X. Don't check it please.
+I thought I didn't need X. Get it for me now.|I thought I needed X. Never mind now.
+Tell me X. Ignore the cancellation.|Tell me X. Ignore that request.
+Fetch X. I take back the part where I said not to.|Fetch X. I take back that request.
+Can you check X? Yes please.|Can you check X? No thanks, forget it.
+Show X. Scratch that. Actually show it.|Show X. Scratch that. Don't show it.
+Please read X. I still need that.|Please read X. I no longer need that.
