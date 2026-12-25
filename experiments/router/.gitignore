@@ -44,3 +44,4 @@ __pycache__/
 !candidate/diagnostics.json
 !candidate/summary.json
 !candidate/locked.json
+!cascade/gate.json
