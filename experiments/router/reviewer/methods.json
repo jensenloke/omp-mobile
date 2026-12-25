@@ -1,0 +1,14 @@
+{
+ "rank":["ranker","off","resolve"],
+ "older":["intent","intent","revised"],
+ "stage":["intent","off","resolve"],
+ "previous":["intent","intent","resolve",false],
+ "agree":["intent","intent","resolve",true],
+ "single":["intent","intent","parent",false,0.8],
+ "updated":["intent","intent","judge",false,0.8],
+ "updated2":["intent","intent","judge2",false,0.8],
+ "strict":["intent","intent","judge",false,0.95],
+ "strict2":["intent","intent","judge2",false,0.95],
+ "checkAll":["intent","on","judge",false,0.8],
+ "priorAll":["intent","on","resolve",true]
+}
