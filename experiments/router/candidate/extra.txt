@@ -1,0 +1,40 @@
+XX|Get X. Wait, cancel that and skip Y too.
+XX|Check X and Y. Actually forget both.
+XX|Please read X. Never mind, don't read that or Y.
+XX|I wanted X, but now I want neither X nor Y.
+XX|Stop. Don't fetch X or Y.
+XX|No need to show X and no need to show Y.
+XX|Of X and Y I want neither.
+XX|Cancel what I asked about X and Y.
+MM|I can see X and Y myself.
+MM|Is there a difference between X and Y?
+MM|What do X and Y mean?
+MM|I saw X and Y earlier.
+MM|Teach me how to check X and Y.
+MM|The page lists X alongside Y.
+MM|My report already contains X and Y.
+MM|I wrote down both X and Y.
+RR|Show X and Y now.
+RR|I need X as well as Y.
+RR|Read out both X and Y please.
+RR|Fetch X then get Y for me.
+RX|Check X. The request for Y is cancelled.
+XR|Cancel the check of X. Look up Y please.
+RM|I need X to go with my existing Y.
+MR|Along with the X I have, get me Y.
+RM|X is missing from my records, look it up. I have Y.
+MR|I have X. Y is missing from my records, look it up.
+RM|Read X while I make a note of Y.
+MR|While I make a note of X, read Y.
+RM|Can I have X? I can already see Y on the screen.
+MR|I can already see X on the screen. Can I have Y?
+RM|Next to X and Y I need the first reading only.
+MR|Next to X and Y I need the second reading only.
+RM|X followed by Y. What's the former?
+MR|X followed by Y. What's the latter?
+RM|First comes X and then Y. Get the first.
+MR|First comes X and then Y. Get the last.
+RM|In the list X and Y, please check number 1.
+MR|In the list X and Y, please check number 2.
+RM|From left to right X and Y. Read the left one.
+MR|From left to right X and Y. Read the right one.

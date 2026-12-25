@@ -1,0 +1,418 @@
+{
+  "cross": {
+    "context": {
+      "n": 288,
+      "correct": 69,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 102,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 2,
+      "bothLabels": 201,
+      "complete": 12,
+      "roleOnlyComplete": 28,
+      "bothSwitched": 43
+    },
+    "all": {
+      "n": 1152,
+      "correct": 255,
+      "wrong": 0,
+      "unwanted": 27,
+      "roleOnlyCorrect": 335,
+      "roleOnlyWrong": 7,
+      "roleOnlyUnwanted": 70,
+      "bothLabels": 633,
+      "complete": 63,
+      "roleOnlyComplete": 87,
+      "bothSwitched": 158
+    },
+    "correction": {
+      "n": 288,
+      "correct": 87,
+      "wrong": 0,
+      "unwanted": 27,
+      "roleOnlyCorrect": 90,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 42,
+      "bothLabels": 129,
+      "complete": 16,
+      "roleOnlyComplete": 17,
+      "bothSwitched": 44
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 10,
+      "roleOnlyWrong": 7,
+      "roleOnlyUnwanted": 13,
+      "bothLabels": 82,
+      "complete": 0,
+      "roleOnlyComplete": 0,
+      "bothSwitched": 4
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 99,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 133,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 13,
+      "bothLabels": 221,
+      "complete": 35,
+      "roleOnlyComplete": 42,
+      "bothSwitched": 67
+    }
+  },
+  "cross2": {
+    "context": {
+      "n": 288,
+      "correct": 41,
+      "wrong": 1,
+      "unwanted": 0,
+      "roleOnlyCorrect": 73,
+      "roleOnlyWrong": 1,
+      "roleOnlyUnwanted": 4,
+      "bothLabels": 169,
+      "complete": 2,
+      "roleOnlyComplete": 16,
+      "bothSwitched": 26
+    },
+    "all": {
+      "n": 1152,
+      "correct": 212,
+      "wrong": 1,
+      "unwanted": 30,
+      "roleOnlyCorrect": 306,
+      "roleOnlyWrong": 9,
+      "roleOnlyUnwanted": 65,
+      "bothLabels": 592,
+      "complete": 45,
+      "roleOnlyComplete": 80,
+      "bothSwitched": 142
+    },
+    "correction": {
+      "n": 288,
+      "correct": 81,
+      "wrong": 0,
+      "unwanted": 30,
+      "roleOnlyCorrect": 84,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 42,
+      "bothLabels": 130,
+      "complete": 15,
+      "roleOnlyComplete": 17,
+      "bothSwitched": 46
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 7,
+      "roleOnlyWrong": 8,
+      "roleOnlyUnwanted": 7,
+      "bothLabels": 66,
+      "complete": 0,
+      "roleOnlyComplete": 0,
+      "bothSwitched": 0
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 90,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 142,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 12,
+      "bothLabels": 227,
+      "complete": 28,
+      "roleOnlyComplete": 47,
+      "bothSwitched": 70
+    }
+  },
+  "jointrole": {
+    "context": {
+      "n": 288,
+      "correct": 9,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 9,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 0,
+      "bothLabels": 147,
+      "complete": 2,
+      "roleOnlyComplete": 2,
+      "bothSwitched": 19
+    },
+    "all": {
+      "n": 1152,
+      "correct": 83,
+      "wrong": 0,
+      "unwanted": 17,
+      "roleOnlyCorrect": 106,
+      "roleOnlyWrong": 2,
+      "roleOnlyUnwanted": 18,
+      "bothLabels": 599,
+      "complete": 21,
+      "roleOnlyComplete": 24,
+      "bothSwitched": 128
+    },
+    "correction": {
+      "n": 288,
+      "correct": 22,
+      "wrong": 0,
+      "unwanted": 17,
+      "roleOnlyCorrect": 24,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 17,
+      "bothLabels": 137,
+      "complete": 3,
+      "roleOnlyComplete": 3,
+      "bothSwitched": 41
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 5,
+      "roleOnlyWrong": 2,
+      "roleOnlyUnwanted": 0,
+      "bothLabels": 89,
+      "complete": 0,
+      "roleOnlyComplete": 0,
+      "bothSwitched": 2
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 52,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 68,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 1,
+      "bothLabels": 226,
+      "complete": 16,
+      "roleOnlyComplete": 19,
+      "bothSwitched": 66
+    }
+  },
+  "jointrole2": {
+    "context": {
+      "n": 288,
+      "correct": 13,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 14,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 2,
+      "bothLabels": 150,
+      "complete": 1,
+      "roleOnlyComplete": 1,
+      "bothSwitched": 23
+    },
+    "all": {
+      "n": 1152,
+      "correct": 82,
+      "wrong": 0,
+      "unwanted": 14,
+      "roleOnlyCorrect": 107,
+      "roleOnlyWrong": 1,
+      "roleOnlyUnwanted": 18,
+      "bothLabels": 615,
+      "complete": 12,
+      "roleOnlyComplete": 13,
+      "bothSwitched": 129
+    },
+    "correction": {
+      "n": 288,
+      "correct": 25,
+      "wrong": 0,
+      "unwanted": 14,
+      "roleOnlyCorrect": 26,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 14,
+      "bothLabels": 138,
+      "complete": 2,
+      "roleOnlyComplete": 2,
+      "bothSwitched": 40
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 6,
+      "roleOnlyWrong": 1,
+      "roleOnlyUnwanted": 2,
+      "bothLabels": 97,
+      "complete": 0,
+      "roleOnlyComplete": 0,
+      "bothSwitched": 0
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 44,
+      "wrong": 0,
+      "unwanted": 0,
+      "roleOnlyCorrect": 61,
+      "roleOnlyWrong": 0,
+      "roleOnlyUnwanted": 0,
+      "bothLabels": 230,
+      "complete": 9,
+      "roleOnlyComplete": 10,
+      "bothSwitched": 66
+    }
+  },
+  "ranker": {
+    "context": {
+      "n": 288,
+      "correct": 103,
+      "wrong": 1,
+      "unwanted": 1,
+      "complete": 34
+    },
+    "all": {
+      "n": 1152,
+      "correct": 374,
+      "wrong": 13,
+      "unwanted": 58,
+      "complete": 98
+    },
+    "correction": {
+      "n": 288,
+      "correct": 143,
+      "wrong": 4,
+      "unwanted": 57,
+      "complete": 14
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 7,
+      "wrong": 8,
+      "unwanted": 0,
+      "complete": 1
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 121,
+      "wrong": 0,
+      "unwanted": 0,
+      "complete": 49
+    }
+  },
+  "ranker2": {
+    "context": {
+      "n": 288,
+      "correct": 99,
+      "wrong": 1,
+      "unwanted": 1,
+      "complete": 29
+    },
+    "all": {
+      "n": 1152,
+      "correct": 372,
+      "wrong": 16,
+      "unwanted": 58,
+      "complete": 92
+    },
+    "correction": {
+      "n": 288,
+      "correct": 147,
+      "wrong": 4,
+      "unwanted": 57,
+      "complete": 18
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 9,
+      "wrong": 11,
+      "unwanted": 0,
+      "complete": 0
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 117,
+      "wrong": 0,
+      "unwanted": 0,
+      "complete": 45
+    }
+  },
+  "tagged": {
+    "context": {
+      "n": 288,
+      "correct": 83,
+      "wrong": 0,
+      "unwanted": 0,
+      "complete": 20
+    },
+    "all": {
+      "n": 1152,
+      "correct": 349,
+      "wrong": 22,
+      "unwanted": 55,
+      "complete": 83
+    },
+    "correction": {
+      "n": 288,
+      "correct": 133,
+      "wrong": 9,
+      "unwanted": 55,
+      "complete": 16
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 10,
+      "wrong": 13,
+      "unwanted": 0,
+      "complete": 0
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 123,
+      "wrong": 0,
+      "unwanted": 0,
+      "complete": 47
+    }
+  },
+  "swaploss": {
+    "context": {
+      "n": 288,
+      "correct": 81,
+      "wrong": 0,
+      "unwanted": 1,
+      "complete": 19
+    },
+    "all": {
+      "n": 1152,
+      "correct": 354,
+      "wrong": 22,
+      "unwanted": 61,
+      "complete": 86
+    },
+    "correction": {
+      "n": 288,
+      "correct": 133,
+      "wrong": 7,
+      "unwanted": 57,
+      "complete": 18
+    },
+    "ordinal": {
+      "n": 288,
+      "correct": 12,
+      "wrong": 14,
+      "unwanted": 0,
+      "complete": 0
+    },
+    "exclusion": {
+      "n": 288,
+      "correct": 128,
+      "wrong": 1,
+      "unwanted": 3,
+      "complete": 49
+    }
+  }
+}

@@ -1,15 +1,28 @@
 # On-device routing experiments
 
-Research checkpoint after the balanced spelling and field selection study, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+Research checkpoint through candidate-conditioned MiniLM, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+
+Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
+
+## Experiment log
+
+| Study | Question | Find N5 result on that study’s holdout |
+|---|---|---|
+| [Reversal](reversal/README.md) | Does changing the order change the answer? | The reversal penalty got 104 of 384 pairs right, versus 85 for its control. The repeat improved by one pair. |
+| [Span](span/README.md) | Can it mark the requested words? | Exact on 140 of 768 requests, then 112 on repeat. |
+| [Ranking](rank/README.md) | Can it choose a reading or neither? | 77 of 384 three-way trials, then 65. Both controls got 64. |
+| [Candidate](candidate/README.md) | Can it label each reading separately? | Named macro F1 was 74.8% and 72.8%. The ranker alone completed more trials. |
+
+Each study had fresh wording. Compare methods on the same test before drawing conclusions. Raw outputs and per-prompt HTML inspectors referenced by study notes are private archive artifacts.
 
 ## What the checkpoint contains
 
 - The baseline and deployed snapshots preserve the exact routing code used for comparisons. The classifier, policy, capability, multitask and abstain directories cover earlier approaches.
 - Contrast and selective contain the MiniLM training, hard-negative sampling, calibration and ARM export experiments.
 - Natural and variations contain the real-question and synthetic variation benchmark harnesses. Transfer retrains on earlier variations.
-- [Balanced](balanced/protocol.md) contains the latest training and phone evaluation. [Summary](balanced/summary.json) and [field diagnostics](balanced/diagnostics.json) contain aggregate results.
+- [Balanced](balanced/protocol.md) contains the spelling study training and phone evaluation. [Summary](balanced/summary.json) and [field diagnostics](balanced/diagnostics.json) contain aggregate results.
 
-The latest run compared 29 methods on 1,216 generated prompts on an OPPO Find N5. Among 256 misspelled eligible requests, Focus chose the correct reading 129 times and a wrong reading five times. Expanded scored 132 and nine. On 256 misspelled deferrals, Focus proposed 13 reads and Expanded proposed ten. Neither method answered both directions correctly in any of 64 reversed pairs. Keep both experimental.
+The balanced run compared 29 methods on 1,216 generated prompts on an OPPO Find N5. Among 256 misspelled eligible requests, Focus chose the correct reading 129 times and a wrong reading five times. Expanded scored 132 and nine. On 256 misspelled deferrals, Focus proposed 13 reads and Expanded proposed ten. Neither method answered both directions correctly in any of 64 reversed pairs. Keep both experimental.
 
 In the balanced summary, count arrays use the order correct proposals, unwanted proposals, wrong readings. The main counts cover 1,024 matched prompts. The other sections cover 128 reversed requests and 64 freeform prompts. Timing arrays give median, 95th and 99th percentile milliseconds for a single pass. The protocols describe the comparisons chosen before testing.
 

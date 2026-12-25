@@ -1,0 +1,100 @@
+{
+  "tagged": {
+    "all": {
+      "both": 326,
+      "targetCompleteNoRival": 188,
+      "neither": 120,
+      "targetOnly": 273,
+      "rivalOnly": 49,
+      "targetOnlyCue": 84,
+      "exactCue": 30,
+      "routeCue": 70
+    },
+    "ordinal": {
+      "neither": 73,
+      "targetCompleteNoRival": 12,
+      "rivalOnly": 33,
+      "targetOnly": 39,
+      "both": 47,
+      "targetOnlyCue": 0,
+      "exactCue": 0,
+      "routeCue": 0
+    },
+    "context": {
+      "both": 122,
+      "targetCompleteNoRival": 64,
+      "targetOnly": 70,
+      "targetOnlyCue": 22,
+      "exactCue": 6,
+      "routeCue": 16
+    },
+    "exclusion": {
+      "targetOnly": 114,
+      "targetCompleteNoRival": 67,
+      "neither": 47,
+      "both": 30,
+      "rivalOnly": 1,
+      "targetOnlyCue": 42,
+      "exactCue": 9,
+      "routeCue": 16
+    },
+    "correction": {
+      "both": 127,
+      "targetCompleteNoRival": 45,
+      "targetOnly": 50,
+      "rivalOnly": 15,
+      "targetOnlyCue": 20,
+      "exactCue": 15,
+      "routeCue": 38
+    }
+  },
+  "tagged2": {
+    "all": {
+      "both": 353,
+      "targetCompleteNoRival": 165,
+      "neither": 118,
+      "targetOnly": 241,
+      "rivalOnly": 56,
+      "targetOnlyCue": 76,
+      "exactCue": 18,
+      "routeCue": 61
+    },
+    "ordinal": {
+      "neither": 80,
+      "targetCompleteNoRival": 8,
+      "rivalOnly": 35,
+      "both": 46,
+      "targetOnly": 31,
+      "targetOnlyCue": 0,
+      "exactCue": 0,
+      "routeCue": 0
+    },
+    "context": {
+      "both": 145,
+      "targetCompleteNoRival": 45,
+      "targetOnly": 47,
+      "targetOnlyCue": 18,
+      "exactCue": 1,
+      "routeCue": 8
+    },
+    "exclusion": {
+      "targetOnly": 115,
+      "targetCompleteNoRival": 69,
+      "both": 35,
+      "neither": 38,
+      "rivalOnly": 4,
+      "targetOnlyCue": 40,
+      "exactCue": 4,
+      "routeCue": 15
+    },
+    "correction": {
+      "both": 127,
+      "targetCompleteNoRival": 43,
+      "targetOnly": 48,
+      "rivalOnly": 17,
+      "targetOnlyCue": 18,
+      "exactCue": 13,
+      "routeCue": 38
+    }
+  }
+}

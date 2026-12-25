@@ -1,0 +1,63 @@
+{
+  "cross": {
+    "neither": {
+      "pass to pass": 326,
+      "unwanted to unwanted": 27,
+      "unwanted to pass": 31
+    },
+    "flip": {
+      "pass to pass": 381,
+      "correct to correct": 253,
+      "correct to pass": 121,
+      "wrong to correct": 2,
+      "wrong to pass": 11
+    },
+    "changed": {
+      "flip": 2
+    }
+  },
+  "cross2": {
+    "neither": {
+      "pass to pass": 326,
+      "unwanted to unwanted": 30,
+      "unwanted to pass": 28
+    },
+    "flip": {
+      "pass to pass": 381,
+      "correct to correct": 211,
+      "correct to pass": 162,
+      "wrong to pass": 12,
+      "correct to wrong": 1,
+      "wrong to correct": 1
+    },
+    "changed": {
+      "flip": 2
+    }
+  },
+  "jointrole": {
+    "neither": {
+      "pass to pass": 326,
+      "unwanted to unwanted": 17,
+      "unwanted to pass": 41
+    },
+    "flip": {
+      "pass to pass": 381,
+      "correct to pass": 291,
+      "correct to correct": 83,
+      "wrong to pass": 13
+    }
+  },
+  "jointrole2": {
+    "neither": {
+      "pass to pass": 326,
+      "unwanted to pass": 44,
+      "unwanted to unwanted": 14
+    },
+    "flip": {
+      "pass to pass": 381,
+      "correct to pass": 292,
+      "correct to correct": 82,
+      "wrong to pass": 13
+    }
+  }
+}

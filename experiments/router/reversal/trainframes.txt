@@ -1,0 +1,36 @@
+X|Please give me X, not Y.
+Y|Skip X and tell me Y.
+X|Report X instead of Y.
+Y|I said X but meant Y.
+X|I want X only. Don't get Y.
+Y|Forget X. Read Y now.
+X|Read X, ignore Y.
+Y|Don't read X, read Y.
+X|Just X please. Leave Y out.
+Y|No need for X, only Y.
+X|Between X and Y I want the first one.
+Y|Between X and Y I want the second one.
+X|Of X and Y, read only the former.
+Y|Of X and Y, read only the latter.
+Y|I was going to ask about X but what I need is Y.
+X|Could you report X? Y is irrelevant here.
+X|The one I'm after is X rather than Y.
+Y|X can wait. Pull up Y for me.
+Y|I already know X. Tell me Y.
+Y|When I mentioned X I meant Y. What's the reading?
+X|Only X matters. Disregard Y.
+Y|I have X. What is Y?
+X|Look up X and skip Y please.
+Y|Not X this time, Y please.
+X|Show X. I didn't request Y.
+Y|X is sorted. Get Y for me.
+X|Focus on X. I don't care about Y.
+Y|Leave X alone and give me Y.
+X|Can I see X without Y?
+Y|Instead of X, fetch Y.
+X|First give me X. No Y needed.
+Y|I don't want X. Can I get Y?
+X|My question is about X, not about Y.
+Y|I changed my mind from X to Y. Check it.
+X|Check X. I know Y already.
+Y|Disregard X. What's Y?

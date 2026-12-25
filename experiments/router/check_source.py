@@ -41,3 +41,15 @@ policies = json.loads((root / "balanced/locked.json").read_text())
 for name in ("focus", "pairs", "fields", "seed2"):
     assert policies[name] == policies["expanded"]
 print("Verified", dict(counts), "and all 29 balanced study results")
+
+for study, expected in [('reversal', 33), ('span', 37), ('rank', 41), ('candidate', 45)]:
+    results = json.loads((root / study / 'summary.json').read_text())
+    assert len(results) == expected
+    for name, result in results.items():
+        assert result['lat'] == sorted(result['lat'])
+        for kind, values in result['by'].items():
+            n = {'flip': 768, 'free': 32, 'neither': 384}.get(kind, 128)
+            assert 0 <= values[3] <= n
+            if values[0] is not None:
+                assert sum(values[:3]) == values[3], (study, name, kind)
+    print(study, len(results), 'methods checked')

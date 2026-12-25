@@ -1,0 +1,622 @@
+{
+  "ranker": {
+    "all": {
+      "n": 384,
+      "trios": 77,
+      "rawTrios": 84,
+      "rawNeither": 205,
+      "unwanted": 33,
+      "hit": 297,
+      "wrong": 98,
+      "rawNoneOnRequest": 37,
+      "rawRival": 223,
+      "rawHit": 474
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 1,
+      "rawNeither": 56,
+      "unwanted": 0,
+      "hit": 28,
+      "wrong": 25,
+      "rawNoneOnRequest": 5,
+      "rawRival": 84,
+      "rawHit": 87
+    },
+    "context": {
+      "n": 96,
+      "trios": 26,
+      "rawTrios": 36,
+      "rawNeither": 78,
+      "unwanted": 1,
+      "hit": 92,
+      "wrong": 27,
+      "rawNoneOnRequest": 0,
+      "rawRival": 62,
+      "rawHit": 130
+    },
+    "correction": {
+      "n": 96,
+      "trios": 35,
+      "rawTrios": 27,
+      "rawNeither": 35,
+      "unwanted": 29,
+      "hit": 121,
+      "wrong": 36,
+      "rawNoneOnRequest": 1,
+      "rawRival": 47,
+      "rawHit": 143
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 16,
+      "rawTrios": 20,
+      "rawNeither": 36,
+      "unwanted": 3,
+      "hit": 56,
+      "wrong": 10,
+      "rawNoneOnRequest": 31,
+      "rawRival": 30,
+      "rawHit": 114
+    }
+  },
+  "nonece": {
+    "all": {
+      "n": 384,
+      "trios": 64,
+      "rawTrios": 80,
+      "rawNeither": 211,
+      "unwanted": 41,
+      "hit": 287,
+      "wrong": 104,
+      "rawNoneOnRequest": 46,
+      "rawRival": 232,
+      "rawHit": 460
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 2,
+      "rawNeither": 60,
+      "unwanted": 0,
+      "hit": 28,
+      "wrong": 27,
+      "rawNoneOnRequest": 12,
+      "rawRival": 81,
+      "rawHit": 85
+    },
+    "context": {
+      "n": 96,
+      "trios": 20,
+      "rawTrios": 35,
+      "rawNeither": 77,
+      "unwanted": 3,
+      "hit": 87,
+      "wrong": 26,
+      "rawNoneOnRequest": 2,
+      "rawRival": 62,
+      "rawHit": 128
+    },
+    "correction": {
+      "n": 96,
+      "trios": 32,
+      "rawTrios": 25,
+      "rawNeither": 36,
+      "unwanted": 30,
+      "hit": 119,
+      "wrong": 38,
+      "rawNoneOnRequest": 1,
+      "rawRival": 53,
+      "rawHit": 138
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 12,
+      "rawTrios": 18,
+      "rawNeither": 38,
+      "unwanted": 8,
+      "hit": 53,
+      "wrong": 13,
+      "rawNoneOnRequest": 31,
+      "rawRival": 36,
+      "rawHit": 109
+    }
+  },
+  "ranker2": {
+    "all": {
+      "n": 384,
+      "trios": 65,
+      "rawTrios": 83,
+      "rawNeither": 202,
+      "unwanted": 34,
+      "hit": 289,
+      "wrong": 110,
+      "rawNoneOnRequest": 38,
+      "rawRival": 231,
+      "rawHit": 473
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 1,
+      "rawNeither": 55,
+      "unwanted": 0,
+      "hit": 30,
+      "wrong": 27,
+      "rawNoneOnRequest": 6,
+      "rawRival": 82,
+      "rawHit": 86
+    },
+    "context": {
+      "n": 96,
+      "trios": 22,
+      "rawTrios": 36,
+      "rawNeither": 79,
+      "unwanted": 0,
+      "hit": 88,
+      "wrong": 29,
+      "rawNoneOnRequest": 0,
+      "rawRival": 63,
+      "rawHit": 129
+    },
+    "correction": {
+      "n": 96,
+      "trios": 35,
+      "rawTrios": 24,
+      "rawNeither": 32,
+      "unwanted": 29,
+      "hit": 122,
+      "wrong": 36,
+      "rawNoneOnRequest": 0,
+      "rawRival": 48,
+      "rawHit": 143
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 8,
+      "rawTrios": 22,
+      "rawNeither": 36,
+      "unwanted": 5,
+      "hit": 49,
+      "wrong": 18,
+      "rawNoneOnRequest": 32,
+      "rawRival": 38,
+      "rawHit": 115
+    }
+  },
+  "nonece2": {
+    "all": {
+      "n": 384,
+      "trios": 64,
+      "rawTrios": 82,
+      "rawNeither": 205,
+      "unwanted": 37,
+      "hit": 297,
+      "wrong": 99,
+      "rawNoneOnRequest": 40,
+      "rawRival": 227,
+      "rawHit": 470
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 1,
+      "rawNeither": 57,
+      "unwanted": 0,
+      "hit": 33,
+      "wrong": 23,
+      "rawNoneOnRequest": 8,
+      "rawRival": 84,
+      "rawHit": 84
+    },
+    "context": {
+      "n": 96,
+      "trios": 21,
+      "rawTrios": 35,
+      "rawNeither": 75,
+      "unwanted": 0,
+      "hit": 86,
+      "wrong": 27,
+      "rawNoneOnRequest": 3,
+      "rawRival": 58,
+      "rawHit": 131
+    },
+    "correction": {
+      "n": 96,
+      "trios": 33,
+      "rawTrios": 23,
+      "rawNeither": 30,
+      "unwanted": 30,
+      "hit": 121,
+      "wrong": 36,
+      "rawNoneOnRequest": 0,
+      "rawRival": 48,
+      "rawHit": 142
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 10,
+      "rawTrios": 23,
+      "rawNeither": 43,
+      "unwanted": 7,
+      "hit": 57,
+      "wrong": 13,
+      "rawNoneOnRequest": 29,
+      "rawRival": 37,
+      "rawHit": 113
+    }
+  },
+  "swaploss": {
+    "all": {
+      "n": 384,
+      "trios": 67,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 35,
+      "hit": 267,
+      "wrong": 104,
+      "rawNoneOnRequest": 3,
+      "rawRival": 253,
+      "rawHit": 481
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 21,
+      "wrong": 28,
+      "rawNoneOnRequest": 0,
+      "rawRival": 90,
+      "rawHit": 91
+    },
+    "context": {
+      "n": 96,
+      "trios": 26,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 1,
+      "hit": 90,
+      "wrong": 32,
+      "rawNoneOnRequest": 0,
+      "rawRival": 66,
+      "rawHit": 126
+    },
+    "correction": {
+      "n": 96,
+      "trios": 26,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 30,
+      "hit": 106,
+      "wrong": 34,
+      "rawNoneOnRequest": 0,
+      "rawRival": 55,
+      "rawHit": 136
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 15,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 4,
+      "hit": 50,
+      "wrong": 10,
+      "rawNoneOnRequest": 3,
+      "rawRival": 42,
+      "rawHit": 128
+    }
+  },
+  "tagged": {
+    "all": {
+      "n": 384,
+      "trios": 57,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 27,
+      "hit": 263,
+      "wrong": 101,
+      "rawNoneOnRequest": 4,
+      "rawRival": 240,
+      "rawHit": 499
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 27,
+      "wrong": 28,
+      "rawNoneOnRequest": 0,
+      "rawRival": 88,
+      "rawHit": 94
+    },
+    "context": {
+      "n": 96,
+      "trios": 18,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 0,
+      "hit": 81,
+      "wrong": 28,
+      "rawNoneOnRequest": 0,
+      "rawRival": 62,
+      "rawHit": 130
+    },
+    "correction": {
+      "n": 96,
+      "trios": 27,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 27,
+      "hit": 106,
+      "wrong": 29,
+      "rawNoneOnRequest": 0,
+      "rawRival": 50,
+      "rawHit": 141
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 12,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 49,
+      "wrong": 16,
+      "rawNoneOnRequest": 4,
+      "rawRival": 40,
+      "rawHit": 134
+    }
+  },
+  "tagged2": {
+    "all": {
+      "n": 384,
+      "trios": 60,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 32,
+      "hit": 275,
+      "wrong": 109,
+      "rawNoneOnRequest": 8,
+      "rawRival": 249,
+      "rawHit": 490
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 29,
+      "wrong": 29,
+      "rawNoneOnRequest": 0,
+      "rawRival": 94,
+      "rawHit": 89
+    },
+    "context": {
+      "n": 96,
+      "trios": 23,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 0,
+      "hit": 89,
+      "wrong": 29,
+      "rawNoneOnRequest": 0,
+      "rawRival": 62,
+      "rawHit": 130
+    },
+    "correction": {
+      "n": 96,
+      "trios": 27,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 29,
+      "hit": 109,
+      "wrong": 36,
+      "rawNoneOnRequest": 0,
+      "rawRival": 52,
+      "rawHit": 140
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 10,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 3,
+      "hit": 48,
+      "wrong": 15,
+      "rawNoneOnRequest": 8,
+      "rawRival": 41,
+      "rawHit": 131
+    }
+  },
+  "controlspan": {
+    "all": {
+      "n": 384,
+      "trios": 54,
+      "rawTrios": 1,
+      "rawNeither": 17,
+      "unwanted": 30,
+      "hit": 260,
+      "wrong": 104,
+      "rawNoneOnRequest": 5,
+      "rawRival": 253,
+      "rawHit": 483
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 25,
+      "wrong": 35,
+      "rawNoneOnRequest": 0,
+      "rawRival": 94,
+      "rawHit": 86
+    },
+    "context": {
+      "n": 96,
+      "trios": 23,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 1,
+      "hit": 87,
+      "wrong": 25,
+      "rawNoneOnRequest": 0,
+      "rawRival": 62,
+      "rawHit": 130
+    },
+    "correction": {
+      "n": 96,
+      "trios": 21,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 27,
+      "hit": 101,
+      "wrong": 30,
+      "rawNoneOnRequest": 0,
+      "rawRival": 53,
+      "rawHit": 137
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 10,
+      "rawTrios": 1,
+      "rawNeither": 1,
+      "unwanted": 2,
+      "hit": 47,
+      "wrong": 14,
+      "rawNoneOnRequest": 5,
+      "rawRival": 44,
+      "rawHit": 130
+    }
+  },
+  "controlspan2": {
+    "all": {
+      "n": 384,
+      "trios": 55,
+      "rawTrios": 1,
+      "rawNeither": 17,
+      "unwanted": 30,
+      "hit": 279,
+      "wrong": 103,
+      "rawNoneOnRequest": 7,
+      "rawRival": 249,
+      "rawHit": 490
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 33,
+      "wrong": 28,
+      "rawNoneOnRequest": 0,
+      "rawRival": 93,
+      "rawHit": 91
+    },
+    "context": {
+      "n": 96,
+      "trios": 18,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 0,
+      "hit": 84,
+      "wrong": 27,
+      "rawNoneOnRequest": 0,
+      "rawRival": 62,
+      "rawHit": 130
+    },
+    "correction": {
+      "n": 96,
+      "trios": 29,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 28,
+      "hit": 113,
+      "wrong": 34,
+      "rawNoneOnRequest": 0,
+      "rawRival": 48,
+      "rawHit": 143
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 8,
+      "rawTrios": 1,
+      "rawNeither": 1,
+      "unwanted": 2,
+      "hit": 49,
+      "wrong": 14,
+      "rawNoneOnRequest": 7,
+      "rawRival": 46,
+      "rawHit": 126
+    }
+  },
+  "loss2": {
+    "all": {
+      "n": 384,
+      "trios": 60,
+      "rawTrios": 2,
+      "rawNeither": 19,
+      "unwanted": 35,
+      "hit": 258,
+      "wrong": 104,
+      "rawNoneOnRequest": 11,
+      "rawRival": 263,
+      "rawHit": 475
+    },
+    "ordinal": {
+      "n": 96,
+      "trios": 0,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 0,
+      "hit": 17,
+      "wrong": 23,
+      "rawNoneOnRequest": 0,
+      "rawRival": 99,
+      "rawHit": 87
+    },
+    "context": {
+      "n": 96,
+      "trios": 26,
+      "rawTrios": 0,
+      "rawNeither": 16,
+      "unwanted": 0,
+      "hit": 90,
+      "wrong": 32,
+      "rawNoneOnRequest": 0,
+      "rawRival": 67,
+      "rawHit": 125
+    },
+    "correction": {
+      "n": 96,
+      "trios": 23,
+      "rawTrios": 0,
+      "rawNeither": 0,
+      "unwanted": 31,
+      "hit": 105,
+      "wrong": 36,
+      "rawNoneOnRequest": 0,
+      "rawRival": 56,
+      "rawHit": 136
+    },
+    "exclusion": {
+      "n": 96,
+      "trios": 11,
+      "rawTrios": 2,
+      "rawNeither": 3,
+      "unwanted": 4,
+      "hit": 46,
+      "wrong": 13,
+      "rawNoneOnRequest": 11,
+      "rawRival": 41,
+      "rawHit": 127
+    }
+  }
+}

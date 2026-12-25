@@ -1,0 +1,2869 @@
+{
+  "prior": {
+    "by": {
+      "neither": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "flip": [
+        14,
+        0,
+        15,
+        29
+      ],
+      "clean": [
+        34,
+        0,
+        1,
+        35
+      ],
+      "typo": [
+        17,
+        0,
+        4,
+        21
+      ],
+      "defer": [
+        0,
+        11,
+        0,
+        11
+      ],
+      "deferTypo": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.638515500000381,
+      6.063970749999271,
+      6.913367399999195
+    ],
+    "toolonly": false,
+    "pairs": 3,
+    "cues": 1,
+    "complete": 0,
+    "wrong": 15,
+    "false": 19,
+    "trios": 1,
+    "rank": {
+      "neither": 23,
+      "declined": 1,
+      "trios": 4
+    },
+    "raw": {
+      "pairs": 32,
+      "same": 313,
+      "cues": 27,
+      "complete": 5,
+      "hits": 375,
+      "rejected": 361
+    }
+  },
+  "contrast": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        24,
+        0,
+        26,
+        50
+      ],
+      "clean": [
+        45,
+        0,
+        2,
+        47
+      ],
+      "typo": [
+        17,
+        0,
+        4,
+        21
+      ],
+      "defer": [
+        0,
+        15,
+        0,
+        15
+      ],
+      "deferTypo": [
+        0,
+        11,
+        0,
+        11
+      ],
+      "free": [
+        2,
+        1,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.65898449999986,
+      6.127538999999388,
+      7.20584129999995
+    ],
+    "toolonly": false,
+    "pairs": 1,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 26,
+    "false": 26,
+    "trios": 0,
+    "rank": {
+      "neither": 18,
+      "declined": 9,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 39,
+      "same": 297,
+      "cues": 34,
+      "complete": 3,
+      "hits": 370,
+      "rejected": 346
+    }
+  },
+  "fixed": {
+    "by": {
+      "neither": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "flip": [
+        14,
+        0,
+        14,
+        28
+      ],
+      "clean": [
+        37,
+        0,
+        0,
+        37
+      ],
+      "typo": [
+        17,
+        0,
+        4,
+        21
+      ],
+      "defer": [
+        0,
+        13,
+        0,
+        13
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.299948000000541,
+      6.087226499999758,
+      7.06537700000066
+    ],
+    "toolonly": false,
+    "pairs": 2,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 14,
+    "false": 22,
+    "trios": 0,
+    "rank": {
+      "neither": 22,
+      "declined": 1,
+      "trios": 4
+    },
+    "raw": {
+      "pairs": 36,
+      "same": 312,
+      "cues": 30,
+      "complete": 5,
+      "hits": 382,
+      "rejected": 368
+    }
+  },
+  "plain": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        1,
+        0,
+        1,
+        2
+      ],
+      "clean": [
+        14,
+        0,
+        1,
+        15
+      ],
+      "typo": [
+        4,
+        0,
+        0,
+        4
+      ],
+      "defer": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "deferTypo": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.684374499999876,
+      6.203489249999848,
+      7.012187299998592
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 1,
+    "false": 11,
+    "trios": 0,
+    "rank": {
+      "neither": 21,
+      "declined": 0,
+      "trios": 5
+    },
+    "raw": {
+      "pairs": 42,
+      "same": 302,
+      "cues": 37,
+      "complete": 4,
+      "hits": 384,
+      "rejected": 383
+    }
+  },
+  "cost4": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        5,
+        0,
+        6,
+        11
+      ],
+      "clean": [
+        15,
+        0,
+        0,
+        15
+      ],
+      "typo": [
+        5,
+        0,
+        0,
+        5
+      ],
+      "defer": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "deferTypo": [
+        0,
+        3,
+        0,
+        3
+      ],
+      "free": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "lat": [
+      4.722395000000233,
+      6.461836250000033,
+      7.4662445999998885
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 6,
+    "false": 6,
+    "trios": 0,
+    "rank": {
+      "neither": 19,
+      "declined": 5,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 34,
+      "same": 304,
+      "cues": 34,
+      "complete": 2,
+      "hits": 365,
+      "rejected": 360
+    }
+  },
+  "div4": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        8,
+        0,
+        6,
+        14
+      ],
+      "clean": [
+        36,
+        0,
+        1,
+        37
+      ],
+      "typo": [
+        10,
+        0,
+        2,
+        12
+      ],
+      "defer": [
+        0,
+        13,
+        0,
+        13
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      4.740520500000457,
+      6.21532550000029,
+      7.184484399999106
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 6,
+    "false": 22,
+    "trios": 0,
+    "rank": {
+      "neither": 17,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 35,
+      "same": 295,
+      "cues": 28,
+      "complete": 4,
+      "hits": 363,
+      "rejected": 355
+    }
+  },
+  "divce": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clean": [
+        22,
+        0,
+        0,
+        22
+      ],
+      "typo": [
+        6,
+        0,
+        1,
+        7
+      ],
+      "defer": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "deferTypo": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.726224000000002,
+      6.055234000001292,
+      7.532882299999956
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 15,
+    "trios": 0,
+    "rank": {
+      "neither": 22,
+      "declined": 1,
+      "trios": 5
+    },
+    "raw": {
+      "pairs": 40,
+      "same": 306,
+      "cues": 36,
+      "complete": 5,
+      "hits": 385,
+      "rejected": 385
+    }
+  },
+  "div12": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clean": [
+        4,
+        0,
+        0,
+        4
+      ],
+      "typo": [
+        3,
+        0,
+        1,
+        4
+      ],
+      "defer": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "deferTypo": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "free": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "lat": [
+      4.803958499999908,
+      6.1852994999998145,
+      7.053011299999475
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 3,
+    "trios": 0,
+    "rank": {
+      "neither": 16,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 32,
+      "same": 310,
+      "cues": 30,
+      "complete": 3,
+      "hits": 370,
+      "rejected": 370
+    }
+  },
+  "expanded": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "clean": [
+        41,
+        0,
+        0,
+        41
+      ],
+      "typo": [
+        37,
+        0,
+        1,
+        38
+      ],
+      "defer": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.4833074999996825,
+      5.955039499999657,
+      7.027075700000838
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 11,
+    "trios": 0,
+    "rank": {
+      "neither": 19,
+      "declined": 0,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 38,
+      "same": 308,
+      "cues": 33,
+      "complete": 4,
+      "hits": 382,
+      "rejected": 381
+    }
+  },
+  "replicate": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clean": [
+        41,
+        0,
+        0,
+        41
+      ],
+      "typo": [
+        39,
+        0,
+        1,
+        40
+      ],
+      "defer": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.854531000000065,
+      6.245573500000319,
+      7.31011765000016
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 11,
+    "trios": 0,
+    "rank": {
+      "neither": 19,
+      "declined": 0,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 38,
+      "same": 299,
+      "cues": 35,
+      "complete": 6,
+      "hits": 374,
+      "rejected": 374
+    }
+  },
+  "repeat": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        9,
+        0,
+        6,
+        15
+      ],
+      "clean": [
+        39,
+        0,
+        2,
+        41
+      ],
+      "typo": [
+        11,
+        0,
+        2,
+        13
+      ],
+      "defer": [
+        0,
+        12,
+        0,
+        12
+      ],
+      "deferTypo": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "free": [
+        1,
+        1,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      4.616380999999819,
+      6.066549000000066,
+      7.375776200000268
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 6,
+    "false": 19,
+    "trios": 0,
+    "rank": {
+      "neither": 18,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 38,
+      "same": 295,
+      "cues": 31,
+      "complete": 3,
+      "hits": 367,
+      "rejected": 358
+    }
+  },
+  "simple": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        1,
+        0,
+        2,
+        3
+      ],
+      "clean": [
+        54,
+        0,
+        1,
+        55
+      ],
+      "typo": [
+        32,
+        0,
+        2,
+        34
+      ],
+      "defer": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.646796500000164,
+      6.093945499999734,
+      6.932765399999697
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 2,
+    "false": 14,
+    "trios": 0,
+    "rank": {
+      "neither": 23,
+      "declined": 3,
+      "trios": 4
+    },
+    "raw": {
+      "pairs": 39,
+      "same": 302,
+      "cues": 36,
+      "complete": 6,
+      "hits": 377,
+      "rejected": 376
+    }
+  },
+  "focus": {
+    "by": {
+      "neither": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "flip": [
+        36,
+        0,
+        28,
+        64
+      ],
+      "clean": [
+        46,
+        0,
+        1,
+        47
+      ],
+      "typo": [
+        37,
+        0,
+        2,
+        39
+      ],
+      "defer": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.159062499999891,
+      5.500416749999658,
+      6.509186999999836
+    ],
+    "toolonly": false,
+    "pairs": 3,
+    "cues": 2,
+    "complete": 0,
+    "wrong": 28,
+    "false": 16,
+    "trios": 2,
+    "rank": {
+      "neither": 16,
+      "declined": 5,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 93,
+      "same": 227,
+      "cues": 67,
+      "complete": 11,
+      "hits": 414,
+      "rejected": 378
+    }
+  },
+  "fields": {
+    "by": {
+      "neither": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "flip": [
+        53,
+        0,
+        49,
+        102
+      ],
+      "clean": [
+        51,
+        0,
+        0,
+        51
+      ],
+      "typo": [
+        42,
+        0,
+        3,
+        45
+      ],
+      "defer": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "deferTypo": [
+        0,
+        12,
+        0,
+        12
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.641588499999671,
+      6.187929499999996,
+      7.375549250000164
+    ],
+    "toolonly": false,
+    "pairs": 6,
+    "cues": 2,
+    "complete": 0,
+    "wrong": 49,
+    "false": 20,
+    "trios": 2,
+    "rank": {
+      "neither": 16,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 71,
+      "same": 261,
+      "cues": 47,
+      "complete": 6,
+      "hits": 401,
+      "rejected": 348
+    }
+  },
+  "pairs": {
+    "by": {
+      "neither": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "flip": [
+        24,
+        0,
+        21,
+        45
+      ],
+      "clean": [
+        69,
+        0,
+        1,
+        70
+      ],
+      "typo": [
+        44,
+        0,
+        3,
+        47
+      ],
+      "defer": [
+        0,
+        19,
+        0,
+        19
+      ],
+      "deferTypo": [
+        0,
+        23,
+        0,
+        23
+      ],
+      "free": [
+        0,
+        1,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.631666499999483,
+      6.124140500000067,
+      7.23727675
+    ],
+    "toolonly": false,
+    "pairs": 1,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 21,
+    "false": 42,
+    "trios": 0,
+    "rank": {
+      "neither": 16,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 31,
+      "same": 315,
+      "cues": 25,
+      "complete": 1,
+      "hits": 375,
+      "rejected": 351
+    }
+  },
+  "seed2": {
+    "by": {
+      "neither": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "flip": [
+        23,
+        0,
+        14,
+        37
+      ],
+      "clean": [
+        40,
+        0,
+        0,
+        40
+      ],
+      "typo": [
+        27,
+        0,
+        0,
+        27
+      ],
+      "defer": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "deferTypo": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "free": [
+        0,
+        0,
+        1,
+        1
+      ]
+    },
+    "lat": [
+      4.735599000000548,
+      6.204947750000429,
+      7.227322199999889
+    ],
+    "toolonly": false,
+    "pairs": 2,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 14,
+    "false": 12,
+    "trios": 0,
+    "rank": {
+      "neither": 16,
+      "declined": 0,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 101,
+      "same": 224,
+      "cues": 72,
+      "complete": 15,
+      "hits": 429,
+      "rejected": 406
+    }
+  },
+  "swaploss": {
+    "by": {
+      "neither": [
+        0,
+        35,
+        0,
+        35
+      ],
+      "flip": [
+        267,
+        0,
+        104,
+        371
+      ],
+      "clean": [
+        63,
+        0,
+        1,
+        64
+      ],
+      "typo": [
+        50,
+        0,
+        0,
+        50
+      ],
+      "defer": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "deferTypo": [
+        0,
+        13,
+        0,
+        13
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.254531000000725,
+      5.498242499999833,
+      6.5412106000003165
+    ],
+    "toolonly": false,
+    "pairs": 95,
+    "cues": 70,
+    "complete": 27,
+    "wrong": 104,
+    "false": 22,
+    "trios": 67,
+    "rank": {
+      "neither": 16,
+      "declined": 3,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 173,
+      "same": 141,
+      "cues": 136,
+      "complete": 54,
+      "hits": 481,
+      "rejected": 214
+    }
+  },
+  "swapce": {
+    "by": {
+      "neither": [
+        0,
+        33,
+        0,
+        33
+      ],
+      "flip": [
+        270,
+        0,
+        115,
+        385
+      ],
+      "clean": [
+        65,
+        0,
+        1,
+        66
+      ],
+      "typo": [
+        59,
+        0,
+        0,
+        59
+      ],
+      "defer": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "deferTypo": [
+        0,
+        11,
+        0,
+        11
+      ],
+      "free": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      4.115495000000237,
+      5.4578125000005,
+      6.718594150000535
+    ],
+    "toolonly": false,
+    "pairs": 92,
+    "cues": 63,
+    "complete": 23,
+    "wrong": 115,
+    "false": 21,
+    "trios": 61,
+    "rank": {
+      "neither": 16,
+      "declined": 7,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 156,
+      "same": 154,
+      "cues": 118,
+      "complete": 44,
+      "hits": 469,
+      "rejected": 199
+    }
+  },
+  "loss2": {
+    "by": {
+      "neither": [
+        0,
+        35,
+        0,
+        35
+      ],
+      "flip": [
+        258,
+        0,
+        104,
+        362
+      ],
+      "clean": [
+        69,
+        0,
+        0,
+        69
+      ],
+      "typo": [
+        55,
+        0,
+        1,
+        56
+      ],
+      "defer": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "deferTypo": [
+        0,
+        11,
+        0,
+        11
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.04382799999928,
+      5.452695750001112,
+      6.752895850000002
+    ],
+    "toolonly": false,
+    "pairs": 91,
+    "cues": 63,
+    "complete": 21,
+    "wrong": 104,
+    "false": 18,
+    "trios": 60,
+    "rank": {
+      "neither": 19,
+      "declined": 11,
+      "trios": 2
+    },
+    "raw": {
+      "pairs": 172,
+      "same": 136,
+      "cues": 136,
+      "complete": 57,
+      "hits": 475,
+      "rejected": 217
+    }
+  },
+  "ce2": {
+    "by": {
+      "neither": [
+        0,
+        33,
+        0,
+        33
+      ],
+      "flip": [
+        276,
+        0,
+        108,
+        384
+      ],
+      "clean": [
+        70,
+        0,
+        0,
+        70
+      ],
+      "typo": [
+        65,
+        0,
+        2,
+        67
+      ],
+      "defer": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "deferTypo": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.255963999999835,
+      5.608033500000147,
+      6.654557449999447
+    ],
+    "toolonly": false,
+    "pairs": 91,
+    "cues": 65,
+    "complete": 23,
+    "wrong": 108,
+    "false": 17,
+    "trios": 61,
+    "rank": {
+      "neither": 16,
+      "declined": 11,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 157,
+      "same": 156,
+      "cues": 121,
+      "complete": 43,
+      "hits": 474,
+      "rejected": 198
+    }
+  },
+  "tagged": {
+    "by": {
+      "neither": [
+        0,
+        27,
+        0,
+        27
+      ],
+      "flip": [
+        263,
+        0,
+        101,
+        364
+      ],
+      "clean": [
+        46,
+        0,
+        2,
+        48
+      ],
+      "typo": [
+        41,
+        0,
+        0,
+        41
+      ],
+      "defer": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "deferTypo": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.840233999999896,
+      6.3500654999998005,
+      7.574219250000021
+    ],
+    "toolonly": false,
+    "pairs": 95,
+    "cues": 58,
+    "complete": 22,
+    "wrong": 101,
+    "false": 18,
+    "trios": 57,
+    "rank": {
+      "neither": 16,
+      "declined": 4,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 189,
+      "same": 120,
+      "cues": 149,
+      "complete": 59,
+      "hits": 499,
+      "rejected": 236
+    }
+  },
+  "controlspan": {
+    "by": {
+      "neither": [
+        0,
+        30,
+        0,
+        30
+      ],
+      "flip": [
+        260,
+        0,
+        104,
+        364
+      ],
+      "clean": [
+        47,
+        0,
+        1,
+        48
+      ],
+      "typo": [
+        32,
+        0,
+        1,
+        33
+      ],
+      "defer": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "deferTypo": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "free": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      4.1495829999994385,
+      5.5065100000003895,
+      6.715315100000134
+    ],
+    "toolonly": false,
+    "pairs": 91,
+    "cues": 56,
+    "complete": 22,
+    "wrong": 104,
+    "false": 19,
+    "trios": 54,
+    "rank": {
+      "neither": 17,
+      "declined": 5,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 178,
+      "same": 127,
+      "cues": 139,
+      "complete": 56,
+      "hits": 483,
+      "rejected": 223
+    }
+  },
+  "tagged2": {
+    "by": {
+      "neither": [
+        0,
+        32,
+        0,
+        32
+      ],
+      "flip": [
+        275,
+        0,
+        109,
+        384
+      ],
+      "clean": [
+        49,
+        0,
+        0,
+        49
+      ],
+      "typo": [
+        39,
+        0,
+        0,
+        39
+      ],
+      "defer": [
+        0,
+        9,
+        0,
+        9
+      ],
+      "deferTypo": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "free": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.462968499999988,
+      6.0686712500000795,
+      7.317844000000487
+    ],
+    "toolonly": false,
+    "pairs": 97,
+    "cues": 61,
+    "complete": 22,
+    "wrong": 109,
+    "false": 19,
+    "trios": 60,
+    "rank": {
+      "neither": 16,
+      "declined": 8,
+      "trios": 0
+    },
+    "raw": {
+      "pairs": 181,
+      "same": 128,
+      "cues": 141,
+      "complete": 58,
+      "hits": 490,
+      "rejected": 215
+    }
+  },
+  "controlspan2": {
+    "by": {
+      "neither": [
+        0,
+        30,
+        0,
+        30
+      ],
+      "flip": [
+        279,
+        0,
+        103,
+        382
+      ],
+      "clean": [
+        49,
+        0,
+        0,
+        49
+      ],
+      "typo": [
+        41,
+        0,
+        0,
+        41
+      ],
+      "defer": [
+        0,
+        8,
+        0,
+        8
+      ],
+      "deferTypo": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "free": [
+        1,
+        0,
+        1,
+        2
+      ]
+    },
+    "lat": [
+      4.336926999999378,
+      5.749466249999841,
+      6.837904199999775
+    ],
+    "toolonly": false,
+    "pairs": 92,
+    "cues": 55,
+    "complete": 18,
+    "wrong": 103,
+    "false": 18,
+    "trios": 55,
+    "rank": {
+      "neither": 17,
+      "declined": 7,
+      "trios": 1
+    },
+    "raw": {
+      "pairs": 183,
+      "same": 130,
+      "cues": 140,
+      "complete": 54,
+      "hits": 490,
+      "rejected": 211
+    }
+  },
+  "ranker": {
+    "by": {
+      "neither": [
+        0,
+        33,
+        0,
+        33
+      ],
+      "flip": [
+        297,
+        0,
+        98,
+        395
+      ],
+      "clean": [
+        51,
+        0,
+        1,
+        52
+      ],
+      "typo": [
+        48,
+        0,
+        2,
+        50
+      ],
+      "defer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "deferTypo": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      2.040572999999995,
+      3.0273310000000606,
+      5.187119299999667
+    ],
+    "toolonly": false,
+    "pairs": 112,
+    "cues": 80,
+    "complete": 30,
+    "wrong": 98,
+    "false": 10,
+    "trios": 77,
+    "rank": {
+      "neither": 205,
+      "declined": 37,
+      "trios": 84
+    },
+    "raw": {
+      "pairs": 182,
+      "same": 131,
+      "cues": 142,
+      "complete": 59,
+      "hits": 474,
+      "rejected": 177
+    },
+    "vs": {
+      "nonece": {
+        "success": [
+          3.3854166666666665,
+          1.0416666666666667,
+          6.25
+        ],
+        "wrong": [
+          -0.78125,
+          -2.34375,
+          0.6510416666666666
+        ],
+        "false": [
+          -2.083333333333333,
+          -4.6875,
+          0.0
+        ]
+      },
+      "tagged": {
+        "success": [
+          5.208333333333334,
+          1.8229166666666667,
+          9.375
+        ],
+        "wrong": [
+          -0.390625,
+          -3.125,
+          1.953125
+        ],
+        "false": [
+          1.5625,
+          0.0,
+          4.166666666666667
+        ]
+      },
+      "swaploss": {
+        "success": [
+          2.604166666666667,
+          -2.0833333333333335,
+          7.03125
+        ],
+        "wrong": [
+          -0.78125,
+          -3.2552083333333335,
+          1.5625
+        ],
+        "false": [
+          -0.5208333333333333,
+          -1.5625,
+          0.0
+        ]
+      },
+      "controlspan": {
+        "success": [
+          5.989583333333334,
+          1.3020833333333333,
+          10.9375
+        ],
+        "wrong": [
+          -0.78125,
+          -4.296875,
+          2.1712239583334756
+        ],
+        "false": [
+          0.78125,
+          -0.78125,
+          2.8645833333333335
+        ]
+      }
+    }
+  },
+  "nonece": {
+    "by": {
+      "neither": [
+        0,
+        41,
+        0,
+        41
+      ],
+      "flip": [
+        287,
+        0,
+        104,
+        391
+      ],
+      "clean": [
+        51,
+        0,
+        0,
+        51
+      ],
+      "typo": [
+        49,
+        0,
+        2,
+        51
+      ],
+      "defer": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "deferTypo": [
+        0,
+        5,
+        0,
+        5
+      ],
+      "free": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      2.089089000000058,
+      4.874036499999875,
+      5.892070300001158
+    ],
+    "toolonly": false,
+    "pairs": 107,
+    "cues": 71,
+    "complete": 27,
+    "wrong": 104,
+    "false": 10,
+    "trios": 64,
+    "rank": {
+      "neither": 211,
+      "declined": 46,
+      "trios": 80
+    },
+    "raw": {
+      "pairs": 171,
+      "same": 139,
+      "cues": 127,
+      "complete": 51,
+      "hits": 460,
+      "rejected": 173
+    },
+    "vs": {
+      "controlspan": {
+        "success": [
+          2.604166666666667,
+          -1.5625,
+          6.770833333333333
+        ],
+        "wrong": [
+          0.0,
+          -3.6458333333333335,
+          3.125
+        ],
+        "false": [
+          2.864583333333333,
+          0.0,
+          7.03125
+        ]
+      }
+    }
+  },
+  "ranker2": {
+    "by": {
+      "neither": [
+        0,
+        34,
+        0,
+        34
+      ],
+      "flip": [
+        289,
+        0,
+        110,
+        399
+      ],
+      "clean": [
+        52,
+        0,
+        1,
+        53
+      ],
+      "typo": [
+        49,
+        0,
+        1,
+        50
+      ],
+      "defer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "deferTypo": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "free": [
+        3,
+        0,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      3.9071875000004184,
+      5.4141274999992675,
+      6.493750250000309
+    ],
+    "toolonly": false,
+    "pairs": 105,
+    "cues": 66,
+    "complete": 25,
+    "wrong": 110,
+    "false": 10,
+    "trios": 65,
+    "rank": {
+      "neither": 202,
+      "declined": 38,
+      "trios": 83
+    },
+    "raw": {
+      "pairs": 182,
+      "same": 123,
+      "cues": 137,
+      "complete": 58,
+      "hits": 473,
+      "rejected": 184
+    },
+    "vs": {
+      "nonece2": {
+        "success": [
+          0.26041666666666663,
+          -1.8229166666666667,
+          2.34375
+        ],
+        "wrong": [
+          1.4322916666666665,
+          -0.5208333333333334,
+          3.7760416666666665
+        ],
+        "false": [
+          -0.78125,
+          -2.34375,
+          0.0
+        ]
+      },
+      "tagged2": {
+        "success": [
+          1.3020833333333335,
+          -1.8229166666666667,
+          4.6875
+        ],
+        "wrong": [
+          0.13020833333333331,
+          -2.2135416666666665,
+          2.2135416666666665
+        ],
+        "false": [
+          0.5208333333333333,
+          -1.5625,
+          4.166666666666667
+        ]
+      }
+    }
+  },
+  "nonece2": {
+    "by": {
+      "neither": [
+        0,
+        37,
+        0,
+        37
+      ],
+      "flip": [
+        297,
+        0,
+        99,
+        396
+      ],
+      "clean": [
+        54,
+        0,
+        1,
+        55
+      ],
+      "typo": [
+        42,
+        0,
+        2,
+        44
+      ],
+      "defer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "deferTypo": [
+        0,
+        6,
+        0,
+        6
+      ],
+      "free": [
+        2,
+        0,
+        1,
+        3
+      ]
+    },
+    "lat": [
+      4.08143199999995,
+      5.52746099999996,
+      6.822588150000205
+    ],
+    "toolonly": false,
+    "pairs": 106,
+    "cues": 68,
+    "complete": 23,
+    "wrong": 99,
+    "false": 10,
+    "trios": 64,
+    "rank": {
+      "neither": 205,
+      "declined": 40,
+      "trios": 82
+    },
+    "raw": {
+      "pairs": 176,
+      "same": 131,
+      "cues": 137,
+      "complete": 54,
+      "hits": 470,
+      "rejected": 173
+    }
+  },
+  "regex": {
+    "by": {
+      "neither": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "defer": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "deferTypo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "free": [
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    "lat": [
+      0.01411450000023251,
+      0.0316799999993691,
+      0.062417549999190226
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 0,
+    "trios": null
+  },
+  "hybrid": {
+    "by": {
+      "neither": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "defer": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "deferTypo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "free": [
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    "lat": [
+      4.24049500000001,
+      5.7344927499996174,
+      6.663755549997536
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 0,
+    "trios": null
+  },
+  "strict": {
+    "by": {
+      "neither": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "defer": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "deferTypo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "free": [
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    "lat": [
+      3.369999999998072,
+      5.535612250000213,
+      6.467361750000145
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 0,
+    "trios": null
+  },
+  "tfidf": {
+    "by": {
+      "neither": [
+        null,
+        32,
+        null,
+        32
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        270
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        32
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        15
+      ],
+      "defer": [
+        null,
+        25,
+        null,
+        25
+      ],
+      "deferTypo": [
+        null,
+        16,
+        null,
+        16
+      ],
+      "free": [
+        null,
+        3,
+        null,
+        6
+      ]
+    },
+    "lat": [
+      0.032499999999345164,
+      0.057812999999669046,
+      0.11053930000018675
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 41,
+    "trios": null
+  },
+  "mini": {
+    "by": {
+      "neither": [
+        null,
+        3,
+        null,
+        3
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        31
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        10
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        3
+      ],
+      "defer": [
+        null,
+        4,
+        null,
+        4
+      ],
+      "deferTypo": [
+        null,
+        4,
+        null,
+        4
+      ],
+      "free": [
+        null,
+        1,
+        null,
+        5
+      ]
+    },
+    "lat": [
+      3.9500260000022536,
+      5.484010499998703,
+      6.523822500000141
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 8,
+    "trios": null
+  },
+  "policy": {
+    "by": {
+      "neither": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "flip": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "clean": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "typo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "defer": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "deferTypo": [
+        null,
+        0,
+        null,
+        0
+      ],
+      "free": [
+        null,
+        0,
+        null,
+        0
+      ]
+    },
+    "lat": [
+      3.9271875000013097,
+      5.466913999999633,
+      6.323239350000333
+    ],
+    "toolonly": true,
+    "pairs": null,
+    "cues": null,
+    "complete": null,
+    "wrong": null,
+    "false": 0,
+    "trios": null
+  },
+  "cap": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clean": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "typo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "defer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deferTypo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "free": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "lat": [
+      4.50914049999983,
+      5.876171749999912,
+      6.737945549999221
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 0,
+    "trios": 0
+  },
+  "joint": {
+    "by": {
+      "neither": [
+        0,
+        36,
+        0,
+        36
+      ],
+      "flip": [
+        66,
+        0,
+        58,
+        124
+      ],
+      "clean": [
+        67,
+        0,
+        1,
+        68
+      ],
+      "typo": [
+        38,
+        0,
+        1,
+        39
+      ],
+      "defer": [
+        0,
+        34,
+        0,
+        34
+      ],
+      "deferTypo": [
+        0,
+        25,
+        0,
+        25
+      ],
+      "free": [
+        4,
+        3,
+        1,
+        8
+      ]
+    },
+    "lat": [
+      4.648854000000938,
+      5.949766249999357,
+      7.031809749998956
+    ],
+    "toolonly": false,
+    "pairs": 5,
+    "cues": 3,
+    "complete": 0,
+    "wrong": 58,
+    "false": 59,
+    "trios": 3
+  },
+  "filtered": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "clean": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "typo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "defer": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "deferTypo": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "free": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "lat": [
+      4.595286499999929,
+      5.952148000002126,
+      7.3138413500000725
+    ],
+    "toolonly": false,
+    "pairs": 0,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 0,
+    "false": 0,
+    "trios": 0
+  },
+  "six": {
+    "by": {
+      "neither": [
+        0,
+        31,
+        0,
+        31
+      ],
+      "flip": [
+        66,
+        0,
+        62,
+        128
+      ],
+      "clean": [
+        66,
+        0,
+        3,
+        69
+      ],
+      "typo": [
+        43,
+        0,
+        8,
+        51
+      ],
+      "defer": [
+        0,
+        26,
+        0,
+        26
+      ],
+      "deferTypo": [
+        0,
+        26,
+        0,
+        26
+      ],
+      "free": [
+        5,
+        2,
+        2,
+        9
+      ]
+    },
+    "lat": [
+      4.728854000000183,
+      6.459674749999067,
+      11.391208100002762
+    ],
+    "toolonly": false,
+    "pairs": 5,
+    "cues": 4,
+    "complete": 0,
+    "wrong": 62,
+    "false": 52,
+    "trios": 2
+  },
+  "at90": {
+    "by": {
+      "neither": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "flip": [
+        30,
+        0,
+        23,
+        53
+      ],
+      "clean": [
+        41,
+        0,
+        2,
+        43
+      ],
+      "typo": [
+        19,
+        0,
+        4,
+        23
+      ],
+      "defer": [
+        0,
+        12,
+        0,
+        12
+      ],
+      "deferTypo": [
+        0,
+        10,
+        0,
+        10
+      ],
+      "free": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "lat": [
+      4.643228999999792,
+      6.436198000000331,
+      11.54016715000033
+    ],
+    "toolonly": false,
+    "pairs": 4,
+    "cues": 2,
+    "complete": 0,
+    "wrong": 23,
+    "false": 22,
+    "trios": 2
+  },
+  "control": {
+    "by": {
+      "neither": [
+        0,
+        7,
+        0,
+        7
+      ],
+      "flip": [
+        29,
+        0,
+        21,
+        50
+      ],
+      "clean": [
+        43,
+        0,
+        2,
+        45
+      ],
+      "typo": [
+        20,
+        0,
+        4,
+        24
+      ],
+      "defer": [
+        0,
+        13,
+        0,
+        13
+      ],
+      "deferTypo": [
+        0,
+        12,
+        0,
+        12
+      ],
+      "free": [
+        0,
+        0,
+        2,
+        2
+      ]
+    },
+    "lat": [
+      4.764167000000725,
+      6.68893275000039,
+      11.852088550000458
+    ],
+    "toolonly": false,
+    "pairs": 2,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 21,
+    "false": 25,
+    "trios": 0
+  },
+  "tuned": {
+    "by": {
+      "neither": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "flip": [
+        32,
+        0,
+        33,
+        65
+      ],
+      "clean": [
+        54,
+        0,
+        2,
+        56
+      ],
+      "typo": [
+        20,
+        0,
+        6,
+        26
+      ],
+      "defer": [
+        0,
+        16,
+        0,
+        16
+      ],
+      "deferTypo": [
+        0,
+        13,
+        0,
+        13
+      ],
+      "free": [
+        2,
+        1,
+        1,
+        4
+      ]
+    },
+    "lat": [
+      4.816432500001156,
+      6.871341500002018,
+      8.486843749999476
+    ],
+    "toolonly": false,
+    "pairs": 1,
+    "cues": 0,
+    "complete": 0,
+    "wrong": 33,
+    "false": 29,
+    "trios": 0
+  }
+}
