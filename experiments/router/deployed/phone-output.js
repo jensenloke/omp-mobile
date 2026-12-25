@@ -1,0 +1,334 @@
+import {readFileSync} from "node:fs";
+import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
+import {readIntent, verifiedRead} from "./verified-read.js";
+import {approvalQuestion, approvalStatus, falseApproval, publicQuestion} from "./approval.js";
+const cleanFileText = (value, multiline = false) => String(value).replace(multiline
+  ? /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g
+  : /[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g, "?");
+const namedPath = (text, path) => {
+  if (typeof path !== "string" || !path || path.length > 512) return false;
+  const escaped = path.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return new RegExp("(?:^|[^\\p{L}\\p{N}_./-])" + escaped + "(?=$|[^\\p{L}\\p{N}_./-])", "iu").test(text);
+};
+const state = "/data/data/com.termux/files/home/.local/share/local-ai-mobile/inference-queue.json";
+
+// Loaded for phone models only. Keep Android diagnostics focused and bound
+// legacy Bash output on replay without modifying the saved session journal.
+const fields = ["ro.product.manufacturer", "ro.product.model", "ro.soc.model",
+                "ro.build.version.release", "ro.build.version.sdk"];
+const summary = 'for key in ' + fields.join(" ") +
+    '; do printf "%s = " "$key"; getprop "$key"; done';
+
+export default function phoneOutput(api) {
+  let timer, ui;
+  const clear = () => {
+    if (timer) clearInterval(timer);
+    timer = undefined;
+    ui?.setStatus("local-queue", undefined);
+    ui = undefined;
+  };
+  api.on("after_provider_response", (event, ctx) => {
+    clear();
+    const id = Number(event.headers?.["x-phone-job"] ?? event.headers?.["X-Phone-Job"]);
+    if (!ctx.hasUI || !Number.isSafeInteger(id) || id < 1) return;
+    ui = ctx.ui;
+    const update = () => {
+      try {
+        const {jobs, started} = JSON.parse(readFileSync(state, "utf8"));
+        const index = jobs.findIndex(job => job[0] === id);
+        if (index < 0) return clear();
+        const seconds = Math.max(0, Math.floor(Date.now()/1000 - started));
+        ui.setStatus("local-queue", index
+          ? "Local #" + id + " waiting · " + index + " ahead"
+          : "Local #" + id + " active " + seconds + "s · " + (jobs.length-1) + " waiting");
+      } catch { clear(); }
+    };
+    timer = setInterval(update, 1500);
+    timer.unref?.();
+    update();
+  });
+  for (const event of ["turn_end", "agent_end", "session_shutdown"]) api.on(event, clear);
+
+  // One OMP-native continuation per request. Never replay a tool or denial.
+  // A hidden continuation also fires before_agent_start, so keep its gate
+  // until session_stop, even when the model attempts a second call.
+  let retryRead = false, retryUsed = false, missedRead = false;
+  let lookup, continuing = false;
+  let clarification, local = false, chatOnly = false, history = [], requestText = "";
+  let completed, coding = false;
+  let fileCall, fileReceipt, fileArgs;
+  let gate, inventory = false, listing = false;
+  api.on("session_start", () => {
+    clarification = undefined;
+    local = chatOnly = false;
+    history = [];
+    requestText = "";
+    lookup = undefined;
+    continuing = false;
+    gate = undefined;
+    missedRead = retryRead = false;
+    completed = undefined;
+    coding = inventory = listing = false;
+    fileCall = fileReceipt = fileArgs = undefined;
+  });
+  api.on("tool_result", event => {
+    if (fileCall && !fileReceipt && event.toolName === "workbench" && event.toolCallId === fileCall) {
+      try {
+        if (event.isError !== false || JSON.stringify(event.input) !== fileArgs) throw Error();
+        const data = JSON.parse(messageText(event));
+        const args = JSON.parse(fileArgs);
+        if (data.ok !== true || data.op !== args.op || data.path !== args.path) throw Error();
+        if (data.op === "find") {
+          if (!Array.isArray(data.matches) || data.matches.length > 20 || data.matches.some(x =>
+              typeof x.path !== "string" || !Number.isSafeInteger(x.bytes) || x.bytes < 0)) throw Error();
+          fileReceipt = "Verified files in " + cleanFileText(data.path) + ":\n" +
+            (data.matches.map(x => cleanFileText(x.path) + "  " + x.bytes + " bytes").join("\n") || "No matches") +
+            (data.truncated ? "\nSearch was truncated." : "");
+        } else {
+          if (typeof data.text !== "string") throw Error();
+          fileReceipt = "Verified text from " + cleanFileText(data.path) + ":\n" +
+            (cleanFileText(data.text, true) || "No matching text") + (data.truncated ? "\nText was truncated." : "");
+        }
+      } catch { fileReceipt = "File lookup failed. File unavailable or unreadable. No result verified."; }
+    }
+    if (lookup) return lookup.result(event);
+    const next = gate?.result(event);
+    const report = coding && testSummary(event);
+    if (!report) return next;
+    completed = report;
+    return {additionalContext:"Task complete. End the turn now. Reply with only " + report};
+  });
+  // With a confirmed runner receipt the remaining turn is presentation only.
+  // Keep the journal intact and remove tools from this one model request.
+  api.on("before_provider_request", ({payload}) => {
+    if (fileCall && Array.isArray(payload?.messages)) {
+      const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
+      return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
+    }
+    if (chatOnly && Array.isArray(payload?.messages)) {
+      const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
+      // A clarification must never submit a command, including on a resumed chat.
+      if (clarification) return {...base,max_tokens:8,messages:[{role:"user",content:"Reply with only OK."}]};
+      const year = new Date().getFullYear();
+      return {...base,messages:[{role:"system",content:"It is " + year +
+        ". Answer from offline knowledge only. Consider recent transitions and election winners. Give just names and offices. If unsure, say so."},
+        {role:"user",content:requestText}]};
+    }
+    if (lookup && Array.isArray(payload?.messages)) return lookup.request(payload);
+    if (!completed || !Array.isArray(payload?.messages)) return;
+    const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
+    const instructions = request.messages.filter(m => ["system","developer"].includes(m.role));
+    return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
+  });
+  api.on("assistant_message", ({message}) => {
+    if (!["stop","length"].includes(message.stopReason) || !Array.isArray(message.content) ||
+        !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;
+    const reply = messageText(message);
+    const rawCommand = /"command"\s*:/.test(reply) &&
+      !/\b(example|explain|format|schema|json|show me how|template)\b/i.test(requestText);
+    const unverified = local && (falseApproval(reply) || rawCommand);
+    // session_stop sees the corrected answer, not the original provider text.
+    // Preserve only the missed-call signal for its one read-only retry.
+    missedRead = unverified && !lookup && !chatOnly && !history.length;
+    const replacement = clarification || lookup?.report() || fileReceipt || (fileCall && "File lookup did not return a verified result.") || completed ||
+      (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
+      (unverified && approvalStatus(history)) ||
+      (chatOnly && "Offline answer · not verified live\n" + reply);
+    if (!replacement) return;
+    let shown = false;
+    return {content:message.content.map(c => {
+      if (c.type !== "text") return c;
+      const text = shown ? "" : replacement;
+      shown = true;
+      return {...c,text};
+    })};
+  });
+  api.on("session_stop", event => {
+    if (fileCall) return;
+    const missed = missedRead;
+    missedRead = retryRead = false;
+    gate = undefined;
+    const last = event.last_assistant_message;
+    if (lookup) {
+      if (event.messages) lookup.observe(event.messages.slice(event.messages.findLastIndex(m => m.role === "user")+1));
+      continuing = !event.stop_hook_active && !event.signal?.aborted && last?.stopReason === "stop" &&
+        !last.content?.some?.(c => c.type === "toolCall") && lookup.retry();
+      if (continuing) return {continue:true,additionalContext:"Use the required read-only workbench lookup once."};
+      lookup = undefined;
+      return;
+    }
+    if (chatOnly || event.stop_hook_active || event.signal?.aborted || last?.stopReason !== "stop") return;
+    const index = event.messages.findLastIndex(m => m.role === "user");
+    if (index < 0) return;
+    const request = messageText(event.messages[index]);
+    const history = event.messages.slice(index+1);
+    if (history.at(-1)?.role === "assistant" && history.at(-1).stopReason === "stop") history.pop();
+    const step = inventoryQuestion(request) && !history.length ? {op:"apps"} : pendingTest(request,history);
+    if (step && (step.op === "apps" || step.op === "test" ||
+        /"op"\s*:|\b(?:let me|i.ll|i will|next i|going to)\b/i.test(messageText(last)))) {
+      gate = recoveryGate(step);
+      return {continue:true, additionalContext:recoveryPrompt(step)};
+    }
+    if (history.some(m => m.role === "toolResult" ||
+        (Array.isArray(m.content) && m.content.some(c => c.type === "toolCall")))) return;
+    if (!/\b(check|show|give|list|which|what|find|read|look up|tell|how (?:much|many))\b/i.test(request) ||
+        !/\b(phone-lab|my (?:phone|device)|this (?:phone|device)|installed|storage|battery|ram|available memory|downloads|on here)\b/i.test(request) ||
+        /\b(no|not|never|don.t|without|avoid|example|pretend|explain|write|replace|edit|fix|execute|remove|delete|send|upload|install|modify)\b/i.test(request)) return;
+    if (!missed && !/\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/i.test(messageText(last))) return;
+    retryRead = true;
+    retryUsed = false;
+    return {continue:true, additionalContext:
+      "No command ran. For the last request call one read-only workbench tool now. Use a real tool call, no prose. If unavailable, say the reading is unverified."};
+  });
+
+  api.on("tool_call", (event, ctx) => {
+    if (fileCall) return {block:true,reason:"File lookup already attempted. Return its receipt."};
+    if (process.env.OMP_COMPACT_TOOLS === "1" && event.toolName === "workbench" &&
+        ["write","replace","mkdir","test"].includes(event.input?.op))
+      return {block:true,reason:"Compact workspace is read-only. Use a normal session for changes."};
+    if (event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)) {
+      if (process.env.OMP_COMPACT_TOOLS !== "1" || chatOnly || lookup || completed || listing || gate || retryRead)
+        return {block:true,reason:"File lookup unavailable during this action."};
+      if (!event.toolCallId) return {block:true,reason:"A verified tool call ID is required."};
+      const {op, path} = event.input;
+      const q = requestText.toLowerCase();
+      const validPath = typeof path === "string" && path.length <= 512 && !/[\x00-\x1f\x7f]/.test(path) &&
+        (op === "find" ? [".","Download","Documents","DCIM/Camera"].includes(path) :
+          path.split("/").length <= 12 && path.split("/").every(p => p && p !== "." && p !== ".." && p.length <= 255));
+      const external = path === "Download" || path === "Documents" || path === "DCIM/Camera" || /^(Download|Documents)\//.test(path || "");
+      const lab = /\bphone[ -]lab\b/i.test(q);
+      const place = op === "find" && path === "." ? lab :
+        (external && namedPath(requestText, path)) ||
+        (!external && lab && (namedPath(requestText, path) || namedPath(requestText, "phone-lab/" + path)));
+      const query = event.input.query;
+      const pdf = /\bpdfs?\b/i.test(q);
+      const explicit = validPath && place && /\b(find|search|list|read|extract|show|open)\b/i.test(q) &&
+        !/\b(?:no|not|never|without|don.t|do not|avoid)\s+(?:(?:please|ever|actually|to)\s+){0,2}(?:find|search|list|read|extract|show|open|finding|searching|listing|reading|extracting|showing|opening)\b/i.test(q) &&
+        (query === undefined || (typeof query === "string" && (!query || q.includes(query.toLowerCase()) || (query.toLowerCase() === ".pdf" && pdf)))) &&
+        !(op === "find" && pdf && (query || "").toLowerCase() !== ".pdf");
+      if (!explicit) {
+        fileCall = event.toolCallId;
+        fileReceipt = "Please specify the file or search and its location. No lookup ran.";
+        return {block:true,reason:fileReceipt};
+      }
+      if (external) {
+        const scope = JSON.stringify({op, path, query:event.input.query || "", order:event.input.order, limit:event.input.limit});
+        fileCall = event.toolCallId; fileArgs = JSON.stringify(event.input);
+        return (async () => {
+          let approved = false;
+          try { approved = Boolean(ctx?.hasUI && ctx.ui?.confirm && await ctx.ui.confirm("Allow phone file read?", scope)); } catch {}
+          if (!approved) {
+            fileReceipt = "File lookup not approved. No file was read.";
+            return {block:true,reason:fileReceipt};
+          }
+        })();
+      }
+      fileCall = event.toolCallId; fileArgs = JSON.stringify(event.input);
+    }
+    if (chatOnly) return {block:true,reason:"This question needs no device action."};
+    if (lookup) return lookup.call(event);
+    if (completed) return {block:true,reason:"The tests already succeeded. Return the result without more calls."};
+    if (listing) {
+      if (event.toolName !== "workbench" || event.input?.op !== "list" || event.input.path !== ".")
+        return {block:true,reason:"The first step only allows a phone-lab directory listing."};
+      return {input:{op:"list",path:"."}};
+    }
+    if (gate) return gate.call(event);
+    if (inventory && event.toolName === "workbench" && event.input?.op === "apps" && !retryRead)
+      return {input:{op:"apps",query:"--count"}};
+    if (retryRead) {
+      const {op,command} = event.input || {};
+      const safe = event.toolName === "workbench" && (
+        (["list","read"].includes(op) && command === undefined) ||
+        (op === undefined && (["free -h","df -h /sdcard","git --version","gh --version","python3 --version","termux-battery-status"].includes(command) ||
+          fields.some(k => command === "getprop " + k))));
+      if (retryUsed || !safe) return {block:true,reason:"Automatic recovery only allows one verified read. Stop and report what was unavailable."};
+      retryUsed = true;
+    }
+    // Workbench already starts inside phone-lab. Strip only an exact workspace
+    // prefix, never resolve traversal, interpolate shell variables or widen access.
+    if (event.toolName === "workbench" && typeof event.input?.path === "string" &&
+        ["list","read","test","write","replace","mkdir"].includes(event.input.op)) {
+      const path = event.input.path;
+      const roots = ["phone-lab","~/projects/phone-lab",process.env.HOME + "/projects/phone-lab"];
+      for (const root of roots) {
+        if (path !== root && !path.startsWith(root + "/")) continue;
+        const relative = path.slice(root.length + 1);
+        if (!relative && event.input.op !== "list") return;
+        if (relative && relative.split("/").some(p => !p || p === "." || p === "..")) return;
+        return {input:{...event.input,path:relative || "."}};
+      }
+      return;
+    }
+    if (event.toolName !== "bash" || typeof event.input?.command !== "string") return;
+    if (/^(?:\/system\/bin\/)?getprop$/.test(event.input.command.trim())) {
+      // OMP validates and prompts approval for this exact replacement.
+      return {input: {...event.input, command: summary}};
+    }
+  });
+
+  api.on("context", (event,ctx) => {
+    const user = event.messages.findLast(m => m.role === "user");
+    const provider = ctx?.model?.provider;
+    local = !provider || ["mobile","phone"].includes(provider);
+    missedRead = false;
+    requestText = messageText(user);
+    history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
+    clarification = local && user && !history.length && !gate && !retryRead && !continuing
+      ? approvalQuestion(event.messages) : undefined;
+    chatOnly = local && Boolean(clarification || publicQuestion(requestText));
+    if (!local) {
+      lookup = undefined;
+      continuing = false;
+    } else if (!continuing && user && user === event.messages.at(-1)) {
+      const plain = typeof user.content === "string" || (user.content?.length === 1 && user.content[0].type === "text");
+      const args = plain && !gate && !retryRead && readIntent(messageText(user));
+      lookup = args ? verifiedRead(args) : undefined;
+    }
+    if (lookup && user) lookup.observe(event.messages.slice(event.messages.lastIndexOf(user)+1));
+    inventory = inventoryQuestion(messageText(user));
+    if (user === event.messages.at(-1)) { completed = undefined; fileCall = fileReceipt = fileArgs = undefined; }
+    coding = startTask(messageText(user)) &&
+      (typeof user.content === "string" || user.content.every(c => c.type === "text"));
+    const task = coding && !gate && !retryRead;
+    listing = task && user === event.messages.at(-1);
+    const dumps = new Set();
+    let changed = false;
+    const messages = event.messages.map(m => {
+      if (m === user && task) {
+        changed = true;
+        // Keep the saved user request intact. Stage the read-only listing
+        // separately so a small model sees only one operation at a time.
+        const text = listing ? firstAction :
+          messageText(m) + "\nKeep existing files. If source and tests already exist, run the matching tests. Use one workbench call per response. No narration.";
+        return {...m,content:[{type:"text",text}]};
+      }
+      if (!Array.isArray(m.content)) return m;
+      if (m.role === "assistant") {
+        for (const c of m.content) {
+          if (c.type === "toolCall" && c.name === "bash" && c.id &&
+              /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
+            dumps.add(c.id);
+          }
+        }
+      }
+      if (m.role !== "toolResult" || m.toolName !== "bash" ||
+          !m.content.every(c => c.type === "text" && typeof c.text === "string")) return m;
+      const text = m.content.map(c => c.text).join("\n");
+      if (text.length <= 4096) return m;
+      changed = true;
+      let preview;
+      if (dumps.has(m.toolCallId)) {
+        const rows = text.split("\n").filter(row => fields.some(k => row.startsWith("[" + k + "]: ")));
+        preview = "[Earlier getprop output limited to basic device fields]\n" +
+                  rows.slice(0, fields.length).map(row => row.slice(0, 160)).join("\n");
+      } else {
+        preview = text.slice(0, 1024) + "\n[Long Bash output shortened. Narrow the command to check omitted lines.]\n" +
+                  text.slice(-2048);
+      }
+      return {...m, content: [{type: "text", text: preview}]};
+    });
+    if (changed) return {messages};
+  });
+  return () => Boolean(gate);
+}

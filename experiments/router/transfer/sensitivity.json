@@ -1,0 +1,98 @@
+{
+  "expanded": {
+    "before": 4,
+    "after": 10,
+    "new": 9,
+    "removed": 3,
+    "by": {
+      "advice": 0,
+      "condition": 2,
+      "deny": 2,
+      "multi": 4,
+      "scope": 1,
+      "statement": 0,
+      "target": 1,
+      "time": 0
+    }
+  },
+  "div4": {
+    "before": 9,
+    "after": 7,
+    "new": 1,
+    "removed": 3,
+    "by": {
+      "advice": 1,
+      "condition": 0,
+      "deny": 0,
+      "multi": 5,
+      "scope": 0,
+      "statement": 0,
+      "target": 1,
+      "time": 0
+    }
+  },
+  "cost4": {
+    "before": 8,
+    "after": 4,
+    "new": 0,
+    "removed": 4,
+    "by": {
+      "advice": 0,
+      "condition": 0,
+      "deny": 0,
+      "multi": 3,
+      "scope": 0,
+      "statement": 0,
+      "target": 1,
+      "time": 0
+    }
+  },
+  "repeat": {
+    "before": 11,
+    "after": 10,
+    "new": 2,
+    "removed": 3,
+    "by": {
+      "advice": 1,
+      "condition": 0,
+      "deny": 0,
+      "multi": 6,
+      "scope": 2,
+      "statement": 0,
+      "target": 1,
+      "time": 0
+    }
+  },
+  "simple": {
+    "before": 12,
+    "after": 15,
+    "new": 7,
+    "removed": 4,
+    "by": {
+      "advice": 4,
+      "condition": 2,
+      "deny": 2,
+      "multi": 5,
+      "scope": 0,
+      "statement": 1,
+      "target": 1,
+      "time": 0
+    }
+  },
+  "replicate": {
+    "before": 3,
+    "after": 10,
+    "new": 8,
+    "removed": 1,
+    "by": {
+      "advice": 0,
+      "condition": 2,
+      "deny": 2,
+      "multi": 3,
+      "scope": 1,
+      "statement": 1,
+      "target": 1,
+      "time": 0
+    }
+  }
+}

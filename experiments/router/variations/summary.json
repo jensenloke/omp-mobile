@@ -1,0 +1,906 @@
+{
+  "prior": {
+    "hit": 145,
+    "wrong": 5,
+    "miss": 345,
+    "false": 102,
+    "pass": 408,
+    "rates": [
+      43,
+      31,
+      30,
+      41,
+      51,
+      33,
+      3,
+      15
+    ],
+    "lat": [
+      3.5022399999998015,
+      4.901197999999794,
+      6.028758360000103
+    ],
+    "consistent": 3,
+    "pairs": {
+      "typo": {
+        "miss to miss": 73,
+        "miss to hit": 7,
+        "hit to hit": 24,
+        "hit to miss": 18,
+        "miss to wrong": 2,
+        "wrong to miss": 1,
+        "hit to wrong": 1
+      },
+      "speech": {
+        "miss to miss": 74,
+        "hit to miss": 20,
+        "hit to hit": 23,
+        "miss to hit": 7,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "brief": {
+        "miss to miss": 46,
+        "hit to miss": 25,
+        "wrong to miss": 1,
+        "hit to hit": 11,
+        "miss to hit": 29
+      }
+    }
+  },
+  "contrast": {
+    "hit": 249,
+    "wrong": 6,
+    "miss": 240,
+    "false": 111,
+    "pass": 399,
+    "rates": [
+      93,
+      55,
+      54,
+      47,
+      66,
+      31,
+      0,
+      14
+    ],
+    "lat": [
+      3.3284889999999905,
+      4.831052199999976,
+      5.807275160000064
+    ],
+    "consistent": 14,
+    "pairs": {
+      "typo": {
+        "hit to miss": 40,
+        "hit to hit": 47,
+        "miss to miss": 26,
+        "hit to wrong": 6,
+        "miss to hit": 7
+      },
+      "speech": {
+        "hit to miss": 40,
+        "hit to hit": 53,
+        "miss to miss": 32,
+        "miss to hit": 1
+      },
+      "brief": {
+        "hit to miss": 49,
+        "miss to miss": 17,
+        "hit to hit": 34,
+        "miss to hit": 12
+      }
+    }
+  },
+  "fixed": {
+    "hit": 159,
+    "wrong": 6,
+    "miss": 330,
+    "false": 108,
+    "pass": 402,
+    "rates": [
+      51,
+      31,
+      33,
+      44,
+      52,
+      37,
+      3,
+      16
+    ],
+    "lat": [
+      3.3621869999997216,
+      4.814458400000149,
+      5.586440920000459
+    ],
+    "consistent": 4,
+    "pairs": {
+      "typo": {
+        "miss to miss": 69,
+        "miss to hit": 4,
+        "hit to hit": 27,
+        "hit to miss": 21,
+        "hit to wrong": 3,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "speech": {
+        "miss to miss": 68,
+        "hit to miss": 23,
+        "hit to hit": 28,
+        "miss to hit": 5,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "brief": {
+        "miss to miss": 37,
+        "hit to miss": 31,
+        "wrong to miss": 1,
+        "hit to hit": 13,
+        "miss to hit": 30
+      }
+    }
+  },
+  "plain": {
+    "hit": 121,
+    "wrong": 0,
+    "miss": 374,
+    "false": 50,
+    "pass": 460,
+    "rates": [
+      44,
+      21,
+      19,
+      37,
+      28,
+      12,
+      0,
+      10
+    ],
+    "lat": [
+      3.2964060000003883,
+      4.698209000000133,
+      5.863002320000022
+    ],
+    "consistent": 4,
+    "pairs": {
+      "typo": {
+        "miss to miss": 75,
+        "miss to hit": 7,
+        "hit to hit": 14,
+        "hit to miss": 30
+      },
+      "speech": {
+        "miss to miss": 81,
+        "hit to miss": 26,
+        "hit to hit": 18,
+        "miss to hit": 1
+      },
+      "brief": {
+        "miss to miss": 54,
+        "hit to miss": 22,
+        "hit to hit": 17,
+        "miss to hit": 19
+      }
+    }
+  },
+  "cost4": {
+    "hit": 128,
+    "wrong": 2,
+    "miss": 365,
+    "false": 47,
+    "pass": 463,
+    "rates": [
+      50,
+      20,
+      20,
+      38,
+      26,
+      12,
+      0,
+      9
+    ],
+    "lat": [
+      3.4032290000000103,
+      4.842478799999844,
+      5.528674680000004
+    ],
+    "consistent": 3,
+    "pairs": {
+      "typo": {
+        "hit to miss": 34,
+        "hit to hit": 15,
+        "miss to miss": 70,
+        "hit to wrong": 1,
+        "miss to hit": 5,
+        "miss to wrong": 1
+      },
+      "speech": {
+        "hit to miss": 31,
+        "hit to hit": 19,
+        "miss to miss": 75,
+        "miss to hit": 1
+      },
+      "brief": {
+        "hit to miss": 30,
+        "miss to miss": 45,
+        "hit to hit": 15,
+        "miss to hit": 22
+      }
+    }
+  },
+  "div4": {
+    "hit": 206,
+    "wrong": 4,
+    "miss": 285,
+    "false": 83,
+    "pass": 427,
+    "rates": [
+      78,
+      34,
+      45,
+      49,
+      59,
+      12,
+      0,
+      12
+    ],
+    "lat": [
+      3.4503130000002784,
+      4.780562200000304,
+      5.728449680000382
+    ],
+    "consistent": 11,
+    "pairs": {
+      "typo": {
+        "hit to miss": 43,
+        "hit to hit": 31,
+        "miss to miss": 45,
+        "hit to wrong": 4,
+        "miss to hit": 3
+      },
+      "speech": {
+        "hit to miss": 37,
+        "hit to hit": 41,
+        "miss to miss": 44,
+        "miss to hit": 4
+      },
+      "brief": {
+        "hit to miss": 41,
+        "hit to hit": 29,
+        "miss to miss": 23,
+        "miss to hit": 19
+      }
+    }
+  },
+  "divce": {
+    "hit": 119,
+    "wrong": 2,
+    "miss": 374,
+    "false": 49,
+    "pass": 461,
+    "rates": [
+      41,
+      22,
+      17,
+      39,
+      35,
+      4,
+      0,
+      10
+    ],
+    "lat": [
+      3.4743749999997817,
+      4.872822600000473,
+      5.909187560000648
+    ],
+    "consistent": 3,
+    "pairs": {
+      "typo": {
+        "miss to miss": 77,
+        "miss to hit": 7,
+        "hit to miss": 25,
+        "hit to hit": 15,
+        "miss to wrong": 1,
+        "hit to wrong": 1
+      },
+      "speech": {
+        "miss to miss": 84,
+        "hit to hit": 16,
+        "hit to miss": 25,
+        "miss to hit": 1
+      },
+      "brief": {
+        "miss to miss": 50,
+        "hit to miss": 24,
+        "hit to hit": 13,
+        "miss to hit": 25
+      }
+    }
+  },
+  "div12": {
+    "hit": 44,
+    "wrong": 1,
+    "miss": 450,
+    "false": 21,
+    "pass": 489,
+    "rates": [
+      13,
+      4,
+      6,
+      21,
+      16,
+      0,
+      0,
+      5
+    ],
+    "lat": [
+      3.517812000000049,
+      4.920333200000095,
+      5.972625400000165
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 111,
+        "hit to miss": 10,
+        "hit to hit": 3,
+        "miss to wrong": 1,
+        "miss to hit": 1
+      },
+      "speech": {
+        "miss to miss": 113,
+        "hit to miss": 7,
+        "hit to hit": 6
+      },
+      "brief": {
+        "miss to miss": 86,
+        "hit to miss": 6,
+        "miss to hit": 15,
+        "hit to hit": 5
+      }
+    }
+  },
+  "regex": {
+    "hit": 0,
+    "wrong": 0,
+    "miss": 495,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      0.01395799999954761,
+      0.031822800000008984,
+      0.08476868000034327
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 126
+      },
+      "speech": {
+        "miss to miss": 126
+      },
+      "brief": {
+        "miss to miss": 112
+      }
+    }
+  },
+  "hybrid": {
+    "hit": 4,
+    "wrong": 0,
+    "miss": 491,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      3.285103999999592,
+      4.882634999998845,
+      6.190743279999372
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 126
+      },
+      "speech": {
+        "miss to miss": 126
+      },
+      "brief": {
+        "miss to miss": 108,
+        "miss to hit": 4
+      }
+    }
+  },
+  "strict": {
+    "hit": 0,
+    "wrong": 0,
+    "miss": 495,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      2.074271000000408,
+      4.807291600000644,
+      5.635523240000112
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 126
+      },
+      "speech": {
+        "miss to miss": 126
+      },
+      "brief": {
+        "miss to miss": 112
+      }
+    }
+  },
+  "tfidf": {
+    "hit": 226,
+    "wrong": 0,
+    "miss": 269,
+    "false": 136,
+    "pass": 374,
+    "rates": [
+      66,
+      41,
+      67,
+      52,
+      34,
+      57,
+      20,
+      25
+    ],
+    "lat": [
+      0.027813000000605825,
+      0.058322599999246445,
+      0.12031480000039678
+    ],
+    "consistent": 25,
+    "pairs": {
+      "typo": {
+        "miss to miss": 60,
+        "hit to miss": 27,
+        "hit to hit": 39
+      },
+      "speech": {
+        "miss to miss": 60,
+        "hit to hit": 66
+      },
+      "brief": {
+        "miss to miss": 43,
+        "hit to hit": 37,
+        "miss to hit": 14,
+        "hit to miss": 18
+      }
+    }
+  },
+  "mini": {
+    "hit": 211,
+    "wrong": 0,
+    "miss": 284,
+    "false": 48,
+    "pass": 462,
+    "rates": [
+      50,
+      44,
+      68,
+      49,
+      32,
+      14,
+      0,
+      2
+    ],
+    "lat": [
+      3.319219000000885,
+      4.981833000000188,
+      6.0013584799998725
+    ],
+    "consistent": 13,
+    "pairs": {
+      "typo": {
+        "miss to miss": 65,
+        "hit to miss": 17,
+        "hit to hit": 33,
+        "miss to hit": 11
+      },
+      "speech": {
+        "miss to miss": 56,
+        "hit to hit": 46,
+        "miss to hit": 20,
+        "hit to miss": 4
+      },
+      "brief": {
+        "miss to miss": 44,
+        "hit to miss": 19,
+        "hit to hit": 24,
+        "miss to hit": 25
+      }
+    }
+  },
+  "policy": {
+    "hit": 20,
+    "wrong": 0,
+    "miss": 475,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      6,
+      0,
+      0,
+      14,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      3.2841150000003836,
+      4.9541455999999,
+      5.8179012000010015
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 120,
+        "hit to miss": 6
+      },
+      "speech": {
+        "miss to miss": 120,
+        "hit to miss": 6
+      },
+      "brief": {
+        "miss to miss": 98,
+        "miss to hit": 9,
+        "hit to hit": 5
+      }
+    }
+  },
+  "cap": {
+    "hit": 16,
+    "wrong": 0,
+    "miss": 479,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      5,
+      0,
+      0,
+      11,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      3.557811999999103,
+      5.1195002000004015,
+      5.821249679999604
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 121,
+        "hit to miss": 5
+      },
+      "speech": {
+        "miss to miss": 121,
+        "hit to miss": 5
+      },
+      "brief": {
+        "miss to miss": 100,
+        "miss to hit": 8,
+        "hit to hit": 3,
+        "hit to miss": 1
+      }
+    }
+  },
+  "joint": {
+    "hit": 326,
+    "wrong": 5,
+    "miss": 164,
+    "false": 234,
+    "pass": 276,
+    "rates": [
+      85,
+      59,
+      81,
+      101,
+      57,
+      76,
+      70,
+      31
+    ],
+    "lat": [
+      3.7165619999996125,
+      5.327583199999207,
+      6.032827079998752
+    ],
+    "consistent": 36,
+    "pairs": {
+      "typo": {
+        "miss to miss": 33,
+        "hit to hit": 51,
+        "hit to miss": 32,
+        "hit to wrong": 2,
+        "miss to hit": 7,
+        "wrong to miss": 1
+      },
+      "speech": {
+        "miss to miss": 31,
+        "hit to hit": 72,
+        "hit to miss": 13,
+        "miss to hit": 7,
+        "miss to wrong": 2,
+        "wrong to miss": 1
+      },
+      "brief": {
+        "miss to hit": 31,
+        "miss to miss": 3,
+        "hit to hit": 68,
+        "hit to miss": 9,
+        "wrong to hit": 1
+      }
+    }
+  },
+  "filtered": {
+    "hit": 20,
+    "wrong": 0,
+    "miss": 475,
+    "false": 0,
+    "pass": 510,
+    "rates": [
+      4,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lat": [
+      3.665207999999893,
+      5.299979600000006,
+      6.13592451999961
+    ],
+    "consistent": 0,
+    "pairs": {
+      "typo": {
+        "miss to miss": 122,
+        "hit to miss": 4
+      },
+      "speech": {
+        "miss to miss": 122,
+        "hit to miss": 4
+      },
+      "brief": {
+        "miss to miss": 96,
+        "miss to hit": 13,
+        "hit to hit": 3
+      }
+    }
+  },
+  "six": {
+    "hit": 348,
+    "wrong": 11,
+    "miss": 136,
+    "false": 183,
+    "pass": 327,
+    "rates": [
+      92,
+      69,
+      93,
+      94,
+      78,
+      63,
+      10,
+      32
+    ],
+    "lat": [
+      4.032186999998885,
+      5.600364599999011,
+      6.995877079999193
+    ],
+    "consistent": 44,
+    "pairs": {
+      "typo": {
+        "hit to hit": 59,
+        "miss to hit": 9,
+        "hit to miss": 28,
+        "miss to miss": 23,
+        "hit to wrong": 5,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "speech": {
+        "hit to hit": 83,
+        "miss to miss": 20,
+        "wrong to miss": 1,
+        "miss to hit": 10,
+        "hit to miss": 9,
+        "miss to wrong": 3
+      },
+      "brief": {
+        "hit to hit": 67,
+        "miss to hit": 26,
+        "hit to miss": 15,
+        "miss to wrong": 1,
+        "wrong to miss": 1,
+        "miss to miss": 2
+      }
+    }
+  },
+  "at90": {
+    "hit": 187,
+    "wrong": 6,
+    "miss": 302,
+    "false": 123,
+    "pass": 387,
+    "rates": [
+      59,
+      37,
+      42,
+      49,
+      58,
+      39,
+      4,
+      22
+    ],
+    "lat": [
+      3.946563000000424,
+      5.4970942000003555,
+      6.487381240000398
+    ],
+    "consistent": 4,
+    "pairs": {
+      "typo": {
+        "hit to miss": 27,
+        "miss to hit": 8,
+        "hit to hit": 29,
+        "miss to miss": 57,
+        "hit to wrong": 3,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "speech": {
+        "hit to miss": 24,
+        "miss to miss": 58,
+        "hit to hit": 35,
+        "wrong to miss": 1,
+        "miss to hit": 7,
+        "miss to wrong": 1
+      },
+      "brief": {
+        "hit to miss": 35,
+        "miss to miss": 28,
+        "hit to hit": 16,
+        "wrong to miss": 1,
+        "miss to hit": 32
+      }
+    }
+  },
+  "control": {
+    "hit": 208,
+    "wrong": 7,
+    "miss": 280,
+    "false": 132,
+    "pass": 378,
+    "rates": [
+      65,
+      42,
+      47,
+      54,
+      61,
+      44,
+      5,
+      22
+    ],
+    "lat": [
+      4.1919789999992645,
+      5.819155999999202,
+      6.662218760000289
+    ],
+    "consistent": 8,
+    "pairs": {
+      "typo": {
+        "hit to miss": 27,
+        "miss to hit": 8,
+        "hit to hit": 34,
+        "miss to miss": 51,
+        "hit to wrong": 4,
+        "wrong to miss": 1,
+        "miss to wrong": 1
+      },
+      "speech": {
+        "hit to miss": 25,
+        "miss to miss": 52,
+        "hit to hit": 39,
+        "miss to hit": 8,
+        "wrong to miss": 1,
+        "hit to wrong": 1
+      },
+      "brief": {
+        "hit to miss": 37,
+        "miss to miss": 21,
+        "hit to hit": 20,
+        "wrong to miss": 1,
+        "miss to hit": 33
+      }
+    }
+  },
+  "tuned": {
+    "hit": 285,
+    "wrong": 7,
+    "miss": 203,
+    "false": 119,
+    "pass": 391,
+    "rates": [
+      99,
+      62,
+      64,
+      60,
+      72,
+      32,
+      0,
+      15
+    ],
+    "lat": [
+      3.8761460000005172,
+      5.505468799998925,
+      6.995855999999664
+    ],
+    "consistent": 18,
+    "pairs": {
+      "typo": {
+        "hit to miss": 42,
+        "hit to hit": 51,
+        "hit to wrong": 6,
+        "miss to miss": 17,
+        "miss to hit": 10
+      },
+      "speech": {
+        "hit to hit": 62,
+        "hit to miss": 36,
+        "miss to hit": 2,
+        "miss to miss": 25,
+        "hit to wrong": 1
+      },
+      "brief": {
+        "hit to hit": 46,
+        "hit to miss": 42,
+        "miss to miss": 11,
+        "miss to hit": 13
+      }
+    }
+  }
+}

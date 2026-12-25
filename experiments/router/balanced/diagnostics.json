@@ -1,0 +1,125 @@
+{
+  "prior": {
+    "same": 46,
+    "both": 7,
+    "score": 24,
+    "best correct": 61,
+    "auxiliary gate": 103,
+    "wrong": 1
+  },
+  "contrast": {
+    "same": 48,
+    "both": 7,
+    "auxiliary gate": 125,
+    "best correct": 63,
+    "wrong": 1,
+    "score": 2
+  },
+  "fixed": {
+    "same": 46,
+    "both": 7,
+    "score": 22,
+    "best correct": 61,
+    "auxiliary gate": 105,
+    "wrong": 1
+  },
+  "plain": {
+    "same": 45,
+    "both": 8,
+    "score": 18,
+    "best correct": 62,
+    "auxiliary gate": 110
+  },
+  "cost4": {
+    "same": 45,
+    "both": 7,
+    "auxiliary gate": 128,
+    "best correct": 60
+  },
+  "div4": {
+    "same": 51,
+    "both": 4,
+    "auxiliary gate": 122,
+    "best correct": 60,
+    "score": 6
+  },
+  "divce": {
+    "same": 44,
+    "both": 8,
+    "score": 12,
+    "best correct": 61,
+    "auxiliary gate": 116
+  },
+  "div12": {
+    "same": 53,
+    "both": 4,
+    "auxiliary gate": 120,
+    "best correct": 62,
+    "score": 8
+  },
+  "expanded": {
+    "same": 56,
+    "both": 2,
+    "auxiliary gate": 103,
+    "best correct": 61,
+    "score": 25
+  },
+  "replicate": {
+    "same": 56,
+    "both": 4,
+    "auxiliary gate": 106,
+    "best correct": 64,
+    "score": 22
+  },
+  "repeat": {
+    "same": 55,
+    "both": 3,
+    "auxiliary gate": 121,
+    "best correct": 61,
+    "score": 5,
+    "correct": 2
+  },
+  "simple": {
+    "same": 52,
+    "both": 3,
+    "score": 22,
+    "best correct": 58,
+    "auxiliary gate": 106
+  },
+  "focus": {
+    "same": 44,
+    "both": 15,
+    "score": 46,
+    "best correct": 72,
+    "wrong": 9,
+    "correct": 14,
+    "auxiliary gate": 59
+  },
+  "fields": {
+    "same": 52,
+    "both": 6,
+    "score": 48,
+    "best correct": 63,
+    "wrong": 15,
+    "auxiliary gate": 49,
+    "correct": 16
+  },
+  "pairs": {
+    "same": 52,
+    "both": 7,
+    "score": 43,
+    "best correct": 66,
+    "wrong": 6,
+    "correct": 7,
+    "auxiliary gate": 72
+  },
+  "seed2": {
+    "same": 43,
+    "both": 15,
+    "auxiliary gate": 59,
+    "best correct": 71,
+    "score": 51,
+    "wrong": 10,
+    "correct": 8
+  }
+}

@@ -1,0 +1,43 @@
+"""Check this source snapshot offline without importing the experiment scripts."""
+import ast
+import json
+from collections import Counter
+from pathlib import Path
+import subprocess
+
+root = Path(__file__).resolve().parent
+counts = Counter()
+for file in sorted(root.rglob("*")):
+    if any(part in {"node_modules", ".venv", "__pycache__"} for part in file.parts):
+        continue
+    if not file.is_file():
+        continue
+    ext = file.suffix
+    if ext == ".py":
+        ast.parse(file.read_text(), filename=str(file))
+    elif ext == ".sh":
+        subprocess.run(["bash", "-n", str(file)], check=True)
+    elif ext in {".js", ".mjs"}:
+        subprocess.run(["node", "--check", str(file)], check=True)
+    elif ext == ".json":
+        json.loads(file.read_text())
+    else:
+        continue
+    counts[ext] += 1
+
+summary = json.loads((root / "balanced/summary.json").read_text())
+assert len(summary) == 29
+for name, data in summary.items():
+    by = data["by"]
+    assert data["main"] == [
+        sum(by[key][i] for key in ("read", "typo", "pass", "stoptypo"))
+        for i in range(3)
+    ], name
+    for key in ("read", "typo", "pass", "stoptypo"):
+        assert 0 <= sum(by[key]) <= 256, (name, key)
+    assert 0 <= data["complete"] <= 256 and 0 <= data["both"] <= 64
+    assert data["lat"] == sorted(data["lat"])
+policies = json.loads((root / "balanced/locked.json").read_text())
+for name in ("focus", "pairs", "fields", "seed2"):
+    assert policies[name] == policies["expanded"]
+print("Verified", dict(counts), "and all 29 balanced study results")

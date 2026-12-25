@@ -1,0 +1,1 @@
+{"tasks": ["act", "tool", "field", "target", "time", "steps", "decision"], "labels": [["ask", "deny", "explain", "other", "state"], ["battery", "pass", "storage"], ["free", "health", "none", "percentage", "plugged", "status", "temperature", "total", "used"], ["other", "phone"], ["future", "now", "past"], ["multi", "single"], ["defer", "read"]], "h": 128, "threshold": 0.994}

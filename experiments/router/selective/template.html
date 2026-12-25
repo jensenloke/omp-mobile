@@ -1,0 +1,70 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>When should the phone answer?</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1220px;background:#f6f6f0;color:#173434;font:16px/1.55 system-ui}h1,h2{line-height:1.12;letter-spacing:-.04em}h1{font-size:clamp(36px,6vw,72px);margin:.25em 0}h2{margin-top:2em}p{max-width:86ch}small,b{color:#006b61}small{font-weight:700;letter-spacing:.06em}.card{background:white;padding:2vw;border-radius:16px;border:1px solid #d3dcd5}button,select,input{font:inherit;padding:7px;border-radius:6px;border:1px solid #afbfba;background:white;color:#153d38;max-width:100%;accent-color:#08796c}button{cursor:pointer;background:#15483f;color:white}input[type=range]{width:100%}.grid{display:grid;grid-template-columns:2fr 1fr;gap:24px}@media(max-width:700px){.grid{display:block}}svg{width:100%;max-height:300px}table{width:100%;border-collapse:collapse;font:14px/1.45 system-ui;font-variant-numeric:tabular-nums}td,th{text-align:right;white-space:nowrap;padding:8px;border-bottom:1px solid #e3e9e6}td:first-child,th:first-child{text-align:left}th{background:#e1ebe6;position:sticky;top:0}tr:hover{background:#eef6eb}.scroll{overflow:auto}#rows{max-height:345px;margin-top:10px}#rows td:first-child{white-space:normal;min-width:240px}#stats{font-size:19px;margin:16px 0;font-weight:600}#mode{color:#903c20}footer{margin:3em 0}
+</style>
+<small>OMP-MOBILE　 /　 DGX SPARK → OPPO FIND N5　 /　 25 DEC 2026</small>
+<h1>When should the phone answer?</h1>
+<p>On 448 matched pairs, the preselected <b>div12</b> router made zero observed errors and answered 46 supported requests. The prior router answered 137 correctly. On 48 additional freeform requests it answered none. Keep the current deployment unchanged.</p>
+<div class=card>
+<label>Model <select id=model></select></label> <button id=reset>Frozen cutoff</button> <button id=match>Match prior false budget</button>
+<p id=mode></p><label>Minimum eligibility score <output id=cut></output><input type=range id=slider step=any></label>
+<div id=stats></div>
+<div class=grid><div><b>Risk versus coverage</b><svg id=curve viewBox="0 0 510 235"></svg>Risk is the error share among proposals. Coverage is the share of all 896 questions routed. The dot shows your setting.</div>
+<div><b>Eligibility calibration</b><svg id=cal viewBox="0 0 245 235"></svg>Observed vs predicted eligibility in ten bins. Larger dots contain more prompts. This chart uses all scores before gating.</div></div>
+<h3>Inspect individual decisions</h3>
+<select id=filter><option>All</option><option>False</option><option>Wrong</option><option>Missed</option><option>Hit</option><option>Deferred correctly</option></select> <input id=search placeholder="Search question or family" aria-label="Search questions"> <span id=count></span>
+<div class=scroll id=rows><table><thead><tr><th>Question</th><th>Family</th><th>Expected</th><th>Proposed</th><th>Score</th><th>Result</th></tr></thead><tbody id=list></tbody></table></div></div>
+<h2>Frozen comparison</h2>
+<p>Hits require the correct tool and field where available. Older tool-only methods get credit for the tool alone. False means a read on a deferral. Wrong means a bad tool or field on a supported request. Pairs require both sides correct. Each side has 448 questions. Intervals compare each method with prior in percentage points, resampling whole wording families 10,000 times. Only div12 was preselected. Latency covers routing alone.</p>
+@MAIN@
+<h2>Where the errors occur</h2><p>Each cell shows hits / false / wrong. A statement, refusal, historical query, other device, explanation, multiple tasks or unsupported scope should trigger deferral.</p>@CAT@
+<h2>Freeform sensitivity check</h2><p>96 separately written questions, split evenly. Same author, frozen policies applied to phone logits. These prompts provide a small check on wording effects.</p>@EXTRA@
+<p>Cost4 read the cable connection for “Cable’s in. Am I charging?” Div4 chose total storage for “Give me the unused GB count for this phone.” The earlier contrastive model proposed a device read for “Can you see the used-space figure in this picture?”</p>
+<h2>What drove the trade-off?</h2><p>Replaying div12 with the old raw 0.994 rule gives 209 hits, 14 false routes and two wrong fields. The frozen calibrated rule gave 46 / 0 / 0. Temperature scaling preserves order. The strict cutoff selected on calibration data explains much of the lost coverage. This replay is diagnostic only.</p>
+<h2>Calibration and device costs</h2><p>Matched counts use the most inclusive gated prefix with at most 15 false routes on this test. These hindsight settings cannot justify deployment. Brier and ECE measure eligibility. AURC averages cumulative forced tool and field error in descending score order across all questions. Device shifts compare Spark and ARM decisions at ARM-selected settings. First includes initialization and one inference after Node startup. Live is the median of five verified battery probes per model.</p>@PERF@
+<h2>Why did 11 false routes become 34?</h2>
+<p>On the original 1,271 prompts, nine failures persisted, two disappeared and 25 appeared. All 25 newly false requests crossed the read cutoff. Sixteen already passed the old auxiliary gates. Holding those gates fixed and swapping only decision scores raises 11 to 26. Swapping only gates gives nine. The new scores explain most of the regression, with a further interaction between scores and gates.</p>
+<h2>Development ablations</h2>
+<p>403 historical validation questions. Fixed uses the same eligibility cutoff across Spark runs. The three fits set thresholds on a separate 407 examples. Uncapped mining repeated 128 unique negatives. A cap of four increased that to 1,270. The primary choice used phone outputs because export changed decisions.</p>@AB@
+<footer>These are synthetic English prompts for eight fields across two read-only tools. No evaluation prompt executed a tool. Only the separate fixed battery probe ran live. USB charging prevents a defensible energy estimate. No production change.</footer>
+<script>
+const [Q,P,L,M]=@DATA@, el=id=>document.getElementById(id), model=el('model'), slider=el('slider')
+for(const k in L)model.add(new Option(k,k))
+model.value='div12'
+let cutoff,mode
+function setup(match=false){
+ const k=model.value, a=P[k].map(x=>x[0])
+ cutoff=match?M[k].matchCut:L[k].cut
+ slider.min=Math.min(...a,cutoff)-.01;slider.max=Math.max(...a,cutoff)+.01;slider.value=cutoff
+ mode=match?'Exploratory · test-derived cutoff':'Frozen · '+(k==='div12'?'primary':'comparison')
+ draw()
+}
+function plot(id,w,pts,x,y,bins){
+ let h=185,u=w-55,X=v=>36+u*v,Y=v=>201-h*v
+ let s=''
+ for(let t of [0,.25,.5,.75,1]){
+ s+='<path stroke="#e1e7e5" d="M36 '+Y(t)+'h'+u+'"/><g font-size="11" fill="#485b55"><text x="2" y="'+(Y(t)+4)+'">'+100*t+'%</text><text text-anchor="middle" x="'+X(t)+'" y="220">'+100*t+'%</text></g>'
+ }
+ const dot=(a,b,r)=>'<circle cx="'+X(a)+'" cy="'+Y(b)+'" r="'+r+'" fill="#c35326" opacity=".85"/>'
+ if(bins)s+='<path d="M36 201L'+X(1)+' 16" stroke="#628e83" stroke-dasharray="4 3"/>'+bins.map(([n,a,b])=>dot(a,b,2+Math.sqrt(n)*.28)).join('')
+ else s+='<polyline stroke="#007b68" stroke-width="2" fill="none" points="'+pts.map(([a,b])=>X(a)+','+Y(b)).join(' ')+'"/>'+(x?dot(x,y,5):'')
+ el(id).innerHTML=s
+}
+function draw(){
+ let k=model.value,V=P[k],n=0,h=0,f=0,w=0,lines=[],filter=el('filter').value,query=el('search').value.toLowerCase()
+ el('cut').textContent=cutoff.toFixed(5);el('mode').textContent=mode
+ V.forEach(([s,g,t,a,b],i)=>{
+ let d=Q[i],use=g&&s>=cutoff,neg=d.label==='pass',r=use?(b?'Hit':neg?'False':'Wrong'):neg?'Deferred correctly':'Missed'
+ if(use){n++;if(b)h++;else if(neg)f++;else w++}
+ if((filter==='All'||filter===r)&&(d.q+' '+d.kind).toLowerCase().includes(query))lines.push('<tr>'+[d.q,d.kind,d.field||'defer',use?a:g?'below cutoff':'gated',s.toFixed(3),r].map(x=>'<td>'+x+'</td>').join('')+'</tr>')
+ })
+ el('stats').textContent=h+' correct / 448　 ·　 '+f+' false / 448　 ·　 '+w+' wrong　 ·　 '+(896-n)+' deferred　 ·　 '+(n?((f+w)*100/n).toFixed(1)+'%':'—')+' risk'
+ el('count').textContent=lines.length+' questions';el('list').innerHTML=lines.join('')
+ let e=0,pts=[],v=V.filter(x=>x[1]).sort((a,b)=>b[0]-a[0])
+ v.forEach((a,i)=>{if(!a[4])e++;if(!v[i+1]||v[i+1][0]!==a[0])pts.push([(i+1)/896,e/(i+1)])})
+ plot('curve',510,pts,n/896,(w+f)/n);plot('cal',245,null,null,null,M[k].bins)
+}
+model.onchange=el('reset').onclick=()=>setup();el('match').onclick=()=>setup(true)
+slider.oninput=()=>{cutoff=+slider.value;mode='Exploratory · manual cutoff';draw()}
+el('filter').onchange=el('search').oninput=draw;setup()
+</script></html>
