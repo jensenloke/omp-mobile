@@ -1,0 +1,62 @@
+{
+  "device": "CPH2671",
+  "n": 2112,
+  "batteryC": [
+    35.4,
+    37.6
+  ],
+  "decisionDifferences": {
+    "stage": 2,
+    "previous": 0,
+    "priorAll": 0,
+    "older": 1,
+    "agree": 3,
+    "proposer": 2,
+    "firstOnly": 0,
+    "secondOnly": 0,
+    "updated": 1,
+    "updated2": 0,
+    "checkAll": 1,
+    "checkAll2": 0
+  },
+  "pathDifferences": {
+    "stage": 2,
+    "previous": 2,
+    "priorAll": 2,
+    "older": 6,
+    "agree": 2,
+    "proposer": 2,
+    "firstOnly": 2,
+    "secondOnly": 2,
+    "updated": 2,
+    "updated2": 1,
+    "checkAll": 2,
+    "checkAll2": 1
+  },
+  "toolDifferences": {
+    "regex": 0,
+    "tfidf": 0
+  },
+  "updated": {
+    "abstain to abstain": 651,
+    "abstain to correct": 122,
+    "abstain to wrong": 22,
+    "correct to abstain": 53,
+    "correct to correct": 489,
+    "correct to wrong": 2,
+    "wrong to abstain": 1,
+    "wrong to correct": 2,
+    "wrong to wrong": 2
+  },
+  "updated2": {
+    "abstain to abstain": 660,
+    "abstain to correct": 123,
+    "abstain to wrong": 12,
+    "correct to abstain": 62,
+    "correct to correct": 479,
+    "correct to wrong": 3,
+    "wrong to abstain": 2,
+    "wrong to correct": 2,
+    "wrong to wrong": 1
+  }
+}

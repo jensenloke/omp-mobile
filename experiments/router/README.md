@@ -4,7 +4,7 @@ Research checkpoint through final active instructions, 25 December 2026. This di
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
 
-[Final active instructions](active/README.md) covers the two-model fine-tune. Only Mac dry-run results are available so far.
+[Final active instructions](active/README.md) covers the two-model fine-tune. On the Find N5 both new pairs blocked 448 of 448 cancellations and handled 145 of 448 changes correctly. Wrong readings rose from five to 26 and 16.
 
 ## Experiment log
 

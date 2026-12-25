@@ -97,3 +97,9 @@ __pycache__/
 !active/local/cancellations.json
 !active/local/timing.json
 !active/local/regression.json
+!active/summary.json
+!active/tools.json
+!active/intervals.json
+!active/cancellations.json
+!active/timing.json
+!active/replication.json

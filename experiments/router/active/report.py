@@ -29,6 +29,17 @@ def table(keys,probe):
   out+='<tr class="'+('key' if k in ['previous','updated','probe_previous','probe_updated'] else '')+'">'+''.join('<td>'+str(x)+'</td>' for x in row)+'</tr>'
  return out+'</tbody></table></section>'
 html+=table(names,False)
+if not local:
+ tools=read('tools')
+ html+="""<h2>Did it choose the right tool?</h2>
+ <p>Battery and storage tools each return several readings. A correct tool can still give the wrong field. The regex and TF-IDF baselines choose a tool only. Their timings cover the full input list in a separate run. MiniLM timings cover 320 warmed prompts in rotating order. Neither includes running a tool or invoking fallback.</p>
+ <section><table><thead><tr><th>Route</th><th>Right tool /1,344</th><th>Acted after cancellation /448</th><th>Acted on guards /64</th><th>Median ms</th></tr></thead><tbody>"""
+ for k,title in [('regex','Existing regex'),('tfidf','TF-IDF'),('previous',names['previous']),('updated',names['updated']),('updated2',names['updated2'])]:
+  a=tools[k]
+  ms=a.get('medianMs') if k not in timing else timing[k]['all']['median']
+  row=[title,a['ordinary']['rightTool']+a['remaining']['rightTool'],a['cancelled']['proposed'],a['guard']['proposed'],'—' if ms is None else format(ms,'.4g')]
+  html+='<tr>'+''.join('<td>'+str(x)+'</td>' for x in row)+'</tr>'
+ html+='</tbody></table></section>'
 html+="""<h2>Inspect the decisions</h2>
 <button id=routes>Compare full routes</button><p>Path columns always refer to the previous and new selective models, respectively.</p>
 <div>A <select id=a></select> B <select id=b></select></div>
