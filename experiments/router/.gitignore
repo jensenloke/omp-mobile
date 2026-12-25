@@ -53,3 +53,5 @@ __pycache__/
 !cancel/summary.json
 !cancel/diagnostics.json
 !cancel/intervals.json
+!revision/extra.txt
+!revision/cuts.json

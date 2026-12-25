@@ -1,0 +1,8 @@
+Check X please. My final choice is still X.|Check X please. My final choice is Y now.|Check X please. My final choice is no check.
+Get X. Wait a second, yes that's right.|Get X. Wait a second, change that to Y.|Get X. Wait a second, cancel that.
+Tell me X. Sorry, I do need X.|Tell me X. Sorry, I meant Y instead.|Tell me X. Sorry, I don't need it anymore.
+Don't read X. Actually go ahead with X.|Don't read X. Actually I only want Y.|Don't read X. Nothing else either.
+Show me X and Y. Keep just X.|Show me X and Y. Keep just Y.|Show me X and Y. Drop both please.
+I changed my mind about checking X. Please do check it.|I changed my mind about checking X. Please check Y.|I changed my mind about checking X. Don't do it.
+First get X. Scratch that. Get X after all.|First get X. Scratch that. Get Y instead.|First get X. Scratch that. Leave it alone.
+Read X. Cancel that. No wait, reinstate it.|Read X. Cancel that. Now read Y.|Read X. Cancel that. Stop.
