@@ -1,6 +1,6 @@
 # On-device routing experiments
 
-Research checkpoint through completeness review, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+Research checkpoint through first-stage sufficiency, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
 
@@ -18,6 +18,7 @@ Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabu
 | [Second-stage verification](rethink/README.md) | Can the verifier preserve a corrected choice? | Correct switches rose from 2 to 24 of 256, then 29 on repeat. Gains clustered in a few phrasings. Requiring agreement cut wrong switches from 22 to 15 in the first run. |
 | [Single-answer reviewer](reviewer/README.md) | Can one proposal replace eight checks? | Correct switches rose from 49 to 97 of 256. Median routing on reviewed prompts fell from 36.91 to 12.19 ms. Four multi-reading requests were incompletely approved. |
 | [Completeness review](whole/README.md) | Does one reading cover the whole request? | Partial answers fell from 62 to 59 of 288. Of those 59, 52 skipped review. Checking every proposal reduced errors to 17 at a cost to ordinary requests. |
+| [First-stage sufficiency](suffice/README.md) | When should a proposal skip review? | Direct partial answers fell from 38 to zero, but 42 passed review. Unwanted proposals after cancellations rose from 5 to 17. |
 
 Each study had fresh wording. Compare methods on the same test before drawing conclusions. Raw outputs and per-prompt HTML inspectors referenced by study notes are private archive artifacts.
 

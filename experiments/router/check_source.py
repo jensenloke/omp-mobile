@@ -200,3 +200,24 @@ for name, row in whole.items():
 for name, timeset in latency.items():
     assert timeset['all']['n'] == timeset['reviewed']['n'] + timeset['bypass']['n'] == 320
 print('Verified completeness routing, fixed proposals and bypass counts')
+
+suffice = json.loads((root / 'suffice/summary.json').read_text())
+assert set(suffice) == set(json.loads((root / 'suffice/methods.json').read_text()))
+for name, row in suffice.items():
+    for section, parts in {
+        'both': ('same','cross'), 'partial': ('both','extra'), 'single': ('reject','mention'),
+        'ordinary': ('clean','typo'), 'cancelled': ('cancel','withdraw'),
+        'all': ('partial','single','only','keep','switch','restore','ordinary','cancelled','guard')
+    }.items():
+        for metric in row[section]:
+            assert row[section][metric] == sum(row[x][metric] for x in parts), (name,section,metric)
+    assert row['all']['n'] == 1696
+    for section, s in row.items():
+        if section == 'triples':
+            continue
+        assert s['n'] == sum(s[z] for z in ('blocked','direct','defer','checks'))
+        assert s['direct'] == s['correct'] - s['checkedRight'] + s['directWrong'] + s['uncheckedBad']
+    if name in ('checkAll','priorAll','checkAll2'):
+        assert row['all']['direct'] == 0
+    assert row['triples'] <= min(row['reject']['correct'],row['mention']['correct'],288-row['both']['unwanted'])
+print('Verified first-stage sufficiency decisions and route counts')

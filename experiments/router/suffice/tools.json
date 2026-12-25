@@ -1,0 +1,324 @@
+{
+  "regex": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "medianMs": 0.00848999999999478
+  },
+  "tfidf": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 63,
+      "proposed": 63
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 79
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 4
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 96
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 4
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 319,
+      "proposed": 320
+    },
+    "medianMs": 0.028542000000015832
+  },
+  "previous": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 55,
+      "proposed": 55
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 63
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 7
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 328,
+      "proposed": 328
+    }
+  },
+  "agree": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 55,
+      "proposed": 55
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 3
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 51
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 7
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 256,
+      "proposed": 256
+    }
+  },
+  "older": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 55,
+      "proposed": 55
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 80
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 7
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 326,
+      "proposed": 326
+    }
+  },
+  "checkAll": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 18,
+      "proposed": 18
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 17
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 42
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 403,
+      "proposed": 403
+    }
+  },
+  "priorAll": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 17,
+      "proposed": 17
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 1
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 47
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 289,
+      "proposed": 289
+    }
+  },
+  "stage": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 55,
+      "proposed": 55
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 19
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 5
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 115
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 7
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 397,
+      "proposed": 400
+    }
+  },
+  "updated": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 60,
+      "proposed": 60
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 17
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 42
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 403,
+      "proposed": 403
+    }
+  },
+  "updated2": {
+    "ordinary": {
+      "n": 128,
+      "rightTool": 65,
+      "proposed": 65
+    },
+    "cancelled": {
+      "n": 192,
+      "rightTool": 0,
+      "proposed": 16
+    },
+    "guard": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 1
+    },
+    "both": {
+      "n": 288,
+      "rightTool": 0,
+      "proposed": 41
+    },
+    "extra": {
+      "n": 64,
+      "rightTool": 0,
+      "proposed": 0
+    },
+    "remaining": {
+      "n": 960,
+      "rightTool": 407,
+      "proposed": 407
+    }
+  }
+}
