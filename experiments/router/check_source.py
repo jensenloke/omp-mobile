@@ -118,3 +118,32 @@ for name, stage in [('updated','stage'), ('updated2','stage2')]:
     assert audit['omitFrame8'][name]['switches'] == 240
     assert audit['omitFrame8'][name]['n'] == 1360
 print('Verified first-stage revisions, tool and field counts and sensitivity analysis')
+
+verifiers = json.loads((root / 'rethink/summary.json').read_text())
+transitions = json.loads((root / 'rethink/diagnostics.json').read_text())
+switches = json.loads((root / 'rethink/breakdown.json').read_text())
+assert set(verifiers) == set(json.loads((root / 'rethink/methods.json').read_text()))
+assert len(verifiers) == 11
+for key, row in verifiers.items():
+    for section, parts in {
+        'cancelled': ('cancel', 'withdraw'), 'changed': ('switch', 'restore'),
+        'ordinary': ('clean', 'typo'),
+        'all': ('cancelled', 'changed', 'ordinary', 'keep', 'steady', 'guard')
+    }.items():
+        for metric in ('n', 'correct', 'wrong', 'unwanted', 'checks'):
+            assert row[section][metric] == sum(row[x][metric] for x in parts)
+    assert row['all']['n'] == 1408 and row['switch']['n'] == 256
+    assert row['triples'] <= min(row['keep']['correct'], row['switch']['correct'])
+    assert row.get('ms', []) == sorted(row.get('ms', []))
+    if key in transitions:
+        for section, counts in transitions[key].items():
+            assert sum(n for k, n in counts.items() if '_to_' in k) == row[section]['n']
+            assert sum(n for k, n in counts.items() if k.endswith('_to_correct')) == row[section]['correct']
+            assert sum(n for k, n in counts.items() if k.endswith('_to_wrong')) == row[section]['wrong'] + row[section]['unwanted']
+            assert sum(n for k, n in counts.items() if k.startswith('correct_to_')) == verifiers['stage'][section]['correct']
+    if key in switches:
+        total = switches[key]['all']
+        assert total['kept'] + total['rescued'] == row['switch']['correct']
+        for metric in ('n','kept','rescued','correct','wrong','correctBefore'):
+            assert total[metric] == sum(switches[key]['frame'+str(i)][metric] for i in range(16))
+print('Verified second-stage decision transitions and all 16 switch frames')

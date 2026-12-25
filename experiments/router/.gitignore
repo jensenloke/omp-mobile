@@ -63,3 +63,8 @@ __pycache__/
 !rethink/lessons.txt
 !rethink/single.txt
 !rethink/methods.json
+!rethink/summary.json
+!rethink/diagnostics.json
+!rethink/breakdown.json
+!rethink/intervals.json
+!rethink/tools.json
