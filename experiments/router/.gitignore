@@ -50,3 +50,6 @@ __pycache__/
 !cancel/gate.json
 !cancel/lessons.txt
 !cancel/single.txt
+!cancel/summary.json
+!cancel/diagnostics.json
+!cancel/intervals.json

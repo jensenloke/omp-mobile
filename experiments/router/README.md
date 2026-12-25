@@ -1,6 +1,6 @@
 # On-device routing experiments
 
-Research checkpoint through selective verification, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+Research checkpoint through cancellations and changes of mind, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
 
@@ -13,6 +13,7 @@ Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabu
 | [Ranking](rank/README.md) | Can it choose a reading or neither? | 77 of 384 three-way trials, then 65. Both controls got 64. |
 | [Candidate](candidate/README.md) | Can it label each reading separately? | Named macro F1 was 74.8% and 72.8%. The ranker alone completed more trials. |
 | [Selective verification](cascade/README.md) | When should a second model check the ranker? | 306 of 1,696 prompts triggered verification. Wrong two-field proposals fell from 56 to 4, correct ones from 290 to 234. |
+| [Cancellations](cancel/README.md) | Does the final instruction override the first one? | Unwanted proposals fell from 75 to 30 of 352. Correct changes rose from 35 to 56, with fewer correct reaffirmations. |
 
 Each study had fresh wording. Compare methods on the same test before drawing conclusions. Raw outputs and per-prompt HTML inspectors referenced by study notes are private archive artifacts.
 

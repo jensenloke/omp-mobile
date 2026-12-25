@@ -67,3 +67,23 @@ for metric in ('correct', 'wrong', 'unwanted'):
     assert cascade['always']['all'][metric] == cascade['approved']['all'][metric]
 assert len(json.loads((root / 'cascade/gate.json').read_text())['coef']) == 384
 print('Verified five selective verification variants and gate dimensions')
+
+cancellations = json.loads((root / 'cancel/summary.json').read_text())
+assert len(cancellations) == 17
+for key, row in cancellations.items():
+    for section, parts in {
+        'cancelled': ('cancel', 'withdraw'), 'changed': ('switch', 'restore'),
+        'ordinary': ('clean', 'typo'),
+        'all': ('cancelled', 'changed', 'ordinary', 'keep', 'guard')
+    }.items():
+        for metric in ('n', 'correct', 'wrong', 'unwanted'):
+            assert row[section][metric] == sum(row[x][metric] for x in parts), (key, section, metric)
+    assert row['all']['n'] == 1280
+    assert row['cancelled']['n'] == row['changed']['n'] == 352
+    assert row['triples'] <= min(row['keep']['correct'], row['switch']['correct'])
+    assert row.get('ms', []) == sorted(row.get('ms', []))
+stages = json.loads((root / 'cancel/diagnostics.json').read_text())
+for key, values in stages.items():
+    for case in ('cancel', 'withdraw'):
+        assert sum(values[case].get(x, 0) for x in ('unwantedAfterCheck', 'unwantedUnchecked')) == cancellations[key][case]['unwanted']
+print('Verified cancellation outcomes and stage attribution')

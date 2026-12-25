@@ -1,0 +1,391 @@
+{
+  "previous": {
+    "keep": {
+      "n": 256,
+      "blockedSecond": 75,
+      "lostCorrect": 64,
+      "blockedFirst": 119,
+      "correct": 59,
+      "verifierAloneCorrect": 60,
+      "wrong": 3,
+      "repaired": 1
+    },
+    "style_repeated": {
+      "n": 192,
+      "blockedSecond": 91,
+      "lostCorrect": 65,
+      "blockedFirst": 56,
+      "unwantedAfterCheck": 18,
+      "wrong": 7,
+      "correct": 8,
+      "verifierAloneCorrect": 7,
+      "stoppedByVerifier": 11,
+      "repaired": 1,
+      "unwantedUnchecked": 1
+    },
+    "switch": {
+      "n": 256,
+      "correct": 28,
+      "verifierAloneCorrect": 29,
+      "wrong": 31,
+      "blockedSecond": 108,
+      "lostCorrect": 49,
+      "blockedFirst": 89,
+      "repaired": 1
+    },
+    "style_negation": {
+      "n": 192,
+      "correct": 29,
+      "verifierAloneCorrect": 26,
+      "blockedFirst": 143,
+      "blockedSecond": 20,
+      "lostCorrect": 20
+    },
+    "style_position": {
+      "n": 192,
+      "blockedFirst": 157,
+      "verifierAloneCorrect": 24,
+      "correct": 4,
+      "blockedSecond": 24,
+      "lostCorrect": 12,
+      "unwantedAfterCheck": 1,
+      "unwantedUnchecked": 2,
+      "wrong": 4,
+      "repaired": 1
+    },
+    "clean": {
+      "n": 128,
+      "correct": 54,
+      "blockedFirst": 74,
+      "verifierAloneCorrect": 84
+    },
+    "style_ordinary": {
+      "n": 256,
+      "correct": 109,
+      "blockedFirst": 145,
+      "verifierAloneCorrect": 152,
+      "wrong": 2
+    },
+    "withdraw": {
+      "n": 96,
+      "blockedFirst": 73,
+      "unwantedUnchecked": 9,
+      "stoppedByVerifier": 12,
+      "unwantedAfterCheck": 2
+    },
+    "style_single": {
+      "n": 192,
+      "blockedFirst": 141,
+      "unwantedUnchecked": 9,
+      "wrong": 2,
+      "blockedSecond": 19,
+      "correct": 7,
+      "verifierAloneCorrect": 15,
+      "stoppedByVerifier": 12,
+      "lostCorrect": 13,
+      "unwantedAfterCheck": 2
+    },
+    "typo": {
+      "n": 128,
+      "blockedFirst": 71,
+      "verifierAloneCorrect": 68,
+      "correct": 55,
+      "wrong": 2
+    },
+    "cancel": {
+      "n": 256,
+      "blockedFirst": 164,
+      "unwantedAfterCheck": 40,
+      "stoppedByVerifier": 28,
+      "unwantedUnchecked": 24
+    },
+    "guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_revision": {
+      "n": 192,
+      "wrong": 23,
+      "correct": 46,
+      "verifierAloneCorrect": 32,
+      "blockedSecond": 48,
+      "unwantedAfterCheck": 21,
+      "stoppedByVerifier": 17,
+      "blockedFirst": 16,
+      "lostCorrect": 16,
+      "unwantedUnchecked": 21
+    },
+    "restore": {
+      "n": 96,
+      "blockedFirst": 68,
+      "wrong": 2,
+      "blockedSecond": 19,
+      "correct": 7,
+      "verifierAloneCorrect": 15,
+      "lostCorrect": 13
+    }
+  },
+  "updated": {
+    "keep": {
+      "n": 256,
+      "correct": 40,
+      "verifierAloneCorrect": 50,
+      "blockedFirst": 119,
+      "blockedSecond": 96,
+      "lostCorrect": 84,
+      "wrong": 1
+    },
+    "style_repeated": {
+      "n": 192,
+      "correct": 10,
+      "verifierAloneCorrect": 12,
+      "blockedFirst": 56,
+      "blockedSecond": 96,
+      "lostCorrect": 67,
+      "unwantedAfterCheck": 7,
+      "stoppedByVerifier": 23,
+      "repaired": 2
+    },
+    "switch": {
+      "n": 256,
+      "correct": 48,
+      "verifierAloneCorrect": 66,
+      "blockedSecond": 97,
+      "lostCorrect": 37,
+      "blockedFirst": 89,
+      "wrong": 22,
+      "repaired": 7
+    },
+    "style_negation": {
+      "n": 192,
+      "correct": 33,
+      "verifierAloneCorrect": 46,
+      "blockedFirst": 143,
+      "blockedSecond": 16,
+      "lostCorrect": 16
+    },
+    "style_position": {
+      "n": 192,
+      "blockedFirst": 157,
+      "verifierAloneCorrect": 25,
+      "correct": 7,
+      "blockedSecond": 20,
+      "lostCorrect": 10,
+      "unwantedUnchecked": 3,
+      "repaired": 1,
+      "wrong": 5
+    },
+    "clean": {
+      "n": 128,
+      "correct": 54,
+      "blockedFirst": 74,
+      "verifierAloneCorrect": 91
+    },
+    "style_ordinary": {
+      "n": 256,
+      "correct": 109,
+      "blockedFirst": 145,
+      "verifierAloneCorrect": 166,
+      "wrong": 2
+    },
+    "withdraw": {
+      "n": 96,
+      "blockedFirst": 73,
+      "stoppedByVerifier": 21,
+      "unwantedUnchecked": 2
+    },
+    "style_single": {
+      "n": 192,
+      "blockedFirst": 141,
+      "stoppedByVerifier": 21,
+      "verifierAloneCorrect": 30,
+      "correct": 8,
+      "repaired": 3,
+      "blockedSecond": 19,
+      "lostCorrect": 15,
+      "unwantedUnchecked": 2,
+      "wrong": 1
+    },
+    "typo": {
+      "n": 128,
+      "blockedFirst": 71,
+      "verifierAloneCorrect": 75,
+      "correct": 55,
+      "wrong": 2
+    },
+    "cancel": {
+      "n": 256,
+      "blockedFirst": 164,
+      "unwantedAfterCheck": 7,
+      "stoppedByVerifier": 64,
+      "unwantedUnchecked": 21
+    },
+    "guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_revision": {
+      "n": 192,
+      "blockedSecond": 61,
+      "correct": 38,
+      "verifierAloneCorrect": 33,
+      "wrong": 18,
+      "stoppedByVerifier": 41,
+      "blockedFirst": 16,
+      "lostCorrect": 28,
+      "unwantedUnchecked": 18,
+      "repaired": 4
+    },
+    "restore": {
+      "n": 96,
+      "blockedFirst": 68,
+      "verifierAloneCorrect": 30,
+      "correct": 8,
+      "repaired": 3,
+      "blockedSecond": 19,
+      "lostCorrect": 15,
+      "wrong": 1
+    }
+  },
+  "updated2": {
+    "keep": {
+      "n": 256,
+      "correct": 42,
+      "verifierAloneCorrect": 56,
+      "blockedFirst": 119,
+      "blockedSecond": 92,
+      "lostCorrect": 82,
+      "wrong": 3
+    },
+    "style_repeated": {
+      "n": 192,
+      "correct": 11,
+      "verifierAloneCorrect": 13,
+      "blockedFirst": 56,
+      "blockedSecond": 91,
+      "lostCorrect": 64,
+      "stoppedByVerifier": 22,
+      "unwantedAfterCheck": 8,
+      "wrong": 4
+    },
+    "switch": {
+      "n": 256,
+      "correct": 44,
+      "verifierAloneCorrect": 58,
+      "blockedSecond": 99,
+      "repaired": 9,
+      "lostCorrect": 42,
+      "blockedFirst": 89,
+      "wrong": 24
+    },
+    "style_negation": {
+      "n": 192,
+      "correct": 29,
+      "verifierAloneCorrect": 39,
+      "blockedFirst": 143,
+      "blockedSecond": 20,
+      "lostCorrect": 20
+    },
+    "style_position": {
+      "n": 192,
+      "blockedFirst": 157,
+      "verifierAloneCorrect": 27,
+      "correct": 7,
+      "blockedSecond": 20,
+      "lostCorrect": 11,
+      "repaired": 3,
+      "unwantedUnchecked": 3,
+      "wrong": 5
+    },
+    "clean": {
+      "n": 128,
+      "correct": 54,
+      "blockedFirst": 74,
+      "verifierAloneCorrect": 101
+    },
+    "style_ordinary": {
+      "n": 256,
+      "correct": 109,
+      "blockedFirst": 145,
+      "verifierAloneCorrect": 181,
+      "wrong": 2
+    },
+    "withdraw": {
+      "n": 96,
+      "blockedFirst": 73,
+      "stoppedByVerifier": 21,
+      "unwantedUnchecked": 2
+    },
+    "style_single": {
+      "n": 192,
+      "blockedFirst": 141,
+      "verifierAloneCorrect": 40,
+      "stoppedByVerifier": 21,
+      "correct": 12,
+      "repaired": 4,
+      "blockedSecond": 15,
+      "lostCorrect": 12,
+      "unwantedUnchecked": 2,
+      "wrong": 1
+    },
+    "typo": {
+      "n": 128,
+      "blockedFirst": 71,
+      "verifierAloneCorrect": 80,
+      "correct": 55,
+      "wrong": 2
+    },
+    "cancel": {
+      "n": 256,
+      "blockedFirst": 164,
+      "stoppedByVerifier": 61,
+      "unwantedAfterCheck": 10,
+      "unwantedUnchecked": 21
+    },
+    "guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_guard": {
+      "n": 64,
+      "blockedFirst": 62,
+      "stoppedByVerifier": 2
+    },
+    "style_revision": {
+      "n": 192,
+      "blockedSecond": 60,
+      "lostCorrect": 29,
+      "correct": 39,
+      "verifierAloneCorrect": 35,
+      "repaired": 6,
+      "wrong": 18,
+      "stoppedByVerifier": 39,
+      "blockedFirst": 16,
+      "unwantedUnchecked": 18,
+      "unwantedAfterCheck": 2
+    },
+    "restore": {
+      "n": 96,
+      "blockedFirst": 68,
+      "verifierAloneCorrect": 40,
+      "correct": 12,
+      "repaired": 4,
+      "blockedSecond": 15,
+      "lostCorrect": 12,
+      "wrong": 1
+    }
+  }
+}
