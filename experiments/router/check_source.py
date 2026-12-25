@@ -87,3 +87,34 @@ for key, values in stages.items():
     for case in ('cancel', 'withdraw'):
         assert sum(values[case].get(x, 0) for x in ('unwantedAfterCheck', 'unwantedUnchecked')) == cancellations[key][case]['unwanted']
 print('Verified cancellation outcomes and stage attribution')
+
+revision = json.loads((root / 'revision/summary.json').read_text())
+audit = json.loads((root / 'revision/sensitivity.json').read_text())
+flags = json.loads((root / 'revision/diagnostics.json').read_text())
+legacy = json.loads((root / 'revision/tools.json').read_text())
+assert len(revision) == 11
+for key, row in revision.items():
+    for section, parts in {
+        'cancelled': ('cancel', 'withdraw'), 'changed': ('switch', 'restore'),
+        'ordinary': ('clean', 'typo'),
+        'all': ('cancelled', 'changed', 'ordinary', 'keep', 'steady', 'guard')
+    }.items():
+        for metric in ('n', 'correct', 'wrong', 'unwanted', 'checks'):
+            assert row[section][metric] == sum(row[x][metric] for x in parts)
+    assert row['all']['n'] == 1408
+    assert row['cancelled']['n'] == row['changed']['n'] == 352
+    assert row['triples'] <= min(row['keep']['correct'], row['switch']['correct'])
+    assert row.get('ms', []) == sorted(row.get('ms', []))
+    if key in flags:
+        d = flags[key]['cancelled']
+        assert d['verified'] + d['unchecked'] == row['cancelled']['unwanted']
+        assert flags[key]['revisions']['n'] == 960
+    if key in legacy:
+        assert legacy[key]['cancelled']['proposed'] == row['cancelled']['unwanted']
+for name, stage in [('updated','stage'), ('updated2','stage2')]:
+    counts = audit['all'][name]
+    assert counts['right'] == revision[name]['switch']['correct']
+    assert sum(v for k,v in counts.items() if k.startswith('correct_to_')) == revision[stage]['switch']['correct']
+    assert audit['omitFrame8'][name]['switches'] == 240
+    assert audit['omitFrame8'][name]['n'] == 1360
+print('Verified first-stage revisions, tool and field counts and sensitivity analysis')

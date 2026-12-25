@@ -1,0 +1,458 @@
+{
+  "previous": {
+    "keep": {
+      "n": 256,
+      "revision": null,
+      "flag": 252,
+      "blocked": 112,
+      "unchecked": 1,
+      "verified": 34
+    },
+    "switch": {
+      "n": 256,
+      "revision": null,
+      "flag": 246,
+      "blocked": 123,
+      "unchecked": 3,
+      "verified": 16
+    },
+    "cancel": {
+      "n": 256,
+      "revision": null,
+      "flag": 238,
+      "blocked": 131,
+      "unchecked": 6,
+      "verified": 29
+    },
+    "restore": {
+      "n": 96,
+      "revision": null,
+      "flag": 78,
+      "blocked": 78,
+      "unchecked": 0,
+      "verified": 8
+    },
+    "withdraw": {
+      "n": 96,
+      "revision": null,
+      "flag": 79,
+      "blocked": 45,
+      "unchecked": 9,
+      "verified": 6
+    },
+    "clean": {
+      "n": 128,
+      "revision": null,
+      "flag": 8,
+      "blocked": 65,
+      "unchecked": 59,
+      "verified": 4
+    },
+    "typo": {
+      "n": 128,
+      "revision": null,
+      "flag": 8,
+      "blocked": 65,
+      "unchecked": 60,
+      "verified": 3
+    },
+    "guard": {
+      "n": 64,
+      "revision": null,
+      "flag": 12,
+      "blocked": 64,
+      "unchecked": 0,
+      "verified": 0
+    },
+    "steady": {
+      "n": 128,
+      "revision": null,
+      "flag": 60,
+      "blocked": 42,
+      "unchecked": 39,
+      "verified": 45
+    },
+    "cancelled": {
+      "n": 352,
+      "revision": null,
+      "flag": 317,
+      "blocked": 176,
+      "unchecked": 15,
+      "verified": 35
+    },
+    "changed": {
+      "n": 352,
+      "revision": null,
+      "flag": 324,
+      "blocked": 201,
+      "unchecked": 3,
+      "verified": 24
+    },
+    "ordinary": {
+      "n": 256,
+      "revision": null,
+      "flag": 16,
+      "blocked": 130,
+      "unchecked": 119,
+      "verified": 7
+    },
+    "all": {
+      "n": 1408,
+      "revision": null,
+      "flag": 981,
+      "blocked": 725,
+      "unchecked": 177,
+      "verified": 145
+    },
+    "revisions": {
+      "n": 960,
+      "revision": null,
+      "flag": 893,
+      "blocked": 489,
+      "unchecked": 19,
+      "verified": 93
+    }
+  },
+  "frozen": {
+    "keep": {
+      "n": 256,
+      "revision": 190,
+      "flag": 201,
+      "blocked": 112,
+      "unchecked": 36,
+      "verified": 24
+    },
+    "switch": {
+      "n": 256,
+      "revision": 183,
+      "flag": 206,
+      "blocked": 123,
+      "unchecked": 25,
+      "verified": 14
+    },
+    "cancel": {
+      "n": 256,
+      "revision": 188,
+      "flag": 189,
+      "blocked": 131,
+      "unchecked": 32,
+      "verified": 20
+    },
+    "restore": {
+      "n": 96,
+      "revision": 77,
+      "flag": 58,
+      "blocked": 78,
+      "unchecked": 6,
+      "verified": 4
+    },
+    "withdraw": {
+      "n": 96,
+      "revision": 76,
+      "flag": 35,
+      "blocked": 45,
+      "unchecked": 30,
+      "verified": 2
+    },
+    "clean": {
+      "n": 128,
+      "revision": 4,
+      "flag": 3,
+      "blocked": 65,
+      "unchecked": 62,
+      "verified": 1
+    },
+    "typo": {
+      "n": 128,
+      "revision": 7,
+      "flag": 5,
+      "blocked": 65,
+      "unchecked": 61,
+      "verified": 2
+    },
+    "guard": {
+      "n": 64,
+      "revision": 5,
+      "flag": 16,
+      "blocked": 64,
+      "unchecked": 0,
+      "verified": 0
+    },
+    "steady": {
+      "n": 128,
+      "revision": 35,
+      "flag": 27,
+      "blocked": 42,
+      "unchecked": 69,
+      "verified": 17
+    },
+    "cancelled": {
+      "n": 352,
+      "revision": 264,
+      "flag": 224,
+      "blocked": 176,
+      "unchecked": 62,
+      "verified": 22
+    },
+    "changed": {
+      "n": 352,
+      "revision": 260,
+      "flag": 264,
+      "blocked": 201,
+      "unchecked": 31,
+      "verified": 18
+    },
+    "ordinary": {
+      "n": 256,
+      "revision": 11,
+      "flag": 8,
+      "blocked": 130,
+      "unchecked": 123,
+      "verified": 3
+    },
+    "all": {
+      "n": 1408,
+      "revision": 765,
+      "flag": 740,
+      "blocked": 725,
+      "unchecked": 321,
+      "verified": 84
+    },
+    "revisions": {
+      "n": 960,
+      "revision": 714,
+      "flag": 689,
+      "blocked": 489,
+      "unchecked": 129,
+      "verified": 64
+    }
+  },
+  "updated": {
+    "keep": {
+      "n": 256,
+      "revision": 182,
+      "flag": 253,
+      "blocked": 108,
+      "unchecked": 3,
+      "verified": 31
+    },
+    "switch": {
+      "n": 256,
+      "revision": 178,
+      "flag": 255,
+      "blocked": 100,
+      "unchecked": 1,
+      "verified": 13
+    },
+    "cancel": {
+      "n": 256,
+      "revision": 217,
+      "flag": 255,
+      "blocked": 208,
+      "unchecked": 0,
+      "verified": 13
+    },
+    "restore": {
+      "n": 96,
+      "revision": 88,
+      "flag": 88,
+      "blocked": 69,
+      "unchecked": 3,
+      "verified": 15
+    },
+    "withdraw": {
+      "n": 96,
+      "revision": 89,
+      "flag": 86,
+      "blocked": 88,
+      "unchecked": 3,
+      "verified": 3
+    },
+    "clean": {
+      "n": 128,
+      "revision": 0,
+      "flag": 2,
+      "blocked": 54,
+      "unchecked": 73,
+      "verified": 1
+    },
+    "typo": {
+      "n": 128,
+      "revision": 0,
+      "flag": 1,
+      "blocked": 59,
+      "unchecked": 69,
+      "verified": 0
+    },
+    "guard": {
+      "n": 64,
+      "revision": 7,
+      "flag": 18,
+      "blocked": 64,
+      "unchecked": 0,
+      "verified": 0
+    },
+    "steady": {
+      "n": 128,
+      "revision": 6,
+      "flag": 47,
+      "blocked": 50,
+      "unchecked": 48,
+      "verified": 29
+    },
+    "cancelled": {
+      "n": 352,
+      "revision": 306,
+      "flag": 341,
+      "blocked": 296,
+      "unchecked": 3,
+      "verified": 16
+    },
+    "changed": {
+      "n": 352,
+      "revision": 266,
+      "flag": 343,
+      "blocked": 169,
+      "unchecked": 4,
+      "verified": 28
+    },
+    "ordinary": {
+      "n": 256,
+      "revision": 0,
+      "flag": 3,
+      "blocked": 113,
+      "unchecked": 142,
+      "verified": 1
+    },
+    "all": {
+      "n": 1408,
+      "revision": 767,
+      "flag": 1005,
+      "blocked": 800,
+      "unchecked": 200,
+      "verified": 105
+    },
+    "revisions": {
+      "n": 960,
+      "revision": 754,
+      "flag": 937,
+      "blocked": 573,
+      "unchecked": 10,
+      "verified": 75
+    }
+  },
+  "updated2": {
+    "keep": {
+      "n": 256,
+      "revision": 173,
+      "flag": 253,
+      "blocked": 108,
+      "unchecked": 3,
+      "verified": 31
+    },
+    "switch": {
+      "n": 256,
+      "revision": 172,
+      "flag": 256,
+      "blocked": 106,
+      "unchecked": 0,
+      "verified": 12
+    },
+    "cancel": {
+      "n": 256,
+      "revision": 216,
+      "flag": 254,
+      "blocked": 205,
+      "unchecked": 0,
+      "verified": 13
+    },
+    "restore": {
+      "n": 96,
+      "revision": 88,
+      "flag": 88,
+      "blocked": 69,
+      "unchecked": 3,
+      "verified": 15
+    },
+    "withdraw": {
+      "n": 96,
+      "revision": 88,
+      "flag": 87,
+      "blocked": 84,
+      "unchecked": 6,
+      "verified": 5
+    },
+    "clean": {
+      "n": 128,
+      "revision": 0,
+      "flag": 2,
+      "blocked": 56,
+      "unchecked": 71,
+      "verified": 1
+    },
+    "typo": {
+      "n": 128,
+      "revision": 0,
+      "flag": 1,
+      "blocked": 57,
+      "unchecked": 70,
+      "verified": 1
+    },
+    "guard": {
+      "n": 64,
+      "revision": 7,
+      "flag": 19,
+      "blocked": 64,
+      "unchecked": 0,
+      "verified": 0
+    },
+    "steady": {
+      "n": 128,
+      "revision": 11,
+      "flag": 49,
+      "blocked": 48,
+      "unchecked": 48,
+      "verified": 32
+    },
+    "cancelled": {
+      "n": 352,
+      "revision": 304,
+      "flag": 341,
+      "blocked": 289,
+      "unchecked": 6,
+      "verified": 18
+    },
+    "changed": {
+      "n": 352,
+      "revision": 260,
+      "flag": 344,
+      "blocked": 175,
+      "unchecked": 3,
+      "verified": 27
+    },
+    "ordinary": {
+      "n": 256,
+      "revision": 0,
+      "flag": 3,
+      "blocked": 113,
+      "unchecked": 141,
+      "verified": 2
+    },
+    "all": {
+      "n": 1408,
+      "revision": 755,
+      "flag": 1009,
+      "blocked": 797,
+      "unchecked": 201,
+      "verified": 110
+    },
+    "revisions": {
+      "n": 960,
+      "revision": 737,
+      "flag": 938,
+      "blocked": 572,
+      "unchecked": 12,
+      "verified": 76
+    }
+  }
+}

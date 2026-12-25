@@ -1,0 +1,140 @@
+{
+  "all": {
+    "rank": {
+      "n": 1408,
+      "switches": 256,
+      "right": 19,
+      "wrong": 114,
+      "cancelled": 352,
+      "unwanted": 176
+    },
+    "previous": {
+      "n": 1408,
+      "switches": 256,
+      "right": 2,
+      "wrong": 17,
+      "cancelled": 352,
+      "unwanted": 50
+    },
+    "stage": {
+      "n": 1408,
+      "switches": 256,
+      "right": 103,
+      "wrong": 53,
+      "cancelled": 352,
+      "unwanted": 56
+    },
+    "updated": {
+      "n": 1408,
+      "switches": 256,
+      "right": 1,
+      "wrong": 13,
+      "correct_to_pass": 98,
+      "cancelled": 352,
+      "unwanted": 19,
+      "pass_to_pass": 100,
+      "wrong_to_pass": 44,
+      "correct_to_wrong": 4,
+      "wrong_to_wrong": 9,
+      "correct_to_correct": 1
+    },
+    "stage2": {
+      "n": 1408,
+      "switches": 256,
+      "right": 96,
+      "wrong": 54,
+      "cancelled": 352,
+      "unwanted": 63
+    },
+    "updated2": {
+      "n": 1408,
+      "switches": 256,
+      "right": 0,
+      "wrong": 12,
+      "correct_to_pass": 93,
+      "cancelled": 352,
+      "unwanted": 24,
+      "pass_to_pass": 106,
+      "wrong_to_pass": 45,
+      "correct_to_wrong": 3,
+      "wrong_to_wrong": 9
+    },
+    "frozen": {
+      "n": 1408,
+      "switches": 256,
+      "right": 5,
+      "wrong": 34,
+      "cancelled": 352,
+      "unwanted": 84
+    }
+  },
+  "omitFrame8": {
+    "rank": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 160,
+      "switches": 240,
+      "right": 18,
+      "wrong": 101
+    },
+    "previous": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 48,
+      "switches": 240,
+      "right": 2,
+      "wrong": 17
+    },
+    "stage": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 41,
+      "switches": 240,
+      "right": 87,
+      "wrong": 53
+    },
+    "updated": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 17,
+      "switches": 240,
+      "right": 1,
+      "wrong": 13,
+      "pass_to_pass": 100,
+      "correct_to_pass": 82,
+      "wrong_to_pass": 44,
+      "correct_to_wrong": 4,
+      "wrong_to_wrong": 9,
+      "correct_to_correct": 1
+    },
+    "stage2": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 48,
+      "switches": 240,
+      "right": 81,
+      "wrong": 53
+    },
+    "updated2": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 22,
+      "switches": 240,
+      "right": 0,
+      "wrong": 12,
+      "pass_to_pass": 106,
+      "correct_to_pass": 78,
+      "wrong_to_pass": 44,
+      "correct_to_wrong": 3,
+      "wrong_to_wrong": 9
+    },
+    "frozen": {
+      "n": 1360,
+      "cancelled": 336,
+      "unwanted": 77,
+      "switches": 240,
+      "right": 5,
+      "wrong": 32
+    }
+  }
+}
