@@ -1,8 +1,10 @@
 # On-device routing experiments
 
-Research checkpoint through first-stage sufficiency, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+Research checkpoint through final active instructions, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
+
+[Final active instructions](active/README.md) covers the two-model fine-tune. Only Mac dry-run results are available so far.
 
 ## Experiment log
 

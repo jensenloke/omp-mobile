@@ -1,0 +1,128 @@
+{
+  "previous": {
+    "switch": {
+      "n": 128,
+      "correct": 47,
+      "wrong": 10,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 17,
+      "priorFailures": 17,
+      "stillFailed": 17
+    },
+    "keep": {
+      "n": 128,
+      "correct": 49,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 17,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    }
+  },
+  "updated": {
+    "switch": {
+      "n": 128,
+      "correct": 51,
+      "wrong": 16,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 17,
+      "stillFailed": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 26,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    }
+  },
+  "updated2": {
+    "switch": {
+      "n": 128,
+      "correct": 52,
+      "wrong": 17,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "cancel": {
+      "n": 128,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 17,
+      "stillFailed": 0
+    },
+    "keep": {
+      "n": 128,
+      "correct": 64,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "restore": {
+      "n": 64,
+      "correct": 25,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    },
+    "withdraw": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "priorFailures": 0,
+      "stillFailed": 0
+    }
+  }
+}

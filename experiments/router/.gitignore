@@ -91,3 +91,9 @@ __pycache__/
 !active/methods.json
 !active/pairs.txt
 !active/singles.txt
+!active/local/summary.json
+!active/local/tools.json
+!active/local/intervals.json
+!active/local/cancellations.json
+!active/local/timing.json
+!active/local/regression.json
