@@ -88,3 +88,6 @@ __pycache__/
 !suffice/intervals.json
 !suffice/tools.json
 !suffice/cancellations.json
+!active/methods.json
+!active/pairs.txt
+!active/singles.txt

@@ -1,0 +1,20 @@
+Check X then Y. |Only the first one.|Only the second one.|Don't check anything.
+Tell me X and Y. |Correction, I only want X.|Correction, I only want Y.|Correction, I want neither.
+Can I have X followed by Y? |I've changed my mind, just X.|I've changed my mind, just Y.|I've changed my mind, nothing please.
+Get X and Y for my list. |I removed Y so only X.|I removed X so only Y.|I removed both so please don't look.
+Read X alongside Y. |Update, read X alone.|Update, read Y alone.|Update, no readings please.
+Show X plus Y. |Leave out the latter.|Leave out the former.|Leave out both.
+Check X. Actually Y. |Cancel that change, X please.|Keep that change, Y please.|Cancel the entire lookup.
+Fetch X and Y. Stop. |Actually fetch X now.|Actually fetch Y now.|I mean it, stop.
+I need X and Y. Forget it. |Wait, I still need X.|Wait, I still need Y.|I don't need either anymore.
+Get X. Wait, change to Y. |I take that change back.|I confirm the change.|I take the whole request back.
+Show X, then Y. |Please skip Y and do X.|Please skip X and do Y.|Please skip X and Y.
+Read X and Y off my phone. |I have Y now, only read X.|I have X now, only read Y.|I have both now, leave it alone.
+I wanted X plus Y. |On second thought only the first.|On second thought only the last.|On second thought no check needed.
+Please get X and Y. |Final instruction, give me X.|Final instruction, give me Y.|Final instruction, don't do it.
+Show me X. No wait, Y. |Sorry I was right before, X.|Sorry I meant the new one, Y.|Sorry ignore this message.
+I need X as well as Y. |My list now says X only.|My list now says Y only.|My list is empty now, don't check.
+Read X and Y. |Never mind Y, still read X.|Never mind X, still read Y.|Never mind either of those.
+Pull up X with Y. |Change of plan, X by itself.|Change of plan, Y by itself.|Change of plan, no lookup.
+I want X. Make that Y. Cancel. |Actually proceed with X.|Actually proceed with Y.|Keep it cancelled.
+What's my X and Y? |Don't tell me Y, tell me X.|Don't tell me X, tell me Y.|Don't tell me anything.

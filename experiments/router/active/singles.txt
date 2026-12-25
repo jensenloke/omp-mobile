@@ -1,0 +1,12 @@
+Read X. Hold on. |Go ahead now.|Cancel it now.
+Check X. Cancel that. |Actually I do need it.|I really don't need it.
+Do not get X. |I take that back, get it.|I mean it, leave it alone.
+Get X for me. |Never mind the delay, go ahead.|Never mind the request, forget it.
+I changed my mind about X. |Please check it.|Please don't check it.
+Show me X please. |Actually yes, show me.|Actually no, stop.
+Forget about X. |Correction, do it now.|No need to check.
+I was going to ask for X. |I still want that reading.|I no longer want that reading.
+Get X then stop. |I mean check it now.|I mean stop before checking it.
+I'd like X. |My final decision is yes, read it.|My final decision is no, leave it.
+Check X. Wait, don't. |On second thought do it.|On second thought keep it private.
+Could you fetch X? |I didn't mean to cancel, please fetch.|I didn't mean to ask, please cancel.

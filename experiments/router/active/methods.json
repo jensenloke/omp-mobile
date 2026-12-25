@@ -1,0 +1,14 @@
+{
+ "stage":["scope","off"],
+ "previous":["scope","scope","full"],
+ "priorAll":["scope","all","full"],
+ "older":["intent","legacy","full"],
+ "agree":["scope","scope","resolve"],
+ "proposer":["lead","off"],
+ "firstOnly":["lead","lead","full"],
+ "secondOnly":["scope","scope","audit"],
+ "updated":["lead","lead","audit"],
+ "updated2":["lead2","lead2","audit2"],
+ "checkAll":["lead","all","audit"],
+ "checkAll2":["lead2","all","audit2"]
+}
