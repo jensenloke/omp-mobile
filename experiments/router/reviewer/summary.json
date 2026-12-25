@@ -1,0 +1,1178 @@
+{
+  "rank": {
+    "triples": 33,
+    "pairs": 10,
+    "keep": {
+      "n": 256,
+      "correct": 174,
+      "wrong": 14,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "switch": {
+      "n": 256,
+      "correct": 54,
+      "wrong": 138,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 111,
+      "checks": 0
+    },
+    "restore": {
+      "n": 96,
+      "correct": 23,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 41,
+      "checks": 0
+    },
+    "clean": {
+      "n": 128,
+      "correct": 61,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 59,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 10,
+      "checks": 0
+    },
+    "steady": {
+      "n": 128,
+      "correct": 56,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 152,
+      "checks": 0
+    },
+    "changed": {
+      "n": 352,
+      "correct": 77,
+      "wrong": 139,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 120,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 427,
+      "wrong": 157,
+      "unwanted": 162,
+      "checks": 0
+    }
+  },
+  "older": {
+    "triples": 2,
+    "pairs": 4,
+    "keep": {
+      "n": 256,
+      "correct": 12,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 5,
+      "wrong": 7,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 4,
+      "wrong": 1,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 9,
+      "wrong": 8,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 201,
+      "wrong": 13,
+      "unwanted": 2,
+      "checks": 365
+    }
+  },
+  "stage": {
+    "triples": 78,
+    "pairs": 17,
+    "keep": {
+      "n": 256,
+      "correct": 110,
+      "wrong": 35,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "switch": {
+      "n": 256,
+      "correct": 131,
+      "wrong": 47,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 13,
+      "checks": 0
+    },
+    "restore": {
+      "n": 96,
+      "correct": 17,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 3,
+      "checks": 0
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 8,
+      "checks": 0
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 16,
+      "checks": 0
+    },
+    "changed": {
+      "n": 352,
+      "correct": 148,
+      "wrong": 52,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 438,
+      "wrong": 92,
+      "unwanted": 24,
+      "checks": 0
+    },
+    "ms": [
+      4.205208500003209,
+      8.29000735000591,
+      19.11186752999668
+    ],
+    "mean": 4.910706193750047
+  },
+  "previous": {
+    "triples": 22,
+    "pairs": 16,
+    "keep": {
+      "n": 256,
+      "correct": 41,
+      "wrong": 10,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 52,
+      "wrong": 17,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 16,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 39,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 68,
+      "wrong": 17,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 288,
+      "wrong": 31,
+      "unwanted": 1,
+      "checks": 365
+    },
+    "ms": [
+      4.53158799999801,
+      50.2031358999906,
+      69.03763285999696
+    ],
+    "mean": 14.040265456250154
+  },
+  "agree": {
+    "triples": 18,
+    "pairs": 12,
+    "keep": {
+      "n": 256,
+      "correct": 33,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 49,
+      "wrong": 14,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 12,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 39,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 61,
+      "wrong": 14,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 273,
+      "wrong": 21,
+      "unwanted": 1,
+      "checks": 365
+    },
+    "ms": [
+      4.861640500006615,
+      50.1537895000016,
+      66.118776859996
+    ],
+    "mean": 13.909968537500163
+  },
+  "single": {
+    "triples": 59,
+    "pairs": 12,
+    "keep": {
+      "n": 256,
+      "correct": 87,
+      "wrong": 6,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 99,
+      "wrong": 27,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 12,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 111,
+      "wrong": 27,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 378,
+      "wrong": 37,
+      "unwanted": 7,
+      "checks": 365
+    },
+    "ms": [
+      4.65536499999871,
+      15.950497600001109,
+      24.622638609992432
+    ],
+    "mean": 6.976876774999664
+  },
+  "updated": {
+    "triples": 56,
+    "pairs": 14,
+    "keep": {
+      "n": 256,
+      "correct": 71,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 97,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 14,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 5,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 111,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 362,
+      "wrong": 21,
+      "unwanted": 5,
+      "checks": 365
+    },
+    "ms": [
+      4.885077999999339,
+      15.938193200001848,
+      22.699809550003124
+    ],
+    "mean": 6.7723622874998
+  },
+  "updated2": {
+    "triples": 54,
+    "pairs": 13,
+    "keep": {
+      "n": 256,
+      "correct": 75,
+      "wrong": 6,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 97,
+      "wrong": 16,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 13,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 7,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 110,
+      "wrong": 16,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 365,
+      "wrong": 26,
+      "unwanted": 7,
+      "checks": 365
+    }
+  },
+  "strict": {
+    "triples": 51,
+    "pairs": 12,
+    "keep": {
+      "n": 256,
+      "correct": 66,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 94,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 12,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 5,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 106,
+      "wrong": 9,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 352,
+      "wrong": 16,
+      "unwanted": 5,
+      "checks": 365
+    }
+  },
+  "strict2": {
+    "triples": 48,
+    "pairs": 13,
+    "keep": {
+      "n": 256,
+      "correct": 68,
+      "wrong": 5,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "switch": {
+      "n": 256,
+      "correct": 92,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 174
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 13,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 73,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "typo": {
+      "n": 128,
+      "correct": 67,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 6,
+      "checks": 7
+    },
+    "steady": {
+      "n": 128,
+      "correct": 40,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 4
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 105,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 196
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 140,
+      "wrong": 2,
+      "unwanted": 0,
+      "checks": 0
+    },
+    "all": {
+      "n": 1408,
+      "correct": 353,
+      "wrong": 22,
+      "unwanted": 6,
+      "checks": 365
+    }
+  },
+  "checkAll": {
+    "triples": 54,
+    "pairs": 14,
+    "keep": {
+      "n": 256,
+      "correct": 69,
+      "wrong": 4,
+      "unwanted": 0,
+      "checks": 145
+    },
+    "switch": {
+      "n": 256,
+      "correct": 97,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 178
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 14,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 65,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 73
+    },
+    "typo": {
+      "n": 128,
+      "correct": 53,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 69
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 5,
+      "checks": 8
+    },
+    "steady": {
+      "n": 128,
+      "correct": 34,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 43
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 111,
+      "wrong": 13,
+      "unwanted": 0,
+      "checks": 200
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 118,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "all": {
+      "n": 1408,
+      "correct": 332,
+      "wrong": 17,
+      "unwanted": 5,
+      "checks": 554
+    },
+    "ms": [
+      5.931900999996287,
+      15.41012814999922,
+      23.12000457999952
+    ],
+    "mean": 7.25144854375012
+  },
+  "priorAll": {
+    "triples": 18,
+    "pairs": 12,
+    "keep": {
+      "n": 256,
+      "correct": 33,
+      "wrong": 3,
+      "unwanted": 0,
+      "checks": 145
+    },
+    "switch": {
+      "n": 256,
+      "correct": 47,
+      "wrong": 14,
+      "unwanted": 0,
+      "checks": 178
+    },
+    "cancel": {
+      "n": 256,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 13
+    },
+    "restore": {
+      "n": 96,
+      "correct": 12,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 22
+    },
+    "withdraw": {
+      "n": 96,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 3
+    },
+    "clean": {
+      "n": 128,
+      "correct": 71,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 73
+    },
+    "typo": {
+      "n": 128,
+      "correct": 46,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 69
+    },
+    "guard": {
+      "n": 64,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 1,
+      "checks": 8
+    },
+    "steady": {
+      "n": 128,
+      "correct": 31,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 43
+    },
+    "cancelled": {
+      "n": 352,
+      "correct": 0,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 16
+    },
+    "changed": {
+      "n": 352,
+      "correct": 59,
+      "wrong": 14,
+      "unwanted": 0,
+      "checks": 200
+    },
+    "ordinary": {
+      "n": 256,
+      "correct": 117,
+      "wrong": 0,
+      "unwanted": 0,
+      "checks": 142
+    },
+    "all": {
+      "n": 1408,
+      "correct": 240,
+      "wrong": 17,
+      "unwanted": 1,
+      "checks": 554
+    }
+  }
+}

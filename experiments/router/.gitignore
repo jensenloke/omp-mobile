@@ -69,3 +69,8 @@ __pycache__/
 !rethink/intervals.json
 !rethink/tools.json
 !reviewer/methods.json
+!reviewer/summary.json
+!reviewer/diagnostics.json
+!reviewer/timing.json
+!reviewer/intervals.json
+!reviewer/tools.json

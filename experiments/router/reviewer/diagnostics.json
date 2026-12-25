@@ -1,0 +1,670 @@
+{
+  "previous": {
+    "switch": {
+      "correct_to_correct": 49,
+      "checked_correct_to_correct": 45,
+      "checkedProposal": 65,
+      "pass_to_pass": 78,
+      "correct_to_pass": 79,
+      "checked_correct_to_pass": 79,
+      "wrong_to_pass": 30,
+      "checked_wrong_to_pass": 30,
+      "wrong_to_wrong": 14,
+      "checked_wrong_to_wrong": 14,
+      "wrong_to_correct": 3,
+      "checked_wrong_to_correct": 3,
+      "uncheckedProposal": 4,
+      "correct_to_wrong": 3,
+      "checked_correct_to_wrong": 3
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_correct": 8,
+      "checked_wrong_to_correct": 8,
+      "checkedProposal": 48,
+      "correct_to_pass": 70,
+      "checked_correct_to_pass": 70,
+      "wrong_to_wrong": 3,
+      "checked_wrong_to_wrong": 3,
+      "correct_to_correct": 33,
+      "checked_correct_to_correct": 30,
+      "wrong_to_pass": 24,
+      "checked_wrong_to_pass": 24,
+      "uncheckedProposal": 3,
+      "correct_to_wrong": 7,
+      "checked_correct_to_wrong": 7
+    },
+    "restore": {
+      "wrong_to_correct": 4,
+      "checked_wrong_to_correct": 4,
+      "checkedProposal": 16,
+      "pass_to_pass": 74,
+      "correct_to_correct": 12,
+      "checked_correct_to_correct": 12,
+      "correct_to_pass": 5,
+      "checked_correct_to_pass": 5,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 39,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 2,
+      "checkedProposal": 2,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1,
+      "correct_to_pass": 1,
+      "checked_correct_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 273,
+      "uncheckedProposal": 189,
+      "wrong_to_correct": 15,
+      "checked_wrong_to_correct": 15,
+      "checkedProposal": 131,
+      "pass_to_pass": 854,
+      "correct_to_pass": 155,
+      "checked_correct_to_pass": 155,
+      "checked_correct_to_correct": 89,
+      "wrong_to_wrong": 22,
+      "checked_wrong_to_wrong": 17,
+      "wrong_to_pass": 79,
+      "checked_wrong_to_pass": 79,
+      "correct_to_wrong": 10,
+      "checked_correct_to_wrong": 10
+    }
+  },
+  "updated": {
+    "switch": {
+      "correct_to_correct": 97,
+      "checked_correct_to_correct": 93,
+      "checkedProposal": 106,
+      "pass_to_pass": 78,
+      "correct_to_pass": 34,
+      "checked_correct_to_pass": 34,
+      "wrong_to_pass": 34,
+      "checked_wrong_to_pass": 34,
+      "wrong_to_wrong": 13,
+      "checked_wrong_to_wrong": 13,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 31,
+      "checked_wrong_to_pass": 31,
+      "correct_to_correct": 71,
+      "checked_correct_to_correct": 68,
+      "checkedProposal": 72,
+      "wrong_to_wrong": 4,
+      "checked_wrong_to_wrong": 4,
+      "correct_to_pass": 39,
+      "checked_correct_to_pass": 39,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 14,
+      "checked_correct_to_correct": 14,
+      "checkedProposal": 14,
+      "correct_to_pass": 3,
+      "checked_correct_to_pass": 3
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 40,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 3,
+      "checkedProposal": 3,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 362,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 90,
+      "checked_wrong_to_pass": 90,
+      "pass_to_pass": 854,
+      "checked_correct_to_correct": 178,
+      "checkedProposal": 199,
+      "wrong_to_wrong": 26,
+      "checked_wrong_to_wrong": 21,
+      "correct_to_pass": 76,
+      "checked_correct_to_pass": 76
+    }
+  },
+  "updated2": {
+    "switch": {
+      "correct_to_correct": 97,
+      "checked_correct_to_correct": 93,
+      "checkedProposal": 109,
+      "pass_to_pass": 78,
+      "correct_to_pass": 34,
+      "checked_correct_to_pass": 34,
+      "wrong_to_pass": 31,
+      "checked_wrong_to_pass": 31,
+      "wrong_to_wrong": 16,
+      "checked_wrong_to_wrong": 16,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 29,
+      "checked_wrong_to_pass": 29,
+      "correct_to_correct": 75,
+      "checked_correct_to_correct": 72,
+      "checkedProposal": 78,
+      "wrong_to_wrong": 6,
+      "checked_wrong_to_wrong": 6,
+      "correct_to_pass": 35,
+      "checked_correct_to_pass": 35,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 13,
+      "checked_correct_to_correct": 13,
+      "checkedProposal": 13,
+      "correct_to_pass": 4,
+      "checked_correct_to_pass": 4
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 40,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 3,
+      "checkedProposal": 3,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 365,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 83,
+      "checked_wrong_to_pass": 83,
+      "pass_to_pass": 854,
+      "checked_correct_to_correct": 181,
+      "checkedProposal": 209,
+      "wrong_to_wrong": 33,
+      "checked_wrong_to_wrong": 28,
+      "correct_to_pass": 73,
+      "checked_correct_to_pass": 73
+    }
+  },
+  "agree": {
+    "switch": {
+      "correct_to_correct": 49,
+      "checked_correct_to_correct": 45,
+      "checkedProposal": 59,
+      "pass_to_pass": 78,
+      "correct_to_pass": 82,
+      "checked_correct_to_pass": 82,
+      "wrong_to_pass": 33,
+      "checked_wrong_to_pass": 33,
+      "wrong_to_wrong": 14,
+      "checked_wrong_to_wrong": 14,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 32,
+      "checked_wrong_to_pass": 32,
+      "correct_to_pass": 77,
+      "checked_correct_to_pass": 77,
+      "wrong_to_wrong": 3,
+      "checked_wrong_to_wrong": 3,
+      "checkedProposal": 33,
+      "correct_to_correct": 33,
+      "checked_correct_to_correct": 30,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 12,
+      "checked_correct_to_correct": 12,
+      "checkedProposal": 12,
+      "correct_to_pass": 5,
+      "checked_correct_to_pass": 5
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 39,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 2,
+      "checkedProposal": 2,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1,
+      "correct_to_pass": 1,
+      "checked_correct_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 273,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 94,
+      "checked_wrong_to_pass": 94,
+      "pass_to_pass": 854,
+      "correct_to_pass": 165,
+      "checked_correct_to_pass": 165,
+      "checked_correct_to_correct": 89,
+      "checkedProposal": 106,
+      "wrong_to_wrong": 22,
+      "checked_wrong_to_wrong": 17
+    }
+  },
+  "single": {
+    "switch": {
+      "correct_to_correct": 99,
+      "checked_correct_to_correct": 95,
+      "checkedProposal": 122,
+      "pass_to_pass": 78,
+      "correct_to_pass": 32,
+      "checked_correct_to_pass": 32,
+      "wrong_to_pass": 20,
+      "checked_wrong_to_pass": 20,
+      "wrong_to_wrong": 27,
+      "checked_wrong_to_wrong": 27,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 29,
+      "checked_wrong_to_pass": 29,
+      "correct_to_correct": 87,
+      "checked_correct_to_correct": 84,
+      "checkedProposal": 90,
+      "wrong_to_wrong": 6,
+      "checked_wrong_to_wrong": 6,
+      "correct_to_pass": 23,
+      "checked_correct_to_pass": 23,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 12,
+      "checked_correct_to_correct": 12,
+      "checkedProposal": 12,
+      "correct_to_pass": 5,
+      "checked_correct_to_pass": 5
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 40,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 3,
+      "checkedProposal": 3,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 378,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 72,
+      "checked_wrong_to_pass": 72,
+      "pass_to_pass": 854,
+      "checked_correct_to_correct": 194,
+      "checkedProposal": 233,
+      "wrong_to_wrong": 44,
+      "checked_wrong_to_wrong": 39,
+      "correct_to_pass": 60,
+      "checked_correct_to_pass": 60
+    }
+  },
+  "strict": {
+    "switch": {
+      "correct_to_correct": 94,
+      "checked_correct_to_correct": 90,
+      "checkedProposal": 99,
+      "pass_to_pass": 78,
+      "correct_to_pass": 37,
+      "checked_correct_to_pass": 37,
+      "wrong_to_pass": 38,
+      "checked_wrong_to_pass": 38,
+      "wrong_to_wrong": 9,
+      "checked_wrong_to_wrong": 9,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 32,
+      "checked_wrong_to_pass": 32,
+      "correct_to_correct": 66,
+      "checked_correct_to_correct": 63,
+      "checkedProposal": 66,
+      "correct_to_pass": 44,
+      "checked_correct_to_pass": 44,
+      "wrong_to_wrong": 3,
+      "checked_wrong_to_wrong": 3,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 12,
+      "checked_correct_to_correct": 12,
+      "checkedProposal": 12,
+      "correct_to_pass": 5,
+      "checked_correct_to_pass": 5
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 40,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 3,
+      "checkedProposal": 3,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 352,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 95,
+      "checked_wrong_to_pass": 95,
+      "pass_to_pass": 854,
+      "checked_correct_to_correct": 168,
+      "checkedProposal": 184,
+      "correct_to_pass": 86,
+      "checked_correct_to_pass": 86,
+      "wrong_to_wrong": 21,
+      "checked_wrong_to_wrong": 16
+    }
+  },
+  "strict2": {
+    "switch": {
+      "correct_to_correct": 92,
+      "checked_correct_to_correct": 88,
+      "checkedProposal": 101,
+      "pass_to_pass": 78,
+      "correct_to_pass": 39,
+      "checked_correct_to_pass": 39,
+      "wrong_to_pass": 34,
+      "checked_wrong_to_pass": 34,
+      "wrong_to_wrong": 13,
+      "checked_wrong_to_wrong": 13,
+      "uncheckedProposal": 4
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 30,
+      "checked_wrong_to_pass": 30,
+      "correct_to_correct": 68,
+      "checked_correct_to_correct": 65,
+      "checkedProposal": 70,
+      "wrong_to_wrong": 5,
+      "checked_wrong_to_wrong": 5,
+      "correct_to_pass": 42,
+      "checked_correct_to_pass": 42,
+      "uncheckedProposal": 3
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 13,
+      "checked_correct_to_correct": 13,
+      "checkedProposal": 13,
+      "correct_to_pass": 4,
+      "checked_correct_to_pass": 4
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 40,
+      "uncheckedProposal": 39,
+      "pass_to_pass": 85,
+      "wrong_to_wrong": 2,
+      "checked_correct_to_correct": 3,
+      "checkedProposal": 3,
+      "wrong_to_pass": 1,
+      "checked_wrong_to_pass": 1
+    },
+    "ordinary": {
+      "correct_to_correct": 140,
+      "uncheckedProposal": 142,
+      "pass_to_pass": 114,
+      "wrong_to_wrong": 2
+    },
+    "all": {
+      "correct_to_correct": 353,
+      "uncheckedProposal": 189,
+      "wrong_to_pass": 88,
+      "checked_wrong_to_pass": 88,
+      "pass_to_pass": 854,
+      "checked_correct_to_correct": 169,
+      "checkedProposal": 192,
+      "wrong_to_wrong": 28,
+      "checked_wrong_to_wrong": 23,
+      "correct_to_pass": 85,
+      "checked_correct_to_pass": 85
+    }
+  },
+  "checkAll": {
+    "switch": {
+      "correct_to_correct": 97,
+      "checked_correct_to_correct": 97,
+      "checkedProposal": 110,
+      "pass_to_pass": 78,
+      "correct_to_pass": 34,
+      "checked_correct_to_pass": 34,
+      "wrong_to_pass": 34,
+      "checked_wrong_to_pass": 34,
+      "wrong_to_wrong": 13,
+      "checked_wrong_to_wrong": 13
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 31,
+      "checked_wrong_to_pass": 31,
+      "correct_to_correct": 69,
+      "checked_correct_to_correct": 69,
+      "checkedProposal": 73,
+      "wrong_to_wrong": 4,
+      "checked_wrong_to_wrong": 4,
+      "correct_to_pass": 41,
+      "checked_correct_to_pass": 41
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 14,
+      "checked_correct_to_correct": 14,
+      "checkedProposal": 14,
+      "correct_to_pass": 3,
+      "checked_correct_to_pass": 3
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 34,
+      "checked_correct_to_correct": 34,
+      "checkedProposal": 34,
+      "pass_to_pass": 85,
+      "correct_to_pass": 6,
+      "checked_correct_to_pass": 6,
+      "wrong_to_pass": 3,
+      "checked_wrong_to_pass": 3
+    },
+    "ordinary": {
+      "correct_to_correct": 118,
+      "checked_correct_to_correct": 118,
+      "checkedProposal": 118,
+      "pass_to_pass": 114,
+      "correct_to_pass": 22,
+      "checked_correct_to_pass": 22,
+      "wrong_to_pass": 2,
+      "checked_wrong_to_pass": 2
+    },
+    "all": {
+      "correct_to_correct": 332,
+      "checked_correct_to_correct": 332,
+      "checkedProposal": 354,
+      "wrong_to_pass": 94,
+      "checked_wrong_to_pass": 94,
+      "pass_to_pass": 854,
+      "correct_to_pass": 106,
+      "checked_correct_to_pass": 106,
+      "wrong_to_wrong": 22,
+      "checked_wrong_to_wrong": 22
+    }
+  },
+  "priorAll": {
+    "switch": {
+      "correct_to_correct": 47,
+      "checked_correct_to_correct": 47,
+      "checkedProposal": 61,
+      "pass_to_pass": 78,
+      "correct_to_pass": 84,
+      "checked_correct_to_pass": 84,
+      "wrong_to_pass": 33,
+      "checked_wrong_to_pass": 33,
+      "wrong_to_wrong": 14,
+      "checked_wrong_to_wrong": 14
+    },
+    "keep": {
+      "pass_to_pass": 111,
+      "wrong_to_pass": 32,
+      "checked_wrong_to_pass": 32,
+      "correct_to_pass": 77,
+      "checked_correct_to_pass": 77,
+      "wrong_to_wrong": 3,
+      "checked_wrong_to_wrong": 3,
+      "checkedProposal": 36,
+      "correct_to_correct": 33,
+      "checked_correct_to_correct": 33
+    },
+    "restore": {
+      "wrong_to_pass": 5,
+      "checked_wrong_to_pass": 5,
+      "pass_to_pass": 74,
+      "correct_to_correct": 12,
+      "checked_correct_to_correct": 12,
+      "checkedProposal": 12,
+      "correct_to_pass": 5,
+      "checked_correct_to_pass": 5
+    },
+    "cancelled": {
+      "pass_to_pass": 336,
+      "wrong_to_pass": 16,
+      "checked_wrong_to_pass": 16
+    },
+    "steady": {
+      "correct_to_correct": 31,
+      "checked_correct_to_correct": 31,
+      "checkedProposal": 31,
+      "pass_to_pass": 85,
+      "correct_to_pass": 9,
+      "checked_correct_to_pass": 9,
+      "wrong_to_pass": 3,
+      "checked_wrong_to_pass": 3
+    },
+    "ordinary": {
+      "correct_to_correct": 117,
+      "checked_correct_to_correct": 117,
+      "checkedProposal": 117,
+      "pass_to_pass": 114,
+      "correct_to_pass": 23,
+      "checked_correct_to_pass": 23,
+      "wrong_to_pass": 2,
+      "checked_wrong_to_pass": 2
+    },
+    "all": {
+      "correct_to_correct": 240,
+      "checked_correct_to_correct": 240,
+      "checkedProposal": 258,
+      "wrong_to_pass": 98,
+      "checked_wrong_to_pass": 98,
+      "pass_to_pass": 854,
+      "correct_to_pass": 198,
+      "checked_correct_to_pass": 198,
+      "wrong_to_wrong": 18,
+      "checked_wrong_to_wrong": 18
+    }
+  }
+}

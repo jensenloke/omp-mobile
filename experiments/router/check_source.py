@@ -147,3 +147,31 @@ for key, row in verifiers.items():
         for metric in ('n','kept','rescued','correct','wrong','correctBefore'):
             assert total[metric] == sum(switches[key]['frame'+str(i)][metric] for i in range(16))
 print('Verified second-stage decision transitions and all 16 switch frames')
+
+review = json.loads((root / 'reviewer/summary.json').read_text())
+passes = json.loads((root / 'reviewer/diagnostics.json').read_text())
+times = json.loads((root / 'reviewer/timing.json').read_text())
+assert set(review) == set(json.loads((root / 'reviewer/methods.json').read_text()))
+assert len(review) == 12
+for name, row in review.items():
+    for section, parts in {
+        'cancelled': ('cancel', 'withdraw'), 'changed': ('switch', 'restore'),
+        'ordinary': ('clean', 'typo'),
+        'all': ('cancelled', 'changed', 'ordinary', 'keep', 'steady', 'guard')
+    }.items():
+        for metric in ('n', 'correct', 'wrong', 'unwanted', 'checks'):
+            assert row[section][metric] == sum(row[x][metric] for x in parts)
+    assert row['all']['n'] == 1408 and row['switch']['n'] == 256
+    if name in passes:
+        for section, counts in passes[name].items():
+            transitions = {k:v for k,v in counts.items() if '_to_' in k and not k.startswith('checked_')}
+            assert sum(transitions.values()) == row[section]['n']
+            assert sum(v for k,v in counts.items() if k.startswith('checked_')) == row[section]['checks']
+            assert sum(v for k,v in transitions.items() if k.endswith('_to_correct')) == row[section]['correct']
+            assert sum(v for k,v in transitions.items() if k.endswith('_to_wrong')) == row[section]['wrong'] + row[section]['unwanted']
+            if name != 'previous':
+                assert set(transitions) <= {'pass_to_pass','correct_to_correct','correct_to_pass','wrong_to_wrong','wrong_to_pass'}
+    if name in times:
+        assert times[name]['all']['n'] == times[name]['reviewed']['n'] + times[name]['bypass']['n'] == 320
+        assert abs(times[name]['all']['median'] - row['ms'][0]) < 1e-6
+print('Verified single-answer reviewer counts, timing and no substitutions')
