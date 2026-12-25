@@ -1,0 +1,18 @@
+Show X and Y.|Show X and skip Y.|Show X, I already know Y.
+Tell me X as well as Y.|Tell me X but leave out Y.|Tell me X as I already have Y.
+Check X. Include Y too.|Check X. Exclude Y please.|Check X. I wrote Y down already.
+Get X along with Y.|Get X without Y.|Get X while I look at Y myself.
+I need both X and Y right now.|I need just X and definitely not Y right now.|I need X right now since Y is known.
+What's my X? And what's my Y?|What's my X? Don't check Y.|What's my X? I just checked Y.
+Can you read X plus Y?|Can you read X minus Y?|Can you read X? I've got Y.
+Fetch X, then fetch Y.|Fetch X, then stop before Y.|Fetch X, I'll fetch Y.
+X and Y please, give me both.|X and Y please, actually only X.|X please, Y is in my notes.
+Look up X. Actually add Y to that.|Look up X. Actually ignore Y entirely.|Look up X. I have Y here.
+Show me X together with Y on one line.|Show me X on its own, leave Y alone.|Show me X on one line, Y is on the other.
+Read X and also Y, I need two readings.|Read X but don't read Y, I need one reading.|Read X. My other reading was Y.
+Give me X and Y in that order.|Give me X instead of Y.|Give me X, my friend has Y.
+Check X, Y too please.|Check X, no Y please.|Check X, Y is already sorted.
+First get X and then Y.|First get X, forget about Y.|First get X, I've taken care of Y.
+Please list X alongside Y.|Please list X excluding Y.|Please list X, I have the entry for Y.
+I want X. Wait, I want Y too.|I want X. Wait, I don't want Y.|I want X. I saw Y earlier.
+Get me X with Y included.|Get me X with Y omitted.|Get me X with no need to repeat Y.

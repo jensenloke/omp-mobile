@@ -1,0 +1,8 @@
+Check X and explain what it means.|Check X without explaining it.
+Show X and compare it to yesterday.|Show X without comparing it to yesterday.
+Tell me X and write it to my notes.|Tell me X, I'll write it down.
+Read X and tell me if it's normal.|Read X, I know what's normal.
+Give me X then set a reminder.|Give me X, no reminder needed.
+Find X and explain how to improve it.|Find X, skip any advice.
+Get X and send it to my friend.|Get X, I'll send it myself.
+Look up X and estimate tomorrow's value.|Look up X for now only.

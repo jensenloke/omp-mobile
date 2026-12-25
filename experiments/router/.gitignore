@@ -74,3 +74,6 @@ __pycache__/
 !reviewer/timing.json
 !reviewer/intervals.json
 !reviewer/tools.json
+!whole/methods.json
+!whole/lessons.txt
+!whole/extra.txt
