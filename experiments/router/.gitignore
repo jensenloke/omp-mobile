@@ -45,3 +45,5 @@ __pycache__/
 !candidate/summary.json
 !candidate/locked.json
 !cascade/gate.json
+!cascade/summary.json
+!cascade/intervals.json

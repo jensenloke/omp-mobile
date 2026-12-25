@@ -53,3 +53,17 @@ for study, expected in [('reversal', 33), ('span', 37), ('rank', 41), ('candidat
             if values[0] is not None:
                 assert sum(values[:3]) == values[3], (study, name, kind)
     print(study, len(results), 'methods checked')
+
+cascade = json.loads((root / 'cascade/summary.json').read_text())
+assert len(cascade) == 5
+for name, data in cascade.items():
+    for metric in ('n', 'correct', 'wrong', 'unwanted', 'calls'):
+        assert data['all'][metric] == sum(
+            data[s][metric] for s in ('simple', 'competing', 'neither', 'guard', 'free')
+        ), (name, metric)
+    assert data['all']['n'] == 1696
+    assert data['all']['median'] <= data['all']['p95']
+for metric in ('correct', 'wrong', 'unwanted'):
+    assert cascade['always']['all'][metric] == cascade['approved']['all'][metric]
+assert len(json.loads((root / 'cascade/gate.json').read_text())['coef']) == 384
+print('Verified five selective verification variants and gate dimensions')
