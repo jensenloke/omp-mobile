@@ -1,0 +1,13 @@
+{
+ "rank":["ranker","off","revised"],
+ "older":["ranker","old","revised"],
+ "stage":["intent","off","revised"],
+ "previous":["intent","intent","revised"],
+ "updated":["intent","intent","resolve"],
+ "updated2":["intent","intent","resolve2"],
+ "agree":["intent","intent","resolve",true],
+ "agree2":["intent","intent","resolve2",true],
+ "checkAll":["intent","on","resolve"],
+ "priorAll":["intent","on","revised"],
+ "olderNew":["ranker","old","resolve"]
+}

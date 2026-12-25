@@ -60,3 +60,6 @@ __pycache__/
 !revision/sensitivity.json
 !revision/intervals.json
 !revision/tools.json
+!rethink/lessons.txt
+!rethink/single.txt
+!rethink/methods.json

@@ -1,0 +1,20 @@
+Check X then Y. Correction, X only.|Check X then Y. Correction, Y only.|Check X then Y. Correction, neither.
+Show X and Y. Cancel Y.|Show X and Y. Cancel X.|Show X and Y. Cancel both.
+Read X and Y. Ignore the latter.|Read X and Y. Ignore the former.|Read X and Y. Ignore both.
+Get X plus Y. Just the first please.|Get X plus Y. Just the last please.|Get X plus Y. Nothing now thanks.
+I want X. No, Y. Back to X.|I want X. No, Y. Stay with Y.|I want X. No, Y. Never mind.
+Tell me X. I meant Y. Actually go back to the first one.|Tell me X. I meant Y. Actually go with the second one.|Tell me X. I meant Y. Actually skip the whole thing.
+Give me X and Y. Drop Y and read X.|Give me X and Y. Drop X and read Y.|Give me X and Y. Drop X and drop Y too.
+Fetch X then Y. Skip number two.|Fetch X then Y. Skip number one.|Fetch X then Y. Skip the lot.
+Can you look up X and Y? I only need X now.|Can you look up X and Y? I only need Y now.|Can you look up X and Y? I don't need either now.
+Check X. Scratch that, Y. Undo that change.|Check X. Scratch that, Y. Keep the replacement.|Check X. Scratch that, Y. Cancel everything.
+What is X and Y? Sorry just X.|What is X and Y? Sorry just Y.|What is X and Y? Sorry forget I asked.
+X and Y please. Keep the former.|X and Y please. Keep the latter.|X and Y please. Keep both private.
+Get X. Or Y. Final answer X.|Get X. Or Y. Final answer Y.|Get X. Or Y. Final answer neither.
+Show X. No wait Y instead. No I want X after all.|Show X. No wait Y instead. yes I want Y after all.|Show X. No wait Y instead. No I want neither after all.
+Check X and Y. Cancel that and tell me X.|Check X and Y. Cancel that and tell me Y.|Check X and Y. Cancel that and tell me nothing.
+I'd like X with Y. Cut the second one.|I'd like X with Y. Cut the first one.|I'd like X with Y. Cut both out.
+Get X and Y. On reflection remove Y.|Get X and Y. On reflection remove X.|Get X and Y. On reflection remove both.
+Read X as well as Y. Stop after X.|Read X as well as Y. Skip to Y.|Read X as well as Y. Stop before doing anything.
+Pull up X. Sorry Y. No the original.|Pull up X. Sorry Y. Go with the correction.|Pull up X. Sorry Y. Forget about it.
+I need X. Wait, don't get Y. Get X.|I need X. Wait, don't get X. Get Y.|I need X. Wait, don't get X or Y.

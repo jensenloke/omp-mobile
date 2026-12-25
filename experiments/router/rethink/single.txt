@@ -1,0 +1,8 @@
+Cancel X. Actually go ahead now.|Check X. Actually cancel it now.
+I said no to X but I've changed my mind, tell me.|I asked for X but I've changed my mind, don't tell me.
+Skip X. Scratch that, do it.|Fetch X. Scratch that, skip it.
+Wait on X. Now proceed please.|Read X. Now stop please.
+Don't show X. Actually show it after all.|Show X. Actually don't show it after all.
+Check X. Cancel. No, go ahead.|Check X. Go ahead. No, cancel.
+I don't want X. Correction, I do.|I want X. Correction, I don't.
+Forget X. Sorry bring it back.|Look up X. Sorry forget it.
