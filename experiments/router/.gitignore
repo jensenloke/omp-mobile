@@ -119,3 +119,5 @@ __pycache__/
 !pairguard/cancellations.json
 !pairguard/intervals.json
 !live/summary.json
+!choice/summary.json
+!choice/diagnostics.json

@@ -8,6 +8,8 @@ Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabu
 
 [Reviewer penalty experiment](pairguard/README.md) held the active router fixed. On the Find N5, wrong readings stayed at 27 or rose to 30. Both weighted reviewers had a median routing time of 6.83 ms.
 
+[Choosing between two device tools](choice/README.md) compares the short decision with native Connect tool calls on the same 24 messages. Both the chooser alone and MiniLM with fallback covered 19 of 20 live requests.
+
 ## Experiment log
 
 | Study | Question | Find N5 result on that study’s holdout |
