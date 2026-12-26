@@ -13,7 +13,7 @@ echo "$out"
 git -C "$repo" rev-parse HEAD >"$out/commit.txt"
 git -C "$repo" archive HEAD src bin runtime package.json experiments/router >"$out/code.tar"
 COPYFILE_DISABLE=1 tar --no-xattrs -cf "$out/evidence.tar" dispatch
-COPYFILE_DISABLE=1 tar --no-xattrs -cf "$out/router.tar" contrast/base.safetensors -T <(cut -c67- "$repo/src/readings.sha256"; awk 'index($2,"dispatch/")!=1{print $2}'  dispatch/runtime.sha256)
+COPYFILE_DISABLE=1 tar --no-xattrs -cf "$out/router.tar" -T <(echo contrast/base.safetensors; cut -c67- "$repo/src/readings.sha256"; awk 'index($2,"dispatch/")!=1{print $2}'  dispatch/runtime.sha256)
 (cd "$out"; shasum -a 256 *.tar commit.txt >SHA256SUMS; shasum -a 256 -c SHA256SUMS)
 scratch=$(mktemp -d)
 cd "$scratch"
