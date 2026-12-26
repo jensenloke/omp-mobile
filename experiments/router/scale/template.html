@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Choosing a phone tool · omp-mobile research</title>
+<style>
+:root{--ink:#112e30;--warm:#ac4523;--green:#006957;--line:#cbd3cc;--paper:#f8f7ef;--muted:#4c6365}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+main,header>div{width:min(1130px,94%);margin:auto}header{background:var(--ink);color:white;padding:32px 0 40px}
+h1,h2{font-family:Georgia,serif;font-weight:400;letter-spacing:-.04em;margin:0;line-height:1.07}h1{font-size:clamp(39px,5.7vw,72px);max-width:940px;margin:22px 0 17px}h2{font-size:clamp(30px,3.3vw,47px);margin:12px 0 17px}
+h3{font-size:19px;margin-bottom:6px}p{max-width:850px;margin:8px 0 15px}.kicker{letter-spacing:.14em;font:600 12px/1.6 ui-monospace,monospace;text-transform:uppercase;color:var(--green)}header .kicker{color:#8de5c5}header p{color:#d4e3dc;font-size:18px}
+section{padding:34px 0;border-bottom:1px solid var(--line)}.note{font-size:14px;color:var(--muted)}.controls,.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:15px 0}
+button,select{border:1px solid #899e98;border-radius:6px;background:white;color:var(--ink);padding:9px 14px;font:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:focus-visible,select:focus-visible{outline:3px solid #d6673f;outline-offset:3px}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}td,th{text-align:right;border-bottom:1px solid var(--line);padding:11px 8px}th{font-size:12px;color:var(--muted)}td:first-child,th:first-child{text-align:left;padding-left:0}td:first-child{font-weight:650}
+.meter{display:inline-block;vertical-align:middle;width:84px;height:8px;background:#e3e5db;margin-right:9px}.meter i{display:block;height:100%;background:var(--green)}
+.bad{color:var(--warm);font-weight:700}.flow b{border:1px solid var(--green);border-radius:7px;background:#e4f3e8;padding:12px;max-width:200px;line-height:1.3}.flow b:last-child{background:var(--ink);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.grid>div{background:#fff;border:1px solid var(--line);padding:16px;border-radius:7px}.figure{font:40px Georgia,serif;color:var(--green)}.callout{padding:14px 17px;background:#fff0df;border-left:4px solid var(--warm);max-width:none}summary{cursor:pointer;font-weight:600}details{margin:16px 0}footer{font-size:13px;color:var(--muted);padding:24px 0 50px}
+@media(max-width:600px){.flow{flex-direction:column;align-items:stretch;gap:3px}.flow b{max-width:none}.flow span{text-align:center;transform:rotate(90deg)}button,select{font-size:14px}.meter{width:45px}td,th{padding:9px 6px}section{padding:25px 0}}
+</style>
+<header><div><div class="kicker">omp-mobile &nbsp;/&nbsp; Find N5 field study &nbsp;/&nbsp; December 2026</div><h1>Can a phone still pick the right tool out of twenty?</h1>
+<p>Seven routing methods on the same OPPO. The test separates finding a candidate, deciding whether to act and returning the requested answer.</p>
+<div id="progress" class="kicker"></div></div></header>
+<main>
+<section><div class="kicker">01 &nbsp; The paired comparison</div><h2>What actually got answered?</h2>
+<div class="controls" id="sizes"><button data-n="2">2 tools</button><button data-n="10">10 tools</button><button data-n="20">20 tools</button>
+<label>Questions <select id="cut"><option value="all">All eligible</option><option value="core">Same eight core</option><option value="added">Introduced at this size</option><option value="device">Device reads</option><option value="fixture">Fixture reads</option><option value="arguments">Require an argument</option></select></label></div>
+<div id="caption" aria-live="polite"></div><div class="scroll" id="results"></div>
+<p class="note">Complete means all requested fields and the right argument. Exact also excludes extra fields. Wrong reads include attempts after a cancellation. Clean skips require an explicit valid abstention. A timeout is a failure. Latency includes failures and abstentions. On small samples p95 can be the slowest single trial.</p>
+<div class="controls"><label>Inspect <select id="path"></select></label></div>
+<div id="flow" class="flow"></div><div id="explain"></div><div id="errors" class="note"></div>
+</section>
+<section><div class="kicker">02 &nbsp; Matched successes</div><h2>How long did the same answers take?</h2>
+<div class="controls"><select aria-label="First method" id="left"></select> compared with <select aria-label="Second method" id="right"></select></div>
+<div id="pair" aria-live="polite"></div>
+<p class="note">Uses all eligible positive requests at the chosen size. Paired wins count answers completed by just one method. Shared timings condition on success in both and can favor methods that handle only easy requests. Warm pairs exclude recorded model loads. Exact two-sided sign tests are descriptive, with no correction for multiple comparisons.</p>
+</section>
+<section><div class="kicker">03 &nbsp; Generalisation</div><h2>What did the small model understand?</h2>
+<div id="diagnostics" class="grid"></div>
+<p id="gate"></p>
+<p class="note">The larger synthetic dry run includes the live questions. No reads or Qwen calls took place here. Top three at two tools trivially includes both. A separate 120-question challenge tested an extra learned veto against the same 20-tool reviewer.</p>
+<div class="scroll" id="challenge"></div>
+</section>
+<section><div class="kicker">04 &nbsp; Prompt processing</div><h2>Where did the time go?</h2>
+<div id="timing" class="scroll"></div><p id="resources"></p>
+<details><summary>Menu sensitivity and context</summary><p id="sens"></p><div class="scroll" id="sensitivity"></div></details>
+</section>
+<section><div class="kicker">05 &nbsp; Scope and limitations</div><h2>What the test can establish</h2>
+<p>Eight questions recur in every catalogue. Eight more enter at ten tools and ten more at twenty. Only 26 distinct questions received the full seven-way comparison. Each method ran once per question and size, in counterbalanced order. The same two negatives repeat. Compare the core to isolate catalogue size, and use the other questions to assess new capabilities.</p>
+<p>The seven device reads use the actual phone. File, photo and app queries use 13 operations on known fixtures. The phone verifies permitted literal arguments, then checks each returned value or device payload. No private files are searched. Retrieved text is data. A separate permission test blocks all inference before it starts.</p>
+<p>MiniLM stayed frozen. A DGX Spark trained proposer and reviewer heads on 4,583 generated examples, with 662 development examples. Qwen4-35B-A3B Fast ran through a Termux loopback harness with simulated grants and the merged Connect code. These numbers describe that client, model, phone and workload. The study cannot establish production safety or ordinary chat performance.</p></section>
+<footer>Research checkpoint 38f3fb6 · Repeated synthetic questions are counted within each size only. No network calls or user prompts in this report.</footer>
+</main>
+<script>
+const {bench,dry,tele,safety}=__DATA__;
+const $=id=>document.getElementById(id);
+const title={original:'Structured Connect',flat:'Flat chooser',rules:'Existing rules',mini:'MiniLM + reviewer',hybrid:'Reviewer + fallback',hierarchy:'Category first',shortlist:'Top three + Qwen'};
+const flows={original:['Full function schemas','Qwen tool call','Check JSON'],flat:['Full menu','Qwen chooses one ID'],rules:['Existing pattern matcher'],mini:['MiniLM proposes','Reviewer accepts or skips'],hybrid:['MiniLM + reviewer','If skipped, Qwen sees full menu'],hierarchy:['Qwen chooses category','Qwen sees category menu'],shortlist:['MiniLM ranks','Qwen sees up to three IDs']};
+const names=Object.keys(title),sel=['path','left','right'];
+for(const id of sel)$(id).innerHTML=names.map(v=>'<option value="'+v+'">'+title[v]+'</option>').join('');
+$('path').value='shortlist';$('left').value='shortlist';$('right').value='flat';
+const time=x=>x==null?'—':x<1000?x.toFixed(x<10?2:0)+' ms':(x/1000).toFixed(2)+' s';
+const frac=(x,n)=>n?x+' / '+n:'—',pct=v=>Math.round(100*v)+'%';
+const table=(id,headers,rows)=>$(id).innerHTML='<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const stat=(v,t)=>'<div><div class="figure">'+v+'</div>'+t+'</div>';
+const entries=obj=>Object.entries(obj||{}).map(([k,v])=>k.replaceAll('_',' ')+' × '+v).join(' · ')||'None';
+$('progress').textContent=bench.observed+' / 350 end-to-end trials   ·   '+bench.probes+' / 14 sensitivity probes';
+let n=20;
+function draw(){
+ document.querySelectorAll('[data-n]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n));
+ const cohort=$('cut').value,B=bench.sizes[n],s=B[cohort],m=$('path').value,d=dry.sizes[n],t=tele.by_style.full?.[n]||{};
+ $('caption').innerHTML='<p>'+({all:'All eligible questions include the core and any added tools.',core:'The same six positive questions, one cancellation and one unsupported request at each size.',added:'Only questions entering at this catalogue size.',device:'Only positive questions requiring real phone readings.',fixture:'Only positive questions using controlled files, images and app records.',arguments:'Quoted strings and quantities from one to three only.'})[cohort]+'</p>';
+ table('results',['Method','Complete','95% interval','Exact','Clean skips','Wrong reads','Errors','Median','p95'],names.map(k=>{
+  const r=s[k];return [title[k],'<span class="meter"><i style="width:'+pct(r.complete/(r.positive||1))+'"></i></span>'+frac(r.complete,r.positive),r.ci?r.ci.map(pct).join('–'):'—',frac(r.exact,r.positive),frac(r.clean,r.negative),r.bad?'<b class="bad">'+r.bad+'</b>':0,r.errors,time(r.all_ms.median),time(r.all_ms.p95)]
+ }));
+ $('flow').innerHTML=['Permission',...flows[m],'Validate ID and literal','Read once and verify'].map(x=>'<b>'+x+'</b>').join('<span>→</span>');
+ const r=s[m];
+ $('explain').innerHTML='<p>Correct tool on '+frac(r.selected,r.positive)+' positives. Valid arguments on '+frac(r.arg_ok,r.arg_n)+' argument tasks. '+r.qwen+' trials used Qwen, making '+r.requests+' requests. Median for completed answers was '+time(r.completed_ms.median)+'.</p>';
+ $('errors').textContent='Selected subset · '+entries(r.outcomes)+'. All eligible misses · '+entries(B.confusion[m]);
+ let a=$('left').value,b=$('right').value,rev=names.indexOf(a)>names.indexOf(b),pair=B.pairs[rev?b+'-'+a:a+'-'+b];
+ $('pair').innerHTML=pair?'<p>'+title[a]+' alone answered '+(rev?pair.right_only:pair.left_only)+' and '+title[b]+' alone answered '+(rev?pair.left_only:pair.right_only)+' of '+pair.n+' positive questions (p = '+pair.p+').</p><div class="grid">'+['shared','shared_warm'].map(k=>stat(time(pair[k][rev?'right':'left'].median)+' · '+time(pair[k][rev?'left':'right'].median),pair[k].left.n+(k==='shared'?' shared successes':' warm shared successes')+', in the order above')).join('')+'</div>':'Choose two different methods.';
+ $('diagnostics').innerHTML=stat(frac(d.ranking.top1,d.positives),'Correct tool ranked first')+stat(frac(d.ranking.top3,d.positives),'Correct tool in top three')+stat(frac(d.mini.pos_right_id_arg,d.positives),'Correct approved proposals')+stat(frac(d.mini.neg_false_admissions,d.negatives),'Incorrect approvals on negatives');
+ $('gate').textContent='Seed 473 approved '+d.repeat.pos_right_id_arg+' correct proposals and '+d.repeat.neg_false_admissions+' negatives. Across sizes the trusted denial guard passed '+dry.denied_guard_checks+' checks on '+dry.distinct_denied+' distinct denied questions.';
+ table('challenge',['Separate 20-tool set','Correct proposals','False approvals','Cancelled but approved'],Object.entries(safety).map(([k,x])=>[k==='primary'?'Original reviewer':'With extra veto',frac(x.all.correct,40),frac(x.all.false_admissions,80),frac(x.by_kind.cancel.false_admissions,20)]));
+ table('timing',['Method','Calls','Tokens / call','Prefill / call','Cold trial','Warm trial','Engine loads'],names.map(k=>{const a=B.all[k],c=t[k]?.call_metrics;return [title[k],a.requests,c?.prefill_tokens?.median??'—',time(c?.prefill_ms?.median),time(a.cold_ms.median),time(a.warm_ms.median),a.cold_ms.n]}));
+ const h=tele.whole_phone_pretrial,f=tele.per_process,z=tele.all_styles_diagnostics;
+ $('resources').textContent='Whole run including probes. Battery samples began at '+h.first_pct+'% and ended at '+h.last_pct+'%. Peak reported engine startup RSS was '+f.rss_mb.max+' MB. Median MiniLM setup was '+time(f.initMs.median)+'. Charging and other phone activity can affect these measurements. Timers exclude SSH, process launch, temperature checks and MiniLM setup. Qwen load is included where observed.';
+ $('sens').textContent='Only two common positive questions per variant. The standard menu is the control for the two-tool prompt, which otherwise uses the previous template. Fewer words change both information and length. Context capacity was '+f.max_ctx.max+' tokens. Interpret the times as observations, not causal effects.';
+ table('sensitivity',['Flat prompt','Right ID + argument','Median'],Object.entries(bench.sensitivity[n]).map(([k,x])=>[k,frac(x.bound,x.positive),time(x.all_ms.median)]));
+}
+document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{n=+b.dataset.n;draw()});
+document.querySelectorAll('select').forEach(s=>s.onchange=draw);draw();
+</script></html>

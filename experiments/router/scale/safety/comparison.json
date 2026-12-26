@@ -1,0 +1,122 @@
+{
+  "primary": {
+    "all": {
+      "positive": 40,
+      "correct": 3,
+      "wrong": 0,
+      "negatives": 80,
+      "false_admissions": 4,
+      "invalid": 0
+    },
+    "by_kind": {
+      "cancel": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 4,
+        "invalid": 0
+      },
+      "correction": {
+        "positive": 20,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 0,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "multi": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "other": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "plain": {
+        "positive": 20,
+        "correct": 3,
+        "wrong": 0,
+        "negatives": 0,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "unsupported": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      }
+    }
+  },
+  "veto": {
+    "all": {
+      "positive": 40,
+      "correct": 2,
+      "wrong": 0,
+      "negatives": 80,
+      "false_admissions": 1,
+      "invalid": 0
+    },
+    "by_kind": {
+      "cancel": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 1,
+        "invalid": 0
+      },
+      "correction": {
+        "positive": 20,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 0,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "multi": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "other": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "plain": {
+        "positive": 20,
+        "correct": 2,
+        "wrong": 0,
+        "negatives": 0,
+        "false_admissions": 0,
+        "invalid": 0
+      },
+      "unsupported": {
+        "positive": 0,
+        "correct": 0,
+        "wrong": 0,
+        "negatives": 20,
+        "false_admissions": 0,
+        "invalid": 0
+      }
+    }
+  }
+}
