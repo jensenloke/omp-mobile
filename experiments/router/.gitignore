@@ -121,3 +121,11 @@ __pycache__/
 !live/summary.json
 !choice/summary.json
 !choice/diagnostics.json
+!scale/diagnostic.json
+!scale/summary.json
+!scale/telemetry.json
+!scale/safety/grams.json
+!scale/safety/veto.json
+!scale/safety/veto.sha256
+!scale/safety/comparison.json
+!scale/template.html

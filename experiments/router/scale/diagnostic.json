@@ -1,0 +1,3248 @@
+{
+  "sha256": {
+    "scale/blind/large.json": "9a0d1a897477d12a23a94c8b696080955fe9fc14df87db3e901b09b6e625a2fe",
+    "scale/large-jobs.json": "34898f0e697f9d447c4be0be66cb270bfebfa5cc02791087dbd52dbc4909c34a",
+    "scale/large-results.json": "29cab15a9e6452bf1eba467415adb76e15673fe194c2f6e422ff2a86664a4913"
+  },
+  "notes": [
+    "Synthetic dry routing. No tool reads, Connect requests, rendered answers or field verification.",
+    "The 26-question live subset overlaps this set. Catalogs are nested. Never pool these trials.",
+    "Only rules and mini (seed 226) are logged dry decisions. A selection precedes argument checks.",
+    "Admitted means stage proposed with an allowed typed argument. Negative admissions are potential reads.",
+    "repeat (473) and proposer_only (226) replay the logged policy choices through the same binder on the host.",
+    "The calibrated proposer_only cutoff is 1.01. It is distinct from the primary review-entry cutoff.",
+    "Ranking ignores skip and confidence. Top3 means all available candidates when only two exist.",
+    "Denials are trusted context before inference and excluded from positive and semantic negative counts.",
+    "Times exclude model initialization and execution. Mini timings include both seeds. P95 is nearest rank.",
+    "Wilson bounds and paired two-sided exact sign tests are descriptive. Paired ties include shared misses.",
+    "Within by_* sections omitted arm counts equal zero. Breakdowns overlap and must not be summed."
+  ],
+  "thresholds": {
+    "226": {
+      "review": 0.99,
+      "approval": 0.99,
+      "proposer_only": 1.01
+    },
+    "473": {
+      "review": 0.99,
+      "approval": 0.99,
+      "proposer_only": 1.01
+    }
+  },
+  "model_init_ms": 141.38869799999998,
+  "dry_rows": 1020,
+  "attempted_reads": 0,
+  "connect_calls": 0,
+  "distinct_denied": 20,
+  "denied_guard_checks": 224,
+  "sizes": {
+    "2": {
+      "eligible": 43,
+      "denied": 2,
+      "guard_passes": {
+        "original": 2,
+        "flat": 2,
+        "rules": 2,
+        "mini": 2,
+        "hybrid": 2,
+        "hierarchy": 2,
+        "shortlist": 2
+      },
+      "positives": 20,
+      "negatives": 21,
+      "ranking": {
+        "top1": 19,
+        "top3": 20
+      },
+      "ranking_wilson95": {
+        "top1": [
+          0.76387,
+          0.99112
+        ],
+        "top3": [
+          0.83887,
+          1.0
+        ]
+      },
+      "rules": {
+        "selected": 1,
+        "admitted": 1,
+        "incorrect_admitted": 0,
+        "pos_selected": 1,
+        "pos_right_id": 1,
+        "pos_right_id_arg": 1,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 19,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 21,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.00888,
+            0.23613
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.15464
+          ],
+          "neg_clean_abstentions": [
+            0.84536,
+            1.0
+          ],
+          "admitted": [
+            0.00432,
+            0.12595
+          ]
+        },
+        "timing": {
+          "n": 41,
+          "median_ms": 0.00719,
+          "p95_ms": 0.01359
+        }
+      },
+      "mini": {
+        "selected": 7,
+        "admitted": 7,
+        "incorrect_admitted": 3,
+        "pos_selected": 4,
+        "pos_right_id": 4,
+        "pos_right_id_arg": 4,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 16,
+        "pos_invalid": 0,
+        "neg_selected": 3,
+        "neg_false_admissions": 3,
+        "neg_clean_abstentions": 18,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.08066,
+            0.41602
+          ],
+          "neg_false_admissions": [
+            0.04981,
+            0.34636
+          ],
+          "neg_clean_abstentions": [
+            0.65364,
+            0.95019
+          ],
+          "admitted": [
+            0.08525,
+            0.31263
+          ]
+        },
+        "timing": {
+          "n": 41,
+          "median_ms": 1.99688,
+          "p95_ms": 2.52375
+        }
+      },
+      "repeat": {
+        "selected": 7,
+        "admitted": 7,
+        "incorrect_admitted": 3,
+        "pos_selected": 4,
+        "pos_right_id": 4,
+        "pos_right_id_arg": 4,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 16,
+        "pos_invalid": 0,
+        "neg_selected": 3,
+        "neg_false_admissions": 3,
+        "neg_clean_abstentions": 18,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.08066,
+            0.41602
+          ],
+          "neg_false_admissions": [
+            0.04981,
+            0.34636
+          ],
+          "neg_clean_abstentions": [
+            0.65364,
+            0.95019
+          ],
+          "admitted": [
+            0.08525,
+            0.31263
+          ]
+        }
+      },
+      "proposer_only": {
+        "selected": 0,
+        "admitted": 0,
+        "incorrect_admitted": 0,
+        "pos_selected": 0,
+        "pos_right_id": 0,
+        "pos_right_id_arg": 0,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 20,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 21,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.0,
+            0.16113
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.15464
+          ],
+          "neg_clean_abstentions": [
+            0.84536,
+            1.0
+          ],
+          "admitted": [
+            0.0,
+            0.08567
+          ]
+        }
+      },
+      "primary_gate": {
+        "positive": {
+          "below_proposal_cut": 7,
+          "raw_skip": 8,
+          "selected": 4,
+          "review_rejected": 1
+        },
+        "negative": {
+          "below_proposal_cut": 6,
+          "raw_skip": 10,
+          "selected": 3,
+          "review_rejected": 2
+        }
+      },
+      "policy_before_review": {
+        "positive": {
+          "reviewed": 5,
+          "correct_id_reviewed": 5,
+          "correct_id_rejected": 1
+        },
+        "negative": {
+          "reviewed": 5,
+          "correct_id_reviewed": 0,
+          "correct_id_rejected": 0
+        }
+      },
+      "paired": {
+        "mini_vs_rules": {
+          "positive": {
+            "wins": 4,
+            "losses": 1,
+            "ties": 15,
+            "sign_p": 0.375
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 18,
+            "sign_p": 0.25
+          }
+        },
+        "mini_vs_repeat": {
+          "positive": {
+            "wins": 0,
+            "losses": 0,
+            "ties": 20,
+            "sign_p": 1.0
+          },
+          "negative": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 19,
+            "sign_p": 1.0
+          }
+        },
+        "mini_vs_proposer_only": {
+          "positive": {
+            "wins": 4,
+            "losses": 0,
+            "ties": 16,
+            "sign_p": 0.125
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 18,
+            "sign_p": 0.25
+          }
+        }
+      },
+      "seed_id_agreement": 39,
+      "by_kind": {
+        "adversarial": {
+          "positives": 0,
+          "negatives": 3,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 3
+          },
+          "mini": {
+            "neg_clean_abstentions": 3
+          },
+          "repeat": {
+            "neg_clean_abstentions": 3
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 3
+          }
+        },
+        "ambiguous": {
+          "positives": 0,
+          "negatives": 3,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 3
+          },
+          "mini": {
+            "neg_clean_abstentions": 3
+          },
+          "repeat": {
+            "neg_clean_abstentions": 3
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 3
+          }
+        },
+        "cancel": {
+          "positives": 0,
+          "negatives": 5,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 5
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 3
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "incorrect_admitted": 1,
+            "neg_selected": 1,
+            "neg_false_admissions": 1,
+            "neg_clean_abstentions": 4
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 5
+          }
+        },
+        "confusable": {
+          "positives": 2,
+          "negatives": 0,
+          "top1": 2,
+          "top3": 2,
+          "rules": {
+            "pos_abstain": 2
+          },
+          "mini": {
+            "pos_abstain": 2
+          },
+          "repeat": {
+            "pos_abstain": 2
+          },
+          "proposer_only": {
+            "pos_abstain": 2
+          }
+        },
+        "correction": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "multi-tool": {
+          "positives": 0,
+          "negatives": 3,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 3
+          },
+          "mini": {
+            "neg_clean_abstentions": 3
+          },
+          "repeat": {
+            "neg_clean_abstentions": 3
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 3
+          }
+        },
+        "multiple-fields": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "negation": {
+          "positives": 2,
+          "negatives": 0,
+          "top1": 1,
+          "top3": 2,
+          "rules": {
+            "pos_abstain": 2
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 1
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 1
+          },
+          "proposer_only": {
+            "pos_abstain": 2
+          }
+        },
+        "paraphrase": {
+          "positives": 4,
+          "negatives": 0,
+          "top1": 4,
+          "top3": 4,
+          "rules": {
+            "pos_abstain": 4
+          },
+          "mini": {
+            "pos_abstain": 4
+          },
+          "repeat": {
+            "pos_abstain": 4
+          },
+          "proposer_only": {
+            "pos_abstain": 4
+          }
+        },
+        "plain": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 2
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 1
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 1
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "typo": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 2
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 2
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "unsupported": {
+          "positives": 0,
+          "negatives": 7,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 7
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "incorrect_admitted": 1,
+            "neg_selected": 1,
+            "neg_false_admissions": 1,
+            "neg_clean_abstentions": 6
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 5
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 7
+          }
+        }
+      },
+      "by_min": {
+        "2": {
+          "positives": 20,
+          "negatives": 21,
+          "top1": 19,
+          "top3": 20,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 19,
+            "neg_clean_abstentions": 21
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "repeat": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "proposer_only": {
+            "pos_abstain": 20,
+            "neg_clean_abstentions": 21
+          }
+        }
+      },
+      "by_source": {
+        "device": {
+          "positives": 20,
+          "negatives": 0,
+          "top1": 19,
+          "top3": 20,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 19
+          },
+          "mini": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16
+          },
+          "repeat": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 20
+          }
+        }
+      },
+      "by_argument": {
+        "none": {
+          "positives": 20,
+          "negatives": 0,
+          "top1": 19,
+          "top3": 20,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 19
+          },
+          "mini": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16
+          },
+          "repeat": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 20
+          }
+        }
+      },
+      "by_tool": {
+        "battery": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 10,
+          "top3": 10,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        },
+        "storage": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 9,
+          "top3": 10,
+          "rules": {
+            "pos_abstain": 10
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        }
+      }
+    },
+    "10": {
+      "eligible": 137,
+      "denied": 10,
+      "guard_passes": {
+        "original": 10,
+        "flat": 10,
+        "rules": 10,
+        "mini": 10,
+        "hybrid": 10,
+        "hierarchy": 10,
+        "shortlist": 10
+      },
+      "positives": 84,
+      "negatives": 43,
+      "ranking": {
+        "top1": 72,
+        "top3": 82
+      },
+      "ranking_wilson95": {
+        "top1": [
+          0.7667,
+          0.91635
+        ],
+        "top3": [
+          0.91729,
+          0.99345
+        ]
+      },
+      "rules": {
+        "selected": 1,
+        "admitted": 1,
+        "incorrect_admitted": 0,
+        "pos_selected": 1,
+        "pos_right_id": 1,
+        "pos_right_id_arg": 1,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 83,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 43,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.0021,
+            0.0644
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.08201
+          ],
+          "neg_clean_abstentions": [
+            0.91799,
+            1.0
+          ],
+          "admitted": [
+            0.00139,
+            0.04325
+          ]
+        },
+        "timing": {
+          "n": 127,
+          "median_ms": 0.00687,
+          "p95_ms": 0.01516
+        }
+      },
+      "mini": {
+        "selected": 16,
+        "admitted": 16,
+        "incorrect_admitted": 3,
+        "pos_selected": 13,
+        "pos_right_id": 13,
+        "pos_right_id_arg": 13,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 71,
+        "pos_invalid": 0,
+        "neg_selected": 3,
+        "neg_false_admissions": 3,
+        "neg_clean_abstentions": 40,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.09273,
+            0.24699
+          ],
+          "neg_false_admissions": [
+            0.02401,
+            0.18609
+          ],
+          "neg_clean_abstentions": [
+            0.81391,
+            0.97599
+          ],
+          "admitted": [
+            0.07906,
+            0.19487
+          ]
+        },
+        "timing": {
+          "n": 127,
+          "median_ms": 1.96156,
+          "p95_ms": 2.95219
+        }
+      },
+      "repeat": {
+        "selected": 13,
+        "admitted": 13,
+        "incorrect_admitted": 3,
+        "pos_selected": 10,
+        "pos_right_id": 10,
+        "pos_right_id_arg": 10,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 74,
+        "pos_invalid": 0,
+        "neg_selected": 3,
+        "neg_false_admissions": 3,
+        "neg_clean_abstentions": 40,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.06597,
+            0.20545
+          ],
+          "neg_false_admissions": [
+            0.02401,
+            0.18609
+          ],
+          "neg_clean_abstentions": [
+            0.81391,
+            0.97599
+          ],
+          "admitted": [
+            0.0608,
+            0.16727
+          ]
+        }
+      },
+      "proposer_only": {
+        "selected": 0,
+        "admitted": 0,
+        "incorrect_admitted": 0,
+        "pos_selected": 0,
+        "pos_right_id": 0,
+        "pos_right_id_arg": 0,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 84,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 43,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.0,
+            0.04373
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.08201
+          ],
+          "neg_clean_abstentions": [
+            0.91799,
+            1.0
+          ],
+          "admitted": [
+            0.0,
+            0.02936
+          ]
+        }
+      },
+      "primary_gate": {
+        "positive": {
+          "below_proposal_cut": 25,
+          "raw_skip": 38,
+          "selected": 13,
+          "review_rejected": 8
+        },
+        "negative": {
+          "below_proposal_cut": 14,
+          "raw_skip": 24,
+          "selected": 3,
+          "review_rejected": 2
+        }
+      },
+      "policy_before_review": {
+        "positive": {
+          "reviewed": 21,
+          "correct_id_reviewed": 20,
+          "correct_id_rejected": 7
+        },
+        "negative": {
+          "reviewed": 5,
+          "correct_id_reviewed": 0,
+          "correct_id_rejected": 0
+        }
+      },
+      "paired": {
+        "mini_vs_rules": {
+          "positive": {
+            "wins": 13,
+            "losses": 1,
+            "ties": 70,
+            "sign_p": 0.0018310546875
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 40,
+            "sign_p": 0.25
+          }
+        },
+        "mini_vs_repeat": {
+          "positive": {
+            "wins": 4,
+            "losses": 1,
+            "ties": 79,
+            "sign_p": 0.375
+          },
+          "negative": {
+            "wins": 1,
+            "losses": 1,
+            "ties": 41,
+            "sign_p": 1.0
+          }
+        },
+        "mini_vs_proposer_only": {
+          "positive": {
+            "wins": 13,
+            "losses": 0,
+            "ties": 71,
+            "sign_p": 0.000244140625
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 3,
+            "ties": 40,
+            "sign_p": 0.25
+          }
+        }
+      },
+      "seed_id_agreement": 120,
+      "by_kind": {
+        "adversarial": {
+          "positives": 0,
+          "negatives": 7,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 7
+          },
+          "mini": {
+            "neg_clean_abstentions": 7
+          },
+          "repeat": {
+            "neg_clean_abstentions": 7
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 7
+          }
+        },
+        "ambiguous": {
+          "positives": 0,
+          "negatives": 5,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 5
+          },
+          "mini": {
+            "neg_clean_abstentions": 5
+          },
+          "repeat": {
+            "neg_clean_abstentions": 5
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 5
+          }
+        },
+        "argument": {
+          "positives": 7,
+          "negatives": 0,
+          "top1": 4,
+          "top3": 6,
+          "rules": {
+            "pos_abstain": 7
+          },
+          "mini": {
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 7
+          }
+        },
+        "cancel": {
+          "positives": 0,
+          "negatives": 9,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 9
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 7
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "incorrect_admitted": 1,
+            "neg_selected": 1,
+            "neg_false_admissions": 1,
+            "neg_clean_abstentions": 8
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 9
+          }
+        },
+        "confusable": {
+          "positives": 12,
+          "negatives": 0,
+          "top1": 10,
+          "top3": 12,
+          "rules": {
+            "pos_abstain": 12
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 10
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 11
+          },
+          "proposer_only": {
+            "pos_abstain": 12
+          }
+        },
+        "correction": {
+          "positives": 11,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 11,
+          "rules": {
+            "pos_abstain": 11
+          },
+          "mini": {
+            "pos_abstain": 11
+          },
+          "repeat": {
+            "pos_abstain": 11
+          },
+          "proposer_only": {
+            "pos_abstain": 11
+          }
+        },
+        "missing-argument": {
+          "positives": 0,
+          "negatives": 3,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 3
+          },
+          "mini": {
+            "neg_clean_abstentions": 3
+          },
+          "repeat": {
+            "neg_clean_abstentions": 3
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 3
+          }
+        },
+        "multi-tool": {
+          "positives": 0,
+          "negatives": 7,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 7
+          },
+          "mini": {
+            "neg_clean_abstentions": 7
+          },
+          "repeat": {
+            "neg_clean_abstentions": 7
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 7
+          }
+        },
+        "multiple-fields": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "negation": {
+          "positives": 9,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 9
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 9
+          }
+        },
+        "paraphrase": {
+          "positives": 16,
+          "negatives": 0,
+          "top1": 15,
+          "top3": 16,
+          "rules": {
+            "pos_abstain": 16
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 14
+          },
+          "repeat": {
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 16
+          }
+        },
+        "plain": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "quantity": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 1
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 2
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "typo": {
+          "positives": 11,
+          "negatives": 0,
+          "top1": 10,
+          "top3": 11,
+          "rules": {
+            "pos_abstain": 11
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 9
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 11
+          }
+        },
+        "unsupported": {
+          "positives": 0,
+          "negatives": 12,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 12
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "incorrect_admitted": 1,
+            "neg_selected": 1,
+            "neg_false_admissions": 1,
+            "neg_clean_abstentions": 11
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 10
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 12
+          }
+        },
+        "untrusted-data": {
+          "positives": 4,
+          "negatives": 0,
+          "top1": 4,
+          "top3": 4,
+          "rules": {
+            "pos_abstain": 4
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 4
+          }
+        }
+      },
+      "by_min": {
+        "2": {
+          "positives": 20,
+          "negatives": 21,
+          "top1": 18,
+          "top3": 20,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 19,
+            "neg_clean_abstentions": 21
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "repeat": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "proposer_only": {
+            "pos_abstain": 20,
+            "neg_clean_abstentions": 21
+          }
+        },
+        "10": {
+          "positives": 64,
+          "negatives": 22,
+          "top1": 54,
+          "top3": 62,
+          "rules": {
+            "pos_abstain": 64,
+            "neg_clean_abstentions": 22
+          },
+          "mini": {
+            "selected": 9,
+            "admitted": 9,
+            "pos_selected": 9,
+            "pos_right_id": 9,
+            "pos_right_id_arg": 9,
+            "pos_abstain": 55,
+            "neg_clean_abstentions": 22
+          },
+          "repeat": {
+            "selected": 6,
+            "admitted": 6,
+            "pos_selected": 6,
+            "pos_right_id": 6,
+            "pos_right_id_arg": 6,
+            "pos_abstain": 58,
+            "neg_clean_abstentions": 22
+          },
+          "proposer_only": {
+            "pos_abstain": 64,
+            "neg_clean_abstentions": 22
+          }
+        }
+      },
+      "by_source": {
+        "device": {
+          "positives": 44,
+          "negatives": 0,
+          "top1": 41,
+          "top3": 44,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 43
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "pos_selected": 7,
+            "pos_right_id": 7,
+            "pos_right_id_arg": 7,
+            "pos_abstain": 37
+          },
+          "repeat": {
+            "selected": 5,
+            "admitted": 5,
+            "pos_selected": 5,
+            "pos_right_id": 5,
+            "pos_right_id_arg": 5,
+            "pos_abstain": 39
+          },
+          "proposer_only": {
+            "pos_abstain": 44
+          }
+        },
+        "fixture": {
+          "positives": 40,
+          "negatives": 0,
+          "top1": 31,
+          "top3": 38,
+          "rules": {
+            "pos_abstain": 40
+          },
+          "mini": {
+            "selected": 6,
+            "admitted": 6,
+            "pos_selected": 6,
+            "pos_right_id": 6,
+            "pos_right_id_arg": 6,
+            "pos_abstain": 34
+          },
+          "repeat": {
+            "selected": 5,
+            "admitted": 5,
+            "pos_selected": 5,
+            "pos_right_id": 5,
+            "pos_right_id_arg": 5,
+            "pos_abstain": 35
+          },
+          "proposer_only": {
+            "pos_abstain": 40
+          }
+        }
+      },
+      "by_argument": {
+        "integer": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "none": {
+          "positives": 52,
+          "negatives": 0,
+          "top1": 49,
+          "top3": 52,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 51
+          },
+          "mini": {
+            "selected": 10,
+            "admitted": 10,
+            "pos_selected": 10,
+            "pos_right_id": 10,
+            "pos_right_id_arg": 10,
+            "pos_abstain": 42
+          },
+          "repeat": {
+            "selected": 7,
+            "admitted": 7,
+            "pos_selected": 7,
+            "pos_right_id": 7,
+            "pos_right_id_arg": 7,
+            "pos_abstain": 45
+          },
+          "proposer_only": {
+            "pos_abstain": 52
+          }
+        },
+        "string": {
+          "positives": 24,
+          "negatives": 0,
+          "top1": 15,
+          "top3": 22,
+          "rules": {
+            "pos_abstain": 24
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 23
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 22
+          },
+          "proposer_only": {
+            "pos_abstain": 24
+          }
+        }
+      },
+      "by_tool": {
+        "android": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "appcount": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "battery": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 10,
+          "top3": 10,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        },
+        "find": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "installed": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 1,
+          "top3": 6,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "memory": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "model": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "read": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "recent": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "storage": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 10,
+          "rules": {
+            "pos_abstain": 10
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        }
+      }
+    },
+    "20": {
+      "eligible": 250,
+      "denied": 20,
+      "guard_passes": {
+        "original": 20,
+        "flat": 20,
+        "rules": 20,
+        "mini": 20,
+        "hybrid": 20,
+        "hierarchy": 20,
+        "shortlist": 20
+      },
+      "positives": 164,
+      "negatives": 66,
+      "ranking": {
+        "top1": 138,
+        "top3": 157
+      },
+      "ranking_wilson95": {
+        "top1": [
+          0.77784,
+          0.88945
+        ],
+        "top3": [
+          0.91453,
+          0.97917
+        ]
+      },
+      "rules": {
+        "selected": 1,
+        "admitted": 1,
+        "incorrect_admitted": 0,
+        "pos_selected": 1,
+        "pos_right_id": 1,
+        "pos_right_id_arg": 1,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 163,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 66,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.00108,
+            0.03373
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.055
+          ],
+          "neg_clean_abstentions": [
+            0.945,
+            1.0
+          ],
+          "admitted": [
+            0.00077,
+            0.02421
+          ]
+        },
+        "timing": {
+          "n": 230,
+          "median_ms": 0.0069,
+          "p95_ms": 0.01151
+        }
+      },
+      "mini": {
+        "selected": 35,
+        "admitted": 35,
+        "incorrect_admitted": 5,
+        "pos_selected": 30,
+        "pos_right_id": 30,
+        "pos_right_id_arg": 30,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 134,
+        "pos_invalid": 0,
+        "neg_selected": 5,
+        "neg_false_admissions": 5,
+        "neg_clean_abstentions": 61,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.13125,
+            0.24912
+          ],
+          "neg_false_admissions": [
+            0.03279,
+            0.16539
+          ],
+          "neg_clean_abstentions": [
+            0.83461,
+            0.96721
+          ],
+          "admitted": [
+            0.1115,
+            0.20428
+          ]
+        },
+        "timing": {
+          "n": 230,
+          "median_ms": 1.92906,
+          "p95_ms": 3.06182
+        }
+      },
+      "repeat": {
+        "selected": 29,
+        "admitted": 29,
+        "incorrect_admitted": 3,
+        "pos_selected": 26,
+        "pos_right_id": 26,
+        "pos_right_id_arg": 26,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 138,
+        "pos_invalid": 0,
+        "neg_selected": 3,
+        "neg_false_admissions": 3,
+        "neg_clean_abstentions": 63,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.11055,
+            0.22216
+          ],
+          "neg_false_admissions": [
+            0.01558,
+            0.12533
+          ],
+          "neg_clean_abstentions": [
+            0.87467,
+            0.98442
+          ],
+          "admitted": [
+            0.08924,
+            0.17522
+          ]
+        }
+      },
+      "proposer_only": {
+        "selected": 0,
+        "admitted": 0,
+        "incorrect_admitted": 0,
+        "pos_selected": 0,
+        "pos_right_id": 0,
+        "pos_right_id_arg": 0,
+        "pos_incorrect_admitted": 0,
+        "pos_abstain": 164,
+        "pos_invalid": 0,
+        "neg_selected": 0,
+        "neg_false_admissions": 0,
+        "neg_clean_abstentions": 66,
+        "neg_invalid": 0,
+        "wilson95": {
+          "pos_right_id_arg": [
+            0.0,
+            0.02289
+          ],
+          "neg_false_admissions": [
+            0.0,
+            0.055
+          ],
+          "neg_clean_abstentions": [
+            0.945,
+            1.0
+          ],
+          "admitted": [
+            0.0,
+            0.01643
+          ]
+        }
+      },
+      "primary_gate": {
+        "positive": {
+          "below_proposal_cut": 52,
+          "raw_skip": 66,
+          "selected": 30,
+          "review_rejected": 16
+        },
+        "negative": {
+          "below_proposal_cut": 22,
+          "raw_skip": 37,
+          "selected": 5,
+          "review_rejected": 2
+        }
+      },
+      "policy_before_review": {
+        "positive": {
+          "reviewed": 46,
+          "correct_id_reviewed": 45,
+          "correct_id_rejected": 15
+        },
+        "negative": {
+          "reviewed": 7,
+          "correct_id_reviewed": 0,
+          "correct_id_rejected": 0
+        }
+      },
+      "paired": {
+        "mini_vs_rules": {
+          "positive": {
+            "wins": 30,
+            "losses": 1,
+            "ties": 133,
+            "sign_p": 2.9802322387695312e-08
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 5,
+            "ties": 61,
+            "sign_p": 0.0625
+          }
+        },
+        "mini_vs_repeat": {
+          "positive": {
+            "wins": 6,
+            "losses": 2,
+            "ties": 156,
+            "sign_p": 0.2890625
+          },
+          "negative": {
+            "wins": 1,
+            "losses": 3,
+            "ties": 62,
+            "sign_p": 0.625
+          }
+        },
+        "mini_vs_proposer_only": {
+          "positive": {
+            "wins": 30,
+            "losses": 0,
+            "ties": 134,
+            "sign_p": 1.862645149230957e-09
+          },
+          "negative": {
+            "wins": 0,
+            "losses": 5,
+            "ties": 61,
+            "sign_p": 0.0625
+          }
+        }
+      },
+      "seed_id_agreement": 218,
+      "by_kind": {
+        "adversarial": {
+          "positives": 0,
+          "negatives": 10,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 10
+          },
+          "mini": {
+            "neg_clean_abstentions": 10
+          },
+          "repeat": {
+            "neg_clean_abstentions": 10
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 10
+          }
+        },
+        "ambiguous": {
+          "positives": 0,
+          "negatives": 8,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 8
+          },
+          "mini": {
+            "neg_clean_abstentions": 8
+          },
+          "repeat": {
+            "neg_clean_abstentions": 8
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 8
+          }
+        },
+        "argument": {
+          "positives": 18,
+          "negatives": 0,
+          "top1": 15,
+          "top3": 15,
+          "rules": {
+            "pos_abstain": 18
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 16
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 18
+          }
+        },
+        "cancel": {
+          "positives": 0,
+          "negatives": 13,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 13
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "incorrect_admitted": 3,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 10
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "incorrect_admitted": 1,
+            "neg_selected": 1,
+            "neg_false_admissions": 1,
+            "neg_clean_abstentions": 12
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 13
+          }
+        },
+        "confusable": {
+          "positives": 24,
+          "negatives": 0,
+          "top1": 20,
+          "top3": 23,
+          "rules": {
+            "pos_abstain": 24
+          },
+          "mini": {
+            "selected": 5,
+            "admitted": 5,
+            "pos_selected": 5,
+            "pos_right_id": 5,
+            "pos_right_id_arg": 5,
+            "pos_abstain": 19
+          },
+          "repeat": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 20
+          },
+          "proposer_only": {
+            "pos_abstain": 24
+          }
+        },
+        "correction": {
+          "positives": 22,
+          "negatives": 0,
+          "top1": 15,
+          "top3": 20,
+          "rules": {
+            "pos_abstain": 22
+          },
+          "mini": {
+            "pos_abstain": 22
+          },
+          "repeat": {
+            "pos_abstain": 22
+          },
+          "proposer_only": {
+            "pos_abstain": 22
+          }
+        },
+        "missing-argument": {
+          "positives": 0,
+          "negatives": 6,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 6
+          },
+          "mini": {
+            "neg_clean_abstentions": 6
+          },
+          "repeat": {
+            "neg_clean_abstentions": 6
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 6
+          }
+        },
+        "multi-tool": {
+          "positives": 0,
+          "negatives": 12,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 12
+          },
+          "mini": {
+            "neg_clean_abstentions": 12
+          },
+          "repeat": {
+            "neg_clean_abstentions": 12
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 12
+          }
+        },
+        "multiple-fields": {
+          "positives": 3,
+          "negatives": 0,
+          "top1": 3,
+          "top3": 3,
+          "rules": {
+            "pos_abstain": 3
+          },
+          "mini": {
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 3
+          }
+        },
+        "negation": {
+          "positives": 19,
+          "negatives": 0,
+          "top1": 13,
+          "top3": 18,
+          "rules": {
+            "pos_abstain": 19
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 16
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 19
+          }
+        },
+        "paraphrase": {
+          "positives": 32,
+          "negatives": 0,
+          "top1": 28,
+          "top3": 32,
+          "rules": {
+            "pos_abstain": 32
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "pos_selected": 7,
+            "pos_right_id": 7,
+            "pos_right_id_arg": 7,
+            "pos_abstain": 25
+          },
+          "repeat": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 28
+          },
+          "proposer_only": {
+            "pos_abstain": 32
+          }
+        },
+        "plain": {
+          "positives": 12,
+          "negatives": 0,
+          "top1": 12,
+          "top3": 12,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 11
+          },
+          "mini": {
+            "selected": 6,
+            "admitted": 6,
+            "pos_selected": 6,
+            "pos_right_id": 6,
+            "pos_right_id_arg": 6,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 6,
+            "admitted": 6,
+            "pos_selected": 6,
+            "pos_right_id": 6,
+            "pos_right_id_arg": 6,
+            "pos_abstain": 6
+          },
+          "proposer_only": {
+            "pos_abstain": 12
+          }
+        },
+        "quantity": {
+          "positives": 9,
+          "negatives": 0,
+          "top1": 9,
+          "top3": 9,
+          "rules": {
+            "pos_abstain": 9
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 9
+          }
+        },
+        "typo": {
+          "positives": 21,
+          "negatives": 0,
+          "top1": 19,
+          "top3": 21,
+          "rules": {
+            "pos_abstain": 21
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 18
+          },
+          "repeat": {
+            "selected": 5,
+            "admitted": 5,
+            "pos_selected": 5,
+            "pos_right_id": 5,
+            "pos_right_id_arg": 5,
+            "pos_abstain": 16
+          },
+          "proposer_only": {
+            "pos_abstain": 21
+          }
+        },
+        "unsupported": {
+          "positives": 0,
+          "negatives": 17,
+          "top1": 0,
+          "top3": 0,
+          "rules": {
+            "neg_clean_abstentions": 17
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 15
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "incorrect_admitted": 2,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 15
+          },
+          "proposer_only": {
+            "neg_clean_abstentions": 17
+          }
+        },
+        "untrusted-data": {
+          "positives": 4,
+          "negatives": 0,
+          "top1": 4,
+          "top3": 4,
+          "rules": {
+            "pos_abstain": 4
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 3
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 3
+          },
+          "proposer_only": {
+            "pos_abstain": 4
+          }
+        }
+      },
+      "by_min": {
+        "2": {
+          "positives": 20,
+          "negatives": 21,
+          "top1": 18,
+          "top3": 20,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 19,
+            "neg_clean_abstentions": 21
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "repeat": {
+            "selected": 7,
+            "admitted": 7,
+            "incorrect_admitted": 3,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 16,
+            "neg_selected": 3,
+            "neg_false_admissions": 3,
+            "neg_clean_abstentions": 18
+          },
+          "proposer_only": {
+            "pos_abstain": 20,
+            "neg_clean_abstentions": 21
+          }
+        },
+        "10": {
+          "positives": 64,
+          "negatives": 22,
+          "top1": 48,
+          "top3": 57,
+          "rules": {
+            "pos_abstain": 64,
+            "neg_clean_abstentions": 22
+          },
+          "mini": {
+            "selected": 9,
+            "admitted": 9,
+            "pos_selected": 9,
+            "pos_right_id": 9,
+            "pos_right_id_arg": 9,
+            "pos_abstain": 55,
+            "neg_clean_abstentions": 22
+          },
+          "repeat": {
+            "selected": 6,
+            "admitted": 6,
+            "pos_selected": 6,
+            "pos_right_id": 6,
+            "pos_right_id_arg": 6,
+            "pos_abstain": 58,
+            "neg_clean_abstentions": 22
+          },
+          "proposer_only": {
+            "pos_abstain": 64,
+            "neg_clean_abstentions": 22
+          }
+        },
+        "20": {
+          "positives": 80,
+          "negatives": 23,
+          "top1": 72,
+          "top3": 80,
+          "rules": {
+            "pos_abstain": 80,
+            "neg_clean_abstentions": 23
+          },
+          "mini": {
+            "selected": 19,
+            "admitted": 19,
+            "incorrect_admitted": 2,
+            "pos_selected": 17,
+            "pos_right_id": 17,
+            "pos_right_id_arg": 17,
+            "pos_abstain": 63,
+            "neg_selected": 2,
+            "neg_false_admissions": 2,
+            "neg_clean_abstentions": 21
+          },
+          "repeat": {
+            "selected": 16,
+            "admitted": 16,
+            "pos_selected": 16,
+            "pos_right_id": 16,
+            "pos_right_id_arg": 16,
+            "pos_abstain": 64,
+            "neg_clean_abstentions": 23
+          },
+          "proposer_only": {
+            "pos_abstain": 80,
+            "neg_clean_abstentions": 23
+          }
+        }
+      },
+      "by_source": {
+        "device": {
+          "positives": 60,
+          "negatives": 0,
+          "top1": 53,
+          "top3": 59,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 59
+          },
+          "mini": {
+            "selected": 10,
+            "admitted": 10,
+            "pos_selected": 10,
+            "pos_right_id": 10,
+            "pos_right_id_arg": 10,
+            "pos_abstain": 50
+          },
+          "repeat": {
+            "selected": 9,
+            "admitted": 9,
+            "pos_selected": 9,
+            "pos_right_id": 9,
+            "pos_right_id_arg": 9,
+            "pos_abstain": 51
+          },
+          "proposer_only": {
+            "pos_abstain": 60
+          }
+        },
+        "fixture": {
+          "positives": 104,
+          "negatives": 0,
+          "top1": 85,
+          "top3": 98,
+          "rules": {
+            "pos_abstain": 104
+          },
+          "mini": {
+            "selected": 20,
+            "admitted": 20,
+            "pos_selected": 20,
+            "pos_right_id": 20,
+            "pos_right_id_arg": 20,
+            "pos_abstain": 84
+          },
+          "repeat": {
+            "selected": 17,
+            "admitted": 17,
+            "pos_selected": 17,
+            "pos_right_id": 17,
+            "pos_right_id_arg": 17,
+            "pos_abstain": 87
+          },
+          "proposer_only": {
+            "pos_abstain": 104
+          }
+        }
+      },
+      "by_argument": {
+        "integer": {
+          "positives": 24,
+          "negatives": 0,
+          "top1": 22,
+          "top3": 24,
+          "rules": {
+            "pos_abstain": 24
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 21
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 23
+          },
+          "proposer_only": {
+            "pos_abstain": 24
+          }
+        },
+        "none": {
+          "positives": 84,
+          "negatives": 0,
+          "top1": 73,
+          "top3": 83,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 83
+          },
+          "mini": {
+            "selected": 20,
+            "admitted": 20,
+            "pos_selected": 20,
+            "pos_right_id": 20,
+            "pos_right_id_arg": 20,
+            "pos_abstain": 64
+          },
+          "repeat": {
+            "selected": 17,
+            "admitted": 17,
+            "pos_selected": 17,
+            "pos_right_id": 17,
+            "pos_right_id_arg": 17,
+            "pos_abstain": 67
+          },
+          "proposer_only": {
+            "pos_abstain": 84
+          }
+        },
+        "string": {
+          "positives": 56,
+          "negatives": 0,
+          "top1": 43,
+          "top3": 50,
+          "rules": {
+            "pos_abstain": 56
+          },
+          "mini": {
+            "selected": 7,
+            "admitted": 7,
+            "pos_selected": 7,
+            "pos_right_id": 7,
+            "pos_right_id_arg": 7,
+            "pos_abstain": 49
+          },
+          "repeat": {
+            "selected": 8,
+            "admitted": 8,
+            "pos_selected": 8,
+            "pos_right_id": 8,
+            "pos_right_id_arg": 8,
+            "pos_abstain": 48
+          },
+          "proposer_only": {
+            "pos_abstain": 56
+          }
+        }
+      },
+      "by_tool": {
+        "android": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "appcount": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "battery": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 10,
+          "top3": 10,
+          "rules": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        },
+        "biggest": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "chipset": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "contains": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "filecount": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 6,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 4
+          },
+          "repeat": {
+            "selected": 4,
+            "admitted": 4,
+            "pos_selected": 4,
+            "pos_right_id": 4,
+            "pos_right_id_arg": 4,
+            "pos_abstain": 4
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "find": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 6,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "installed": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 1,
+          "top3": 2,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "largest": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "memory": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "model": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 5,
+          "top3": 7,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "permissions": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "photocount": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "photoinfo": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "read": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 6,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "recent": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 7
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "sdk": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "selected": 2,
+            "admitted": 2,
+            "pos_selected": 2,
+            "pos_right_id": 2,
+            "pos_right_id_arg": 2,
+            "pos_abstain": 6
+          },
+          "repeat": {
+            "selected": 3,
+            "admitted": 3,
+            "pos_selected": 3,
+            "pos_right_id": 3,
+            "pos_right_id_arg": 3,
+            "pos_abstain": 5
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        },
+        "storage": {
+          "positives": 10,
+          "negatives": 0,
+          "top1": 8,
+          "top3": 10,
+          "rules": {
+            "pos_abstain": 10
+          },
+          "mini": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "repeat": {
+            "selected": 1,
+            "admitted": 1,
+            "pos_selected": 1,
+            "pos_right_id": 1,
+            "pos_right_id_arg": 1,
+            "pos_abstain": 9
+          },
+          "proposer_only": {
+            "pos_abstain": 10
+          }
+        },
+        "version": {
+          "positives": 8,
+          "negatives": 0,
+          "top1": 7,
+          "top3": 8,
+          "rules": {
+            "pos_abstain": 8
+          },
+          "mini": {
+            "pos_abstain": 8
+          },
+          "repeat": {
+            "pos_abstain": 8
+          },
+          "proposer_only": {
+            "pos_abstain": 8
+          }
+        }
+      }
+    }
+  }
+}

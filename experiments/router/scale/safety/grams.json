@@ -1,0 +1,90 @@
+{
+  "seed": 914,
+  "arch": "aarch64",
+  "torch": "2.14.0+cu132",
+  "baseline": {
+    "right": 99,
+    "wrong": 5,
+    "negative": 4
+  },
+  "curves": [
+    {
+      "threshold": 0,
+      "right": 99,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.25,
+      "right": 99,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.5,
+      "right": 99,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.65,
+      "right": 97,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.75,
+      "right": 96,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.85,
+      "right": 96,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.9,
+      "right": 92,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.95,
+      "right": 87,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.975,
+      "right": 82,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.99,
+      "right": 69,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.995,
+      "right": 59,
+      "wrong": 5,
+      "negative": 4
+    },
+    {
+      "threshold": 0.999,
+      "right": 38,
+      "wrong": 5,
+      "negative": 4
+    }
+  ],
+  "chosen": {
+    "threshold": 0,
+    "right": 99,
+    "wrong": 5,
+    "negative": 4
+  }
+}
