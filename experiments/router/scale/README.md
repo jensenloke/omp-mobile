@@ -29,7 +29,7 @@ The DGX Spark trained neural proposer and reviewer heads twice, with different s
 
 ## Main results
 
-Complete means the correct ID, typed argument, a verified read and every requested field. Exact also excludes extra result fields. The common renderer returns whole battery and storage groups, so those reads often include extra fields. Field exactness does not evaluate every nuance of a natural language answer. The fixture oracle compares the rendered string against 34 precomputed expectations. For changing device values we validate the returned workbench payload and requested fields, without a simultaneous second sensor measurement.
+Complete means the correct ID, typed argument, a verified read and every requested field. Exact also excludes extra result fields. For example, a three-name result rendered with sizes counts as exact at the declared tool-field level. The common renderer returns whole battery and storage groups, so those reads often include extra fields. Field exactness does not evaluate every nuance of a natural language answer. The fixture oracle compares the rendered string against 34 precomputed expectations. For changing device values we validate the returned workbench payload and requested fields, without a simultaneous second sensor measurement.
 
 | Method | Complete at 2 | At 10 | At 20 | Exact at 20 | Clean skips at 20 | Wrong reads at 20 | 20 median / p95, all attempts |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -57,6 +57,19 @@ A fast skip or failed decision is included in the all-attempt times. At size two
 * Native Connect produced seven HTTP 500 responses across 50 trials. Each followed generated markup the service could not accept. Other replies failed the client's stricter call contract. All 32 executed native calls had the correct ID and typed arguments. Of these, 27 had a raw opening tag without the outer closing tag, four had a closed outer block and one used a direct function block. This illustrates the accepted parser behavior without estimating a pre-merge counterfactual. There were no observed wrong native executions. The extra errors reduce usable coverage.
 * Reversing the menu or keeping just names got both of two positive probes right at twenty, versus one of two for the normal menu. All three got both at ten. The two-tool comparison also included a standard-menu control. With two questions, lengths and exposures changing together, these probes do not select a winning order or establish a description effect.
 
+## Did better examples repair the shortlist?
+
+The original shortlist prompt supplied only the cancellation example whenever neither battery nor storage survived. We changed only the demonstrations, supplying one question and answer per retrieved ID, plus cancellation. A [locked development gate](followup.md) permitted a fresh confirmation after correct decisions rose from 4/6 to 5/6 positive calibration questions. Both variants made one false proposal on the two calibration negatives.
+
+On **26 disjoint reserve prompts** at twenty tools, the retrieved set contained the right tool on 23/24 positives. These were decision-only tests and never executed a tool.
+
+| Prompt | Correct typed proposals | Clean skips | Invalid replies or arguments | Median tokens | Median decision |
+|---|---:|---:|---:|---:|---:|
+| Original shortlist | 3/24 | 2/2 | 21 | 104 | 19.82 s |
+| One example per candidate | 9/24 | 1/2 | 16 | 168 | 27.74 s |
+
+Across all 26, the revised prompt won seven and lost two (two-sided sign test p=0.180). Thirteen revised responses reached the 16-token generation cap. Two more returned other text. Once the model picked an app-version lookup for an Android release question, and the client rejected the missing app literal. The cancellation was handled in both variants. The unsupported question stopped yielding a valid skip. Keep the result exploratory. The prompt costs more time and still misses most requests. See [development](dev-score.json) and [confirmation](confirm-score.json).
+
 ## On-device diagnostics
 
 A 250-question set includes the 26 phone questions. Keep those samples separate. Mechanical overlap checks against 276,463 historical records plus all 5,245 training and calibration records found no normalized equality or character-trigram TF-IDF cosine similarity at or above 0.85. This screens surface overlap only. All test sets are synthetic.
@@ -81,7 +94,7 @@ The 350 trial timers totaled 2 h 48 min across 6 h 22 min of wall time. Includin
 
 ## Reproduction
 
-The branch contains source, fixtures, trial design, training templates, hashes and aggregate results. Model weights, original evaluation questions, raw Connect responses and device records remain private. See [summary](summary.json), [dry diagnostics](diagnostic.json), [telemetry](telemetry.json) and [challenge](safety/comparison.json).
+The branch contains source, fixtures, trial design, training templates, hashes and aggregate results. Model weights, original evaluation questions, raw Connect responses and device records remain private. See [primary audit](audit.json), [summary](summary.json), [dry diagnostics](diagnostic.json), [telemetry](telemetry.json) and [challenge](safety/comparison.json).
 
 1. Restore the private lab at its root. Verify the two blind manifests, challenge manifest, runtime digest and job hashes. The two seed heads can also be retrained as described in model/. The public scripts alone cannot recreate the private question sets.
 2. Run plan.py to create the permuted job files. Place the Git client and experiment files under scale/app in the phone lab, with the runtime files placed at their manifest paths. Send only prompts and the trusted permission flag, plus scheduling metadata. Keep the answer key on the host. The phone must already have its approved Termux workbench, local Qwen model, pinned PR 8 probe and private key.

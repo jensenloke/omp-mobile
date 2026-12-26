@@ -22,6 +22,13 @@ shasum -a256 -c src/readings.sha256 scale/model/runtime.sha256 scale/large-jobs.
 (cd scale/safety && shasum -a256 -c veto.sha256 >/dev/null)
 for dir in blind challenge; do (cd "scale/$dir"; shasum -a256 -c SHA256SUMS >/dev/null);done
 d=experiments/router/scale
+for split in dev confirm;do
+ if test -f "scale/$split-score.json";then
+  shasum -a256 -c "scale/$split-jobs.sha256"
+  python3 -B "$d/repair.py" score "$split" >"$dest/$split.log"
+  cmp "scale/$split-score.json" "$root/scale/$split-score.json"
+ fi
+done
 for step in safety/check diagnostic telemetry score audit report; do python3 -B "$d/$step.py" $mode >"$dest/$(basename "$step").log";done
 for f in diagnostic.json safety/comparison.json telemetry.json summary.json audit.json report.html;do cmp "scale/$f" "$root/scale/$f";done
 echo 'Verified evidence, runtime and independent replay'

@@ -42,6 +42,10 @@ button:focus-visible,select:focus-visible{outline:3px solid #d6673f;outline-offs
 <p id="gate"></p>
 <p class="note">The larger synthetic dry run includes the live questions. No reads or Qwen calls took place here. Top three at two tools trivially includes both. A separate 120-question challenge tested an extra learned veto against the same 20-tool reviewer.</p>
 <div class="scroll" id="challenge"></div>
+<h3>Can better examples rescue a good shortlist?</h3>
+<p>A separate 26-question reserve tested the same three candidates with two different prompts. The right tool appeared in the shortlist on 23 of 24 positive questions. The new prompt showed one example per candidate. Both prompts used the same 16-token cap.</p>
+<div class="scroll" id="probe"></div>
+<p class="note">These were decisions only. No tools ran. The revised prompt won seven and lost two across all 26 cases (paired sign test p = 0.180). It took longer and still missed most positive requests.</p>
 </section>
 <section><div class="kicker">04 &nbsp; Prompt processing</div><h2>Where did the time go?</h2>
 <p>Processing the prompt took 85.5% of the 241 main Connect calls’ combined elapsed time. No prompt hit the engine context limit. The category-first prompt failed at the first decision in all 42 trials with ten or twenty options.</p>
@@ -55,7 +59,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #d6673f;outline-offs
 <footer>Research checkpoint 38f3fb6 · Repeated synthetic questions are counted within each size only. No network calls or user prompts in this report.</footer>
 </main>
 <script>
-const {bench,dry,tele,safety}=__DATA__;
+const {bench,dry,tele,safety,confirm}=__DATA__;
 const $=id=>document.getElementById(id);
 const title={original:'Structured Connect',flat:'Flat chooser',rules:'Existing rules',mini:'MiniLM + reviewer',hybrid:'Reviewer + fallback',hierarchy:'Category first',shortlist:'Top three + Qwen'};
 const flows={original:['Full function schemas','Qwen tool call','Check JSON'],flat:['Full menu','Qwen chooses one ID'],rules:['Existing pattern matcher'],mini:['MiniLM proposes','Reviewer accepts or skips'],hybrid:['MiniLM + reviewer','If skipped, Qwen sees full menu'],hierarchy:['Qwen chooses category','Qwen sees category menu'],shortlist:['MiniLM ranks','Qwen sees up to three IDs']};
@@ -85,6 +89,7 @@ function draw(){
  $('diagnostics').innerHTML=stat(frac(d.ranking.top1,d.positives),'Correct tool ranked first')+stat(frac(d.ranking.top3,d.positives),'Correct tool in top three')+stat(frac(d.mini.pos_right_id_arg,d.positives),'Correct approved proposals')+stat(frac(d.mini.neg_false_admissions,d.negatives),'Incorrect approvals on negatives');
  $('gate').textContent='Seed 473 approved '+d.repeat.pos_right_id_arg+' correct proposals and '+d.repeat.neg_false_admissions+' negatives. Across sizes the trusted denial guard passed '+dry.denied_guard_checks+' checks on '+dry.distinct_denied+' distinct denied questions.';
  table('challenge',['Separate 20-tool set','Correct proposals','False approvals','Cancelled but approved'],Object.entries(safety).map(([k,x])=>[k==='primary'?'Original reviewer':'With extra veto',frac(x.all.correct,40),frac(x.all.false_admissions,80),frac(x.by_kind.cancel.false_admissions,20)]));
+ table('probe',['20-tool reserve','Correct proposals','Clean skips','Errors','Prompt tokens','Median time'],['control','demonstrated'].map(k=>{const x=confirm[k];return [k==='control'?'Original shortlist':'Example per candidate',frac(x.correct,x.positive),frac(x.clean,x.negative),x.errors,x.tokens.median,time(x.median_ms)]}));
  table('timing',['Method','Calls','Tokens / call','Prefill / call','Cold trial','Warm trial','Engine loads'],names.map(k=>{const a=B.all[k],c=t[k]?.call_metrics;return [title[k],a.requests,c?.prefill_tokens?.median??'—',time(c?.prefill_ms?.median),time(a.cold_ms.median),time(a.warm_ms.median),a.cold_ms.n]}));
  const h=tele.whole_phone_pretrial,f=tele.per_process,z=tele.all_styles_diagnostics;
  $('resources').textContent='Whole run including probes. Battery samples began at '+h.first_pct+'%, reached '+bench.thermal.lowest_charge+'% and ended at '+h.last_pct+'% after charging. There were '+bench.thermal.pauses+' cooling pauses, with a peak pause reading of '+bench.thermal.hottest_pause+' °C. Peak reported engine startup RSS was '+f.rss_mb.max+' MB. Median MiniLM setup was '+time(f.initMs.median)+'. Charging and other phone activity can affect these measurements. Timers exclude SSH, process launch, temperature checks and MiniLM setup. Qwen load is included where observed.';

@@ -16,9 +16,9 @@ LABELS = set(('battery storage memory model android find read recent installed a
               'permissions device files photos apps').split())
 
 
-def records(name, issues):
+def records(name, issues, split='live'):
     """Keep incomplete snapshots visible and never pick one of two records for the same j."""
-    path = BASE / ('live-' + name + '.jsonl')
+    path = BASE / (split + '-' + name + '.jsonl')
     rows = defaultdict(list)
     if not path.exists():
         issues[name + '_file_missing'] += 1
@@ -207,7 +207,7 @@ def align(calls, logs):
 
 def join_block(block, rows, issues):
     path = BASE / block
-    if (Path(block).name != block or not block.startswith('bench-server-')
+    if (Path(block).name != block or not block.startswith(('bench-server-','probe-server-'))
             or not block.endswith('.log') or not path.is_file()):
         logs, engine = [], {}
         issues['block_log_missing'] += 1

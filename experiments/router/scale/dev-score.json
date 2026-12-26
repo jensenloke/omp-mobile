@@ -1,0 +1,72 @@
+{
+  "control": {
+    "n": 8,
+    "positive": 6,
+    "correct": 4,
+    "top3": 6,
+    "wrong": 0,
+    "negative": 2,
+    "false_approval": 1,
+    "clean": 1,
+    "errors": 2,
+    "median_ms": 19030.6,
+    "measured_calls": 8,
+    "tokens": {
+      "n": 8,
+      "min": 96,
+      "median": 118.0,
+      "p95": 140,
+      "max": 140
+    },
+    "prefill_ms": {
+      "n": 8,
+      "min": 13462,
+      "median": 17395.0,
+      "p95": 22280,
+      "max": 22280
+    },
+    "cold": 0,
+    "outcomes": {
+      "proposed": 5,
+      "decision": 2,
+      "abstain": 1
+    }
+  },
+  "demonstrated": {
+    "n": 8,
+    "positive": 6,
+    "correct": 5,
+    "top3": 6,
+    "wrong": 0,
+    "negative": 2,
+    "false_approval": 1,
+    "clean": 1,
+    "errors": 1,
+    "median_ms": 24862.59,
+    "measured_calls": 8,
+    "tokens": {
+      "n": 8,
+      "min": 156,
+      "median": 158.5,
+      "p95": 162,
+      "max": 162
+    },
+    "prefill_ms": {
+      "n": 8,
+      "min": 23293,
+      "median": 24293.0,
+      "p95": 25648,
+      "max": 25648
+    },
+    "cold": 1,
+    "outcomes": {
+      "argument": 1,
+      "proposed": 6,
+      "abstain": 1
+    }
+  },
+  "wins": 1,
+  "losses": 0,
+  "p": 1.0,
+  "advance": true
+}

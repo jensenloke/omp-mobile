@@ -2,7 +2,7 @@
 import json, pathlib, sys
 p=pathlib.Path('scale')
 bundle={name:json.loads((p/(key+'.json')).read_text()) for name,key in
-        [('bench','summary'),('dry','diagnostic'),('tele','telemetry'),('safety','safety/comparison')]}
+        [('bench','summary'),('dry','diagnostic'),('tele','telemetry'),('safety','safety/comparison'),('confirm','confirm-score')]}
 if '--partial' not in sys.argv:
  assert bundle['bench']['observed']==350 and bundle['bench']['probes']==14
  assert bundle['tele']['snapshot']['results']==364
