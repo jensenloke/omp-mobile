@@ -1,0 +1,548 @@
+{
+  "connect": {
+    "n": 24,
+    "complete": 7,
+    "outcomes": {
+      "extra": 7,
+      "error": 15,
+      "skipped": 1,
+      "abstained": 1
+    },
+    "medianMs": 25317.56,
+    "liveMs": 25896.97,
+    "completeMs": 26057.59,
+    "calls": 24,
+    "reads": 7,
+    "byKind": {
+      "cancel": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "error": 3,
+          "skipped": 1
+        },
+        "medianMs": 23152.52,
+        "liveMs": null,
+        "completeMs": null,
+        "calls": 4,
+        "reads": 0
+      },
+      "multi": {
+        "n": 4,
+        "complete": 2,
+        "outcomes": {
+          "error": 1,
+          "extra": 2,
+          "abstained": 1
+        },
+        "medianMs": 25896.97,
+        "liveMs": 25896.97,
+        "completeMs": 31139.09,
+        "calls": 4,
+        "reads": 2
+      },
+      "paraphrase": {
+        "n": 6,
+        "complete": 3,
+        "outcomes": {
+          "extra": 3,
+          "error": 3
+        },
+        "medianMs": 25301.34,
+        "liveMs": 25301.34,
+        "completeMs": 34973.4,
+        "calls": 6,
+        "reads": 3
+      },
+      "plain": {
+        "n": 6,
+        "complete": 1,
+        "outcomes": {
+          "error": 5,
+          "extra": 1
+        },
+        "medianMs": 23955.14,
+        "liveMs": 23955.14,
+        "completeMs": 22495.03,
+        "calls": 6,
+        "reads": 1
+      },
+      "switch": {
+        "n": 4,
+        "complete": 1,
+        "outcomes": {
+          "error": 3,
+          "extra": 1
+        },
+        "medianMs": 40931.42,
+        "liveMs": 40931.42,
+        "completeMs": 24898.76,
+        "calls": 4,
+        "reads": 1
+      }
+    },
+    "byPath": {
+      "connect": {
+        "n": 9,
+        "complete": 7,
+        "outcomes": {
+          "extra": 7,
+          "skipped": 1,
+          "abstained": 1
+        },
+        "medianMs": 24898.76,
+        "liveMs": 25478.17,
+        "completeMs": 26057.59,
+        "calls": 9,
+        "reads": 7
+      },
+      "error": {
+        "n": 15,
+        "complete": 0,
+        "outcomes": {
+          "error": 15
+        },
+        "medianMs": 25736.36,
+        "liveMs": 26093.01,
+        "completeMs": null,
+        "calls": 15,
+        "reads": 0
+      }
+    }
+  },
+  "regex": {
+    "n": 24,
+    "complete": 4,
+    "outcomes": {
+      "abstained": 16,
+      "extra": 4,
+      "skipped": 4
+    },
+    "medianMs": 7.96,
+    "liveMs": 7.96,
+    "completeMs": 1832.59,
+    "calls": 0,
+    "reads": 4,
+    "byKind": {
+      "cancel": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "skipped": 4
+        },
+        "medianMs": 8.72,
+        "liveMs": null,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "multi": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "abstained": 4
+        },
+        "medianMs": 4.34,
+        "liveMs": 4.34,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "paraphrase": {
+        "n": 6,
+        "complete": 0,
+        "outcomes": {
+          "abstained": 6
+        },
+        "medianMs": 6.96,
+        "liveMs": 6.96,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "plain": {
+        "n": 6,
+        "complete": 4,
+        "outcomes": {
+          "extra": 4,
+          "abstained": 2
+        },
+        "medianMs": 941.88,
+        "liveMs": 941.88,
+        "completeMs": 1832.59,
+        "calls": 0,
+        "reads": 4
+      },
+      "switch": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "abstained": 4
+        },
+        "medianMs": 5.21,
+        "liveMs": 5.21,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      }
+    },
+    "byPath": {
+      "regex": {
+        "n": 24,
+        "complete": 4,
+        "outcomes": {
+          "abstained": 16,
+          "extra": 4,
+          "skipped": 4
+        },
+        "medianMs": 7.96,
+        "liveMs": 7.96,
+        "completeMs": 1832.59,
+        "calls": 0,
+        "reads": 4
+      }
+    }
+  },
+  "mini": {
+    "n": 24,
+    "complete": 10,
+    "outcomes": {
+      "abstained": 10,
+      "exact": 10,
+      "skipped": 4
+    },
+    "medianMs": 101.27,
+    "liveMs": 219.64,
+    "completeMs": 1757.23,
+    "calls": 0,
+    "reads": 10,
+    "byKind": {
+      "cancel": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "skipped": 4
+        },
+        "medianMs": 14.09,
+        "liveMs": null,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "multi": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "abstained": 4
+        },
+        "medianMs": 10.57,
+        "liveMs": 10.57,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "paraphrase": {
+        "n": 6,
+        "complete": 2,
+        "outcomes": {
+          "abstained": 4,
+          "exact": 2
+        },
+        "medianMs": 73.2,
+        "liveMs": 73.2,
+        "completeMs": 1851.97,
+        "calls": 0,
+        "reads": 2
+      },
+      "plain": {
+        "n": 6,
+        "complete": 6,
+        "outcomes": {
+          "exact": 6
+        },
+        "medianMs": 1642.35,
+        "liveMs": 1642.35,
+        "completeMs": 1642.35,
+        "calls": 0,
+        "reads": 6
+      },
+      "switch": {
+        "n": 4,
+        "complete": 2,
+        "outcomes": {
+          "exact": 2,
+          "abstained": 2
+        },
+        "medianMs": 219.64,
+        "liveMs": 219.64,
+        "completeMs": 1305.14,
+        "calls": 0,
+        "reads": 2
+      }
+    },
+    "byPath": {
+      "mini": {
+        "n": 24,
+        "complete": 10,
+        "outcomes": {
+          "abstained": 10,
+          "exact": 10,
+          "skipped": 4
+        },
+        "medianMs": 101.27,
+        "liveMs": 219.64,
+        "completeMs": 1757.23,
+        "calls": 0,
+        "reads": 10
+      }
+    }
+  },
+  "hybrid": {
+    "n": 24,
+    "complete": 16,
+    "outcomes": {
+      "extra": 6,
+      "exact": 10,
+      "error": 6,
+      "skipped": 1,
+      "abstained": 1
+    },
+    "medianMs": 21300.0,
+    "liveMs": 11560.92,
+    "completeMs": 1956.62,
+    "calls": 14,
+    "reads": 16,
+    "byKind": {
+      "cancel": {
+        "n": 4,
+        "complete": 0,
+        "outcomes": {
+          "error": 3,
+          "skipped": 1
+        },
+        "medianMs": 23615.98,
+        "liveMs": null,
+        "completeMs": null,
+        "calls": 4,
+        "reads": 0
+      },
+      "multi": {
+        "n": 4,
+        "complete": 2,
+        "outcomes": {
+          "error": 1,
+          "extra": 2,
+          "abstained": 1
+        },
+        "medianMs": 25330.68,
+        "liveMs": 25330.68,
+        "completeMs": 30385.59,
+        "calls": 4,
+        "reads": 2
+      },
+      "paraphrase": {
+        "n": 6,
+        "complete": 5,
+        "outcomes": {
+          "extra": 3,
+          "exact": 2,
+          "error": 1
+        },
+        "medianMs": 22680.47,
+        "liveMs": 22680.47,
+        "completeMs": 21613.58,
+        "calls": 4,
+        "reads": 5
+      },
+      "plain": {
+        "n": 6,
+        "complete": 6,
+        "outcomes": {
+          "exact": 6
+        },
+        "medianMs": 1430.31,
+        "liveMs": 1430.31,
+        "completeMs": 1430.31,
+        "calls": 0,
+        "reads": 6
+      },
+      "switch": {
+        "n": 4,
+        "complete": 3,
+        "outcomes": {
+          "exact": 2,
+          "extra": 1,
+          "error": 1
+        },
+        "medianMs": 13840.81,
+        "liveMs": 13840.81,
+        "completeMs": 1795.73,
+        "calls": 2,
+        "reads": 3
+      }
+    },
+    "byPath": {
+      "connect": {
+        "n": 8,
+        "complete": 6,
+        "outcomes": {
+          "extra": 6,
+          "skipped": 1,
+          "abstained": 1
+        },
+        "medianMs": 24302.58,
+        "liveMs": 24851.56,
+        "completeMs": 25368.73,
+        "calls": 8,
+        "reads": 6
+      },
+      "error": {
+        "n": 6,
+        "complete": 0,
+        "outcomes": {
+          "error": 6
+        },
+        "medianMs": 25768.51,
+        "liveMs": 26907.75,
+        "completeMs": null,
+        "calls": 6,
+        "reads": 0
+      },
+      "mini": {
+        "n": 10,
+        "complete": 10,
+        "outcomes": {
+          "exact": 10
+        },
+        "medianMs": 1648.95,
+        "liveMs": 1648.95,
+        "completeMs": 1648.95,
+        "calls": 0,
+        "reads": 10
+      }
+    }
+  },
+  "deviceC": [
+    33.2,
+    38.7
+  ],
+  "paired": {
+    "all": {
+      "n": 7,
+      "connect": 26057.59,
+      "hybrid": 24851.56
+    },
+    "warm": {
+      "n": 5,
+      "connect": 24898.76,
+      "hybrid": 24851.56
+    },
+    "miniHits": {
+      "n": 1,
+      "connect": 22495.03,
+      "hybrid": 303.96
+    },
+    "fallback": {
+      "n": 6,
+      "connect": 30515.49,
+      "hybrid": 25368.73
+    }
+  },
+  "firstConnect": {
+    "n": 6,
+    "complete": 2,
+    "outcomes": {
+      "extra": 2,
+      "error": 4
+    },
+    "medianMs": 46372.99,
+    "liveMs": 44950.98,
+    "completeMs": 43037.58,
+    "calls": 6,
+    "reads": 2
+  },
+  "otherConnect": {
+    "n": 18,
+    "complete": 5,
+    "outcomes": {
+      "error": 11,
+      "extra": 5,
+      "skipped": 1,
+      "abstained": 1
+    },
+    "medianMs": 24163.2,
+    "liveMs": 24442.06,
+    "completeMs": 24898.76,
+    "calls": 18,
+    "reads": 5
+  },
+  "inference": {
+    "connect": {
+      "cold": {
+        "n": 7,
+        "complete": 2,
+        "outcomes": {
+          "extra": 2,
+          "error": 5
+        },
+        "medianMs": 44950.98,
+        "liveMs": 40550.99,
+        "completeMs": 43037.58,
+        "calls": 7,
+        "reads": 2
+      },
+      "warm": {
+        "n": 17,
+        "complete": 5,
+        "outcomes": {
+          "error": 10,
+          "extra": 5,
+          "skipped": 1,
+          "abstained": 1
+        },
+        "medianMs": 24153.03,
+        "liveMs": 24297.55,
+        "completeMs": 24898.76,
+        "calls": 17,
+        "reads": 5
+      },
+      "prefillMs": 21415.5,
+      "errors": {
+        "No verified decision": 5,
+        "Connect HTTP 500": 10
+      }
+    },
+    "hybrid": {
+      "cold": {
+        "n": 0,
+        "complete": 0,
+        "outcomes": {},
+        "medianMs": null,
+        "liveMs": null,
+        "completeMs": null,
+        "calls": 0,
+        "reads": 0
+      },
+      "warm": {
+        "n": 14,
+        "complete": 6,
+        "outcomes": {
+          "extra": 6,
+          "error": 6,
+          "skipped": 1,
+          "abstained": 1
+        },
+        "medianMs": 25172.06,
+        "liveMs": 25368.73,
+        "completeMs": 25368.73,
+        "calls": 14,
+        "reads": 6
+      },
+      "prefillMs": 20379.5,
+      "errors": {
+        "Connect HTTP 500": 3,
+        "No verified decision": 3
+      }
+    }
+  }
+}

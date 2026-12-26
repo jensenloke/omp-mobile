@@ -1,6 +1,6 @@
 # On-device routing experiments
 
-Research checkpoint through final active instructions, 25 December 2026. This directory is outside the published npm package. The app does not import these prototypes.
+Research checkpoint through 26 December 2026. The [live comparison](live/README.md) tests an opt-in omp-mobile command that loads the active models from a separate trusted bundle. The ordinary chat path is unchanged.
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
 

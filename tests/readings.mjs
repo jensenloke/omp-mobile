@@ -14,3 +14,12 @@ for(const mode of ['mini','regex'])assert.deepEqual((await answer('q',mode,optio
 await assert.rejects(answer('q','connect',{...options,ask:async()=>'bash'}))
 assert.equal(reads,2)
 console.log('readings tests passed')
+for(const content of ['100% charged','SKIP then read','',null]){
+  assert.throws(()=>decode({choices:[{finish_reason:'stop',message:{role:'assistant',content}}]}))
+}
+const no={...options,ask:async()=>null}
+assert.equal((await answer('cancel','hybrid',no)).text,'No reading taken.')
+await assert.rejects(answer('q','hybrid',{...options,mini:async()=>'used',read:async()=>({free:'5G'})}))
+assert.equal(reads,2)
+const both=await answer('storage','connect',{...options,ask:async()=>'storage'})
+assert.deepEqual(both.fields,['used','total'])
