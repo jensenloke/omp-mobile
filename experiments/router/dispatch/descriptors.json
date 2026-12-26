@@ -1,0 +1,22 @@
+{
+  "battery":"phone battery charge level, health, charging state, power source or temperature",
+  "storage":"amount of shared disk space used, free or total",
+  "memory":"physical RAM, free, used or total working memory",
+  "model":"name or model number of the handset",
+  "android":"release version of the Android operating system",
+  "find":"find documents whose file names include a fragment",
+  "read":"return the contents of a named text file",
+  "recent":"newest pictures by capture date",
+  "installed":"whether a particular application is installed",
+  "appcount":"number of installed applications",
+  "chipset":"name or model of the phone processor chip",
+  "sdk":"numeric Android API level or SDK number",
+  "largest":"biggest documents in the file folder by bytes",
+  "contains":"search inside document text for a word",
+  "filecount":"count of documents in the file folder",
+  "biggest":"largest photos in the gallery by bytes",
+  "photoinfo":"width and height of one named photo in pixels",
+  "photocount":"number of images in the photo gallery",
+  "version":"installed version of a named application",
+  "permissions":"permissions declared by a named application"
+}

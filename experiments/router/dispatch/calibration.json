@@ -1,0 +1,60 @@
+{
+  "827": {
+    "seed": 827,
+    "parity": {
+      "n": 48,
+      "same": 48,
+      "maxDelta": 1.0861996239222673
+    },
+    "n": 940,
+    "positives": 620,
+    "top2": 553,
+    "prior": {
+      "direct": 90,
+      "correct": 73
+    },
+    "best": {
+      "policy": {
+        "cut": 0.995,
+        "margin": 0.5,
+        "stop": 0.999
+      },
+      "right": 264,
+      "wrong": 9,
+      "falseRead": 8,
+      "stopRight": 133,
+      "stopWrong": 21,
+      "defer": 513,
+      "utility": 184
+    }
+  },
+  "937": {
+    "seed": 937,
+    "parity": {
+      "n": 48,
+      "same": 48,
+      "maxDelta": 1.1329015501134303
+    },
+    "n": 940,
+    "positives": 620,
+    "top2": 553,
+    "prior": {
+      "direct": 90,
+      "correct": 73
+    },
+    "best": {
+      "policy": {
+        "cut": 0.995,
+        "margin": 0.5,
+        "stop": 0.999
+      },
+      "right": 254,
+      "wrong": 4,
+      "falseRead": 4,
+      "stopRight": 139,
+      "stopWrong": 23,
+      "defer": 520,
+      "utility": 230
+    }
+  }
+}
