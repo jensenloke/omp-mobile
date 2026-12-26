@@ -1,6 +1,6 @@
 # Does a heavier penalty prevent reviewer mistakes?
 
-**26 December 2026 · Mac replication only · Find N5 pending.** Keep the existing implementation. Neither weighted run passed the [preset criteria](protocol.md). No routing patterns, production changes or tool execution.
+**26 December 2026 · OPPO Find N5 · CPH2671.** Keep the existing implementation. Neither weighted run passed the [preset criteria](protocol.md). No routing patterns, production changes or tool execution.
 
 ## Design
 
@@ -8,17 +8,24 @@ We held the active lead router, policy and approval threshold fixed. Three revie
 
 Checkpoint 7c3e86a recorded the plan before test wording was written. All 2,112 new generated prompts passed the exact and character trigram screens against training and previous evaluations (maximum similarity 0.7753 rounded up, cutoff 0.85). The author and test structure are shared with earlier experiments. These figures measure this challenge set and cannot estimate user traffic.
 
-| Pair | Correct /1,344 | Wrong field /1,344 | Acted after cancellation /448 | Partial answer /192 two-field tasks |
-|---|---:|---:|---:|---:|
-| Earlier scope + full | 560 | 18 | 13 | 58 |
-| Active lead + audit | 626 | 27 | 6 | 49 |
-| Extra examples only | 630 | 26 | 4 | 47 |
-| Weighted | 625 | 27 | 5 | 46 |
-| Weighted repeat | 622 | 30 | 5 | 46 |
+## Find N5 results
 
-All four fixed-router paths reviewed the same 874 proposals. Of 70 wrong-field proposals, the active reviewer approved 25, the control 24 and the weighted runs 25 and 28. Two more wrong readings bypassed review in every case. Of 675 valid proposals, they approved 509, 513, 508 and 505 respectively. The remaining 129 proposals required abstention. The control's one-error improvement is inconclusive. The exploratory paired 95% interval for its wrong-count difference spans −6 to +5 using 10,000 resamples of wording frames within each family. [Paired analysis](local/contrast.json) · [Full counts](local/summary.json) · [Tool baselines](local/tools.json)
+| Pair | Correct /1,344 | Wrong field /1,344 | Acted after cancellation /448 | Partial answer /192 two-field tasks | Median ms | p95 ms |
+|---|---:|---:|---:|---:|---:|---:|
+| Earlier scope + full | 560 | 17 | 13 | 58 | 7.01 | 14.65 |
+| Active lead + audit | 626 | 27 | 6 | 49 | 6.81 | 14.47 |
+| Extra examples only | 630 | 27 | 4 | 47 | 6.90 | 14.72 |
+| Weighted | 624 | 27 | 4 | 46 | 6.83 | 15.20 |
+| Weighted repeat | 622 | 30 | 5 | 46 | 6.83 | 14.71 |
+| Active proposer alone | 793 | 74 | 65 | 63 | 5.50 | 7.71 |
 
-The first weighted model's five cancellation misses clustered in two frames involving taking over a task personally or dropping a suspended check. Two frames asking for both values accounted for 43 of 46 partial answers. Revoking one of two ordered items also confused the model. A useful next experiment would train on matched implicit withdrawals and retained requests, and test them on independent human wording before deployment.
+All four fixed-router paths reviewed the same 876 proposals. Of 72 wrong-field proposals, the active reviewer and control each approved 25, and the weighted runs approved 25 and 28. Two wrong readings bypassed review in each path. Of 675 valid proposals, they approved 509, 513, 507 and 505 respectively. The remaining 129 proposals required abstention. Neither weighted run reduced errors. The exploratory paired 95% intervals for changes in wrong counts were −7 to +8 and −3 to +11 using 10,000 resamples of wording frames within each family. [Paired analysis](contrast.json) · [Full counts](summary.json)
+
+The original regex abstained on all 2,112 messages. TF-IDF picked the correct tool on 453 of 1,344 eligible messages and proposed a lookup on 100 of 448 cancellations. These classifiers identify tools only. Their separate full-list median times were 0.0047 and 0.0171 ms. [Tool baselines](tools.json)
+
+The six MiniLM paths ran in rotating order on the same 320 warmed prompts. All 1,920 decisions matched the scoring pass. Battery temperature ranged from 29.1 to 31.5 °C. [Timings](timing.json) exclude model loading, tool execution and fallback. The [Mac dry run](local/summary.json) differed on one control decision and two first weighted decisions. Active and repeat outputs matched exactly. [Device comparison](device.json)
+
+The first weighted model's four cancellation misses clustered in two frames involving taking over a task personally or dropping a suspended check. Two frames asking for both values accounted for 43 of 46 partial answers. Revoking one of two ordered items also confused the model. A useful next experiment would train on matched implicit withdrawals and retained requests, and test them on independent human wording before deployment.
 
 ## Known failures, separate from the fresh test
 
@@ -39,4 +46,4 @@ node pairguard/replay.mjs
 bash pairguard/phone.sh
 ```
 
-All 1,920 timed Mac decisions matched the corresponding scored decisions. Mac timings are harness checks only. No new Find N5 latency measurement is available.
+For phone analysis from archived outputs, run `bash pairguard/finish.sh` and `python3 pairguard/device.py`. Public phone aggregates can be checked with `python3 pairguard/verify.py` after the build step.

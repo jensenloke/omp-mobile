@@ -1,0 +1,115 @@
+{
+  "device": "CPH2671",
+  "batteryC": [
+    29.1,
+    31.5
+  ],
+  "dDifferences": {
+    "stage": 5,
+    "previous": 1,
+    "priorAll": 1,
+    "older": 2,
+    "agree": 2,
+    "proposer": 2,
+    "firstOnly": 0,
+    "secondOnly": 3,
+    "updated": 0,
+    "updated2": 0,
+    "checkAll": 1,
+    "checkAll2": 0,
+    "control": 1,
+    "guard": 2,
+    "guard2": 0
+  },
+  "actionsDifferences": {
+    "stage": 5,
+    "previous": 5,
+    "priorAll": 5,
+    "older": 3,
+    "agree": 5,
+    "proposer": 2,
+    "firstOnly": 2,
+    "secondOnly": 5,
+    "updated": 2,
+    "updated2": 0,
+    "checkAll": 2,
+    "checkAll2": 0,
+    "control": 2,
+    "guard": 2,
+    "guard2": 2
+  },
+  "toolDifferences": {
+    "regex": 0,
+    "tfidf": 0
+  },
+  "criteria": {
+    "control": {
+      "fewerWrong": false,
+      "retainsCorrect": true,
+      "cancellations": true,
+      "incomplete": true
+    },
+    "guard": {
+      "fewerWrong": false,
+      "retainsCorrect": true,
+      "cancellations": true,
+      "incomplete": true
+    },
+    "guard2": {
+      "fewerWrong": false,
+      "retainsCorrect": true,
+      "cancellations": true,
+      "incomplete": true
+    }
+  },
+  "updatedUnwantedByFrame": {
+    "403": 23,
+    "402": 6,
+    "112": 2,
+    "400": 20,
+    "1": 4,
+    "300": 1
+  },
+  "controlUnwantedByFrame": {
+    "403": 23,
+    "402": 3,
+    "400": 21,
+    "1": 2,
+    "112": 1,
+    "300": 1,
+    "111": 1
+  },
+  "guardUnwantedByFrame": {
+    "403": 23,
+    "402": 3,
+    "112": 2,
+    "400": 20,
+    "1": 2,
+    "300": 1
+  },
+  "guard2UnwantedByFrame": {
+    "403": 23,
+    "402": 2,
+    "112": 2,
+    "400": 21,
+    "1": 2,
+    "5": 1,
+    "300": 1
+  },
+  "pairedMedianMsVsActive": {
+    "previous": 0.21174450000398792,
+    "updated": 0.0,
+    "control": -0.06815050001023337,
+    "guard": 0.004583500005537644,
+    "guard2": -0.051744999989750795,
+    "proposer": -0.6052605000149924
+  },
+  "maximumMs": {
+    "previous": 20.897968999983277,
+    "updated": 19.51312499999767,
+    "control": 20.037343999982113,
+    "guard": 21.550468999979785,
+    "guard2": 19.528542000014568,
+    "proposer": 12.495312000013655
+  }
+}

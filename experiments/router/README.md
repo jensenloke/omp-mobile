@@ -6,7 +6,7 @@ Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabu
 
 [Final active instructions](active/README.md) covers the two-model fine-tune. On the Find N5 both new pairs blocked 448 of 448 cancellations and handled 145 of 448 changes correctly. Wrong readings rose from five to 26 and 16.
 
-[Reviewer penalty experiment](pairguard/README.md) held the active router fixed. On the Mac, wrong readings stayed at 27 or rose to 30. The Find N5 run is pending.
+[Reviewer penalty experiment](pairguard/README.md) held the active router fixed. On the Find N5, wrong readings stayed at 27 or rose to 30. Both weighted reviewers had a median routing time of 6.83 ms.
 
 ## Experiment log
 

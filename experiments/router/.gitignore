@@ -111,3 +111,10 @@ __pycache__/
 !pairguard/local/tools.json
 !pairguard/local/cancellations.json
 !pairguard/local/replay.json
+!pairguard/device.json
+!pairguard/summary.json
+!pairguard/timing.json
+!pairguard/contrast.json
+!pairguard/tools.json
+!pairguard/cancellations.json
+!pairguard/intervals.json
