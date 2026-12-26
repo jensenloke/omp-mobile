@@ -23,3 +23,60 @@ await assert.rejects(answer('q','hybrid',{...options,mini:async()=>'used',read:a
 assert.equal(reads,2)
 const both=await answer('storage','connect',{...options,ask:async()=>'storage'})
 assert.deepEqual(both.fields,['used','total'])
+
+import {decodeChoice} from '../src/readings.js'
+function decision(content,fields={}){
+ return {choices:[{finish_reason:'stop',message:{role:'assistant',content,...fields}}]}
+}
+assert.equal(decodeChoice(decision('battery')),'battery')
+assert.equal(decodeChoice(decision('storage\n')),'storage')
+assert.equal(decodeChoice(decision('skip')),null)
+for(const word of [null,{},'battery storage','skip battery','BATTERY','battery.','Battery is 99%','read_storage','{"name":"battery"}','<tool_call>','__proto__']){
+ assert.throws(()=>decodeChoice(decision(word)))
+}
+for(const f of [{role:'user'},{tool_calls:[call]},{function_call:{}},{refusal:'denied'}]){
+ assert.throws(()=>decodeChoice(decision('battery',f)))
+}
+const cut=decision('battery')
+cut.choices[0].finish_reason='length'
+assert.throws(()=>decodeChoice(cut))
+assert.throws(()=>decodeChoice({choices:[...decision('battery').choices,...decision('storage').choices]}))
+import {choiceRequest,connect,originalConnect} from '../src/readings.js'
+const userText='Is the charger in?'
+const payload=choiceRequest(userText)
+assert.equal(payload.messages.at(-1).content,userText)
+assert.equal(payload.messages.at(-1).role,'user')
+assert.equal(payload.messages.length,8)
+assert.equal(payload.tools,undefined)
+const savedFetch=globalThis.fetch
+const oldKey=process.env.OMP_CONNECT_KEY
+try{
+ process.env.OMP_CONNECT_KEY='local-test'
+ let calls=0
+ globalThis.fetch=async(url,{body:raw,redirect})=>{
+  assert.equal(url,'http://127.0.0.1:8765/v1/chat/completions')
+  assert.equal(redirect,'error')
+  const sent=JSON.parse(raw)
+  calls++
+  if(sent.tools){
+   assert.deepEqual(sent.tools.map(t=>t.function.name),['read_battery','read_storage'])
+   return {ok:true,json:async()=>body()}
+  }
+  assert.deepEqual(sent,payload)
+  return {ok:true,json:async()=>decision('battery')}
+ }
+ assert.equal(await originalConnect(userText),'storage')
+ assert.equal(await connect(userText),'battery')
+ assert.equal(calls,2)
+ let executed=0
+ const noExec={mini:async()=>null,read:async()=>{executed++}}
+ globalThis.fetch=async()=>({ok:true,json:async()=>decision('skip')})
+ assert.equal((await answer(userText,'hybrid',noExec)).fields.length,0)
+ globalThis.fetch=async()=>({ok:true,json:async()=>cut})
+ await assert.rejects(answer(userText,'hybrid',noExec))
+ assert.equal(executed,0)
+}finally{
+ globalThis.fetch=savedFetch
+ if(oldKey===undefined)delete process.env.OMP_CONNECT_KEY
+ else process.env.OMP_CONNECT_KEY=oldKey
+}

@@ -1,4 +1,4 @@
-import {loadMini,answer,makeReader,connect} from '../../../src/readings.js'
+import {loadMini,answer,makeReader,originalConnect as connect} from '../../../src/readings.js'
 import fs from 'node:fs'
 import {execFileSync} from 'node:child_process'
 const dir='/lab/live/',block=process.argv[2]

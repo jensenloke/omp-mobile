@@ -25,16 +25,43 @@ export function decode(body){
   if(!args||typeof args!=='object'||Array.isArray(args)||Object.keys(args).length)throw Error('Invalid arguments')
   return fn.name.slice(5)
 }
-export async function connect(q){
+async function completion(payload){
   const token=process.env.OMP_CONNECT_KEY
   if(!token)throw Error('Missing OMP_CONNECT_KEY')
   const response=await fetch('http://127.0.0.1:8765/v1/chat/completions',{
     method:'POST',redirect:'error',signal:AbortSignal.timeout(120000),
     headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},
-    body:JSON.stringify({messages:[{role:'system',content:'Call one tool for the final reading. If cancelled or neither tool fits, say SKIP.'},{role:'user',content:q}],tools,tool_choice:'auto',max_tokens:128,temperature:0})
+    body:JSON.stringify(payload)
   })
   if(!response.ok)throw Error('Connect HTTP '+response.status)
-  return decode(await response.json())
+  return response.json()
+}
+// Keep PR #8's structured-tool path as a same-device research control.
+export async function originalConnect(q){
+  return decode(await completion({messages:[{role:'system',content:'Call one tool for the final reading. If cancelled or neither tool fits, say SKIP.'},{role:'user',content:q}],tools,tool_choice:'auto',max_tokens:128,temperature:0}))
+}
+
+// A decision enum is meaningful only in this opt-in two-read client.
+// Never extract a command from prose, a truncated reply, a tool call or JSON.
+export function decodeChoice(body){
+  const c=body?.choices?.[0],m=c?.message
+  if(!Array.isArray(body?.choices)||body.choices.length!==1||c?.finish_reason!=='stop'||
+    m?.role!=='assistant'||m.tool_calls!=null||m.function_call!=null||m.refusal!=null||
+    typeof m.content!=='string')throw Error('Incomplete decision')
+  switch(m.content.trim()){
+    case 'battery':return 'battery'
+    case 'storage':return 'storage'
+    case 'skip':return null
+    default:throw Error('Unknown decision')
+  }
+}
+const system='Select the final requested phone check. Reply only battery, storage or skip. Skip cancelled or unsupported requests.'
+const examples=[['How much space have I used?','storage'],['Check the temperature. Never mind.','skip'],['Am I charging?','battery']].flatMap(([q,a])=>[{role:'user',content:q},{role:'assistant',content:a}])
+export function choiceRequest(q){
+  return {messages:[{role:'system',content:system},...examples.map(x=>({...x})),{role:'user',content:q}],temperature:0,max_tokens:16}
+}
+export async function connect(q){
+  return decodeChoice(await completion(choiceRequest(q)))
 }
 export async function loadMini(root){
   if(!root)throw Error('Set OMP_ROUTER_DIR to the trusted router bundle')
