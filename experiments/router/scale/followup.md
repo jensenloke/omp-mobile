@@ -1,0 +1,7 @@
+# Decision-format follow-up
+
+The first 26 end-to-end rows showed a failure on both the Android release and storage questions despite retrieving the target at rank one. One output claimed a version without a reading, the other was an unrecognized field name. Neither could be used. The shortlisting prompt only retains the original battery and storage examples when those tools appear in the menu.
+
+Test a single change through Connect on the same Find N5. Keep the top-three candidates, system message, generation cap, exact parser and argument checks fixed. In the intervention replace the demonstrations with one example per retrieved tool, built from the first training phrase per ID and generic slots, plus the cancellation demonstration. Use both prompt variants on eight calibration questions, six positives and two negatives (dev indices 17, 50, 87, 20, 6, 34, 4, 25). Compare correct typed proposals and clean skips at size 20, no executions. Advance only if overall correct is at least tied and wrong proposals, false approvals and errors each do not increase. A tie permits an independent test, never a claim of improvement.
+
+On passing development, run both variants on the 26 disjoint reserve questions at size 20, randomly interleaved with seed 33512. Count pairs won and lost, false approvals, errors and median decision time. No repeat on these questions to choose a prompt. These are decision-only probes. Added context and demonstration content change together.
