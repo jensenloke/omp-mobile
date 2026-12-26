@@ -104,3 +104,10 @@ __pycache__/
 !active/timing.json
 !active/replication.json
 !pairguard/train.txt
+!pairguard/local/summary.json
+!pairguard/local/intervals.json
+!pairguard/local/timing.json
+!pairguard/local/contrast.json
+!pairguard/local/tools.json
+!pairguard/local/cancellations.json
+!pairguard/local/replay.json

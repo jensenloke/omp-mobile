@@ -19,6 +19,7 @@ for k in ['control','guard','guard2']:
 """+s[s.index('F=json.load'):]
   s=s.replace("for k,b in [('updated','previous'),","for k,b in [('guard','updated'),('guard2','updated'),('guard','control'),('control','updated'),('updated','previous'),")
  if f=='verify.py':s=s.replace("for x,y in [","for x,y in [('updated','control'),('updated','guard'),('updated','guard2'),")
+ if f=='check.mjs':s=s.replace("a[head.indexOf('previous')]!==a[head.indexOf('updated')]","a[head.indexOf('updated')]!==a[head.indexOf('guard')]")
  if f=='report.py':
   s=s.replace('names=dict(previous=',"names=dict(control='Extra examples only',guard='Weighted reviewer',guard2='Weighted repeat',previous=").replace('Both new, repeat','Active repeat').replace('Both new','Active pair').replace('What is the final request?','Does the reviewer reject the wrong reading?').replace("'updated2','checkAll'","'updated2','control','guard','guard2'").replace("('updated2',names['updated2'])","('guard',names['guard']),('control',names['control'])").replace("['previous','updated','probe_previous','probe_updated']","['updated','guard']").replace("rows[i]","rows[i]")
   s=s.replace("prefix+'previous'","prefix+'updated'").replace("prefix+'updated';draw","prefix+'guard';draw").replace('previous and new selective models','scope and active selective models')

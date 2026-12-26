@@ -1,0 +1,22 @@
+{
+  "audit": {
+    "keptWrong": 26,
+    "keptCorrect": 515,
+    "keptIncomplete": 10
+  },
+  "control": {
+    "keptWrong": 18,
+    "keptCorrect": 478,
+    "keptIncomplete": 7
+  },
+  "guard": {
+    "keptWrong": 20,
+    "keptCorrect": 482,
+    "keptIncomplete": 8
+  },
+  "guard2": {
+    "keptWrong": 16,
+    "keptCorrect": 489,
+    "keptIncomplete": 6
+  }
+}

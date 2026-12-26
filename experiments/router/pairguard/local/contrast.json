@@ -1,0 +1,114 @@
+{
+  "updated": {
+    "valid": [
+      509,
+      675
+    ],
+    "wrong": [
+      25,
+      70
+    ],
+    "insufficient": [
+      55,
+      129
+    ],
+    "correct": 626,
+    "wrongFields": 27
+  },
+  "control": {
+    "valid": [
+      513,
+      675
+    ],
+    "wrong": [
+      24,
+      70
+    ],
+    "insufficient": [
+      51,
+      129
+    ],
+    "correct": 630,
+    "wrongFields": 26
+  },
+  "guard": {
+    "valid": [
+      508,
+      675
+    ],
+    "wrong": [
+      25,
+      70
+    ],
+    "insufficient": [
+      51,
+      129
+    ],
+    "correct": 625,
+    "wrongFields": 27
+  },
+  "guard2": {
+    "valid": [
+      505,
+      675
+    ],
+    "wrong": [
+      28,
+      70
+    ],
+    "insufficient": [
+      51,
+      129
+    ],
+    "correct": 622,
+    "wrongFields": 30
+  },
+  "guard-updated": {
+    "correct": [
+      -1,
+      -14.0,
+      12.0
+    ],
+    "wrong": [
+      0,
+      -7.0,
+      8.0
+    ]
+  },
+  "guard2-updated": {
+    "correct": [
+      -4,
+      -19.0,
+      10.0
+    ],
+    "wrong": [
+      3,
+      -3.0,
+      11.0
+    ]
+  },
+  "control-updated": {
+    "correct": [
+      4,
+      -12.0,
+      20.0
+    ],
+    "wrong": [
+      -1,
+      -6.0,
+      5.0
+    ]
+  },
+  "guard-control": {
+    "correct": [
+      -5,
+      -15.0,
+      3.0
+    ],
+    "wrong": [
+      1,
+      -2.0,
+      4.0
+    ]
+  }
+}
