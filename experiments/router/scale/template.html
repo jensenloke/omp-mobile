@@ -19,6 +19,11 @@ button:focus-visible,select:focus-visible{outline:3px solid #d6673f;outline-offs
 <p>Seven routing methods on the same OPPO. The test separates finding a candidate, deciding whether to act and returning the requested answer.</p>
 <div id="progress" class="kicker"></div></div></header>
 <main>
+<section><div class="kicker">Finding · 20 tools</div><h2>Six very fast answers. The same three misses.</h2>
+<div class="grid"><div><div class="figure">21 / 24</div>Both full-menu Qwen and the hybrid completed the same questions. Seventeen answers contained only the requested fields.</div><div><div class="figure">84 ms</div>Median for the six hybrid shortcuts. Four used fixtures. Two read RAM or Android release. Full-menu Qwen took 42.98 s on those six.</div><div><div class="figure">0.23 s</div>Median paired saving across all 21 shared successes. Phone conditions varied. A general speedup remains unproven.</div></div>
+<p class="callout"><strong>One wrong read in each leading method.</strong> Both chose the largest document when asked for the largest photo. The quantity was legal for either tool. Only isolated sample files were read.</p>
+<p>On the same six device questions, both methods fell from six complete answers to five to four as the menu grew. The hybrid still needed Qwen on 20 of 26 attempts with the largest menu. Keep this an opt-in experiment.</p>
+</section>
 <section><div class="kicker">01 &nbsp; The paired comparison</div><h2>What actually got answered?</h2>
 <div class="controls" id="sizes"><button data-n="2">2 tools</button><button data-n="10">10 tools</button><button data-n="20">20 tools</button>
 <label>Questions <select id="cut"><option value="all">All eligible</option><option value="core">Same eight core</option><option value="added">Introduced at this size</option><option value="device">Device reads</option><option value="fixture">Fixture reads</option><option value="arguments">Require an argument</option></select></label></div>
@@ -39,6 +44,7 @@ button:focus-visible,select:focus-visible{outline:3px solid #d6673f;outline-offs
 <div class="scroll" id="challenge"></div>
 </section>
 <section><div class="kicker">04 &nbsp; Prompt processing</div><h2>Where did the time go?</h2>
+<p>Processing the prompt took 85.5% of the 241 main Connect calls’ combined elapsed time. No prompt hit the engine context limit. The category-first prompt failed at the first decision in all 42 trials with ten or twenty options.</p>
 <div id="timing" class="scroll"></div><p id="resources"></p>
 <details><summary>Menu sensitivity and context</summary><p id="sens"></p><div class="scroll" id="sensitivity"></div></details>
 </section>
@@ -72,7 +78,7 @@ function draw(){
  }));
  $('flow').innerHTML=['Permission',...flows[m],'Validate ID and literal','Read once and verify'].map(x=>'<b>'+x+'</b>').join('<span>→</span>');
  const r=s[m];
- $('explain').innerHTML='<p>Correct tool on '+frac(r.selected,r.positive)+' positives. Valid arguments on '+frac(r.arg_ok,r.arg_n)+' argument tasks. '+r.qwen+' trials used Qwen, making '+r.requests+' requests. Median for completed answers was '+time(r.completed_ms.median)+'.</p>';
+ $('explain').innerHTML='<p>Correct tool on '+frac(r.selected,r.positive)+' positives. Valid arguments on '+frac(r.arg_ok,r.arg_n)+' argument tasks. '+r.qwen+' trials used Qwen, making '+r.requests+' requests. '+(m==='hybrid'?r.direct+' decisions took the direct path. ':'')+'Median for completed answers was '+time(r.completed_ms.median)+'.</p>';
  $('errors').textContent='Selected subset · '+entries(r.outcomes)+'. All eligible misses · '+entries(B.confusion[m]);
  let a=$('left').value,b=$('right').value,rev=names.indexOf(a)>names.indexOf(b),pair=B.pairs[rev?b+'-'+a:a+'-'+b];
  $('pair').innerHTML=pair?'<p>'+title[a]+' alone answered '+(rev?pair.right_only:pair.left_only)+' and '+title[b]+' alone answered '+(rev?pair.left_only:pair.right_only)+' of '+pair.n+' positive questions (p = '+pair.p+').</p><div class="grid">'+['shared','shared_warm'].map(k=>stat(time(pair[k][rev?'right':'left'].median)+' · '+time(pair[k][rev?'left':'right'].median),pair[k].left.n+(k==='shared'?' shared successes':' warm shared successes')+', in the order above')).join('')+'</div>':'Choose two different methods.';
@@ -81,7 +87,7 @@ function draw(){
  table('challenge',['Separate 20-tool set','Correct proposals','False approvals','Cancelled but approved'],Object.entries(safety).map(([k,x])=>[k==='primary'?'Original reviewer':'With extra veto',frac(x.all.correct,40),frac(x.all.false_admissions,80),frac(x.by_kind.cancel.false_admissions,20)]));
  table('timing',['Method','Calls','Tokens / call','Prefill / call','Cold trial','Warm trial','Engine loads'],names.map(k=>{const a=B.all[k],c=t[k]?.call_metrics;return [title[k],a.requests,c?.prefill_tokens?.median??'—',time(c?.prefill_ms?.median),time(a.cold_ms.median),time(a.warm_ms.median),a.cold_ms.n]}));
  const h=tele.whole_phone_pretrial,f=tele.per_process,z=tele.all_styles_diagnostics;
- $('resources').textContent='Whole run including probes. Battery samples began at '+h.first_pct+'% and ended at '+h.last_pct+'%. Peak reported engine startup RSS was '+f.rss_mb.max+' MB. Median MiniLM setup was '+time(f.initMs.median)+'. Charging and other phone activity can affect these measurements. Timers exclude SSH, process launch, temperature checks and MiniLM setup. Qwen load is included where observed.';
+ $('resources').textContent='Whole run including probes. Battery samples began at '+h.first_pct+'%, reached '+bench.thermal.lowest_charge+'% and ended at '+h.last_pct+'% after charging. There were '+bench.thermal.pauses+' cooling pauses, with a peak pause reading of '+bench.thermal.hottest_pause+' °C. Peak reported engine startup RSS was '+f.rss_mb.max+' MB. Median MiniLM setup was '+time(f.initMs.median)+'. Charging and other phone activity can affect these measurements. Timers exclude SSH, process launch, temperature checks and MiniLM setup. Qwen load is included where observed.';
  $('sens').textContent='Only two common positive questions per variant. The standard menu is the control for the two-tool prompt, which otherwise uses the previous template. Fewer words change both information and length. Context capacity was '+f.max_ctx.max+' tokens. Interpret the times as observations, not causal effects.';
  table('sensitivity',['Flat prompt','Right ID + argument','Median'],Object.entries(bench.sensitivity[n]).map(([k,x])=>[k,frac(x.bound,x.positive),time(x.all_ms.median)]));
 }

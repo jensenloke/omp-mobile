@@ -129,3 +129,6 @@ __pycache__/
 !scale/safety/veto.sha256
 !scale/safety/comparison.json
 !scale/template.html
+!scale/audit.json
+!scale/dev-score.json
+!scale/confirm-score.json

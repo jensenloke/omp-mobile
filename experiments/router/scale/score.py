@@ -69,7 +69,10 @@ def summarize(rows):
     complete=len(comp),ci=pct(len(comp),len(pos)),exact=add('exact'),clean=add('clean'),bad=add('bad'),
     wrong_pos=add('bad',pos),unnecessary=add('bad',neg),attempted=add('attempted'),verified=add('verified'),
     qwen=len(calls),requests=sum(r['call_count'] for r in rows),errors=add('error'),
-    direct=sum(r.get('mini','skip')!='skip' for r in rows),right_direct=sum(r.get('mini')==r['expected'] for r in pos),
+    direct=sum(not r['calls'] and r.get('mini','skip')!='skip' for r in rows),
+    right_direct=sum(not r['calls'] and r.get('mini')==r['expected'] for r in pos),
+    direct_ms=latency([r for r in comp if not r['calls'] and r['mode'] in ('mini','hybrid')]),
+    fallback_ms=latency([r for r in comp if r['mode']=='hybrid' and r['calls']]),
     shortlist_hit=sum(r['expected'] in r.get('top',[]) for r in pos),
     outcomes=dict(C.Counter(r['reason'] for r in rows)),all_ms=latency(rows),completed_ms=latency(comp),positive_ms=latency(pos),
     cold_ms=latency([r for r in calls if r['cold']]),warm_ms=latency([r for r in calls if not r['cold']]),
@@ -90,6 +93,9 @@ def run(final):
   (rows if r['style']=='full' else probes).append(v)
  assert len(set((r['size'],r['mode'],r['i']) for r in rows))==len(rows)
  report={'frozen_commit':'38f3fb6','observed':len(rows),'probes':len(probes),'sizes':{},'scaling':{},'sensitivity':{}}
+ pauses=[float(line.split()[-1]) for line in (P/'run.log').read_text().splitlines() if line.startswith('pause ')]
+ report['thermal']=dict(pauses=len(pauses),hottest_pause=max(pauses,default=None),
+     lowest_charge=min(r['percentage'] for r in observations),highest_pretrial=max(r['temperature'] for r in observations))
  for size in (2,10,20):
   s=[x for x in rows if x['size']==size];arms={m:[x for x in s if x['mode']==m] for m in MODES}
   if final:assert all(len(v)=={2:8,10:16,20:26}[size] for v in arms.values())

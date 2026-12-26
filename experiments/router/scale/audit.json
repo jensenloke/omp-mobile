@@ -1,0 +1,47 @@
+{
+  "main_calls": 241,
+  "raw_native_success": {
+    "outer_unclosed": 27,
+    "outer_closed": 4,
+    "other_tool_markup": 1
+  },
+  "http": {
+    "200": 234,
+    "500": 7
+  },
+  "hierarchy_first_step_failures": {
+    "stop": 17,
+    "length": 25
+  },
+  "shortlist_examples": {
+    "False_n": 16,
+    "False_right": 1,
+    "True_n": 8,
+    "True_right": 6
+  },
+  "matched_20": {
+    "direct": {
+      "n": 6,
+      "flat_ms": 42976.25,
+      "hybrid_ms": 84.06,
+      "hybrid_faster": 6,
+      "paired_saving_ms": 42892.19
+    },
+    "fallback": {
+      "n": 15,
+      "flat_ms": 36762.56,
+      "hybrid_ms": 41254.66,
+      "hybrid_faster": 5,
+      "paired_saving_ms": -3285.99
+    }
+  },
+  "positive_loads": 40,
+  "attempt_seconds": 10060.654,
+  "main_span_seconds": 22940.184,
+  "seconds": {
+    "ms": 9937.317,
+    "load_ms": 654.74,
+    "prefill_ms": 8498.353,
+    "decode_ms": 657.808
+  }
+}
