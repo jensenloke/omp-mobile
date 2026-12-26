@@ -1,0 +1,121 @@
+{
+  "sha256": {
+    "inputs": {
+      "train.py": "6ce82d271b23c20ce0972240ba61b5ae88882232f14c3ab6e69e0369edfd4179",
+      "train.json": "5445228a30e3f21462a22b06d7cee5dd286518bce5c43e9638b7574d19b930f5",
+      "dev.json": "dea13ae0b95579b22aed0df6a24f2ba3277dd6b67b20f0a3fa40096451832778",
+      "train.f32": "0f373fa1706686838acc7795ab1d1c7bb719c16a04f4b54c23068cec09e6c097",
+      "dev.f32": "9e759c519955f74c4961bd1ddebfa6c2fffb03ef293692f51f7ba9e463cca94b",
+      "labels.json": "c6e8f8308c952378bb1cafca18f27517c157d920a58b101642dbce93ea730ecb"
+    },
+    "outputs": {
+      "seed226/parity.f32": "46954c5485af7b5aa38ef15516b699dc9a10c5b7c8bcaaa5196c37e8246c5a02",
+      "seed226/policy.json": "b11f0173aeb7fed8e415f845e52ce4ec953cc57cbdbb8fe8b5f98bd13fd7c364",
+      "seed226/proposer.bin": "36e59a9c2171523a811eb91b7b93176bbf3cc574a6c5df4342fd6d4df15c9d91",
+      "seed226/reviewer.bin": "785cb50d18acb6f49ba84513c45f4d757479ce37e8ad626b8dc06097af0d4a2a",
+      "seed473/parity.f32": "18de6a506c7610d80d806dbe4cdfa2cd6f7e4858f959ef38434b23da0cc857d9",
+      "seed473/policy.json": "b19d8e9a5814cb7860049f4e50da892265af491169719fef39b35c6d4c257933",
+      "seed473/proposer.bin": "1e53167c5693b98613886bc57f7a90e98ab8c49b51a3d4a65b3d2d65f14df18e",
+      "seed473/reviewer.bin": "0d38afcb7d25935770152e3f35e95dba279aa96970ab348c3d6d8e1c1e69c41b"
+    },
+    "runtime": {
+      "scale/model/infer.mjs": "b32430ab77d3f24ccc9ad2f4f51c1354ee308314ba9dfaed9791b6447dff4753",
+      "scale/model/labels.json": "c6e8f8308c952378bb1cafca18f27517c157d920a58b101642dbce93ea730ecb",
+      "scale/model/seed226/proposer.bin": "36e59a9c2171523a811eb91b7b93176bbf3cc574a6c5df4342fd6d4df15c9d91",
+      "scale/model/seed226/reviewer.bin": "785cb50d18acb6f49ba84513c45f4d757479ce37e8ad626b8dc06097af0d4a2a",
+      "scale/model/seed226/policy.json": "b11f0173aeb7fed8e415f845e52ce4ec953cc57cbdbb8fe8b5f98bd13fd7c364",
+      "scale/model/seed473/proposer.bin": "1e53167c5693b98613886bc57f7a90e98ab8c49b51a3d4a65b3d2d65f14df18e",
+      "scale/model/seed473/reviewer.bin": "0d38afcb7d25935770152e3f35e95dba279aa96970ab348c3d6d8e1c1e69c41b",
+      "scale/model/seed473/policy.json": "b19d8e9a5814cb7860049f4e50da892265af491169719fef39b35c6d4c257933",
+      "selective/encoder.mjs": "a17489e1510e326ac79fbd47a5008ed1777531c67e347e10ae83bd8d1cfd6351",
+      "model_qint8_arm64.onnx": "4278337fd0ff3c68bfb6291042cad8ab363e1d9fbc43dcb499fe91c871902474",
+      "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+    }
+  },
+  "policies": [
+    {
+      "proposer": {
+        "cut": 1.01,
+        "approval": 0.0,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 662
+      },
+      "review": {
+        "cut": 0.99,
+        "approval": 0.99,
+        "right": 99,
+        "wrong": 5,
+        "denied": 4,
+        "skip": 558
+      },
+      "raw": {
+        "right": 286,
+        "wrong": 172,
+        "denied": 122,
+        "skip": 204
+      },
+      "seed": 226,
+      "train": 4583,
+      "dev": 662,
+      "seconds": 1.760860538983252
+    },
+    {
+      "proposer": {
+        "cut": 1.01,
+        "approval": 0.0,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 662
+      },
+      "review": {
+        "cut": 0.99,
+        "approval": 0.99,
+        "right": 91,
+        "wrong": 5,
+        "denied": 3,
+        "skip": 566
+      },
+      "raw": {
+        "right": 279,
+        "wrong": 164,
+        "denied": 119,
+        "skip": 219
+      },
+      "seed": 473,
+      "train": 4583,
+      "dev": 662,
+      "seconds": 0.9357917829765938
+    }
+  ],
+  "host_checks": [
+    {
+      "seed": 226,
+      "worst": 1.7040087357811373e-06,
+      "totals": {
+        "right": 99,
+        "wrong": 5,
+        "denied": 4,
+        "skip": 558
+      },
+      "live": 415,
+      "exact": 350,
+      "top3": 407
+    },
+    {
+      "seed": 473,
+      "worst": 1.1521869618391634e-06,
+      "totals": {
+        "right": 91,
+        "wrong": 5,
+        "denied": 3,
+        "skip": 566
+      },
+      "live": 415,
+      "exact": 353,
+      "top3": 410
+    }
+  ]
+}

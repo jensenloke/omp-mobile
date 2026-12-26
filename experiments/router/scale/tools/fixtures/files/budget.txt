@@ -1,0 +1,1 @@
+The red folder holds the mock receipts.

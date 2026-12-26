@@ -1,0 +1,5 @@
+{
+  "Atlas": {"version":"1.2.0","permissions":["android.permission.CAMERA"]},
+  "Beacon": {"version":"2.4.1","permissions":["android.permission.INTERNET","android.permission.VIBRATE"]},
+  "Cedar": {"version":"3.0.5","permissions":[]}
+}

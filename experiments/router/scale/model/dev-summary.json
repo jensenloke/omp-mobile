@@ -1,0 +1,204 @@
+{
+  "training": {
+    "change": 480,
+    "deny": 458,
+    "direct": 2158,
+    "multiple": 479,
+    "other": 25,
+    "typo": 830,
+    "unsupported": 153
+  },
+  "calibration": {
+    "change": 100,
+    "deny": 84,
+    "direct": 252,
+    "multiple": 100,
+    "other": 7,
+    "typo": 63,
+    "unsupported": 56
+  },
+  "overlap_after_normalization": 0,
+  "seeds": {
+    "226": {
+      "all": {
+        "rows": 662,
+        "actionable": 415,
+        "rank1": 350,
+        "rank3": 407,
+        "reviewed": 169,
+        "right": 99,
+        "wrong": 5,
+        "denied": 4,
+        "skip": 558
+      },
+      "change": {
+        "rows": 100,
+        "actionable": 100,
+        "rank1": 52,
+        "rank3": 94,
+        "reviewed": 9,
+        "right": 1,
+        "wrong": 1,
+        "denied": 0,
+        "skip": 98
+      },
+      "deny": {
+        "rows": 84,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 2,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 84
+      },
+      "direct": {
+        "rows": 252,
+        "actionable": 252,
+        "rank1": 241,
+        "rank3": 251,
+        "reviewed": 124,
+        "right": 85,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 167
+      },
+      "multiple": {
+        "rows": 100,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 13,
+        "right": 0,
+        "wrong": 4,
+        "denied": 4,
+        "skip": 96
+      },
+      "other": {
+        "rows": 7,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 0,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 7
+      },
+      "typo": {
+        "rows": 63,
+        "actionable": 63,
+        "rank1": 57,
+        "rank3": 62,
+        "reviewed": 21,
+        "right": 13,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 50
+      },
+      "unsupported": {
+        "rows": 56,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 0,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 56
+      }
+    },
+    "473": {
+      "all": {
+        "rows": 662,
+        "actionable": 415,
+        "rank1": 353,
+        "rank3": 410,
+        "reviewed": 171,
+        "right": 91,
+        "wrong": 5,
+        "denied": 3,
+        "skip": 566
+      },
+      "change": {
+        "rows": 100,
+        "actionable": 100,
+        "rank1": 58,
+        "rank3": 96,
+        "reviewed": 5,
+        "right": 0,
+        "wrong": 2,
+        "denied": 0,
+        "skip": 98
+      },
+      "deny": {
+        "rows": 84,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 1,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 84
+      },
+      "direct": {
+        "rows": 252,
+        "actionable": 252,
+        "rank1": 239,
+        "rank3": 251,
+        "reviewed": 125,
+        "right": 79,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 173
+      },
+      "multiple": {
+        "rows": 100,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 13,
+        "right": 0,
+        "wrong": 3,
+        "denied": 3,
+        "skip": 97
+      },
+      "other": {
+        "rows": 7,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 1,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 7
+      },
+      "typo": {
+        "rows": 63,
+        "actionable": 63,
+        "rank1": 56,
+        "rank3": 63,
+        "reviewed": 22,
+        "right": 12,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 51
+      },
+      "unsupported": {
+        "rows": 56,
+        "actionable": 0,
+        "rank1": 0,
+        "rank3": 0,
+        "reviewed": 4,
+        "right": 0,
+        "wrong": 0,
+        "denied": 0,
+        "skip": 56
+      }
+    }
+  },
+  "agreement_including_skips": 622
+}
