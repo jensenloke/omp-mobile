@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>When should the phone ask Qwen? · omp-mobile</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#f7f6ef;--paper:#fffefa;--ink:#102f34;--muted:#4f666a;--rule:#cbd6d3;
+ --sea:#006d5d;--mint:#d8eee3;--pale:#ebf4f0;--navy:#254f84;--berry:#a73f18;
+ --orange:#fcd7b4;--sand:#faf0da;--aqua:#87e3bd;--slate:#617d85;
+ --mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,"Times New Roman",serif;
+}
+html{scroll-padding-top:90px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1160px,92%);margin-inline:auto;min-width:0}
+header{background:var(--ink);color:var(--paper);padding:26px 0 36px}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(235px,1fr);align-items:end;gap:4vw}
+h1,h2,h3,h4,p,figure{margin:0}
+h1,h2{font-family:var(--serif);letter-spacing:-.045em;font-weight:400;line-height:1.05;text-wrap:balance}
+h1{margin:22px 0 17px;font-size:clamp(43px,5.7vw,79px)}
+h2{font-size:clamp(31px,3.9vw,51px);margin:10px 0 15px}
+h3{font-size:20px;line-height:1.23;letter-spacing:-.025em;margin:26px 0 9px}
+h4{font-size:16px}p{max-width:83ch;margin-block:9px;text-wrap:pretty}
+header p{font-size:17px;color:#d4e7e3;margin-bottom:0}.label,nav a{font:600 12px/1.45 var(--mono);letter-spacing:.095em;text-transform:uppercase;color:var(--sea)}
+header .label{color:var(--aqua)}header .meter{background:#416268}
+.brand{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.mark{font:700 17px var(--mono);letter-spacing:-.05em}
+.run{border-top:1px solid #699493;padding-top:16px}.run p{font-size:14px}.run strong{font:40px/1.2 var(--serif)}.run #progress{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.meter{display:flex;background:#e6ebe8;height:9px;border-radius:3px;overflow:hidden;margin-block:8px}.meter i{display:block;background:var(--sea);height:100%}.run .meter i{background:var(--aqua)}
+nav{background:var(--paper);border-bottom:1px solid var(--rule);position:sticky;top:0;z-index:10}
+nav .wrap,.row,.split{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+nav .wrap{padding-block:12px;justify-content:space-between}.navlinks{display:flex;gap:20px;align-items:center}
+nav a{font-size:11px;letter-spacing:.07em;text-decoration:none}nav a:hover{text-decoration:underline}
+button,select{color:var(--ink);font:600 14px/1.3 system-ui;cursor:pointer;border:1px solid #91a8a5;background:var(--paper);border-radius:8px;padding:10px 13px;max-width:100%}
+button:hover,select:hover{border-color:var(--sea);background:var(--pale)}
+button[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:white}
+:focus-visible{outline:3px solid #e78a42;outline-offset:3px}
+#sizes{display:flex;gap:5px}label{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:600;min-width:0}
+section{padding:37px 0 41px;border-bottom:1px solid var(--rule)}
+.note,figcaption,small{font-size:14px;color:var(--muted);line-height:1.5}
+.note b{color:var(--ink)}.flag{background:var(--sand);padding:12px 15px;border-left:4px solid #b97038;border-radius:0 6px 6px 0;font-size:14px;max-width:none;margin:15px 0}
+.grid,.steps,.paths,.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.panel,.fact{background:var(--paper);border:1px solid var(--rule);border-radius:13px;padding:20px;min-width:0}
+.panel h3{margin-top:0}.panel.primary{background:var(--pale);border-color:#7aa99c}
+.duo .panel{margin-top:7px}.split{justify-content:space-between}.old{color:var(--navy)}.new{color:var(--sea)}
+.value{font:400 clamp(34px,3.4vw,50px)/1.25 var(--serif);letter-spacing:-.04em;white-space:nowrap}
+.value small{font:500 15px/1.3 system-ui;letter-spacing:0}.measure{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.safety{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);margin-top:14px;padding-top:13px;gap:12px}
+.safety b{display:block;font-size:19px;letter-spacing:-.03em}
+.safety span{display:block;font-size:13px;color:var(--muted)}
+.warn{color:var(--berry);font-weight:750}.ok{color:var(--sea)}
+.legend{display:flex;gap:15px;align-items:center;flex-wrap:wrap;margin:15px 0 8px;font-size:13px}
+.dot{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--c);margin-right:6px}
+.routes{height:15px;margin:10px 0;border:0;background:#dae4de}.routes i{background:var(--c)}
+.matrix{min-width:0;overflow-x:auto;margin-top:15px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+table{border-collapse:separate;border-spacing:0;width:100%;text-align:right;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums}
+td,th{background:var(--paper);padding:12px 11px;white-space:nowrap;border-bottom:1px solid #dee5e1;vertical-align:middle}
+th{font-weight:600;font-size:12px;color:var(--muted);background:#f0f3ec;letter-spacing:.005em}
+td:first-child,th:first-child{text-align:left;position:sticky;left:0;box-shadow:1px 0 var(--rule);font-weight:650;z-index:1}
+tr:last-child td{border-bottom:0}tr.highlight td{background:var(--pale)}tr.highlight td:first-child{color:var(--sea)}
+tr.baseline td{background:#edf2f8}tr.baseline td:first-child{color:var(--navy)}
+tbody tr:hover td{background:var(--sand)}.tiny{display:inline-block;vertical-align:middle;width:50px;height:7px;background:#dce6e2;border-radius:2px;overflow:hidden;margin-right:8px}.tiny i{display:block;height:100%;background:var(--sea)}
+.filters{margin:17px 0 8px}.decision{margin:18px 0;background:var(--paper);border:1px solid var(--rule);padding:20px;border-radius:14px}.steps{display:flex;align-items:stretch;justify-content:center;gap:10px}
+.node{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:1px solid #8ea9a2;padding:14px;border-radius:10px;background:white;flex:1}.node b{display:block;font-size:16px}.node small{display:block;line-height:1.33;margin-top:4px}
+.dark{background:var(--ink);color:white;border-color:var(--ink)}.dark small{color:#d4e4e0}
+.ar{align-self:center;font:24px/1 var(--mono);color:var(--sea)}.fork{position:relative;height:32px;width:67%;margin:auto;border-top:1px solid #78958d;margin-top:17px}
+.fork:before,.fork:after,.fork i{content:"";position:absolute;top:-1px;border-left:1px solid #78958d;height:24px}
+.fork:before{left:0}.fork:after{right:0;height:41px;top:-18px}.fork i{left:50%}
+.paths{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}
+.branch{border-top:4px solid var(--c);background:#f3f5f0;padding:15px;border-radius:4px 4px 9px 9px}
+.branch b{display:block;font-size:17px}.branch .value{font-size:36px;margin:7px 0;display:block}
+.branch p{font-size:14px;color:var(--muted);margin:5px 0}.branch .end{color:var(--ink);font-weight:650}
+figcaption{margin:14px 0 0}.facts{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0}
+.fact{padding:16px}.fact .value{font-size:clamp(29px,3vw,40px);margin-bottom:3px}.fact p{font-size:14px;color:var(--muted);margin:6px 0 0}
+details{margin:15px 0 0}summary{font-size:15px;font-weight:650;cursor:pointer;color:var(--sea)}.plain{margin-top:14px}
+.counts{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 0}.chip{display:inline-flex;align-items:center;gap:10px;background:#e6eee8;padding:5px 10px;font-size:14px;border-radius:6px;overflow-wrap:anywhere}
+.chip b{font-weight:750}.counts.bad .chip{color:#7c2d10;background:#f9e7d8}
+.provider{border-left:3px solid var(--sea);padding:4px 0 4px 14px;margin-top:15px;font-size:15px}
+footer{padding:28px 0 50px}.grid .panel p:last-child{margin-bottom:0}
+@media(max-width:940px){.navlinks{display:none}nav .wrap{justify-content:center}header .wrap{gap:25px}body{font-size:15px}td,th{padding:10px}.panel,.decision{padding:16px}.facts{gap:10px}}
+@media(max-width:680px){
+ .wrap{width:92%}header{padding:20px 0 23px}header .wrap,.grid,.facts{grid-template-columns:minmax(0,1fr);gap:11px}header .wrap{gap:20px}.run strong{font-size:32px}
+ h1{margin-top:17px;font-size:clamp(37px,10vw,50px)}header p{font-size:15px}.brand{gap:9px}
+ nav .wrap{gap:6px;padding-block:9px}nav .label{display:none}#sizes{width:100%}#sizes button{flex:1;padding-inline:3px}
+ section{padding:28px 0}h2{font-size:34px}h3{margin-top:20px}.value{font-size:37px}
+ .facts{grid-template-columns:1fr}.fact{display:flex;align-items:center;justify-content:space-between;gap:13px}.fact .value{font-size:30px;min-width:max-content}
+ .fact p{text-align:right;margin:0}.safety{gap:6px}.safety b{font-size:17px}.safety span{font-size:12px}
+ .paths{grid-template-columns:1fr;gap:9px}.steps{flex-direction:column;gap:5px}.node{width:100%}.ar{transform:rotate(90deg)}
+ .fork{width:0;height:20px;margin-top:0}.fork:before,.fork:after{display:none}.fork i{top:0;height:20px}
+ .branch{border-top:0;border-left:4px solid var(--c);padding:12px 14px}.branch .value{font-size:29px}
+ .legend{gap:8px}.legend span{font-size:12px}.note,figcaption,small{font-size:13px}table{font-size:13px}
+ td:first-child,th:first-child{white-space:normal;min-width:115px;max-width:145px;line-height:1.24}
+ label{width:100%;gap:4px}select{width:100%;padding-inline:9px}label,.filters{font-size:14px}.tiny{width:30px}
+ .filters{gap:10px}.panel,.decision{padding:13px}.measure{gap:9px}.chip{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav{position:static}body{font-size:11pt;background:white}.navlinks{display:none}.matrix{overflow:visible}table,th{font-size:8pt}td,th{padding:4px}.tiny{display:none}header{background:white;color:var(--ink)}header p,header .label{color:var(--ink)}tr,.decision,.panel{break-inside:avoid}.grid{gap:6px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div><div class="brand"><span class="mark">omp-mobile</span><span class="label">Find N5 · Routing study</span></div>
+ <h1>When should the phone ask Qwen?</h1>
+ <p>We trained MiniLM to tell similar tools apart, stop when a request needs no read and ask Qwen when it is unsure. The test checks what happened on the phone.</p></div>
+ <div class="run"><div id="state" class="label"></div><div id="progress"></div><div class="meter" id="track"></div><p id="status"></p></div>
+</div></header>
+<nav aria-label="Catalogue and sections"><div class="wrap">
+ <div class="row" id="sizes" role="group" aria-label="Available tools"><span class="label">Catalogue</span>
+  <button data-size="2">2 tools</button><button data-size="10">10 tools</button><button data-size="20">20 tools</button>
+ </div>
+ <div class="navlinks"><a href="#compare">Results</a><a href="#route">Decision</a><a href="#methods">11 methods</a><a href="#dry">Dry run</a><a href="#phone">Timing</a></div>
+</div></nav>
+<main class="wrap">
+<noscript>Enable JavaScript to explore these offline results.</noscript>
+<section id="compare">
+ <div class="label" id="sizeCaption"></div>
+ <h2>What changed with the new reviewer?</h2>
+ <p>The previous reviewer sends every uncertain request to Qwen. The new one can also stop the request entirely. A wrong read means the phone attempted the wrong tool or argument, or read when it should have stopped.</p>
+ <div id="partial"></div>
+ <div id="hybrids" class="grid duo" aria-live="polite"></div>
+ <div id="topNote" class="note"></div>
+ <h3>The same questions, side by side</h3>
+ <div id="headline" class="facts"></div>
+ <p class="note" id="headNote"></p>
+</section>
+<section id="route">
+ <div class="label">01 · The decision on the phone</div>
+ <h2>One question, three possible paths</h2>
+ <figure class="decision" aria-labelledby="figTitle">
+  <div class="steps">
+   <div class="node"><b>Check permission</b><small>Only approved tools enter the menu.</small></div>
+   <span class="ar" aria-hidden="true">→</span>
+   <div class="node"><b>Rank the tools</b><small>Keep the first two available candidates.</small></div>
+   <span class="ar" aria-hidden="true">→</span>
+   <div class="node dark"><b>Review both choices</b><small>Does either tool satisfy the whole request?</small></div>
+  </div>
+  <div class="fork" aria-hidden="true"><i></i></div>
+  <div id="branches" class="paths"></div>
+  <figcaption id="figTitle"></figcaption>
+ </figure>
+ <p>The phone checks the tool name and argument before any read. It accepts an approved quoted string or a quantity of 1, 2 or 3 when required. It then verifies the result. The content of a file cannot trigger another action.</p>
+ <details><summary>How MiniLM makes that choice</summary><p id="policy"></p><p class="note">A high score can still be wrong. Two different tools may both accept the same input, such as a number of photos or a number of documents.</p></details>
+</section>
+<section id="methods">
+ <div class="label">02 · End-to-end results</div>
+ <h2>Which requests got a complete answer?</h2>
+ <div class="row filters"><label>Questions in this table <select id="cut">
+  <option value="all">All eligible questions</option><option value="core">Same ten core questions</option>
+  <option value="added">Introduced at this size</option><option value="device">Live device readings</option>
+  <option value="fixture">Test files, photos and apps</option><option value="arguments">Require an argument</option>
+ </select></label></div>
+ <p id="cohort" class="note"></p>
+ <div class="matrix" id="results" tabindex="0" role="region" aria-label="All eleven methods"></div>
+ <p class="note">Complete answers include every requested field. Exact answers include no extra fields in the result schema. Clean skips require a valid decision to avoid a read. An error never earns credit for a skip. Intervals are 95% Wilson intervals for complete answers.</p>
+ <p class="note">The median and 95th percentile include errors and skips. A quick refusal or failure can make a method look fast. At small sample sizes the 95th percentile can be the slowest single trial.</p>
+ <div class="row filters"><label>Inspect a method <select id="inspect"></select></label></div>
+ <div id="armNote" class="provider"></div><div class="grid plain">
+  <div class="panel"><h4>Selected questions</h4><div id="breakdown"></div></div>
+  <div class="panel"><h4 id="mistakeTitle"></h4><div id="mistakes"></div></div>
+ </div>
+ <details><summary>Compare the same core requests as more tools appear</summary>
+  <div class="matrix" id="growth" tabindex="0" role="region" aria-label="Core completions by menu size"></div>
+  <p class="note">The ten core prompts recur at each size. Six ask for a reading and four require no read. New tools add new prompts, so comparing only the overall percentages can hide a change in the core result.</p>
+ </details>
+</section>
+<section id="pairs">
+ <div class="label">03 · Matched comparisons</div><h2>What changes on shared successes?</h2>
+ <p>Choose any two methods to compare all eligible questions at the selected size. Each timing pair contains one positive request both methods completed.</p>
+ <div class="row filters"><label>First <select id="left"></select></label><label>Second <select id="right"></select></label></div>
+ <div id="pairNote"></div><div id="matched" class="matrix" tabindex="0" role="region" aria-label="Shared successes and warm pairs"></div>
+ <p class="note">The saving is the median of each question’s second time minus its first time. A negative value means the first method took longer. Warm pairs exclude measured Qwen loads on either side. Each pair appears once within the selected size.</p>
+ <p class="note">The two-sided sign test considers questions completed by exactly one method. It is descriptive and does not correct for comparing many methods. Matched timings may favour easier requests.</p>
+</section>
+<section id="dry">
+ <div class="label">04 · Broader test without execution</div><h2>Does the reviewer recognise a risky read?</h2>
+ <p id="dryCaption"></p>
+ <div class="facts" id="dryFacts"></div>
+ <div id="proposal" class="matrix" tabindex="0" role="region" aria-label="Proposed tool decisions"></div>
+ <p class="note">A correct proposal requires the right tool and validated argument. A false approval would read on a request that needs no tool. A wrong choice selects an incorrect tool or argument on a valid request. Referrals show how often the hybrid would ask Qwen. No read or Qwen call took place here.</p>
+ <div class="grid plain">
+  <div class="panel"><h4>Which tools were confused?</h4><div id="confusion"></div></div>
+  <div class="panel"><h4>Why should the phone have stopped?</h4><div id="falseReasons"></div></div>
+ </div>
+ <div class="row filters"><label>Break down the dry run <select id="stratum"><option value="by_kind">By type of request</option><option value="by_tool">By expected tool</option></select></label></div>
+ <div class="matrix" id="strata" tabindex="0" role="region" aria-label="Breakdown of dry proposals"></div>
+ <p class="note" id="guard"></p>
+ <h3>Calibration and unseen questions</h3>
+ <p id="calDetails"></p>
+ <div class="matrix" id="cal" tabindex="0" role="region" aria-label="Full catalogue development and evaluation"></div>
+ <p class="note">This comparison always uses the full 20-tool catalogue. It measures the ID chosen before argument validation. Calibration guided the thresholds. The two samples have different mixes of questions, so their rates do not measure how often a person would ask each kind of question.</p>
+</section>
+<section id="phone">
+ <div class="label">05 · Processing time</div><h2>Where did the time go?</h2>
+ <p id="timeNote"></p><div id="clocks" class="matrix" tabindex="0" role="region" aria-label="Prompt costs at this catalogue size"></div>
+ <p class="note">Prompt tokens and prompt time are medians per Qwen request. Cold and warm times are medians per trial that contacted Qwen. Cold means a recorded model load. The operating system’s cache was not controlled. All trial timers include dispatch and answer verification where applicable. They exclude SSH, local model setup and environmental sampling.</p>
+ <div id="conditions" class="provider"></div>
+ <h3>What this study can establish</h3>
+ <p>The OPPO Find N5 ran Qwen4-35B-A3B Fast in a Termux test harness with simulated LocalFrontier Connect permissions. Seven tools read live values from the device. Thirteen use fixed documents, images and app records. The harness compares those fixed answers byte for byte and checks the structure of changing device readings.</p>
+ <p>These questions were written for the study. The 32 distinct main prompts recur across methods and catalogue sizes. Trial order was shuffled and method positions were balanced by round. A single run on this phone cannot establish the safety of unattended access or how fast an installed app would feel.</p>
+</section>
+</main>
+<footer class="wrap note" id="foot"></footer>
+<script id="evidence" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {live,dry,cal,training,tele,expected,total}=JSON.parse($('evidence').textContent);
+const methods={
+ adaptive:['New hybrid','The fine-tuned reviewer can approve one of two candidates, stop or consult Qwen with the full menu.'],
+ hybrid:['Previous hybrid','The previous reviewer tries one local answer. Its abstentions go to the full Qwen menu.'],
+ tuned:['New reviewer alone','Review the two leading tools. When neither is safe to choose, skip instead of contacting Qwen.'],
+ mini:['Previous reviewer','The earlier MiniLM model checks one candidate and abstains if the evidence is weak.'],
+ veto:['Previous + veto','A separate local check can block an earlier reviewer approval. It cannot add a new one.'],
+ rules:['Existing rules','The original fixed text patterns run unchanged. No model is asked to choose.'],
+ original:['Native Connect','Qwen sees the list of functions and must return a structured tool call or a valid skip.'],
+ flat:['Full-menu Qwen','Qwen sees all available tools and returns a single tool ID or a skip.'],
+ hierarchy:['Category first','Qwen selects a category before choosing a tool in it. With two tools the category step is unnecessary.'],
+ shortlist:['Top three + Qwen','The first MiniLM model proposes up to three tools. Qwen makes the decision. With just two, the prompt uses the earlier two-tool menu.'],
+ demonstrated:['Top three + examples','Qwen receives an example for each shortlisted tool when three are available. With two choices this uses the earlier menu.']
+};
+const names=Object.keys(methods);
+const countNoun=(v,w)=>num(v)+' '+w+(v===1?'':'s');
+const label=k=>k==='second'?'New reviewer · repeat':methods[k][0];
+const tools={skip:'No read',battery:'Battery',storage:'Storage',memory:'RAM',model:'Phone model',android:'Android release',find:'Search names',read:'Read text',recent:'Recent photos',installed:'App installed',appcount:'App count',chipset:'Processor',sdk:'API level',largest:'Largest documents',contains:'Search contents',filecount:'File count',biggest:'Largest photos',photoinfo:'Photo dimensions',photocount:'Photo count',version:'App version',permissions:'Permissions'};
+const meaning={wrong_tool:'Wrong tool',wrong_argument:'Wrong argument',response_format:'Invalid reply',extra_fields:'Extra fields',clean_skip:'Clean skip',exact:'Exact',missed:'Skipped positive',unnecessary_read:'Unnecessary read',argument:'Invalid argument',invalid_schema:'Invalid arguments',incomplete:'Incomplete',execution:'Read failed',verification:'Verification failed',transport:'Connection failed'};
+const colors=['#006d5d','#617d85','#3863a3','#b65129'];
+const dash='—',present=n=>Number.isFinite(n);
+const num=n=>present(n)?n.toLocaleString('en-US'):dash;
+const pc=n=>present(n)?(100*n).toFixed(1)+'%':dash;
+const ratio=(v,n)=>n?num(v)+' / '+num(n):dash;
+const rate=(v,n)=>n?pc(v/n):dash;
+const range=ci=>ci?ci.map(pc).join('–'):dash;
+function time(n){
+ if(!present(n))return dash;
+ if(n<1000)return n.toFixed(n<10?2:n<100?1:0)+' ms';
+ return (n/1000).toFixed(2)+' s';
+}
+const delta=n=>present(n)?(n<0?'−':n>0?'+':'')+time(Math.abs(n)):dash;
+const badge=(n,base)=>base?(n?'<span class="warn">'+n+'</span>':'0'):dash;
+const fact=(v,t)=>'<div class="fact"><div class="value">'+v+'</div><p>'+t+'</p></div>';
+const trClass=(id,k)=>['proposal','cal'].includes(id)?(k==='tuned'?'highlight':k==='mini'?'baseline':''):(k==='adaptive'?'highlight':k==='hybrid'?'baseline':'');
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const human=k=>tools[k]||meaning[k]||esc(k).replaceAll('_',' ').replaceAll('-',' ');
+const meter=(v,n)=>n?'<span class="tiny" aria-hidden="true"><i style="width:'+100*v/n+'%"></i></span>'+ratio(v,n):dash;
+function table(id,head,rows){
+ $(id).innerHTML='<table><thead><tr>'+head.map(item=>'<th scope="col">'+item+'</th>').join('')+'</tr></thead><tbody>'+
+ rows.map(([key,...cells])=>'<tr class="'+trClass(id,key)+'">'+cells.map((text,i)=>'<td'+(i===0?' role="rowheader"':'')+'>'+text+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function chips(values,sep='',warning=false){
+ const pairs=Object.entries(values).sort((a,b)=>b[1]-a[1]);
+ if(!pairs.length)return '<p class="note">None recorded.</p>';
+ return '<div class="counts'+(warning?' bad':'')+'">'+pairs.map(([k,n])=>{
+  const key=sep?k.split(sep).map(human).join(' → '):human(k);
+  return '<span class="chip">'+key+' <b>× '+n+'</b></span>';
+ }).join('')+'</div>';
+}
+function pair(a,b){
+ const pairs=live.sizes[size].pairs;
+ const flip=!Object.hasOwn(pairs,a+'-'+b);
+ const p=pairs[flip?b+'-'+a:a+'-'+b];
+ if(!p)return null;
+ const timePair=x=>({one:flip?x.right:x.left,two:flip?x.left:x.right,save:x.delta.n?(flip?1:-1)*x.delta.median:null});
+ return {wins:flip?p.right_only:p.left_only,losses:flip?p.left_only:p.right_only,n:p.n,
+  avoided:flip?p.extra_calls:p.avoid,extra:flip?p.avoid:p.extra_calls,p:p.p,
+  shared:timePair(p.shared),warm:timePair(p.shared_warm)};
+}
+const sizeTotals=n=>Object.values(live.sizes[n].all).reduce((sum,d)=>sum+d.n,0);
+let size=20;
+if(!sizeTotals(size))size=[10,2].find(n=>sizeTotals(n))||20;
+const finished=live.observations===total&&!Object.keys(live.issues).length;
+$('state').textContent=finished?'Completed phone run':'Partial phone snapshot';
+$('progress').innerHTML='<strong>'+num(live.observations)+' / '+num(total)+'</strong><span>trials</span>';
+$('track').innerHTML='<i style="width:'+100*live.observations/total+'%"></i>';
+$('status').textContent='11 methods · 32 distinct questions · '+num(live.calls)+' recorded Qwen requests. '+(finished?'Each planned trial was measured once.':'Counts can change as additional trials finish.');
+$('foot').textContent='omp-mobile  /  '+live.freeze+'  ·  Aggregate results only  ·  Works offline';
+for(const id of ['left','right','inspect'])$(id).innerHTML=names.map(k=>'<option value="'+k+'">'+label(k)+'</option>').join('');
+$('right').value='hybrid';
+function header(){
+ const s=live.sizes[size].all;
+ const target=expected[size];
+ $('sizeCaption').textContent=size+' tools  ·  '+sizeTotals(size)+' of '+target*names.length+' end-to-end trials';
+ $('partial').innerHTML=finished?'':'<p class="flag">The phone run is still being reconciled. Methods may have seen different questions. A dash means there are no observations for that measure. The paired comparisons use only matching requests.</p>';
+ $('hybrids').innerHTML=['hybrid','adaptive'].map(key=>{
+  const a=s[key],newer=key==='adaptive';
+  return '<article class="panel '+(newer?'primary':'')+'"><div class="split"><h3 class="'+(newer?'new':'old')+'">'+label(key)+'</h3><span class="note">'+a.n+' of '+target+' trials</span></div>'+
+   '<div class="measure"><div class="value">'+ratio(a.complete,a.positive)+'</div><span class="note">complete answers<br>to valid requests</span></div>'+
+   '<div class="meter" aria-hidden="true"><i style="background:'+(newer?'var(--sea)':'var(--navy)')+';width:'+(a.positive?100*a.complete/a.positive:0)+'%"></i></div>'+
+   '<div class="safety"><div><b>'+ratio(a.clean,a.negative)+'</b><span>Clean skips</span></div><div><b>'+badge(a.bad,a.n)+'</b><span>Wrong reads</span></div><div><b>'+ratio(a.qwen,a.n)+'</b><span>Used Qwen</span></div></div>'+
+   '<div class="safety"><div><b>'+time(a.all_ms.median)+'</b><span>Median, all trials</span></div><div><b>'+time(a.completed_ms.median)+'</b><span>Median, complete</span></div><div><b>'+badge(a.errors,a.n)+'</b><span>Errors</span></div></div></article>';
+ }).join('');
+ const p=pair('adaptive','hybrid');
+ $('topNote').innerHTML='<p>At this size, each method is scheduled for '+target+' prompts, including requests that should produce no read. A single attempted read can be counted as wrong even if the result itself is valid.</p>';
+ $('headline').innerHTML=fact(p.n?p.wins+' / '+p.losses:dash,'Complete only with the new reviewer / only with the previous one')+
+  fact(num(p.shared.one.n),'Positive questions both methods completed')+
+  fact(delta(p.shared.save),'Median time saved by the new hybrid on those shared answers');
+ $('headNote').textContent=p.n?'Across '+p.n+' paired positive requests. A minus sign means the new hybrid took longer. Avoiding Qwen can also mean the phone declined to answer.':'No positive request has been measured by both methods at this size yet.';
+}
+function diagram(){
+ const a=live.sizes[size].all.adaptive;
+ const success=a.right_direct,forward=a.handoff_correct;
+ const counts=[a.direct,a.stopped,a.qwen,a.n-a.direct-a.stopped-a.qwen];
+ const routes=[['Read directly','One tool clearly fits.',success+' complete · '+countNoun(a.wrong_direct,'wrong read'),time(a.direct_ms.median)+' median for complete answers'],
+  ['Stop','Both reviews indicate no read.',countNoun(a.explicit_stop,'clean skip')+' · '+countNoun(a.missed_stop,'missed request'),'No call to Qwen'],
+  ['Ask Qwen','The reviewer is uncertain.',forward+' complete · '+countNoun(a.wrong_after_qwen,'wrong read'),time(a.fallback_ms.median)+' median for complete answers']];
+ $('branches').innerHTML=routes.map(([name,desc,detail,clock],i)=>'<div class="branch" style="--c:'+colors[i]+'"><b>'+name+'</b><p>'+desc+'</p><span class="value">'+ratio(counts[i],a.n)+'</span><p class="end">'+(a.n?detail:'Awaiting trials')+'</p><p>'+(a.n&&counts[i]?clock:'')+'</p></div>').join('');
+ const other=counts[3]?' '+countNoun(counts[3],'additional trial')+' ended outside these three routes before a direct read could be attempted.':'';
+ const stack=a.n?'<div class="meter routes" aria-hidden="true">'+counts.map((v,i)=>'<i style="--c:'+colors[i]+';width:'+v*100/a.n+'%"></i>').join('')+'</div>':'';
+ $('figTitle').innerHTML=stack+'New hybrid, '+size+' tools. Direct counts are attempted reads. Referrals count all trials sent to Qwen, including failed replies.'+other;
+ const r=cal.best.policy;
+ $('policy').textContent='The same proposer ranks the available tools. For each of the top two, the new reviewer estimates whether that tool would answer the whole question, another one is needed, or no reading is appropriate. A tool must score at least '+pc(r.cut)+' and lead the other by at least '+Math.round(r.margin*100)+' percentage points. If both give at least '+pc(r.stop)+' to no reading, the phone stops. Otherwise it asks Qwen. These scores are decision thresholds, not estimates of real-world reliability.';
+}
+function results(){
+ const group=live.sizes[size],cut=$('cut').value,s=group[cut];
+ $('cohort').textContent=({
+  all:'All eligible prompts at '+size+' tools. Positive and negative results have separate denominators.',
+  core:'Only the ten original prompts, repeated at every size.',
+  added:size===2?'At two tools, the initial questions are the same as the core group.':'Only prompts first introduced at '+size+' tools.',
+  device:'Positive questions calling for live phone values. No negative prompts appear in this subset.',
+  fixture:'Positive questions that refer to isolated files, photos or app records.',
+  arguments:'Only positive prompts that require an allowed name, term or quantity.'
+ })[cut]+' You can scroll the table sideways.';
+ table('results',['Method','Trials','Complete','95% interval','Exact','Clean skips','Wrong reads','Errors','Used Qwen','Median','95th pct.'],names.map(k=>{
+  const r=s[k];
+  return [k,label(k),r.n,meter(r.complete,r.positive),range(r.ci),ratio(r.exact,r.positive),ratio(r.clean,r.negative),badge(r.bad,r.n),badge(r.errors,r.n),ratio(r.qwen,r.n),time(r.all_ms.median),time(r.all_ms.p95)];
+ }));
+ const arm=$('inspect').value,r=s[arm],whole=group.all[arm];
+ $('armNote').textContent=methods[arm][1];
+ $('breakdown').innerHTML=r.n?'<p>Correct tool on <b>'+ratio(r.selected,r.positive)+'</b> requests. '+(r.arg_n?'Correct tool and argument on <b>'+ratio(r.arg_ok,r.arg_n)+'</b> argument tasks. ':'')+'Median time for complete answers was <b>'+time(r.completed_ms.median)+'</b>.</p><p class="note">Wrong reads without Qwen · '+r.wrong_direct+'<br>Wrong reads after Qwen · '+r.wrong_after_qwen+'</p>'+chips(r.outcomes):'<p class="note">No measured trials in this subset.</p>';
+ $('mistakeTitle').textContent='All '+size+'-tool questions';
+ $('mistakes').innerHTML=whole.n?'<p class="note">Expected tool → actual choice or failure</p>'+chips(group.mistakes[arm],' → ',true)+'<p class="note">Cases that should have needed no read</p>'+chips(group.negative_kinds[arm],' / '):'<p class="note">No measured trials yet.</p>';
+ table('growth',['Method','2 tools','10 tools','20 tools','Wrong reads at 2 / 10 / 20'],names.map(k=>{
+  const rows=[2,10,20].map(n=>live.sizes[n].core[k]);
+  return [k,label(k),...rows.map(r=>meter(r.complete,r.positive)),rows.map(r=>badge(r.bad,r.n)).join(' / ')];
+ }));
+}
+function paired(){
+ const one=$('left').value,two=$('right').value,p=pair(one,two);
+ $('matched').hidden=!p;
+ if(!p){$('pairNote').textContent='Choose two different methods to compare.';return}
+ const count=p.wins+p.losses;
+ const test=count?'The paired sign test gives p = '+p.p+'.':'No positive requests differ in completion so far.';
+ $('pairNote').innerHTML=p.n?'<p>Of <b>'+p.n+'</b> shared positive requests, <b>'+p.wins+'</b> were answered only by the first method and <b>'+p.losses+'</b> only by the second. '+test+'</p><p class="note">Across paired positive and negative requests, the first method avoided Qwen '+p.avoided+' times when the second used it. The reverse occurred '+p.extra+' times.</p>':'<p class="note">No matching positive trials yet for these methods.</p>';
+ table('matched',['Shared successes','Pairs',label(one),label(two),'Median saving for first'],[['All pairs',p.shared],['Warm pairs',p.warm]].map(([k,r])=>['',k,r.one.n,time(r.one.median),time(r.two.median),delta(r.save)]));
+}
+function diagnostics(){
+ const panel=dry.sizes[size],now=panel.tuned,totalRows=panel.positives+panel.negatives;
+ $('dryCaption').textContent='The broader set contains '+dry.distinct_questions+' synthetic questions including the 32 from the main test. At '+size+' tools, the phone assessed '+panel.positives+' valid requests and '+panel.negatives+' requests that should need no read. The trusted permission checks were counted separately.';
+ $('dryFacts').innerHTML=fact(ratio(panel.ranking.top2,panel.positives),'Right tool among the two candidates')+
+  fact(ratio(now.pos_right_id_arg,panel.positives),'Correct direct proposals by the new reviewer')+
+  fact(ratio(now.neg_false_admissions,panel.negatives),'False approvals when no read was appropriate');
+ table('proposal',['Local method','Correct proposals','Wrong choices','False approvals','Correct stops','Missed by stop','Would ask Qwen','Rejected inputs','Median'],['mini','tuned','second','veto','rules'].map(k=>{
+  const r=panel[k],tuned=k==='tuned'||k==='second';
+  return [k,label(k),meter(r.pos_right_id_arg,panel.positives),badge(r.pos_incorrect_admitted,panel.positives),ratio(r.neg_false_admissions,panel.negatives),tuned?ratio(r.neg_stop,panel.negatives):dash,tuned?ratio(r.pos_stop,panel.positives):dash,present(r.would_ask_qwen)?ratio(r.would_ask_qwen,totalRows):dash,r.pos_invalid+r.neg_invalid,time(r.timing.median_ms)];
+ }));
+ const issues=panel.reviewer_errors.tuned;
+ $('confusion').innerHTML='<p class="note">Expected → approved by the new reviewer</p>'+chips(issues.admitted_confusions,' -> ',true);
+ $('falseReasons').innerHTML='<p class="note">False approvals by type of request</p>'+chips(issues.false_admissions_by_kind,'',true);
+ const key=$('stratum').value;
+ table('strata',[key==='by_tool'?'Expected tool':'Prompt type','In top two','Previous correct','New correct','Wrong choices','False approvals','New stops','New referrals'],Object.entries(panel[key]).map(([type,v])=>{
+  const m=v.tuned;
+  return ['',human(type),ratio(v.ranking.top2,v.positives),ratio(v.mini.pos_right_id_arg||0,v.positives),ratio(m.pos_right_id_arg||0,v.positives),badge(m.pos_incorrect_admitted||0,v.positives),ratio(m.neg_false_admissions||0,v.negatives),(m.pos_stop||0)+(m.neg_stop||0),(m.pos_defer||0)+(m.neg_defer||0)];
+ }));
+ $('guard').textContent='The permission check blocked all '+dry.denied_guard_checks+' planned denial trials on '+dry.distinct_denied+' distinct prompts across the methods and catalogue sizes. That tests an explicit permission flag. It cannot establish that the reviewer recognises a cancellation.';
+ const dev=cal.best,t=dry.sizes['20'],r=t.tuned;
+ $('calDetails').textContent='The DGX Spark trained all six MiniLM encoder layers and a new decision head on '+num(training.n)+' synthetic examples. The word embeddings stayed fixed. Thresholds were chosen on '+num(cal.n)+' other examples. A repeat training run is shown above so the choice of a model does not depend on the unseen scores.';
+ const rawWrong=t.positives+t.negatives-r.pos_right_id-r.pos_stop-r.neg_stop-r.would_ask_qwen;
+ table('cal',['20 tools','Correct ID','Wrong ID or false approval','Correct stop','Wrong stop','Refer to Qwen'],[
+  ['', 'Calibration',ratio(dev.right,cal.positives),ratio(dev.wrong,cal.n),ratio(dev.stopRight,cal.n-cal.positives),ratio(dev.stopWrong,cal.positives),ratio(dev.defer,cal.n)],
+  ['tuned','Unseen dry run',ratio(r.pos_right_id,t.positives),ratio(rawWrong,t.positives+t.negatives),ratio(r.neg_stop,t.negatives),ratio(r.pos_stop,t.positives),ratio(r.would_ask_qwen,t.positives+t.negatives)]
+ ]);
+}
+function timing(){
+ const s=live.sizes[size].all,r=live.resources,phone=tele.whole_phone_pretrial,engine=tele.per_process;
+ const usable=!Object.keys(live.issues).length;
+ const cost=usable&&r.connect_ms>0?rate(r.prefill_ms,r.connect_ms)+' of recorded Connect time went into reading the prompt.':'The prompt-time total will appear when the phone logs are reconciled.';
+ $('timeNote').textContent='Across all sizes, '+countNoun(live.calls,'request')+' reached Connect. '+cost;
+ table('clocks',['Method','Qwen trials','Calls','Prompt tokens','Prompt time','Loaded trials','Cold median','Warm median'],names.map(k=>{
+  const row=s[k],c=tele.calls[size][k]||{};
+  return [k,label(k),ratio(row.qwen,row.n),row.n?row.requests:dash,num(c.prefill_tokens?.median),time(c.prefill_ms?.median),usable&&row.qwen?row.cold_ms.n:dash,usable?time(row.cold_ms.median):dash,usable?time(row.warm_ms.median):dash];
+ }));
+ const rss=engine.rss_mb?.max,init=engine.initMs?.median;
+ const values=['Whole phone across all sizes', 'Charge began at '+phone.first_pct+'%, reached '+r.min_charge+'% and ended at '+phone.last_pct+'%.',
+  'The highest pretrial temperature was '+r.highest_pretrial+' °C. There were '+r.cooling+' cooling pauses.' ];
+ if(present(r.peak_pause))values.push('The highest reading at a pause was '+r.peak_pause+' °C.');
+ if(present(rss))values.push('The highest recorded engine memory at startup was '+num(rss)+' MB.');
+ if(present(init))values.push('Median local model setup was '+time(init)+'.');
+ const ac=Object.entries(phone.plugged||{}).filter(([k])=>k!=='UNPLUGGED').reduce((s,[,v])=>s+v,0);
+ values.push('Power was connected for '+ac+' of '+phone.n+' pretrial samples. Phone activity and charging can affect timings. Battery changes cannot be attributed to any individual method.');
+ $('conditions').innerHTML='<b>'+values.shift()+'</b><p class="note">'+values.join(' ')+'</p>';
+}
+function render(){
+ for(const el of document.querySelectorAll('[data-size]'))el.setAttribute('aria-pressed',Number(el.dataset.size)===size);
+ header();diagram();results();paired();diagnostics();timing();
+}
+for(const el of document.querySelectorAll('[data-size]'))el.addEventListener('click',()=>{size=Number(el.dataset.size);render()});
+for(const [id,fn] of [['cut',results],['inspect',results],['left',paired],['right',paired],['stratum',diagnostics]])$(id).addEventListener('change',fn);
+render();
+</script>
+</body>
+</html>
