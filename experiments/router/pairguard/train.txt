@@ -1,0 +1,12 @@
+Pull up X. Wait, replace it with Y.|Pull up X. Wait, I already have Y.|Pull up X. Wait, I also need Y.
+I'm after X. On second thought make it Y instead.|I'm after X. For context I've written down Y.|I'm after X. For completeness add Y.
+Could I see X? My mistake, that should read Y.|Could I see X? No need to fetch Y.|Could I see X? Could I also see Y?
+The form asks for X. Sorry, the field is actually Y.|The form asks for X. The box for Y is filled already.|The form asks for X. Another blank box needs Y too.
+X please. Scratch that and go with Y.|X please. Skip Y this time.|X please. Include Y this time.
+I need X and Y. Drop the first reading.|I need X and Y. Drop the second reading.|I need X and Y. Drop neither reading.
+I was going to ask for X but now I need Y instead.|I was going to ask for X and I still do, ignore Y.|I was going to ask for X and now I also need Y.
+Read X then Y. Keep only the latter value.|Read X then Y. Keep only the former value.|Read X then Y. Keep both values.
+Fetch X. Edit, I meant Y.|Fetch X. I checked Y earlier.|Fetch X. Then fetch Y.
+Look up X, no sorry Y instead.|Look up X, no need for Y.|Look up X, plus Y too.
+Can you grab X? Change my request to Y.|Can you grab X? I know Y already.|Can you grab X? I want Y as well.
+Show me X and Y. Just Y in the end.|Show me X and Y. Just X in the end.|Show me X and Y. I want the two numbers.

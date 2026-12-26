@@ -103,3 +103,4 @@ __pycache__/
 !active/cancellations.json
 !active/timing.json
 !active/replication.json
+!pairguard/train.txt
