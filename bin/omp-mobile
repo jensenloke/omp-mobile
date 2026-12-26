@@ -4,6 +4,9 @@ base=$(dirname "$(dirname "$(realpath "$0")")")
 adapter=/data/data/com.termux/files/home/.local/share/local-ai-mobile
 profile=${1:-help}
 case "$profile" in
+  readings)
+    [[ $# == 3 && $2 == -p && -n $3 ]] || { echo "Usage: omp-mobile readings -p 'question'" >&2; exit 2; }
+    exec node "$base/src/readings.js" "$3" ;;
   phone) model=mobile/qwen4-35b-a3b-32k ;;
   assistant) model=mobile/qwen3-4b-instruct-2507 ;;
   local)
@@ -11,7 +14,7 @@ case "$profile" in
       { echo "Set OMP_MOBILE_MODEL to the ID served by your local endpoint." >&2; exit 2; }
     model=mobile/$OMP_MOBILE_MODEL ;;
   dgx) model=dgx/dgx-current ;;
-  *) echo "Usage: omp-mobile {local|phone|assistant|dgx} [-p 'prompt']"
+  *) echo "Usage: omp-mobile {local|phone|assistant|dgx|readings} [-p 'prompt']"
      [[ "$profile" == help || "$profile" == --help ]] && exit 0
      exit 2 ;;
 esac

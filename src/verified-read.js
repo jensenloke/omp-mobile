@@ -42,10 +42,18 @@ function battery(text, power = false) {
     "\nAndroid battery health " + label(b.health) + ". Maximum capacity is unavailable here.";
 }
 
-function storage(text) {
+export function storageFields(text) {
   const row = text?.split("\n").find(line => /^\S+\s+(?:[\d.]+[KMGTPE]?\s+){3}\d+%\s+\S+$/.test(line));
   if (row) {
-    const [,total,,free,used] = row.split(/\s+/);
+    const [,total,occupied,free,used] = row.split(/\s+/);
+    return {total,occupied,free,used};
+  }
+}
+
+function storage(text) {
+  const fields = storageFields(text);
+  if (fields) {
+    const {total,free,used} = fields;
     return "Shared storage " + free + " free of " + total + " (" + used + " used)";
   }
 }
@@ -142,4 +150,11 @@ export function verifiedRead(args, power = false) {
       return true;
     }
   };
+}
+
+export function powerQuery(text) {
+  // A closed vocabulary keeps compound tasks, negation and quotes out of
+  // the fixed native status lookup. It never constructs a shell command.
+  return text.length <= 160 && /\b(?:charging|plugged|charger|unplugged)\b/i.test(text) &&
+    /^(?:\b(?:what|is|are|the|this|my|phone|device|it|its|please|now|right|currently|current|check|show|tell|me|and|status|battery|power|charging|charger|connected|plugged|unplugged|in|into|to|a|usb|supply|level|percentage)\b|[ .,?!])+$/i.test(text);
 }

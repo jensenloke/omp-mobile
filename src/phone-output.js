@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
-import {readIntent, verifiedRead} from "./verified-read.js";
+import {readIntent, verifiedRead, powerQuery} from "./verified-read.js";
 import {approvalQuestion, approvalStatus, falseApproval, publicQuestion} from "./approval.js";
 const cleanFileText = (value, multiline = false) => String(value).replace(multiline
   ? /[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g
@@ -84,13 +84,6 @@ function mobileChat(text) {
   return /\b(?:do not|don't|don’t|never)\b.{0,55}\b(?:yet|anything|take action|run|execute|send)\b/i.test(text) ||
     /^(?:please )?(?:draft|compose|rephrase|rewrite|translate|brainstorm|explain|give me (?:a|an|some)\b)/i.test(text.trim()) &&
     !/\b(?:my (?:phone|files?|device)|app[s]?|installed|live|check|current|using|run|search|find|read|open|send|save|create|files?|phone-lab|downloads?|storage|battery|photos?|camera)\b|\//i.test(text);
-}
-
-function powerQuery(text) {
-  // A closed vocabulary keeps compound tasks, negation and quotes out of
-  // the fixed native status lookup. It never constructs a shell command.
-  return text.length <= 160 && /\b(?:charging|plugged|charger|unplugged)\b/i.test(text) &&
-    /^(?:\b(?:what|is|are|the|this|my|phone|device|it|its|please|now|right|currently|current|check|show|tell|me|and|status|battery|power|charging|charger|connected|plugged|unplugged|in|into|to|a|usb|supply|level|percentage)\b|[ .,?!])+$/i.test(text);
 }
 
 function sameScope(input, expected) {
