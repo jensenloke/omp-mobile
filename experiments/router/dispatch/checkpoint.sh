@@ -23,7 +23,8 @@ shasum -a256 -c src/readings.sha256 dispatch/runtime.sha256 dispatch/{large,live
 (cd dispatch; shasum -a256 -c inputs.sha256 outputs.sha256 >/dev/null)
 python3 -B "$dir/diagnostic.py" >"$out/diagnostic.log"
 python3 -B "$dir/analyze.py" $flag >"$out/analysis.log"
-for name in diagnostic summary telemetry;do cmp "dispatch/$name.json" "$root/dispatch/$name.json";done
+python3 -B "$dir/handoff.py" $flag >"$out/handoff.log"
+for name in diagnostic summary telemetry handoff;do cmp "dispatch/$name.json" "$root/dispatch/$name.json";done
 if test -f "$dir/report.py" && test -f "$root/dispatch/report.html";then
  python3 -B "$dir/report.py" $flag
  cmp dispatch/report.html "$root/dispatch/report.html"
