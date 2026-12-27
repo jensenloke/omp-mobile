@@ -1,6 +1,8 @@
 # On-device routing experiments
 
-Research checkpoint through 26 December 2026. The [live comparison](live/README.md) tests an opt-in omp-mobile command that loads the active models from a separate trusted bundle. The ordinary chat path is unchanged.
+Research checkpoint through 28 December 2026. The [live comparison](live/README.md) tests an opt-in omp-mobile command that loads the active models from a separate trusted bundle. The ordinary chat path is unchanged.
+
+[When to ask Qwen](dispatch/README.md) compares 11 approaches across 682 Find N5 trials. The tuned reviewer improved local tool selection on a larger diagnostic. At 20 tools it completed 21 of 24 supported requests with Qwen, compared with 22 for the previous reviewer. Both made two unnecessary reads.
 
 Start with [Your first MiniLM experiment](FIRST-RUN.md) for the workflow, vocabulary, failure cases and recovery instructions.
 

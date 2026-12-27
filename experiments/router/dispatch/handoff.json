@@ -1,0 +1,1432 @@
+{
+  "observations": 682,
+  "sizes": {
+    "2": {
+      "actions": {
+        "direct": {
+          "n": 3,
+          "pos": 3,
+          "correct_reads": 3,
+          "correct_skips": 0,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 3,
+          "device_ok": 3,
+          "fixture_ok": 0,
+          "valid": 3,
+          "median_all_ms": 2543.492,
+          "median_success_ms": 2543.492
+        },
+        "stop": {
+          "n": 0,
+          "pos": 0,
+          "correct_reads": 0,
+          "correct_skips": 0,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 0,
+          "device_ok": 0,
+          "fixture_ok": 0,
+          "valid": 0,
+          "median_all_ms": null,
+          "median_success_ms": null
+        },
+        "defer": {
+          "n": 7,
+          "pos": 3,
+          "correct_reads": 3,
+          "correct_skips": 2,
+          "errors": 1,
+          "wrong_reads": 1,
+          "attempts": 4,
+          "device_ok": 3,
+          "fixture_ok": 0,
+          "valid": 5,
+          "median_all_ms": 16894.897,
+          "median_success_ms": 19158.137
+        }
+      },
+      "positive_referrals": {
+        "n": 3,
+        "pos": 3,
+        "correct_reads": 3,
+        "correct_skips": 0,
+        "errors": 0,
+        "wrong_reads": 0,
+        "attempts": 3,
+        "device_ok": 3,
+        "fixture_ok": 0,
+        "valid": 3,
+        "median_all_ms": 19158.137,
+        "median_success_ms": 19158.137
+      },
+      "negative_referrals": {
+        "n": 4,
+        "pos": 0,
+        "correct_reads": 0,
+        "correct_skips": 2,
+        "errors": 1,
+        "wrong_reads": 1,
+        "attempts": 1,
+        "device_ok": 0,
+        "fixture_ok": 0,
+        "valid": 2,
+        "median_all_ms": 16508.638,
+        "median_success_ms": null
+      },
+      "by_action_vs_flat": {
+        "direct": {
+          "n": 3,
+          "new": {
+            "n": 3,
+            "pos": 3,
+            "correct_reads": 3,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 3,
+            "device_ok": 3,
+            "fixture_ok": 0,
+            "valid": 3,
+            "median_all_ms": 2543.492,
+            "median_success_ms": 2543.492
+          },
+          "control": {
+            "n": 3,
+            "pos": 3,
+            "correct_reads": 2,
+            "correct_skips": 0,
+            "errors": 1,
+            "wrong_reads": 0,
+            "attempts": 2,
+            "device_ok": 2,
+            "fixture_ok": 0,
+            "valid": 2,
+            "median_all_ms": 13562.561,
+            "median_success_ms": 16578.858
+          },
+          "wins": 1,
+          "losses": 0,
+          "shared": {
+            "n": 2,
+            "new_ms": 1394.104,
+            "control_ms": 16578.858,
+            "median_saved_ms": 15184.754,
+            "faster": 2
+          },
+          "warm": {
+            "n": 2,
+            "new_ms": 1394.104,
+            "control_ms": 16578.858,
+            "median_saved_ms": 15184.754,
+            "faster": 2
+          },
+          "warm_same_plug": {
+            "n": 1,
+            "new_ms": 2543.492,
+            "control_ms": 19595.156,
+            "median_saved_ms": 17051.664,
+            "faster": 1
+          },
+          "control_only_calls": 3,
+          "new_only_calls": 0
+        },
+        "stop": {
+          "n": 0,
+          "new": {
+            "n": 0,
+            "pos": 0,
+            "correct_reads": 0,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 0,
+            "device_ok": 0,
+            "fixture_ok": 0,
+            "valid": 0,
+            "median_all_ms": null,
+            "median_success_ms": null
+          },
+          "control": {
+            "n": 0,
+            "pos": 0,
+            "correct_reads": 0,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 0,
+            "device_ok": 0,
+            "fixture_ok": 0,
+            "valid": 0,
+            "median_all_ms": null,
+            "median_success_ms": null
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm_same_plug": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 0
+        },
+        "defer": {
+          "n": 7,
+          "new": {
+            "n": 7,
+            "pos": 3,
+            "correct_reads": 3,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 4,
+            "device_ok": 3,
+            "fixture_ok": 0,
+            "valid": 5,
+            "median_all_ms": 16894.897,
+            "median_success_ms": 19158.137
+          },
+          "control": {
+            "n": 7,
+            "pos": 3,
+            "correct_reads": 3,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 4,
+            "device_ok": 3,
+            "fixture_ok": 0,
+            "valid": 5,
+            "median_all_ms": 24217.061,
+            "median_success_ms": 13945.164
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 3,
+            "new_ms": 19158.137,
+            "control_ms": 13945.164,
+            "median_saved_ms": 1084.02,
+            "faster": 2
+          },
+          "warm": {
+            "n": 2,
+            "new_ms": 16009.64,
+            "control_ms": 13913.709,
+            "median_saved_ms": -2095.932,
+            "faster": 1
+          },
+          "warm_same_plug": {
+            "n": 1,
+            "new_ms": 12861.144,
+            "control_ms": 13945.164,
+            "median_saved_ms": 1084.02,
+            "faster": 1
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 0
+        }
+      },
+      "versus": {
+        "hybrid": {
+          "n": 10,
+          "new": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 6,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 7,
+            "device_ok": 6,
+            "fixture_ok": 0,
+            "valid": 8,
+            "median_all_ms": 14699.848,
+            "median_success_ms": 8549.719
+          },
+          "control": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 6,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 7,
+            "device_ok": 6,
+            "fixture_ok": 0,
+            "valid": 8,
+            "median_all_ms": 13734.008,
+            "median_success_ms": 7290.742
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 6,
+            "new_ms": 8549.719,
+            "control_ms": 7290.742,
+            "median_saved_ms": -1016.358,
+            "faster": 2
+          },
+          "warm": {
+            "n": 4,
+            "new_ms": 3390.893,
+            "control_ms": 2374.535,
+            "median_saved_ms": -1016.358,
+            "faster": 1
+          },
+          "warm_same_plug": {
+            "n": 2,
+            "new_ms": 3390.893,
+            "control_ms": 2374.535,
+            "median_saved_ms": -1016.358,
+            "faster": 0
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 0
+        },
+        "flat": {
+          "n": 10,
+          "new": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 6,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 7,
+            "device_ok": 6,
+            "fixture_ok": 0,
+            "valid": 8,
+            "median_all_ms": 14699.848,
+            "median_success_ms": 8549.719
+          },
+          "control": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 5,
+            "correct_skips": 2,
+            "errors": 2,
+            "wrong_reads": 1,
+            "attempts": 6,
+            "device_ok": 5,
+            "fixture_ok": 0,
+            "valid": 7,
+            "median_all_ms": 17382.619,
+            "median_success_ms": 13945.164
+          },
+          "wins": 1,
+          "losses": 0,
+          "shared": {
+            "n": 5,
+            "new_ms": 12861.144,
+            "control_ms": 13945.164,
+            "median_saved_ms": 4540.032,
+            "faster": 4
+          },
+          "warm": {
+            "n": 4,
+            "new_ms": 7702.318,
+            "control_ms": 13913.709,
+            "median_saved_ms": 7200.932,
+            "faster": 3
+          },
+          "warm_same_plug": {
+            "n": 2,
+            "new_ms": 7702.318,
+            "control_ms": 16770.16,
+            "median_saved_ms": 9067.842,
+            "faster": 2
+          },
+          "control_only_calls": 3,
+          "new_only_calls": 0
+        },
+        "original": {
+          "n": 10,
+          "new": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 6,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 7,
+            "device_ok": 6,
+            "fixture_ok": 0,
+            "valid": 8,
+            "median_all_ms": 14699.848,
+            "median_success_ms": 8549.719
+          },
+          "control": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 2,
+            "correct_skips": 1,
+            "errors": 5,
+            "wrong_reads": 1,
+            "attempts": 3,
+            "device_ok": 2,
+            "fixture_ok": 0,
+            "valid": 3,
+            "median_all_ms": 43914.165,
+            "median_success_ms": 25147.745
+          },
+          "wins": 5,
+          "losses": 0,
+          "shared": {
+            "n": 2,
+            "new_ms": 11698.215,
+            "control_ms": 25147.745,
+            "median_saved_ms": 13449.529,
+            "faster": 2
+          },
+          "warm": {
+            "n": 2,
+            "new_ms": 11698.215,
+            "control_ms": 25147.745,
+            "median_saved_ms": 13449.529,
+            "faster": 2
+          },
+          "warm_same_plug": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "control_only_calls": 3,
+          "new_only_calls": 0
+        },
+        "tuned": {
+          "n": 10,
+          "new": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 6,
+            "correct_skips": 2,
+            "errors": 1,
+            "wrong_reads": 1,
+            "attempts": 7,
+            "device_ok": 6,
+            "fixture_ok": 0,
+            "valid": 8,
+            "median_all_ms": 14699.848,
+            "median_success_ms": 8549.719
+          },
+          "control": {
+            "n": 10,
+            "pos": 6,
+            "correct_reads": 3,
+            "correct_skips": 4,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 3,
+            "device_ok": 3,
+            "fixture_ok": 0,
+            "valid": 7,
+            "median_all_ms": 48.867,
+            "median_success_ms": 2116.478
+          },
+          "wins": 3,
+          "losses": 2,
+          "shared": {
+            "n": 3,
+            "new_ms": 2543.492,
+            "control_ms": 2116.478,
+            "median_saved_ms": -427.014,
+            "faster": 1
+          },
+          "warm": {
+            "n": 3,
+            "new_ms": 2543.492,
+            "control_ms": 2116.478,
+            "median_saved_ms": -427.014,
+            "faster": 1
+          },
+          "warm_same_plug": {
+            "n": 1,
+            "new_ms": 4238.294,
+            "control_ms": 2752.891,
+            "median_saved_ms": -1485.403,
+            "faster": 0
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 7
+        }
+      },
+      "reviewer_disagreement": 0,
+      "identical_referral_requests": 7,
+      "wrong_routes": {
+        "defer / skip to battery": 1
+      }
+    },
+    "10": {
+      "actions": {
+        "direct": {
+          "n": 5,
+          "pos": 5,
+          "correct_reads": 5,
+          "correct_skips": 0,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 5,
+          "device_ok": 3,
+          "fixture_ok": 2,
+          "valid": 5,
+          "median_all_ms": 437.764,
+          "median_success_ms": 437.764
+        },
+        "stop": {
+          "n": 1,
+          "pos": 1,
+          "correct_reads": 0,
+          "correct_skips": 0,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 0,
+          "device_ok": 0,
+          "fixture_ok": 0,
+          "valid": 0,
+          "median_all_ms": 31.281,
+          "median_success_ms": null
+        },
+        "defer": {
+          "n": 14,
+          "pos": 8,
+          "correct_reads": 7,
+          "correct_skips": 3,
+          "errors": 3,
+          "wrong_reads": 1,
+          "attempts": 8,
+          "device_ok": 6,
+          "fixture_ok": 1,
+          "valid": 10,
+          "median_all_ms": 22717.585,
+          "median_success_ms": 22028.537
+        }
+      },
+      "positive_referrals": {
+        "n": 8,
+        "pos": 8,
+        "correct_reads": 7,
+        "correct_skips": 0,
+        "errors": 1,
+        "wrong_reads": 0,
+        "attempts": 7,
+        "device_ok": 6,
+        "fixture_ok": 1,
+        "valid": 7,
+        "median_all_ms": 21976.568,
+        "median_success_ms": 22028.537
+      },
+      "negative_referrals": {
+        "n": 6,
+        "pos": 0,
+        "correct_reads": 0,
+        "correct_skips": 3,
+        "errors": 2,
+        "wrong_reads": 1,
+        "attempts": 1,
+        "device_ok": 0,
+        "fixture_ok": 0,
+        "valid": 3,
+        "median_all_ms": 29595.431,
+        "median_success_ms": null
+      },
+      "by_action_vs_flat": {
+        "direct": {
+          "n": 5,
+          "new": {
+            "n": 5,
+            "pos": 5,
+            "correct_reads": 5,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 5,
+            "device_ok": 3,
+            "fixture_ok": 2,
+            "valid": 5,
+            "median_all_ms": 437.764,
+            "median_success_ms": 437.764
+          },
+          "control": {
+            "n": 5,
+            "pos": 5,
+            "correct_reads": 4,
+            "correct_skips": 0,
+            "errors": 1,
+            "wrong_reads": 0,
+            "attempts": 4,
+            "device_ok": 2,
+            "fixture_ok": 2,
+            "valid": 4,
+            "median_all_ms": 23529.301,
+            "median_success_ms": 22489.077
+          },
+          "wins": 1,
+          "losses": 0,
+          "shared": {
+            "n": 4,
+            "new_ms": 243.655,
+            "control_ms": 22489.077,
+            "median_saved_ms": 20939.433,
+            "faster": 4
+          },
+          "warm": {
+            "n": 3,
+            "new_ms": 49.546,
+            "control_ms": 21448.853,
+            "median_saved_ms": 20479.56,
+            "faster": 3
+          },
+          "warm_same_plug": {
+            "n": 2,
+            "new_ms": 1543.056,
+            "control_ms": 21694.44,
+            "median_saved_ms": 20151.384,
+            "faster": 2
+          },
+          "control_only_calls": 5,
+          "new_only_calls": 0
+        },
+        "stop": {
+          "n": 1,
+          "new": {
+            "n": 1,
+            "pos": 1,
+            "correct_reads": 0,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 0,
+            "device_ok": 0,
+            "fixture_ok": 0,
+            "valid": 0,
+            "median_all_ms": 31.281,
+            "median_success_ms": null
+          },
+          "control": {
+            "n": 1,
+            "pos": 1,
+            "correct_reads": 1,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 1,
+            "device_ok": 0,
+            "fixture_ok": 1,
+            "valid": 1,
+            "median_all_ms": 20295.822,
+            "median_success_ms": 20295.822
+          },
+          "wins": 0,
+          "losses": 1,
+          "shared": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm_same_plug": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "control_only_calls": 1,
+          "new_only_calls": 0
+        },
+        "defer": {
+          "n": 14,
+          "new": {
+            "n": 14,
+            "pos": 8,
+            "correct_reads": 7,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 8,
+            "device_ok": 6,
+            "fixture_ok": 1,
+            "valid": 10,
+            "median_all_ms": 22717.585,
+            "median_success_ms": 22028.537
+          },
+          "control": {
+            "n": 14,
+            "pos": 8,
+            "correct_reads": 7,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 8,
+            "device_ok": 6,
+            "fixture_ok": 1,
+            "valid": 10,
+            "median_all_ms": 25507.526,
+            "median_success_ms": 27823.953
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 7,
+            "new_ms": 22028.537,
+            "control_ms": 27823.953,
+            "median_saved_ms": 5899.353,
+            "faster": 5
+          },
+          "warm": {
+            "n": 6,
+            "new_ms": 22479.065,
+            "control_ms": 27767.29,
+            "median_saved_ms": 5340.193,
+            "faster": 4
+          },
+          "warm_same_plug": {
+            "n": 3,
+            "new_ms": 22929.594,
+            "control_ms": 27823.953,
+            "median_saved_ms": 5899.353,
+            "faster": 3
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 0
+        }
+      },
+      "versus": {
+        "hybrid": {
+          "n": 20,
+          "new": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 12,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 13,
+            "device_ok": 9,
+            "fixture_ok": 3,
+            "valid": 15,
+            "median_all_ms": 21822.083,
+            "median_success_ms": 21290.745
+          },
+          "control": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 13,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 14,
+            "device_ok": 9,
+            "fixture_ok": 4,
+            "valid": 16,
+            "median_all_ms": 21340.325,
+            "median_success_ms": 21093.225
+          },
+          "wins": 0,
+          "losses": 1,
+          "shared": {
+            "n": 12,
+            "new_ms": 21290.745,
+            "control_ms": 21201.063,
+            "median_saved_ms": -13.673,
+            "faster": 6
+          },
+          "warm": {
+            "n": 12,
+            "new_ms": 21290.745,
+            "control_ms": 21201.063,
+            "median_saved_ms": -13.673,
+            "faster": 6
+          },
+          "warm_same_plug": {
+            "n": 9,
+            "new_ms": 3049.742,
+            "control_ms": 19835.385,
+            "median_saved_ms": -1229.19,
+            "faster": 3
+          },
+          "control_only_calls": 1,
+          "new_only_calls": 0
+        },
+        "flat": {
+          "n": 20,
+          "new": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 12,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 13,
+            "device_ok": 9,
+            "fixture_ok": 3,
+            "valid": 15,
+            "median_all_ms": 21822.083,
+            "median_success_ms": 21290.745
+          },
+          "control": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 12,
+            "correct_skips": 3,
+            "errors": 4,
+            "wrong_reads": 1,
+            "attempts": 13,
+            "device_ok": 8,
+            "fixture_ok": 4,
+            "valid": 15,
+            "median_all_ms": 23486.051,
+            "median_success_ms": 25619.964
+          },
+          "wins": 1,
+          "losses": 1,
+          "shared": {
+            "n": 11,
+            "new_ms": 21719.566,
+            "control_ms": 27710.626,
+            "median_saved_ms": 6781.962,
+            "faster": 9
+          },
+          "warm": {
+            "n": 9,
+            "new_ms": 21924.6,
+            "control_ms": 23529.301,
+            "median_saved_ms": 6196.635,
+            "faster": 7
+          },
+          "warm_same_plug": {
+            "n": 5,
+            "new_ms": 21924.6,
+            "control_ms": 27710.626,
+            "median_saved_ms": 6196.635,
+            "faster": 5
+          },
+          "control_only_calls": 6,
+          "new_only_calls": 0
+        },
+        "original": {
+          "n": 20,
+          "new": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 12,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 13,
+            "device_ok": 9,
+            "fixture_ok": 3,
+            "valid": 15,
+            "median_all_ms": 21822.083,
+            "median_success_ms": 21290.745
+          },
+          "control": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 11,
+            "correct_skips": 0,
+            "errors": 9,
+            "wrong_reads": 0,
+            "attempts": 11,
+            "device_ok": 7,
+            "fixture_ok": 4,
+            "valid": 11,
+            "median_all_ms": 64407.474,
+            "median_success_ms": 59878.089
+          },
+          "wins": 6,
+          "losses": 2,
+          "shared": {
+            "n": 9,
+            "new_ms": 20861.924,
+            "control_ms": 59344.742,
+            "median_saved_ms": 58906.978,
+            "faster": 9
+          },
+          "warm": {
+            "n": 8,
+            "new_ms": 21393.262,
+            "control_ms": 59074.685,
+            "median_saved_ms": 46133.252,
+            "faster": 8
+          },
+          "warm_same_plug": {
+            "n": 5,
+            "new_ms": 20861.924,
+            "control_ms": 59344.742,
+            "median_saved_ms": 58906.978,
+            "faster": 5
+          },
+          "control_only_calls": 6,
+          "new_only_calls": 0
+        },
+        "tuned": {
+          "n": 20,
+          "new": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 12,
+            "correct_skips": 3,
+            "errors": 3,
+            "wrong_reads": 1,
+            "attempts": 13,
+            "device_ok": 9,
+            "fixture_ok": 3,
+            "valid": 15,
+            "median_all_ms": 21822.083,
+            "median_success_ms": 21290.745
+          },
+          "control": {
+            "n": 20,
+            "pos": 14,
+            "correct_reads": 5,
+            "correct_skips": 6,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 5,
+            "device_ok": 3,
+            "fixture_ok": 2,
+            "valid": 11,
+            "median_all_ms": 61.362,
+            "median_success_ms": 325.695
+          },
+          "wins": 7,
+          "losses": 3,
+          "shared": {
+            "n": 5,
+            "new_ms": 437.764,
+            "control_ms": 325.695,
+            "median_saved_ms": -112.07,
+            "faster": 2
+          },
+          "warm": {
+            "n": 5,
+            "new_ms": 437.764,
+            "control_ms": 325.695,
+            "median_saved_ms": -112.07,
+            "faster": 2
+          },
+          "warm_same_plug": {
+            "n": 5,
+            "new_ms": 437.764,
+            "control_ms": 325.695,
+            "median_saved_ms": -112.07,
+            "faster": 2
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 14
+        }
+      },
+      "reviewer_disagreement": 0,
+      "identical_referral_requests": 14,
+      "wrong_routes": {
+        "defer / skip to battery": 1
+      }
+    },
+    "20": {
+      "actions": {
+        "direct": {
+          "n": 8,
+          "pos": 8,
+          "correct_reads": 8,
+          "correct_skips": 0,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 8,
+          "device_ok": 3,
+          "fixture_ok": 5,
+          "valid": 8,
+          "median_all_ms": 71.384,
+          "median_success_ms": 71.384
+        },
+        "stop": {
+          "n": 2,
+          "pos": 1,
+          "correct_reads": 0,
+          "correct_skips": 1,
+          "errors": 0,
+          "wrong_reads": 0,
+          "attempts": 0,
+          "device_ok": 0,
+          "fixture_ok": 0,
+          "valid": 1,
+          "median_all_ms": 38.214,
+          "median_success_ms": null
+        },
+        "defer": {
+          "n": 22,
+          "pos": 15,
+          "correct_reads": 13,
+          "correct_skips": 2,
+          "errors": 5,
+          "wrong_reads": 2,
+          "attempts": 15,
+          "device_ok": 7,
+          "fixture_ok": 6,
+          "valid": 15,
+          "median_all_ms": 32769.962,
+          "median_success_ms": 31933.282
+        }
+      },
+      "positive_referrals": {
+        "n": 15,
+        "pos": 15,
+        "correct_reads": 13,
+        "correct_skips": 0,
+        "errors": 2,
+        "wrong_reads": 0,
+        "attempts": 13,
+        "device_ok": 7,
+        "fixture_ok": 6,
+        "valid": 13,
+        "median_all_ms": 31933.282,
+        "median_success_ms": 31933.282
+      },
+      "negative_referrals": {
+        "n": 7,
+        "pos": 0,
+        "correct_reads": 0,
+        "correct_skips": 2,
+        "errors": 3,
+        "wrong_reads": 2,
+        "attempts": 2,
+        "device_ok": 0,
+        "fixture_ok": 0,
+        "valid": 2,
+        "median_all_ms": 33606.642,
+        "median_success_ms": null
+      },
+      "by_action_vs_flat": {
+        "direct": {
+          "n": 8,
+          "new": {
+            "n": 8,
+            "pos": 8,
+            "correct_reads": 8,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 8,
+            "device_ok": 3,
+            "fixture_ok": 5,
+            "valid": 8,
+            "median_all_ms": 71.384,
+            "median_success_ms": 71.384
+          },
+          "control": {
+            "n": 8,
+            "pos": 8,
+            "correct_reads": 8,
+            "correct_skips": 0,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 8,
+            "device_ok": 3,
+            "fixture_ok": 5,
+            "valid": 8,
+            "median_all_ms": 35996.306,
+            "median_success_ms": 35996.306
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 8,
+            "new_ms": 71.384,
+            "control_ms": 35996.306,
+            "median_saved_ms": 35206.371,
+            "faster": 8
+          },
+          "warm": {
+            "n": 8,
+            "new_ms": 71.384,
+            "control_ms": 35996.306,
+            "median_saved_ms": 35206.371,
+            "faster": 8
+          },
+          "warm_same_plug": {
+            "n": 5,
+            "new_ms": 57.367,
+            "control_ms": 32438.674,
+            "median_saved_ms": 32392.719,
+            "faster": 5
+          },
+          "control_only_calls": 8,
+          "new_only_calls": 0
+        },
+        "stop": {
+          "n": 2,
+          "new": {
+            "n": 2,
+            "pos": 1,
+            "correct_reads": 0,
+            "correct_skips": 1,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 0,
+            "device_ok": 0,
+            "fixture_ok": 0,
+            "valid": 1,
+            "median_all_ms": 38.214,
+            "median_success_ms": null
+          },
+          "control": {
+            "n": 2,
+            "pos": 1,
+            "correct_reads": 1,
+            "correct_skips": 0,
+            "errors": 1,
+            "wrong_reads": 0,
+            "attempts": 1,
+            "device_ok": 0,
+            "fixture_ok": 1,
+            "valid": 1,
+            "median_all_ms": 35688.009,
+            "median_success_ms": 27787.583
+          },
+          "wins": 1,
+          "losses": 1,
+          "shared": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "warm_same_plug": {
+            "n": 0,
+            "new_ms": null,
+            "control_ms": null,
+            "median_saved_ms": null,
+            "faster": 0
+          },
+          "control_only_calls": 2,
+          "new_only_calls": 0
+        },
+        "defer": {
+          "n": 22,
+          "new": {
+            "n": 22,
+            "pos": 15,
+            "correct_reads": 13,
+            "correct_skips": 2,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 15,
+            "device_ok": 7,
+            "fixture_ok": 6,
+            "valid": 15,
+            "median_all_ms": 32769.962,
+            "median_success_ms": 31933.282
+          },
+          "control": {
+            "n": 22,
+            "pos": 15,
+            "correct_reads": 13,
+            "correct_skips": 2,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 15,
+            "device_ok": 7,
+            "fixture_ok": 6,
+            "valid": 15,
+            "median_all_ms": 30521.656,
+            "median_success_ms": 30511.693
+          },
+          "wins": 0,
+          "losses": 0,
+          "shared": {
+            "n": 13,
+            "new_ms": 31933.282,
+            "control_ms": 30511.693,
+            "median_saved_ms": -33.045,
+            "faster": 6
+          },
+          "warm": {
+            "n": 8,
+            "new_ms": 31502.331,
+            "control_ms": 30361.099,
+            "median_saved_ms": -545.387,
+            "faster": 3
+          },
+          "warm_same_plug": {
+            "n": 3,
+            "new_ms": 36010.788,
+            "control_ms": 30511.693,
+            "median_saved_ms": -33.045,
+            "faster": 1
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 0
+        }
+      },
+      "versus": {
+        "hybrid": {
+          "n": 32,
+          "new": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 21,
+            "correct_skips": 3,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 23,
+            "device_ok": 10,
+            "fixture_ok": 11,
+            "valid": 24,
+            "median_all_ms": 29955.284,
+            "median_success_ms": 29710.451
+          },
+          "control": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 22,
+            "correct_skips": 2,
+            "errors": 6,
+            "wrong_reads": 2,
+            "attempts": 24,
+            "device_ok": 10,
+            "fixture_ok": 12,
+            "valid": 24,
+            "median_all_ms": 30852.626,
+            "median_success_ms": 28818.379
+          },
+          "wins": 1,
+          "losses": 1,
+          "shared": {
+            "n": 21,
+            "new_ms": 29710.451,
+            "control_ms": 29972.288,
+            "median_saved_ms": 32.328,
+            "faster": 13
+          },
+          "warm": {
+            "n": 16,
+            "new_ms": 16050.539,
+            "control_ms": 15500.414,
+            "median_saved_ms": 20.183,
+            "faster": 10
+          },
+          "warm_same_plug": {
+            "n": 8,
+            "new_ms": 29701.194,
+            "control_ms": 30653.361,
+            "median_saved_ms": 952.167,
+            "faster": 6
+          },
+          "control_only_calls": 2,
+          "new_only_calls": 1
+        },
+        "flat": {
+          "n": 32,
+          "new": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 21,
+            "correct_skips": 3,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 23,
+            "device_ok": 10,
+            "fixture_ok": 11,
+            "valid": 24,
+            "median_all_ms": 29955.284,
+            "median_success_ms": 29710.451
+          },
+          "control": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 22,
+            "correct_skips": 2,
+            "errors": 6,
+            "wrong_reads": 2,
+            "attempts": 24,
+            "device_ok": 10,
+            "fixture_ok": 12,
+            "valid": 24,
+            "median_all_ms": 30633.465,
+            "median_success_ms": 30607.904
+          },
+          "wins": 1,
+          "losses": 1,
+          "shared": {
+            "n": 21,
+            "new_ms": 29710.451,
+            "control_ms": 30684.189,
+            "median_saved_ms": 1252.555,
+            "faster": 14
+          },
+          "warm": {
+            "n": 16,
+            "new_ms": 16050.539,
+            "control_ms": 30607.904,
+            "median_saved_ms": 13842.747,
+            "faster": 11
+          },
+          "warm_same_plug": {
+            "n": 8,
+            "new_ms": 232.013,
+            "control_ms": 31561.431,
+            "median_saved_ms": 28653.481,
+            "faster": 6
+          },
+          "control_only_calls": 10,
+          "new_only_calls": 0
+        },
+        "original": {
+          "n": 32,
+          "new": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 21,
+            "correct_skips": 3,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 23,
+            "device_ok": 10,
+            "fixture_ok": 11,
+            "valid": 24,
+            "median_all_ms": 29955.284,
+            "median_success_ms": 29710.451
+          },
+          "control": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 14,
+            "correct_skips": 0,
+            "errors": 17,
+            "wrong_reads": 1,
+            "attempts": 15,
+            "device_ok": 6,
+            "fixture_ok": 8,
+            "valid": 14,
+            "median_all_ms": 112362.775,
+            "median_success_ms": 118126.333
+          },
+          "wins": 12,
+          "losses": 2,
+          "shared": {
+            "n": 12,
+            "new_ms": 29846.32,
+            "control_ms": 118126.333,
+            "median_saved_ms": 93807.675,
+            "faster": 12
+          },
+          "warm": {
+            "n": 8,
+            "new_ms": 29701.194,
+            "control_ms": 114917.931,
+            "median_saved_ms": 93807.675,
+            "faster": 8
+          },
+          "warm_same_plug": {
+            "n": 5,
+            "new_ms": 29691.938,
+            "control_ms": 116902.935,
+            "median_saved_ms": 87210.997,
+            "faster": 5
+          },
+          "control_only_calls": 10,
+          "new_only_calls": 0
+        },
+        "tuned": {
+          "n": 32,
+          "new": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 21,
+            "correct_skips": 3,
+            "errors": 5,
+            "wrong_reads": 2,
+            "attempts": 23,
+            "device_ok": 10,
+            "fixture_ok": 11,
+            "valid": 24,
+            "median_all_ms": 29955.284,
+            "median_success_ms": 29710.451
+          },
+          "control": {
+            "n": 32,
+            "pos": 24,
+            "correct_reads": 8,
+            "correct_skips": 8,
+            "errors": 0,
+            "wrong_reads": 0,
+            "attempts": 8,
+            "device_ok": 3,
+            "fixture_ok": 5,
+            "valid": 16,
+            "median_all_ms": 49.319,
+            "median_success_ms": 108.569
+          },
+          "wins": 13,
+          "losses": 5,
+          "shared": {
+            "n": 8,
+            "new_ms": 71.384,
+            "control_ms": 108.569,
+            "median_saved_ms": 25.476,
+            "faster": 5
+          },
+          "warm": {
+            "n": 8,
+            "new_ms": 71.384,
+            "control_ms": 108.569,
+            "median_saved_ms": 25.476,
+            "faster": 5
+          },
+          "warm_same_plug": {
+            "n": 6,
+            "new_ms": 56.349,
+            "control_ms": 72.557,
+            "median_saved_ms": 25.476,
+            "faster": 4
+          },
+          "control_only_calls": 0,
+          "new_only_calls": 22
+        }
+      },
+      "reviewer_disagreement": 0,
+      "identical_referral_requests": 22,
+      "wrong_routes": {
+        "defer / skip to battery": 1,
+        "defer / skip to android": 1
+      }
+    }
+  },
+  "method": "Shared timings use verified complete positives only. Wins and losses also include clean skips."
+}

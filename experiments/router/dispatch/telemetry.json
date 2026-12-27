@@ -1,0 +1,7847 @@
+{
+ "scope": "live only, by_style.full holds primary trials. Other styles are decision-only probes.",
+ "snapshot": {
+  "results": 682,
+  "request_rows": 682,
+  "blocks": 74,
+  "missing_result_indices_to_last": 0,
+  "issues": {}
+ },
+ "whole_phone_pretrial": {
+  "n": 682,
+  "plugged": {
+   "PLUGGED_AC": 157,
+   "UNPLUGGED": 525
+  },
+  "first_pct": 100,
+  "last_pct": 72,
+  "change_points": -28,
+  "span_seconds": 66171.576
+ },
+ "per_process": {
+  "initMs": {
+   "n": 74,
+   "min": 218.872,
+   "median": 369.852,
+   "p95": 437.98,
+   "max": 901.762
+  },
+  "rss_mb": {
+   "n": 74,
+   "min": 1679,
+   "median": 4681.0,
+   "p95": 6228,
+   "max": 6265
+  },
+  "swap_mb": {
+   "n": 74,
+   "min": 0,
+   "median": 144.0,
+   "p95": 151,
+   "max": 155
+  },
+  "max_ctx": {
+   "n": 74,
+   "min": 4096,
+   "median": 4096.0,
+   "p95": 4096,
+   "max": 4096
+  },
+  "cache_mb": {
+   "n": 74,
+   "min": 1024,
+   "median": 1024.0,
+   "p95": 1024,
+   "max": 1024
+  }
+ },
+ "all_styles_diagnostics": {
+  "trials": 682,
+  "calls": 398,
+  "rows_with_calls": 398,
+  "row_errors": 175,
+  "samples": {
+   "temperature": {
+    "n": 682,
+    "min": 31.5,
+    "median": 37.3,
+    "p95": 38.9,
+    "max": 38.9
+   },
+   "percentage": {
+    "n": 682,
+    "min": 43,
+    "median": 83.0,
+    "p95": 98,
+    "max": 100
+   },
+   "rssKB": {
+    "n": 682,
+    "min": 170460,
+    "median": 177760.0,
+    "p95": 182212,
+    "max": 184516
+   },
+   "ms": {
+    "n": 682,
+    "min": 0.155,
+    "median": 13934.305,
+    "p95": 89680.364,
+    "max": 159082.328
+   },
+   "miniMs": {
+    "n": 434,
+    "min": 6.812,
+    "median": 20.096,
+    "p95": 93.294,
+    "max": 144.239
+   },
+   "executionMs": {
+    "n": 259,
+    "min": 1.924,
+    "median": 360.236,
+    "p95": 2716.666,
+    "max": 4232.299
+   }
+  },
+  "plugged": {
+   "PLUGGED_AC": 157,
+   "UNPLUGGED": 525
+  },
+  "http": {
+   "200": 386,
+   "500": 12
+  },
+  "service": {
+   "http_500_with_generated_markup": 12,
+   "reply": 386
+  },
+  "trace": {
+   "matched": 398
+  },
+  "link": {
+   "complete": 398
+  },
+  "raw_kind": {
+   "decision_name": 156,
+   "multiple_tool_blocks": 7,
+   "other_text": 159,
+   "other_tool_markup": 1,
+   "outer_closed": 5,
+   "outer_unclosed": 31,
+   "skip": 38,
+   "skip_variant": 1
+  },
+  "finish": {
+   "length": 85,
+   "missing": 12,
+   "stop": 270,
+   "tool_calls": 31
+  },
+  "call_metrics": {
+   "ms": {
+    "n": 398,
+    "min": 7670.455,
+    "median": 24077.804,
+    "p95": 110810.623,
+    "max": 159071.259
+   },
+   "chars": {
+    "n": 398,
+    "min": 283,
+    "median": 786.5,
+    "p95": 3553,
+    "max": 3584
+   },
+   "limit": {
+    "n": 398,
+    "min": 16,
+    "median": 16.0,
+    "p95": 128,
+    "max": 128
+   },
+   "messages": {
+    "n": 398,
+    "min": 2,
+    "median": 8.0,
+    "p95": 10,
+    "max": 10
+   },
+   "schemas": {
+    "n": 398,
+    "min": 0,
+    "median": 0.0,
+    "p95": 20,
+    "max": 20
+   },
+   "prompt_budget": {
+    "n": 398,
+    "min": 1728,
+    "median": 1728.0,
+    "p95": 3904,
+    "max": 3904
+   },
+   "estimate": {
+    "n": 398,
+    "min": 75,
+    "median": 234.0,
+    "p95": 1040,
+    "max": 1050
+   },
+   "estimated_spare": {
+    "n": 398,
+    "min": 1352,
+    "median": 1559.0,
+    "p95": 3312,
+    "max": 3662
+   },
+   "logged_messages": {
+    "n": 398,
+    "min": 2,
+    "median": 8.0,
+    "p95": 10,
+    "max": 10
+   },
+   "dropped_messages": {
+    "n": 398,
+    "min": 0,
+    "median": 0.0,
+    "p95": 0,
+    "max": 0
+   },
+   "ctx_minus_prefill_and_limit": {
+    "n": 398,
+    "min": 3227,
+    "median": 3907.5,
+    "p95": 4009,
+    "max": 4014
+   },
+   "load_ms": {
+    "n": 398,
+    "min": 0,
+    "median": 0.0,
+    "p95": 16142,
+    "max": 35493
+   },
+   "prefill_tokens": {
+    "n": 398,
+    "min": 66,
+    "median": 172.5,
+    "p95": 731,
+    "max": 741
+   },
+   "prefix_reused": {
+    "n": 398,
+    "min": 0,
+    "median": 0.0,
+    "p95": 0,
+    "max": 0
+   },
+   "prefill_ms": {
+    "n": 398,
+    "min": 6328,
+    "median": 19789.5,
+    "p95": 97351,
+    "max": 145752
+   },
+   "prefill_tps": {
+    "n": 398,
+    "min": 2.43,
+    "median": 8.845,
+    "p95": 10.94,
+    "max": 11.9
+   },
+   "generated": {
+    "n": 398,
+    "min": 1,
+    "median": 3.0,
+    "p95": 52,
+    "max": 128
+   },
+   "decode_ms": {
+    "n": 398,
+    "min": 0,
+    "median": 315.0,
+    "p95": 11221,
+    "max": 25815
+   },
+   "completion_tokens": {
+    "n": 386,
+    "min": 1,
+    "median": 2.0,
+    "p95": 48,
+    "max": 128
+   }
+  },
+  "connect_totals_per_calling_trial": {
+   "ms": {
+    "n": 398,
+    "min": 7670.455,
+    "median": 24077.804,
+    "p95": 110810.623,
+    "max": 159071.259
+   },
+   "load_ms": {
+    "n": 398,
+    "min": 0,
+    "median": 0.0,
+    "p95": 16142,
+    "max": 35493
+   },
+   "prefill_ms": {
+    "n": 398,
+    "min": 6328,
+    "median": 19789.5,
+    "p95": 97351,
+    "max": 145752
+   },
+   "decode_ms": {
+    "n": 398,
+    "min": 0,
+    "median": 315.0,
+    "p95": 11221,
+    "max": 25815
+   },
+   "prefill_tokens": {
+    "n": 398,
+    "min": 66,
+    "median": 172.5,
+    "p95": 731,
+    "max": 741
+   },
+   "generated": {
+    "n": 398,
+    "min": 1,
+    "median": 3.0,
+    "p95": 52,
+    "max": 128
+   }
+  },
+  "first_call": {
+   "n": 74,
+   "ms": {
+    "n": 74,
+    "min": 21399.786,
+    "median": 36719.868,
+    "p95": 129692.282,
+    "max": 159071.259
+   },
+   "load_ms": {
+    "n": 74,
+    "min": 11442,
+    "median": 14908.5,
+    "p95": 22569,
+    "max": 35493
+   },
+   "prefill_ms": {
+    "n": 74,
+    "min": 6328,
+    "median": 19982.0,
+    "p95": 104665,
+    "max": 130317
+   },
+   "decode_ms": {
+    "n": 74,
+    "min": 0,
+    "median": 537.5,
+    "p95": 12559,
+    "max": 25090
+   }
+  },
+  "later_calls": {
+   "n": 324,
+   "ms": {
+    "n": 324,
+    "min": 7670.455,
+    "median": 20890.486,
+    "p95": 109143.706,
+    "max": 158204.986
+   },
+   "load_ms": {
+    "n": 324,
+    "min": 0,
+    "median": 0.0,
+    "p95": 0,
+    "max": 0
+   },
+   "prefill_ms": {
+    "n": 324,
+    "min": 6688,
+    "median": 19728.5,
+    "p95": 96639,
+    "max": 145752
+   },
+   "decode_ms": {
+    "n": 324,
+    "min": 0,
+    "median": 291.5,
+    "p95": 10134,
+    "max": 25815
+   }
+  },
+  "observed_positive_loads": 74,
+  "observed_dropped_turn_calls": 0,
+  "logged_engine_errors": 0
+ },
+ "by_style": {
+  "full": {
+   "2": {
+    "hybrid": {
+     "trials": 10,
+     "calls": 7,
+     "rows_with_calls": 7,
+     "row_errors": 1,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 32,
+       "median": 37.2,
+       "p95": 38.8,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 10,
+       "min": 50,
+       "median": 87.0,
+       "p95": 100,
+       "max": 100
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 173812,
+       "median": 178266.0,
+       "p95": 181916,
+       "max": 181916
+      },
+      "ms": {
+       "n": 10,
+       "min": 321.602,
+       "median": 13734.008,
+       "p95": 26177.784,
+       "max": 26177.784
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 7.169,
+       "median": 16.593,
+       "p95": 78.97,
+       "max": 78.97
+      },
+      "executionMs": {
+       "n": 7,
+       "min": 226.975,
+       "median": 1450.96,
+       "p95": 2496.721,
+       "max": 2496.721
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 2,
+      "UNPLUGGED": 8
+     },
+     "http": {
+      "200": 7
+     },
+     "service": {
+      "reply": 7
+     },
+     "trace": {
+      "matched": 7
+     },
+     "link": {
+      "complete": 7
+     },
+     "raw_kind": {
+      "decision_name": 4,
+      "other_text": 1,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 7
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 7,
+       "min": 10605.618,
+       "median": 14637.851,
+       "p95": 25657.379,
+       "max": 25657.379
+      },
+      "chars": {
+       "n": 7,
+       "min": 543,
+       "median": 572,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 7,
+       "min": 16,
+       "median": 16,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 7,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 7,
+       "min": 1728,
+       "median": 1728,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 7,
+       "min": 150,
+       "median": 160,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 7,
+       "min": 1559,
+       "median": 1568,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 7,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 7,
+       "min": 3949,
+       "median": 3959,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 14227,
+       "max": 14227
+      },
+      "prefill_tokens": {
+       "n": 7,
+       "min": 116,
+       "median": 121,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 10166,
+       "median": 12244,
+       "p95": 13359,
+       "max": 13359
+      },
+      "prefill_tps": {
+       "n": 7,
+       "min": 9.38,
+       "median": 9.96,
+       "p95": 11.9,
+       "max": 11.9
+      },
+      "generated": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 2103,
+       "max": 2103
+      },
+      "completion_tokens": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 7,
+       "min": 10605.618,
+       "median": 14637.851,
+       "p95": 25657.379,
+       "max": 25657.379
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 14227,
+       "max": 14227
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 10166,
+       "median": 12244,
+       "p95": 13359,
+       "max": 13359
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 2103,
+       "max": 2103
+      },
+      "prefill_tokens": {
+       "n": 7,
+       "min": 116,
+       "median": 121,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 23924.446,
+       "median": 25599.944,
+       "p95": 25657.379,
+       "max": 25657.379
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 11699,
+       "median": 13062,
+       "p95": 14227,
+       "max": 14227
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 10315,
+       "median": 10762,
+       "p95": 13359,
+       "max": 13359
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 4,
+      "ms": {
+       "n": 4,
+       "min": 10605.618,
+       "median": 13492.242,
+       "p95": 14637.851,
+       "max": 14637.851
+      },
+      "load_ms": {
+       "n": 4,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 4,
+       "min": 10166,
+       "median": 12383.0,
+       "p95": 13226,
+       "max": 13226
+      },
+      "decode_ms": {
+       "n": 4,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2103,
+       "max": 2103
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "tuned": {
+     "trials": 10,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 32,
+       "median": 37.4,
+       "p95": 38.8,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 10,
+       "min": 50,
+       "median": 83.0,
+       "p95": 100,
+       "max": 100
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174188,
+       "median": 177588.0,
+       "p95": 179172,
+       "max": 179172
+      },
+      "ms": {
+       "n": 10,
+       "min": 34.232,
+       "median": 48.867,
+       "p95": 2752.891,
+       "max": 2752.891
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 32.253,
+       "median": 38.757,
+       "p95": 67.935,
+       "max": 67.935
+      },
+      "executionMs": {
+       "n": 3,
+       "min": 224.07,
+       "median": 2080.422,
+       "p95": 2716.666,
+       "max": 2716.666
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 7
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "mini": {
+     "trials": 10,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 35.3,
+       "median": 37.45,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 10,
+       "min": 47,
+       "median": 83.0,
+       "p95": 99,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174148,
+       "median": 176856.0,
+       "p95": 179256,
+       "max": 179256
+      },
+      "ms": {
+       "n": 10,
+       "min": 8.169,
+       "median": 11.721,
+       "p95": 2221.641,
+       "max": 2221.641
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 8.087,
+       "median": 11.621,
+       "p95": 75.9,
+       "max": 75.9
+      },
+      "executionMs": {
+       "n": 3,
+       "min": 298.044,
+       "median": 1920.006,
+       "p95": 2207.725,
+       "max": 2207.725
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 2,
+      "UNPLUGGED": 8
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "shortlist": {
+     "trials": 10,
+     "calls": 10,
+     "rows_with_calls": 10,
+     "row_errors": 2,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 35.3,
+       "median": 37.4,
+       "p95": 38.7,
+       "max": 38.7
+      },
+      "percentage": {
+       "n": 10,
+       "min": 59,
+       "median": 83.5,
+       "p95": 99,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174276,
+       "median": 177806.0,
+       "p95": 179572,
+       "max": 179572
+      },
+      "ms": {
+       "n": 10,
+       "min": 13562.321,
+       "median": 17253.581,
+       "p95": 25257.006,
+       "max": 25257.006
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 9.185,
+       "median": 43.905,
+       "p95": 81.307,
+       "max": 81.307
+      },
+      "executionMs": {
+       "n": 6,
+       "min": 201.272,
+       "median": 1073.803,
+       "p95": 3982.912,
+       "max": 3982.912
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 2,
+      "UNPLUGGED": 8
+     },
+     "http": {
+      "200": 10
+     },
+     "service": {
+      "reply": 10
+     },
+     "trace": {
+      "matched": 10
+     },
+     "link": {
+      "complete": 10
+     },
+     "raw_kind": {
+      "decision_name": 6,
+      "other_text": 2,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 10
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 10,
+       "min": 13549.409,
+       "median": 16525.386,
+       "p95": 25038.544,
+       "max": 25038.544
+      },
+      "chars": {
+       "n": 10,
+       "min": 543,
+       "median": 570.5,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 10,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 10,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 10,
+       "min": 150,
+       "median": 159.5,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 10,
+       "min": 1559,
+       "median": 1568.5,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 10,
+       "min": 3949,
+       "median": 3959.5,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13180,
+       "max": 13180
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 11244,
+       "median": 13606.0,
+       "p95": 17179,
+       "max": 17179
+      },
+      "prefill_tps": {
+       "n": 10,
+       "min": 7.04,
+       "median": 8.825,
+       "p95": 10.67,
+       "max": 10.67
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2188,
+       "max": 2188
+      },
+      "completion_tokens": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 10,
+       "min": 13549.409,
+       "median": 16525.386,
+       "p95": 25038.544,
+       "max": 25038.544
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13180,
+       "max": 13180
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 11244,
+       "median": 13606.0,
+       "p95": 17179,
+       "max": 17179
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2188,
+       "max": 2188
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 1,
+      "ms": {
+       "n": 1,
+       "min": 25038.544,
+       "median": 25038.544,
+       "p95": 25038.544,
+       "max": 25038.544
+      },
+      "load_ms": {
+       "n": 1,
+       "min": 13180,
+       "median": 13180,
+       "p95": 13180,
+       "max": 13180
+      },
+      "prefill_ms": {
+       "n": 1,
+       "min": 11244,
+       "median": 11244,
+       "p95": 11244,
+       "max": 11244
+      },
+      "decode_ms": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 9,
+      "ms": {
+       "n": 9,
+       "min": 13549.409,
+       "median": 16211.15,
+       "p95": 18202.94,
+       "max": 18202.94
+      },
+      "load_ms": {
+       "n": 9,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 9,
+       "min": 12985,
+       "median": 13803,
+       "p95": 17179,
+       "max": 17179
+      },
+      "decode_ms": {
+       "n": 9,
+       "min": 0,
+       "median": 0,
+       "p95": 2188,
+       "max": 2188
+      }
+     },
+     "observed_positive_loads": 1,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "original": {
+     "trials": 10,
+     "calls": 10,
+     "rows_with_calls": 10,
+     "row_errors": 5,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 35.6,
+       "median": 37.7,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 10,
+       "min": 47,
+       "median": 81.5,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174148,
+       "median": 175172.0,
+       "p95": 177804,
+       "max": 177804
+      },
+      "ms": {
+       "n": 10,
+       "min": 22922.711,
+       "median": 43914.165,
+       "p95": 84356.664,
+       "max": 84356.664
+      },
+      "executionMs": {
+       "n": 3,
+       "min": 384.806,
+       "median": 1997.943,
+       "p95": 2406.467,
+       "max": 2406.467
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 6
+     },
+     "http": {
+      "200": 7,
+      "500": 3
+     },
+     "service": {
+      "http_500_with_generated_markup": 3,
+      "reply": 7
+     },
+     "trace": {
+      "matched": 10
+     },
+     "link": {
+      "complete": 10
+     },
+     "raw_kind": {
+      "multiple_tool_blocks": 2,
+      "other_text": 1,
+      "outer_unclosed": 5,
+      "skip": 2
+     },
+     "finish": {
+      "length": 1,
+      "missing": 3,
+      "stop": 3,
+      "tool_calls": 3
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 10,
+       "min": 22922.511,
+       "median": 43913.199,
+       "p95": 81948.227,
+       "max": 81948.227
+      },
+      "chars": {
+       "n": 10,
+       "min": 602,
+       "median": 629.5,
+       "p95": 657,
+       "max": 657
+      },
+      "limit": {
+       "n": 10,
+       "min": 128,
+       "median": 128.0,
+       "p95": 128,
+       "max": 128
+      },
+      "messages": {
+       "n": 10,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "schemas": {
+       "n": 10,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "prompt_budget": {
+       "n": 10,
+       "min": 3904,
+       "median": 3904.0,
+       "p95": 3904,
+       "max": 3904
+      },
+      "estimate": {
+       "n": 10,
+       "min": 242,
+       "median": 251.5,
+       "p95": 261,
+       "max": 261
+      },
+      "estimated_spare": {
+       "n": 10,
+       "min": 3643,
+       "median": 3652.5,
+       "p95": 3662,
+       "max": 3662
+      },
+      "logged_messages": {
+       "n": 10,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "dropped_messages": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 10,
+       "min": 3763,
+       "median": 3773.5,
+       "p95": 3778,
+       "max": 3778
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 13227.0,
+       "p95": 23544,
+       "max": 23544
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 190,
+       "median": 194.5,
+       "p95": 205,
+       "max": 205
+      },
+      "prefix_reused": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 19792,
+       "median": 23012.5,
+       "p95": 62152,
+       "max": 62152
+      },
+      "prefill_tps": {
+       "n": 10,
+       "min": 3.15,
+       "median": 8.785,
+       "p95": 9.85,
+       "max": 9.85
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 20.0,
+       "p95": 128,
+       "max": 128
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 2924.5,
+       "p95": 25090,
+       "max": 25090
+      },
+      "completion_tokens": {
+       "n": 7,
+       "min": 1,
+       "median": 15,
+       "p95": 128,
+       "max": 128
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 10,
+       "min": 22922.511,
+       "median": 43913.199,
+       "p95": 81948.227,
+       "max": 81948.227
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 13227.0,
+       "p95": 23544,
+       "max": 23544
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 19792,
+       "median": 23012.5,
+       "p95": 62152,
+       "max": 62152
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 2924.5,
+       "p95": 25090,
+       "max": 25090
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 190,
+       "median": 194.5,
+       "p95": 205,
+       "max": 205
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 20.0,
+       "p95": 128,
+       "max": 128
+      }
+     },
+     "first_call": {
+      "n": 6,
+      "ms": {
+       "n": 6,
+       "min": 36601.888,
+       "median": 60361.472,
+       "p95": 81948.227,
+       "max": 81948.227
+      },
+      "load_ms": {
+       "n": 6,
+       "min": 11442,
+       "median": 16157.5,
+       "p95": 23544,
+       "max": 23544
+      },
+      "prefill_ms": {
+       "n": 6,
+       "min": 19792,
+       "median": 28442.5,
+       "p95": 62152,
+       "max": 62152
+      },
+      "decode_ms": {
+       "n": 6,
+       "min": 2370,
+       "median": 11297.0,
+       "p95": 25090,
+       "max": 25090
+      }
+     },
+     "later_calls": {
+      "n": 4,
+      "ms": {
+       "n": 4,
+       "min": 22922.511,
+       "median": 23955.289,
+       "p95": 24310.25,
+       "max": 24310.25
+      },
+      "load_ms": {
+       "n": 4,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 4,
+       "min": 21195,
+       "median": 22002.0,
+       "p95": 23734,
+       "max": 23734
+      },
+      "decode_ms": {
+       "n": 4,
+       "min": 0,
+       "median": 984.0,
+       "p95": 2117,
+       "max": 2117
+      }
+     },
+     "observed_positive_loads": 6,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "demonstrated": {
+     "trials": 10,
+     "calls": 10,
+     "rows_with_calls": 10,
+     "row_errors": 2,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 35.6,
+       "median": 37.05,
+       "p95": 38.2,
+       "max": 38.2
+      },
+      "percentage": {
+       "n": 10,
+       "min": 43,
+       "median": 87.0,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174036,
+       "median": 176384.0,
+       "p95": 178504,
+       "max": 178504
+      },
+      "ms": {
+       "n": 10,
+       "min": 12376.797,
+       "median": 16042.833,
+       "p95": 25222.412,
+       "max": 25222.412
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 9.716,
+       "median": 15.491,
+       "p95": 77.581,
+       "max": 77.581
+      },
+      "executionMs": {
+       "n": 6,
+       "min": 311.92,
+       "median": 1230.441,
+       "p95": 2411.868,
+       "max": 2411.868
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 6
+     },
+     "http": {
+      "200": 10
+     },
+     "service": {
+      "reply": 10
+     },
+     "trace": {
+      "matched": 10
+     },
+     "link": {
+      "complete": 10
+     },
+     "raw_kind": {
+      "decision_name": 6,
+      "other_text": 2,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 10
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 10,
+       "min": 12311.956,
+       "median": 14455.852,
+       "p95": 25206.769,
+       "max": 25206.769
+      },
+      "chars": {
+       "n": 10,
+       "min": 543,
+       "median": 570.5,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 10,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 10,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 10,
+       "min": 150,
+       "median": 159.5,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 10,
+       "min": 1559,
+       "median": 1568.5,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 10,
+       "min": 3949,
+       "median": 3959.5,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13920,
+       "max": 13920
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10472,
+       "median": 13397.0,
+       "p95": 19431,
+       "max": 19431
+      },
+      "prefill_tps": {
+       "n": 10,
+       "min": 6.48,
+       "median": 8.925,
+       "p95": 11.46,
+       "max": 11.46
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2400,
+       "max": 2400
+      },
+      "completion_tokens": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 10,
+       "min": 12311.956,
+       "median": 14455.852,
+       "p95": 25206.769,
+       "max": 25206.769
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13920,
+       "max": 13920
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10472,
+       "median": 13397.0,
+       "p95": 19431,
+       "max": 19431
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2400,
+       "max": 2400
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 1,
+      "ms": {
+       "n": 1,
+       "min": 25206.769,
+       "median": 25206.769,
+       "p95": 25206.769,
+       "max": 25206.769
+      },
+      "load_ms": {
+       "n": 1,
+       "min": 13920,
+       "median": 13920,
+       "p95": 13920,
+       "max": 13920
+      },
+      "prefill_ms": {
+       "n": 1,
+       "min": 10649,
+       "median": 10649,
+       "p95": 10649,
+       "max": 10649
+      },
+      "decode_ms": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 9,
+      "ms": {
+       "n": 9,
+       "min": 12311.956,
+       "median": 14223.231,
+       "p95": 20015.58,
+       "max": 20015.58
+      },
+      "load_ms": {
+       "n": 9,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 9,
+       "min": 10472,
+       "median": 13609,
+       "p95": 19431,
+       "max": 19431
+      },
+      "decode_ms": {
+       "n": 9,
+       "min": 0,
+       "median": 0,
+       "p95": 2400,
+       "max": 2400
+      }
+     },
+     "observed_positive_loads": 1,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "adaptive": {
+     "trials": 10,
+     "calls": 7,
+     "rows_with_calls": 7,
+     "row_errors": 1,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 36,
+       "median": 37.2,
+       "p95": 38.8,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 10,
+       "min": 48,
+       "median": 76.0,
+       "p95": 97,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174148,
+       "median": 177724.0,
+       "p95": 182284,
+       "max": 182284
+      },
+      "ms": {
+       "n": 10,
+       "min": 244.716,
+       "median": 14699.848,
+       "p95": 27305.388,
+       "max": 27305.388
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 25.562,
+       "median": 36.836,
+       "p95": 130.076,
+       "max": 130.076
+      },
+      "executionMs": {
+       "n": 7,
+       "min": 212.564,
+       "median": 1977.322,
+       "p95": 4182.913,
+       "max": 4182.913
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 1,
+      "UNPLUGGED": 9
+     },
+     "http": {
+      "200": 7
+     },
+     "service": {
+      "reply": 7
+     },
+     "trace": {
+      "matched": 7
+     },
+     "link": {
+      "complete": 7
+     },
+     "raw_kind": {
+      "decision_name": 4,
+      "other_text": 1,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 7
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 7,
+       "min": 12562.83,
+       "median": 16856.932,
+       "p95": 25016.539,
+       "max": 25016.539
+      },
+      "chars": {
+       "n": 7,
+       "min": 543,
+       "median": 572,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 7,
+       "min": 16,
+       "median": 16,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 7,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 7,
+       "min": 1728,
+       "median": 1728,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 7,
+       "min": 150,
+       "median": 160,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 7,
+       "min": 1559,
+       "median": 1568,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 7,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 7,
+       "min": 3949,
+       "median": 3959,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 14220,
+       "max": 14220
+      },
+      "prefill_tokens": {
+       "n": 7,
+       "min": 116,
+       "median": 121,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 10182,
+       "median": 12633,
+       "p95": 17228,
+       "max": 17228
+      },
+      "prefill_tps": {
+       "n": 7,
+       "min": 7.2,
+       "median": 9.5,
+       "p95": 11.39,
+       "max": 11.39
+      },
+      "generated": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 2091,
+       "max": 2091
+      },
+      "completion_tokens": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 7,
+       "min": 12562.83,
+       "median": 16856.932,
+       "p95": 25016.539,
+       "max": 25016.539
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 14220,
+       "max": 14220
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 10182,
+       "median": 12633,
+       "p95": 17228,
+       "max": 17228
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 2091,
+       "max": 2091
+      },
+      "prefill_tokens": {
+       "n": 7,
+       "min": 116,
+       "median": 121,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 7,
+       "min": 1,
+       "median": 1,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 2,
+      "ms": {
+       "n": 2,
+       "min": 23903.093,
+       "median": 24459.816,
+       "p95": 25016.539,
+       "max": 25016.539
+      },
+      "load_ms": {
+       "n": 2,
+       "min": 12453,
+       "median": 13336.5,
+       "p95": 14220,
+       "max": 14220
+      },
+      "prefill_ms": {
+       "n": 2,
+       "min": 10182,
+       "median": 10497.5,
+       "p95": 10813,
+       "max": 10813
+      },
+      "decode_ms": {
+       "n": 2,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 5,
+      "ms": {
+       "n": 5,
+       "min": 12562.83,
+       "median": 16061.617,
+       "p95": 18612.817,
+       "max": 18612.817
+      },
+      "load_ms": {
+       "n": 5,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 5,
+       "min": 11953,
+       "median": 13650,
+       "p95": 17228,
+       "max": 17228
+      },
+      "decode_ms": {
+       "n": 5,
+       "min": 0,
+       "median": 0,
+       "p95": 2091,
+       "max": 2091
+      }
+     },
+     "observed_positive_loads": 2,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "flat": {
+     "trials": 10,
+     "calls": 10,
+     "rows_with_calls": 10,
+     "row_errors": 2,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 36.2,
+       "median": 36.85,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 10,
+       "min": 46,
+       "median": 86.0,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 173812,
+       "median": 175002.0,
+       "p95": 184052,
+       "max": 184052
+      },
+      "ms": {
+       "n": 10,
+       "min": 12980.133,
+       "median": 17382.619,
+       "p95": 30446.754,
+       "max": 30446.754
+      },
+      "executionMs": {
+       "n": 6,
+       "min": 274.961,
+       "median": 1230.427,
+       "p95": 3757.355,
+       "max": 3757.355
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 2,
+      "UNPLUGGED": 8
+     },
+     "http": {
+      "200": 10
+     },
+     "service": {
+      "reply": 10
+     },
+     "trace": {
+      "matched": 10
+     },
+     "link": {
+      "complete": 10
+     },
+     "raw_kind": {
+      "decision_name": 6,
+      "other_text": 2,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 10
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 10,
+       "min": 12979.083,
+       "median": 16261.781,
+       "p95": 27556.241,
+       "max": 27556.241
+      },
+      "chars": {
+       "n": 10,
+       "min": 543,
+       "median": 570.5,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 10,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 10,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 10,
+       "min": 150,
+       "median": 159.5,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 10,
+       "min": 1559,
+       "median": 1568.5,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 10,
+       "min": 3949,
+       "median": 3959.5,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15482,
+       "max": 15482
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10815,
+       "median": 12715.0,
+       "p95": 26115,
+       "max": 26115
+      },
+      "prefill_tps": {
+       "n": 10,
+       "min": 4.63,
+       "median": 9.565,
+       "p95": 11.24,
+       "max": 11.24
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2066,
+       "max": 2066
+      },
+      "completion_tokens": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 10,
+       "min": 12979.083,
+       "median": 16261.781,
+       "p95": 27556.241,
+       "max": 27556.241
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15482,
+       "max": 15482
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10815,
+       "median": 12715.0,
+       "p95": 26115,
+       "max": 26115
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2066,
+       "max": 2066
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 24216.23,
+       "median": 26328.506,
+       "p95": 27556.241,
+       "max": 27556.241
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 11971,
+       "median": 14815,
+       "p95": 15482,
+       "max": 15482
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 10815,
+       "median": 11413,
+       "p95": 11653,
+       "max": 11653
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 7,
+      "ms": {
+       "n": 7,
+       "min": 12979.083,
+       "median": 13559.752,
+       "p95": 26688.544,
+       "max": 26688.544
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 11139,
+       "median": 12917,
+       "p95": 26115,
+       "max": 26115
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 0,
+       "p95": 2066,
+       "max": 2066
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "hierarchy": {
+     "trials": 10,
+     "calls": 10,
+     "rows_with_calls": 10,
+     "row_errors": 2,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 31.5,
+       "median": 37.1,
+       "p95": 38.8,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 10,
+       "min": 58,
+       "median": 82.0,
+       "p95": 93,
+       "max": 93
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174036,
+       "median": 177022.0,
+       "p95": 179712,
+       "max": 179712
+      },
+      "ms": {
+       "n": 10,
+       "min": 10692.871,
+       "median": 14818.732,
+       "p95": 27344.114,
+       "max": 27344.114
+      },
+      "executionMs": {
+       "n": 6,
+       "min": 217.749,
+       "median": 1161.64,
+       "p95": 2452.85,
+       "max": 2452.85
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 1,
+      "UNPLUGGED": 9
+     },
+     "http": {
+      "200": 10
+     },
+     "service": {
+      "reply": 10
+     },
+     "trace": {
+      "matched": 10
+     },
+     "link": {
+      "complete": 10
+     },
+     "raw_kind": {
+      "decision_name": 6,
+      "other_text": 2,
+      "skip": 2
+     },
+     "finish": {
+      "stop": 10
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 10,
+       "min": 10692.217,
+       "median": 14519.008,
+       "p95": 27343.337,
+       "max": 27343.337
+      },
+      "chars": {
+       "n": 10,
+       "min": 543,
+       "median": 570.5,
+       "p95": 598,
+       "max": 598
+      },
+      "limit": {
+       "n": 10,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 10,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 10,
+       "min": 150,
+       "median": 159.5,
+       "p95": 169,
+       "max": 169
+      },
+      "estimated_spare": {
+       "n": 10,
+       "min": 1559,
+       "median": 1568.5,
+       "p95": 1578,
+       "max": 1578
+      },
+      "logged_messages": {
+       "n": 10,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 10,
+       "min": 3949,
+       "median": 3959.5,
+       "p95": 3964,
+       "max": 3964
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15080,
+       "max": 15080
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "prefix_reused": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10179,
+       "median": 11927.0,
+       "p95": 17925,
+       "max": 17925
+      },
+      "prefill_tps": {
+       "n": 10,
+       "min": 6.58,
+       "median": 10.195,
+       "p95": 11.79,
+       "max": 11.79
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2000,
+       "max": 2000
+      },
+      "completion_tokens": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 10,
+       "min": 10692.217,
+       "median": 14519.008,
+       "p95": 27343.337,
+       "max": 27343.337
+      },
+      "load_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15080,
+       "max": 15080
+      },
+      "prefill_ms": {
+       "n": 10,
+       "min": 10179,
+       "median": 11927.0,
+       "p95": 17925,
+       "max": 17925
+      },
+      "decode_ms": {
+       "n": 10,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2000,
+       "max": 2000
+      },
+      "prefill_tokens": {
+       "n": 10,
+       "min": 116,
+       "median": 120.5,
+       "p95": 131,
+       "max": 131
+      },
+      "generated": {
+       "n": 10,
+       "min": 1,
+       "median": 1.0,
+       "p95": 14,
+       "max": 14
+      }
+     },
+     "first_call": {
+      "n": 2,
+      "ms": {
+       "n": 2,
+       "min": 24168.101,
+       "median": 25755.719,
+       "p95": 27343.337,
+       "max": 27343.337
+      },
+      "load_ms": {
+       "n": 2,
+       "min": 12913,
+       "median": 13996.5,
+       "p95": 15080,
+       "max": 15080
+      },
+      "prefill_ms": {
+       "n": 2,
+       "min": 10701,
+       "median": 11158.0,
+       "p95": 11615,
+       "max": 11615
+      },
+      "decode_ms": {
+       "n": 2,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 8,
+      "ms": {
+       "n": 8,
+       "min": 10692.217,
+       "median": 13605.746,
+       "p95": 18521.772,
+       "max": 18521.772
+      },
+      "load_ms": {
+       "n": 8,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 8,
+       "min": 10179,
+       "median": 12109.5,
+       "p95": 17925,
+       "max": 17925
+      },
+      "decode_ms": {
+       "n": 8,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2000,
+       "max": 2000
+      }
+     },
+     "observed_positive_loads": 2,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "rules": {
+     "trials": 10,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 36.2,
+       "median": 37.1,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 10,
+       "min": 50,
+       "median": 78.5,
+       "p95": 96,
+       "max": 96
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 170460,
+       "median": 178698.0,
+       "p95": 181916,
+       "max": 181916
+      },
+      "ms": {
+       "n": 10,
+       "min": 0.246,
+       "median": 8.329,
+       "p95": 15.22,
+       "max": 15.22
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 7
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "veto": {
+     "trials": 10,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 10,
+       "min": 36.5,
+       "median": 37.35,
+       "p95": 38.8,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 10,
+       "min": 46,
+       "median": 83.0,
+       "p95": 94,
+       "max": 94
+      },
+      "rssKB": {
+       "n": 10,
+       "min": 174276,
+       "median": 177790.0,
+       "p95": 182284,
+       "max": 182284
+      },
+      "ms": {
+       "n": 10,
+       "min": 9.372,
+       "median": 17.305,
+       "p95": 2112.062,
+       "max": 2112.062
+      },
+      "miniMs": {
+       "n": 10,
+       "min": 9.266,
+       "median": 16.604,
+       "p95": 27.845,
+       "max": 27.845
+      },
+      "executionMs": {
+       "n": 1,
+       "min": 2095.661,
+       "median": 2095.661,
+       "p95": 2095.661,
+       "max": 2095.661
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 6
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    }
+   },
+   "10": {
+    "flat": {
+     "trials": 20,
+     "calls": 20,
+     "rows_with_calls": 20,
+     "row_errors": 4,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 32,
+       "median": 36.5,
+       "p95": 38.1,
+       "max": 38.6
+      },
+      "percentage": {
+       "n": 20,
+       "min": 46,
+       "median": 86.5,
+       "p95": 99,
+       "max": 100
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 174172,
+       "median": 177960.0,
+       "p95": 181088,
+       "max": 184516
+      },
+      "ms": {
+       "n": 20,
+       "min": 17619.879,
+       "median": 23486.051,
+       "p95": 35095.596,
+       "max": 51249.577
+      },
+      "executionMs": {
+       "n": 13,
+       "min": 2.622,
+       "median": 411.944,
+       "p95": 2108.612,
+       "max": 2108.612
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 17
+     },
+     "http": {
+      "200": 20
+     },
+     "service": {
+      "reply": 20
+     },
+     "trace": {
+      "matched": 20
+     },
+     "link": {
+      "complete": 20
+     },
+     "raw_kind": {
+      "decision_name": 13,
+      "other_text": 4,
+      "skip": 3
+     },
+     "finish": {
+      "length": 3,
+      "stop": 17
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 20,
+       "min": 17618.842,
+       "median": 22347.782,
+       "p95": 35094.111,
+       "max": 50980.482
+      },
+      "chars": {
+       "n": 20,
+       "min": 848,
+       "median": 879.5,
+       "p95": 901,
+       "max": 903
+      },
+      "limit": {
+       "n": 20,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 20,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 20,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 20,
+       "min": 252,
+       "median": 263.0,
+       "p95": 270,
+       "max": 271
+      },
+      "estimated_spare": {
+       "n": 20,
+       "min": 1457,
+       "median": 1465.0,
+       "p95": 1472,
+       "max": 1476
+      },
+      "logged_messages": {
+       "n": 20,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 20,
+       "min": 3880,
+       "median": 3889.0,
+       "p95": 3893,
+       "max": 3895
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 14600,
+       "max": 18840
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 185,
+       "median": 191.0,
+       "p95": 198,
+       "max": 200
+      },
+      "prefix_reused": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 17045,
+       "median": 20843.0,
+       "p95": 29416,
+       "max": 30138
+      },
+      "prefill_tps": {
+       "n": 20,
+       "min": 6.37,
+       "median": 9.44,
+       "p95": 11.09,
+       "max": 11.5
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2972,
+       "max": 3362
+      },
+      "completion_tokens": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 20,
+       "min": 17618.842,
+       "median": 22347.782,
+       "p95": 35094.111,
+       "max": 50980.482
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 14600,
+       "max": 18840
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 17045,
+       "median": 20843.0,
+       "p95": 29416,
+       "max": 30138
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2972,
+       "max": 3362
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 185,
+       "median": 191.0,
+       "p95": 198,
+       "max": 200
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 31676.797,
+       "median": 35094.111,
+       "p95": 50980.482,
+       "max": 50980.482
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 13374,
+       "median": 14600,
+       "p95": 18840,
+       "max": 18840
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 17045,
+       "median": 17627,
+       "p95": 30138,
+       "max": 30138
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "p95": 2972,
+       "max": 2972
+      }
+     },
+     "later_calls": {
+      "n": 17,
+      "ms": {
+       "n": 17,
+       "min": 17618.842,
+       "median": 21452.949,
+       "p95": 32500.694,
+       "max": 32500.694
+      },
+      "load_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 17,
+       "min": 17215,
+       "median": 20856,
+       "p95": 29416,
+       "max": 29416
+      },
+      "decode_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 3362,
+       "max": 3362
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "veto": {
+     "trials": 20,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 33.9,
+       "median": 36.95,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 20,
+       "min": 44,
+       "median": 80.5,
+       "p95": 98,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 174148,
+       "median": 176940.0,
+       "p95": 181088,
+       "max": 182212
+      },
+      "ms": {
+       "n": 20,
+       "min": 11.788,
+       "median": 20.021,
+       "p95": 112.981,
+       "max": 1733.207
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 11.707,
+       "median": 18.662,
+       "p95": 95.504,
+       "max": 112.841
+      },
+      "executionMs": {
+       "n": 2,
+       "min": 9.55,
+       "median": 863.945,
+       "p95": 1718.339,
+       "max": 1718.339
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 5,
+      "UNPLUGGED": 15
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "adaptive": {
+     "trials": 20,
+     "calls": 14,
+     "rows_with_calls": 14,
+     "row_errors": 3,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 33.9,
+       "median": 37.3,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 20,
+       "min": 50,
+       "median": 86.0,
+       "p95": 97,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 173860,
+       "median": 178036.0,
+       "p95": 181088,
+       "max": 183008
+      },
+      "ms": {
+       "n": 20,
+       "min": 31.281,
+       "median": 21822.083,
+       "p95": 35564.331,
+       "max": 38870.33
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 21.79,
+       "median": 41.391,
+       "p95": 110.644,
+       "max": 118.689
+      },
+      "executionMs": {
+       "n": 13,
+       "min": 5.113,
+       "median": 428.518,
+       "p95": 2999.451,
+       "max": 2999.451
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 6,
+      "UNPLUGGED": 14
+     },
+     "http": {
+      "200": 14
+     },
+     "service": {
+      "reply": 14
+     },
+     "trace": {
+      "matched": 14
+     },
+     "link": {
+      "complete": 14
+     },
+     "raw_kind": {
+      "decision_name": 8,
+      "other_text": 3,
+      "skip": 3
+     },
+     "finish": {
+      "length": 2,
+      "stop": 12
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 14,
+       "min": 16257.258,
+       "median": 22326.338,
+       "p95": 38827.056,
+       "max": 38827.056
+      },
+      "chars": {
+       "n": 14,
+       "min": 848,
+       "median": 878.0,
+       "p95": 903,
+       "max": 903
+      },
+      "limit": {
+       "n": 14,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 14,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 14,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 14,
+       "min": 252,
+       "median": 262.5,
+       "p95": 271,
+       "max": 271
+      },
+      "estimated_spare": {
+       "n": 14,
+       "min": 1457,
+       "median": 1465.5,
+       "p95": 1476,
+       "max": 1476
+      },
+      "logged_messages": {
+       "n": 14,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 14,
+       "min": 3880,
+       "median": 3889.0,
+       "p95": 3895,
+       "max": 3895
+      },
+      "load_ms": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15607,
+       "max": 15607
+      },
+      "prefill_tokens": {
+       "n": 14,
+       "min": 185,
+       "median": 191.0,
+       "p95": 200,
+       "max": 200
+      },
+      "prefix_reused": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 14,
+       "min": 15871,
+       "median": 20955.0,
+       "p95": 29156,
+       "max": 29156
+      },
+      "prefill_tps": {
+       "n": 14,
+       "min": 6.41,
+       "median": 9.2,
+       "p95": 11.66,
+       "max": 11.66
+      },
+      "generated": {
+       "n": 14,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2546,
+       "max": 2546
+      },
+      "completion_tokens": {
+       "n": 14,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 14,
+       "min": 16257.258,
+       "median": 22326.338,
+       "p95": 38827.056,
+       "max": 38827.056
+      },
+      "load_ms": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15607,
+       "max": 15607
+      },
+      "prefill_ms": {
+       "n": 14,
+       "min": 15871,
+       "median": 20955.0,
+       "p95": 29156,
+       "max": 29156
+      },
+      "decode_ms": {
+       "n": 14,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2546,
+       "max": 2546
+      },
+      "prefill_tokens": {
+       "n": 14,
+       "min": 185,
+       "median": 191.0,
+       "p95": 200,
+       "max": 200
+      },
+      "generated": {
+       "n": 14,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 35439.258,
+       "median": 35530.229,
+       "p95": 38827.056,
+       "max": 38827.056
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 14301,
+       "median": 15298,
+       "p95": 15607,
+       "max": 15607
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 19119,
+       "median": 20466,
+       "p95": 20502,
+       "max": 20502
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 0,
+       "p95": 2546,
+       "max": 2546
+      }
+     },
+     "later_calls": {
+      "n": 11,
+      "ms": {
+       "n": 11,
+       "min": 16257.258,
+       "median": 21634.345,
+       "p95": 29711.911,
+       "max": 29711.911
+      },
+      "load_ms": {
+       "n": 11,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 11,
+       "min": 15871,
+       "median": 21005,
+       "p95": 29156,
+       "max": 29156
+      },
+      "decode_ms": {
+       "n": 11,
+       "min": 0,
+       "median": 0,
+       "p95": 2199,
+       "max": 2199
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "original": {
+     "trials": 20,
+     "calls": 20,
+     "rows_with_calls": 20,
+     "row_errors": 9,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 31.5,
+       "median": 37.35,
+       "p95": 38.6,
+       "max": 38.8
+      },
+      "percentage": {
+       "n": 20,
+       "min": 47,
+       "median": 88.0,
+       "p95": 98,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 173860,
+       "median": 176312.0,
+       "p95": 179256,
+       "max": 179256
+      },
+      "ms": {
+       "n": 20,
+       "min": 45984.738,
+       "median": 64407.474,
+       "p95": 90698.803,
+       "max": 158622.939
+      },
+      "executionMs": {
+       "n": 11,
+       "min": 7.079,
+       "median": 412.381,
+       "p95": 2352.288,
+       "max": 2352.288
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 16
+     },
+     "http": {
+      "200": 17,
+      "500": 3
+     },
+     "service": {
+      "http_500_with_generated_markup": 3,
+      "reply": 17
+     },
+     "trace": {
+      "matched": 20
+     },
+     "link": {
+      "complete": 20
+     },
+     "raw_kind": {
+      "multiple_tool_blocks": 2,
+      "other_text": 6,
+      "outer_closed": 1,
+      "outer_unclosed": 11
+     },
+     "finish": {
+      "missing": 3,
+      "stop": 6,
+      "tool_calls": 11
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 20,
+       "min": 45546.001,
+       "median": 64398.177,
+       "p95": 90696.624,
+       "max": 158204.986
+      },
+      "chars": {
+       "n": 20,
+       "min": 1868,
+       "median": 1899.5,
+       "p95": 1921,
+       "max": 1923
+      },
+      "limit": {
+       "n": 20,
+       "min": 128,
+       "median": 128.0,
+       "p95": 128,
+       "max": 128
+      },
+      "messages": {
+       "n": 20,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "schemas": {
+       "n": 20,
+       "min": 10,
+       "median": 10.0,
+       "p95": 10,
+       "max": 10
+      },
+      "prompt_budget": {
+       "n": 20,
+       "min": 3904,
+       "median": 3904.0,
+       "p95": 3904,
+       "max": 3904
+      },
+      "estimate": {
+       "n": 20,
+       "min": 581,
+       "median": 592.0,
+       "p95": 599,
+       "max": 600
+      },
+      "estimated_spare": {
+       "n": 20,
+       "min": 3304,
+       "median": 3312.0,
+       "p95": 3319,
+       "max": 3323
+      },
+      "logged_messages": {
+       "n": 20,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "dropped_messages": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 20,
+       "min": 3534,
+       "median": 3543.0,
+       "p95": 3547,
+       "max": 3549
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 16127,
+       "max": 19682
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 419,
+       "median": 425.0,
+       "p95": 432,
+       "max": 434
+      },
+      "prefix_reused": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 43206,
+       "median": 53619.5,
+       "p95": 77815,
+       "max": 145752
+      },
+      "prefill_tps": {
+       "n": 20,
+       "min": 2.9,
+       "median": 8.065,
+       "p95": 9.15,
+       "max": 9.84
+      },
+      "generated": {
+       "n": 20,
+       "min": 15,
+       "median": 36.5,
+       "p95": 63,
+       "max": 113
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 1809,
+       "median": 5945.0,
+       "p95": 12471,
+       "max": 20001
+      },
+      "completion_tokens": {
+       "n": 17,
+       "min": 15,
+       "median": 29,
+       "p95": 113,
+       "max": 113
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 20,
+       "min": 45546.001,
+       "median": 64398.177,
+       "p95": 90696.624,
+       "max": 158204.986
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 16127,
+       "max": 19682
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 43206,
+       "median": 53619.5,
+       "p95": 77815,
+       "max": 145752
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 1809,
+       "median": 5945.0,
+       "p95": 12471,
+       "max": 20001
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 419,
+       "median": 425.0,
+       "p95": 432,
+       "max": 434
+      },
+      "generated": {
+       "n": 20,
+       "min": 15,
+       "median": 36.5,
+       "p95": 63,
+       "max": 113
+      }
+     },
+     "first_call": {
+      "n": 4,
+      "ms": {
+       "n": 4,
+       "min": 64336.149,
+       "median": 70830.916,
+       "p95": 90696.624,
+       "max": 90696.624
+      },
+      "load_ms": {
+       "n": 4,
+       "min": 12907,
+       "median": 15436.0,
+       "p95": 19682,
+       "max": 19682
+      },
+      "prefill_ms": {
+       "n": 4,
+       "min": 46900,
+       "median": 48538.5,
+       "p95": 57913,
+       "max": 57913
+      },
+      "decode_ms": {
+       "n": 4,
+       "min": 3773,
+       "median": 6210.5,
+       "p95": 12471,
+       "max": 12471
+      }
+     },
+     "later_calls": {
+      "n": 16,
+      "ms": {
+       "n": 16,
+       "min": 45546.001,
+       "median": 61025.508,
+       "p95": 158204.986,
+       "max": 158204.986
+      },
+      "load_ms": {
+       "n": 16,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 16,
+       "min": 43206,
+       "median": 55296.0,
+       "p95": 145752,
+       "max": 145752
+      },
+      "decode_ms": {
+       "n": 16,
+       "min": 1809,
+       "median": 5862.5,
+       "p95": 20001,
+       "max": 20001
+      }
+     },
+     "observed_positive_loads": 4,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "mini": {
+     "trials": 20,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36.2,
+       "median": 37.1,
+       "p95": 38.5,
+       "max": 38.7
+      },
+      "percentage": {
+       "n": 20,
+       "min": 46,
+       "median": 75.0,
+       "p95": 97,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 173548,
+       "median": 177724.0,
+       "p95": 182284,
+       "max": 184516
+      },
+      "ms": {
+       "n": 20,
+       "min": 8.862,
+       "median": 17.508,
+       "p95": 1705.353,
+       "max": 1929.117
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 8.792,
+       "median": 13.474,
+       "p95": 57.212,
+       "max": 78.476
+      },
+      "executionMs": {
+       "n": 5,
+       "min": 4.52,
+       "median": 330.275,
+       "p95": 1918.817,
+       "max": 1918.817
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 16
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "tuned": {
+     "trials": 20,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36,
+       "median": 37.4,
+       "p95": 38.2,
+       "max": 38.3
+      },
+      "percentage": {
+       "n": 20,
+       "min": 51,
+       "median": 78.5,
+       "p95": 96,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 174188,
+       "median": 177858.0,
+       "p95": 180984,
+       "max": 182284
+      },
+      "ms": {
+       "n": 20,
+       "min": 27.934,
+       "median": 61.362,
+       "p95": 1507.735,
+       "max": 2267.583
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 27.746,
+       "median": 50.671,
+       "p95": 126.517,
+       "max": 137.576
+      },
+      "executionMs": {
+       "n": 5,
+       "min": 7.745,
+       "median": 220.959,
+       "p95": 2232.524,
+       "max": 2232.524
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 17
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "rules": {
+     "trials": 20,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36.2,
+       "median": 37.2,
+       "p95": 38.5,
+       "max": 38.7
+      },
+      "percentage": {
+       "n": 20,
+       "min": 44,
+       "median": 84.0,
+       "p95": 97,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 170552,
+       "median": 176272.0,
+       "p95": 184516,
+       "max": 184516
+      },
+      "ms": {
+       "n": 20,
+       "min": 0.181,
+       "median": 8.019,
+       "p95": 13.444,
+       "max": 15.792
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 17
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "hierarchy": {
+     "trials": 20,
+     "calls": 20,
+     "rows_with_calls": 20,
+     "row_errors": 20,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36,
+       "median": 37.4,
+       "p95": 38.7,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 20,
+       "min": 43,
+       "median": 91.5,
+       "p95": 96,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 173812,
+       "median": 177156.0,
+       "p95": 178964,
+       "max": 179172
+      },
+      "ms": {
+       "n": 20,
+       "min": 8033.422,
+       "median": 12308.639,
+       "p95": 31177.018,
+       "max": 34451.651
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 5,
+      "UNPLUGGED": 15
+     },
+     "http": {
+      "200": 20
+     },
+     "service": {
+      "reply": 20
+     },
+     "trace": {
+      "matched": 20
+     },
+     "link": {
+      "complete": 20
+     },
+     "raw_kind": {
+      "other_text": 20
+     },
+     "finish": {
+      "length": 8,
+      "stop": 12
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 20,
+       "min": 8033.196,
+       "median": 12307.39,
+       "p95": 31175.938,
+       "max": 34450.73
+      },
+      "chars": {
+       "n": 20,
+       "min": 283,
+       "median": 314.5,
+       "p95": 336,
+       "max": 338
+      },
+      "limit": {
+       "n": 20,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 20,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "schemas": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 20,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 20,
+       "min": 75,
+       "median": 86.0,
+       "p95": 93,
+       "max": 94
+      },
+      "estimated_spare": {
+       "n": 20,
+       "min": 1634,
+       "median": 1642.0,
+       "p95": 1649,
+       "max": 1653
+      },
+      "logged_messages": {
+       "n": 20,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "dropped_messages": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 20,
+       "min": 3999,
+       "median": 4008.0,
+       "p95": 4012,
+       "max": 4014
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 20589,
+       "max": 23529
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 66,
+       "median": 72.0,
+       "p95": 79,
+       "max": 81
+      },
+      "prefix_reused": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 6680,
+       "median": 8440.5,
+       "p95": 11046,
+       "max": 12137
+      },
+      "prefill_tps": {
+       "n": 20,
+       "min": 6.26,
+       "median": 8.59,
+       "p95": 10.09,
+       "max": 10.48
+      },
+      "generated": {
+       "n": 20,
+       "min": 2,
+       "median": 13.5,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 247,
+       "median": 2007.5,
+       "p95": 3167,
+       "max": 3706
+      },
+      "completion_tokens": {
+       "n": 20,
+       "min": 2,
+       "median": 13.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 20,
+       "min": 8033.196,
+       "median": 12307.39,
+       "p95": 31175.938,
+       "max": 34450.73
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 20589,
+       "max": 23529
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 6680,
+       "median": 8440.5,
+       "p95": 11046,
+       "max": 12137
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 247,
+       "median": 2007.5,
+       "p95": 3167,
+       "max": 3706
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 66,
+       "median": 72.0,
+       "p95": 79,
+       "max": 81
+      },
+      "generated": {
+       "n": 20,
+       "min": 2,
+       "median": 13.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 5,
+      "ms": {
+       "n": 5,
+       "min": 21399.786,
+       "median": 27881.49,
+       "p95": 34450.73,
+       "max": 34450.73
+      },
+      "load_ms": {
+       "n": 5,
+       "min": 12268,
+       "median": 15628,
+       "p95": 23529,
+       "max": 23529
+      },
+      "prefill_ms": {
+       "n": 5,
+       "min": 6680,
+       "median": 8162,
+       "p95": 10635,
+       "max": 10635
+      },
+      "decode_ms": {
+       "n": 5,
+       "min": 1578,
+       "median": 2003,
+       "p95": 2921,
+       "max": 2921
+      }
+     },
+     "later_calls": {
+      "n": 15,
+      "ms": {
+       "n": 15,
+       "min": 8033.196,
+       "median": 10846.213,
+       "p95": 13923.136,
+       "max": 13923.136
+      },
+      "load_ms": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 15,
+       "min": 7137,
+       "median": 8809,
+       "p95": 12137,
+       "max": 12137
+      },
+      "decode_ms": {
+       "n": 15,
+       "min": 247,
+       "median": 2150,
+       "p95": 3706,
+       "max": 3706
+      }
+     },
+     "observed_positive_loads": 5,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "shortlist": {
+     "trials": 20,
+     "calls": 20,
+     "rows_with_calls": 20,
+     "row_errors": 8,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 35.3,
+       "median": 37.75,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 20,
+       "min": 48,
+       "median": 79.0,
+       "p95": 95,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 173812,
+       "median": 177606.0,
+       "p95": 182284,
+       "max": 183008
+      },
+      "ms": {
+       "n": 20,
+       "min": 13214.123,
+       "median": 16147.33,
+       "p95": 20820.588,
+       "max": 37525.049
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 8.012,
+       "median": 13.506,
+       "p95": 67.58,
+       "max": 93.294
+      },
+      "executionMs": {
+       "n": 10,
+       "min": 6.738,
+       "median": 479.211,
+       "p95": 2552.66,
+       "max": 2552.66
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 5,
+      "UNPLUGGED": 15
+     },
+     "http": {
+      "200": 20
+     },
+     "service": {
+      "reply": 20
+     },
+     "trace": {
+      "matched": 20
+     },
+     "link": {
+      "complete": 20
+     },
+     "raw_kind": {
+      "decision_name": 10,
+      "other_text": 8,
+      "skip": 2
+     },
+     "finish": {
+      "length": 4,
+      "stop": 16
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 20,
+       "min": 13203.032,
+       "median": 15601.181,
+       "p95": 20806.574,
+       "max": 37213.928
+      },
+      "chars": {
+       "n": 20,
+       "min": 469,
+       "median": 574.0,
+       "p95": 696,
+       "max": 704
+      },
+      "limit": {
+       "n": 20,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 20,
+       "min": 4,
+       "median": 6.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 20,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 20,
+       "min": 134,
+       "median": 164.5,
+       "p95": 202,
+       "max": 204
+      },
+      "estimated_spare": {
+       "n": 20,
+       "min": 1524,
+       "median": 1563.5,
+       "p95": 1594,
+       "max": 1594
+      },
+      "logged_messages": {
+       "n": 20,
+       "min": 4,
+       "median": 6.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 20,
+       "min": 3924,
+       "median": 3952.5,
+       "p95": 3977,
+       "max": 3979
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 18807
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 101,
+       "median": 127.5,
+       "p95": 153,
+       "max": 156
+      },
+      "prefix_reused": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 10924,
+       "median": 14771.0,
+       "p95": 18651,
+       "max": 20023
+      },
+      "prefill_tps": {
+       "n": 20,
+       "min": 6.34,
+       "median": 9.2,
+       "p95": 10.39,
+       "max": 11.26
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2454,
+       "max": 2566
+      },
+      "completion_tokens": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 20,
+       "min": 13203.032,
+       "median": 15601.181,
+       "p95": 20806.574,
+       "max": 37213.928
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 18807
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 10924,
+       "median": 14771.0,
+       "p95": 18651,
+       "max": 20023
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2454,
+       "max": 2566
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 101,
+       "median": 127.5,
+       "p95": 153,
+       "max": 156
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 1,
+      "ms": {
+       "n": 1,
+       "min": 37213.928,
+       "median": 37213.928,
+       "p95": 37213.928,
+       "max": 37213.928
+      },
+      "load_ms": {
+       "n": 1,
+       "min": 18807,
+       "median": 18807,
+       "p95": 18807,
+       "max": 18807
+      },
+      "prefill_ms": {
+       "n": 1,
+       "min": 17117,
+       "median": 17117,
+       "p95": 17117,
+       "max": 17117
+      },
+      "decode_ms": {
+       "n": 1,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      }
+     },
+     "later_calls": {
+      "n": 19,
+      "ms": {
+       "n": 19,
+       "min": 13203.032,
+       "median": 15558.916,
+       "p95": 20806.574,
+       "max": 20806.574
+      },
+      "load_ms": {
+       "n": 19,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 19,
+       "min": 10924,
+       "median": 14484,
+       "p95": 20023,
+       "max": 20023
+      },
+      "decode_ms": {
+       "n": 19,
+       "min": 0,
+       "median": 0,
+       "p95": 2566,
+       "max": 2566
+      }
+     },
+     "observed_positive_loads": 1,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "demonstrated": {
+     "trials": 20,
+     "calls": 20,
+     "rows_with_calls": 20,
+     "row_errors": 10,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36.3,
+       "median": 37.4,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 20,
+       "min": 44,
+       "median": 79.0,
+       "p95": 97,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 175228,
+       "median": 178026.0,
+       "p95": 181916,
+       "max": 182284
+      },
+      "ms": {
+       "n": 20,
+       "min": 17327.444,
+       "median": 20175.075,
+       "p95": 37060.202,
+       "max": 50396.906
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 8.938,
+       "median": 13.593,
+       "p95": 72.242,
+       "max": 73.58
+      },
+      "executionMs": {
+       "n": 8,
+       "min": 3.744,
+       "median": 418.074,
+       "p95": 3840.162,
+       "max": 3840.162
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 6,
+      "UNPLUGGED": 14
+     },
+     "http": {
+      "200": 20
+     },
+     "service": {
+      "reply": 20
+     },
+     "trace": {
+      "matched": 20
+     },
+     "link": {
+      "complete": 20
+     },
+     "raw_kind": {
+      "decision_name": 8,
+      "other_text": 10,
+      "skip": 2
+     },
+     "finish": {
+      "length": 7,
+      "stop": 13
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 20,
+       "min": 17300.05,
+       "median": 19956.561,
+       "p95": 37048.801,
+       "max": 50362.841
+      },
+      "chars": {
+       "n": 20,
+       "min": 738,
+       "median": 785.5,
+       "p95": 818,
+       "max": 831
+      },
+      "limit": {
+       "n": 20,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 20,
+       "min": 10,
+       "median": 10.0,
+       "p95": 10,
+       "max": 10
+      },
+      "schemas": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 20,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 20,
+       "min": 211,
+       "median": 226.0,
+       "p95": 236,
+       "max": 241
+      },
+      "estimated_spare": {
+       "n": 20,
+       "min": 1487,
+       "median": 1502.0,
+       "p95": 1514,
+       "max": 1517
+      },
+      "logged_messages": {
+       "n": 20,
+       "min": 10,
+       "median": 10.0,
+       "p95": 10,
+       "max": 10
+      },
+      "dropped_messages": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 20,
+       "min": 3905,
+       "median": 3913.0,
+       "p95": 3921,
+       "max": 3921
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13622,
+       "max": 20784
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 159,
+       "median": 167.0,
+       "p95": 174,
+       "max": 175
+      },
+      "prefix_reused": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 15810,
+       "median": 17560.0,
+       "p95": 23491,
+       "max": 28830
+      },
+      "prefill_tps": {
+       "n": 20,
+       "min": 6,
+       "median": 9.555,
+       "p95": 10.02,
+       "max": 10.56
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.5,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 125.0,
+       "p95": 2966,
+       "max": 3197
+      },
+      "completion_tokens": {
+       "n": 20,
+       "min": 1,
+       "median": 1.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 20,
+       "min": 17300.05,
+       "median": 19956.561,
+       "p95": 37048.801,
+       "max": 50362.841
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13622,
+       "max": 20784
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 15810,
+       "median": 17560.0,
+       "p95": 23491,
+       "max": 28830
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 125.0,
+       "p95": 2966,
+       "max": 3197
+      },
+      "prefill_tokens": {
+       "n": 20,
+       "min": 159,
+       "median": 167.0,
+       "p95": 174,
+       "max": 175
+      },
+      "generated": {
+       "n": 20,
+       "min": 1,
+       "median": 1.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 30140.06,
+       "median": 37048.801,
+       "p95": 50362.841,
+       "max": 50362.841
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 13414,
+       "median": 13622,
+       "p95": 20784,
+       "max": 20784
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 15810,
+       "median": 20384,
+       "p95": 28830,
+       "max": 28830
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 290,
+       "p95": 2735,
+       "max": 2735
+      }
+     },
+     "later_calls": {
+      "n": 17,
+      "ms": {
+       "n": 17,
+       "min": 17300.05,
+       "median": 19551.906,
+       "p95": 26757.711,
+       "max": 26757.711
+      },
+      "load_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 17,
+       "min": 16523,
+       "median": 17487,
+       "p95": 23491,
+       "max": 23491
+      },
+      "decode_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 3197,
+       "max": 3197
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "hybrid": {
+     "trials": 20,
+     "calls": 15,
+     "rows_with_calls": 15,
+     "row_errors": 3,
+     "samples": {
+      "temperature": {
+       "n": 20,
+       "min": 36,
+       "median": 37.7,
+       "p95": 38.5,
+       "max": 38.7
+      },
+      "percentage": {
+       "n": 20,
+       "min": 44,
+       "median": 84.0,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 20,
+       "min": 174068,
+       "median": 178198.0,
+       "p95": 181088,
+       "max": 184052
+      },
+      "ms": {
+       "n": 20,
+       "min": 27.854,
+       "median": 21340.325,
+       "p95": 36255.485,
+       "max": 36553.935
+      },
+      "miniMs": {
+       "n": 20,
+       "min": 6.812,
+       "median": 13.059,
+       "p95": 76.365,
+       "max": 144.239
+      },
+      "executionMs": {
+       "n": 14,
+       "min": 6.272,
+       "median": 337.431,
+       "p95": 2562.341,
+       "max": 2562.341
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 17
+     },
+     "http": {
+      "200": 15
+     },
+     "service": {
+      "reply": 15
+     },
+     "trace": {
+      "matched": 15
+     },
+     "link": {
+      "complete": 15
+     },
+     "raw_kind": {
+      "decision_name": 9,
+      "other_text": 3,
+      "skip": 3
+     },
+     "finish": {
+      "length": 2,
+      "stop": 13
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 15,
+       "min": 18764.619,
+       "median": 21881.076,
+       "p95": 36532.821,
+       "max": 36532.821
+      },
+      "chars": {
+       "n": 15,
+       "min": 848,
+       "median": 879,
+       "p95": 903,
+       "max": 903
+      },
+      "limit": {
+       "n": 15,
+       "min": 16,
+       "median": 16,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 15,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 15,
+       "min": 1728,
+       "median": 1728,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 15,
+       "min": 252,
+       "median": 263,
+       "p95": 271,
+       "max": 271
+      },
+      "estimated_spare": {
+       "n": 15,
+       "min": 1457,
+       "median": 1465,
+       "p95": 1476,
+       "max": 1476
+      },
+      "logged_messages": {
+       "n": 15,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 15,
+       "min": 3880,
+       "median": 3889,
+       "p95": 3895,
+       "max": 3895
+      },
+      "load_ms": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 14821,
+       "max": 14821
+      },
+      "prefill_tokens": {
+       "n": 15,
+       "min": 185,
+       "median": 191,
+       "p95": 200,
+       "max": 200
+      },
+      "prefix_reused": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 15,
+       "min": 16430,
+       "median": 20172,
+       "p95": 35651,
+       "max": 35651
+      },
+      "prefill_tps": {
+       "n": 15,
+       "min": 5.55,
+       "median": 9.47,
+       "p95": 11.63,
+       "max": 11.63
+      },
+      "generated": {
+       "n": 15,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 4357,
+       "max": 4357
+      },
+      "completion_tokens": {
+       "n": 15,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 15,
+       "min": 18764.619,
+       "median": 21881.076,
+       "p95": 36532.821,
+       "max": 36532.821
+      },
+      "load_ms": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 14821,
+       "max": 14821
+      },
+      "prefill_ms": {
+       "n": 15,
+       "min": 16430,
+       "median": 20172,
+       "p95": 35651,
+       "max": 35651
+      },
+      "decode_ms": {
+       "n": 15,
+       "min": 0,
+       "median": 0,
+       "p95": 4357,
+       "max": 4357
+      },
+      "prefill_tokens": {
+       "n": 15,
+       "min": 185,
+       "median": 191,
+       "p95": 200,
+       "max": 200
+      },
+      "generated": {
+       "n": 15,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 2,
+      "ms": {
+       "n": 2,
+       "min": 35275.582,
+       "median": 35904.202,
+       "p95": 36532.821,
+       "max": 36532.821
+      },
+      "load_ms": {
+       "n": 2,
+       "min": 14092,
+       "median": 14456.5,
+       "p95": 14821,
+       "max": 14821
+      },
+      "prefill_ms": {
+       "n": 2,
+       "min": 18934,
+       "median": 19553.0,
+       "p95": 20172,
+       "max": 20172
+      },
+      "decode_ms": {
+       "n": 2,
+       "min": 541,
+       "median": 1428.0,
+       "p95": 2315,
+       "max": 2315
+      }
+     },
+     "later_calls": {
+      "n": 13,
+      "ms": {
+       "n": 13,
+       "min": 18764.619,
+       "median": 21105.265,
+       "p95": 36241.802,
+       "max": 36241.802
+      },
+      "load_ms": {
+       "n": 13,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 13,
+       "min": 16430,
+       "median": 20390,
+       "p95": 35651,
+       "max": 35651
+      },
+      "decode_ms": {
+       "n": 13,
+       "min": 0,
+       "median": 0,
+       "p95": 4357,
+       "max": 4357
+      }
+     },
+     "observed_positive_loads": 2,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    }
+   },
+   "20": {
+    "adaptive": {
+     "trials": 32,
+     "calls": 22,
+     "rows_with_calls": 22,
+     "row_errors": 5,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 33.9,
+       "median": 37.35,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 47,
+       "median": 81.5,
+       "p95": 98,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173860,
+       "median": 178042.0,
+       "p95": 181396,
+       "max": 181916
+      },
+      "ms": {
+       "n": 32,
+       "min": 36.431,
+       "median": 29955.284,
+       "p95": 60408.29,
+       "max": 68725.499
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 22.97,
+       "median": 42.688,
+       "p95": 123.262,
+       "max": 129.755
+      },
+      "executionMs": {
+       "n": 23,
+       "min": 3.812,
+       "median": 319.08,
+       "p95": 3005.075,
+       "max": 3987.965
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 5,
+      "UNPLUGGED": 27
+     },
+     "http": {
+      "200": 22
+     },
+     "service": {
+      "reply": 22
+     },
+     "trace": {
+      "matched": 22
+     },
+     "link": {
+      "complete": 22
+     },
+     "raw_kind": {
+      "decision_name": 15,
+      "other_text": 5,
+      "skip": 2
+     },
+     "finish": {
+      "length": 4,
+      "stop": 18
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 22,
+       "min": 26756.629,
+       "median": 32639.396,
+       "p95": 59860.789,
+       "max": 68679.138
+      },
+      "chars": {
+       "n": 22,
+       "min": 1160,
+       "median": 1191.5,
+       "p95": 1215,
+       "max": 1220
+      },
+      "limit": {
+       "n": 22,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 22,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 22,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 22,
+       "min": 356,
+       "median": 367.0,
+       "p95": 375,
+       "max": 376
+      },
+      "estimated_spare": {
+       "n": 22,
+       "min": 1352,
+       "median": 1361.0,
+       "p95": 1368,
+       "max": 1372
+      },
+      "logged_messages": {
+       "n": 22,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 22,
+       "min": 3811,
+       "median": 3820.0,
+       "p95": 3824,
+       "max": 3826
+      },
+      "load_ms": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 19199,
+       "max": 22569
+      },
+      "prefill_tokens": {
+       "n": 22,
+       "min": 254,
+       "median": 260.0,
+       "p95": 267,
+       "max": 269
+      },
+      "prefix_reused": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 22,
+       "min": 24368,
+       "median": 29406.5,
+       "p95": 41640,
+       "max": 42554
+      },
+      "prefill_tps": {
+       "n": 22,
+       "min": 6.06,
+       "median": 8.835,
+       "p95": 10.26,
+       "max": 10.55
+      },
+      "generated": {
+       "n": 22,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 3080,
+       "max": 3218
+      },
+      "completion_tokens": {
+       "n": 22,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 22,
+       "min": 26756.629,
+       "median": 32639.396,
+       "p95": 59860.789,
+       "max": 68679.138
+      },
+      "load_ms": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 19199,
+       "max": 22569
+      },
+      "prefill_ms": {
+       "n": 22,
+       "min": 24368,
+       "median": 29406.5,
+       "p95": 41640,
+       "max": 42554
+      },
+      "decode_ms": {
+       "n": 22,
+       "min": 0,
+       "median": 0.0,
+       "p95": 3080,
+       "max": 3218
+      },
+      "prefill_tokens": {
+       "n": 22,
+       "min": 254,
+       "median": 260.0,
+       "p95": 267,
+       "max": 269
+      },
+      "generated": {
+       "n": 22,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 5,
+      "ms": {
+       "n": 5,
+       "min": 39875.782,
+       "median": 42765.989,
+       "p95": 68679.138,
+       "max": 68679.138
+      },
+      "load_ms": {
+       "n": 5,
+       "min": 14453,
+       "median": 15862,
+       "p95": 22569,
+       "max": 22569
+      },
+      "prefill_ms": {
+       "n": 5,
+       "min": 24368,
+       "median": 26106,
+       "p95": 42554,
+       "max": 42554
+      },
+      "decode_ms": {
+       "n": 5,
+       "min": 0,
+       "median": 0,
+       "p95": 3080,
+       "max": 3080
+      }
+     },
+     "later_calls": {
+      "n": 17,
+      "ms": {
+       "n": 17,
+       "min": 26756.629,
+       "median": 30988.64,
+       "p95": 42249.011,
+       "max": 42249.011
+      },
+      "load_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 17,
+       "min": 26212,
+       "median": 29851,
+       "p95": 41640,
+       "max": 41640
+      },
+      "decode_ms": {
+       "n": 17,
+       "min": 0,
+       "median": 0,
+       "p95": 3218,
+       "max": 3218
+      }
+     },
+     "observed_positive_loads": 5,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "mini": {
+     "trials": 32,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 31.5,
+       "median": 37.15,
+       "p95": 38.5,
+       "max": 38.7
+      },
+      "percentage": {
+       "n": 32,
+       "min": 48,
+       "median": 86.5,
+       "p95": 98,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173860,
+       "median": 176604.0,
+       "p95": 181916,
+       "max": 181916
+      },
+      "ms": {
+       "n": 32,
+       "min": 7.936,
+       "median": 16.787,
+       "p95": 2438.437,
+       "max": 2535.347
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 7.839,
+       "median": 13.923,
+       "p95": 83.385,
+       "max": 114.9
+      },
+      "executionMs": {
+       "n": 9,
+       "min": 1.924,
+       "median": 8.461,
+       "p95": 2520.047,
+       "max": 2520.047
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 9,
+      "UNPLUGGED": 23
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "veto": {
+     "trials": 32,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.3,
+       "median": 37.1,
+       "p95": 38.7,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 46,
+       "median": 84.5,
+       "p95": 97,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173812,
+       "median": 177278.0,
+       "p95": 182284,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 10.802,
+       "median": 20.621,
+       "p95": 94.573,
+       "max": 4262.237
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 10.64,
+       "median": 19.925,
+       "p95": 90.235,
+       "max": 93.691
+      },
+      "executionMs": {
+       "n": 5,
+       "min": 4.834,
+       "median": 12.188,
+       "p95": 4232.299,
+       "max": 4232.299
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 7,
+      "UNPLUGGED": 25
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "tuned": {
+     "trials": 32,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.3,
+       "median": 37.55,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 44,
+       "median": 84.5,
+       "p95": 97,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173860,
+       "median": 177744.0,
+       "p95": 184516,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 25.975,
+       "median": 49.319,
+       "p95": 2140.46,
+       "max": 2529.533
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 25.882,
+       "median": 45.183,
+       "p95": 116.427,
+       "max": 124.739
+      },
+      "executionMs": {
+       "n": 8,
+       "min": 3.996,
+       "median": 12.559,
+       "p95": 2419.206,
+       "max": 2419.206
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 12,
+      "UNPLUGGED": 20
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "hybrid": {
+     "trials": 32,
+     "calls": 23,
+     "rows_with_calls": 23,
+     "row_errors": 6,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.3,
+       "median": 37.2,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 43,
+       "median": 78.5,
+       "p95": 97,
+       "max": 99
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173812,
+       "median": 177482.0,
+       "p95": 181916,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 17.685,
+       "median": 30852.626,
+       "p95": 46598.503,
+       "max": 61961.27
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 7.754,
+       "median": 13.746,
+       "p95": 69.498,
+       "max": 75.745
+      },
+      "executionMs": {
+       "n": 24,
+       "min": 4.503,
+       "median": 179.429,
+       "p95": 3559.838,
+       "max": 3848.918
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 7,
+      "UNPLUGGED": 25
+     },
+     "http": {
+      "200": 23
+     },
+     "service": {
+      "reply": 23
+     },
+     "trace": {
+      "matched": 23
+     },
+     "link": {
+      "complete": 23
+     },
+     "raw_kind": {
+      "decision_name": 15,
+      "other_text": 6,
+      "skip": 2
+     },
+     "finish": {
+      "length": 5,
+      "stop": 18
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 23,
+       "min": 27125.272,
+       "median": 37497.598,
+       "p95": 46529.71,
+       "max": 61927.906
+      },
+      "chars": {
+       "n": 23,
+       "min": 1160,
+       "median": 1191,
+       "p95": 1215,
+       "max": 1215
+      },
+      "limit": {
+       "n": 23,
+       "min": 16,
+       "median": 16,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 23,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 23,
+       "min": 1728,
+       "median": 1728,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 23,
+       "min": 356,
+       "median": 367,
+       "p95": 375,
+       "max": 375
+      },
+      "estimated_spare": {
+       "n": 23,
+       "min": 1353,
+       "median": 1361,
+       "p95": 1368,
+       "max": 1372
+      },
+      "logged_messages": {
+       "n": 23,
+       "min": 8,
+       "median": 8,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 23,
+       "min": 3811,
+       "median": 3820,
+       "p95": 3824,
+       "max": 3826
+      },
+      "load_ms": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 14932,
+       "max": 20334
+      },
+      "prefill_tokens": {
+       "n": 23,
+       "min": 254,
+       "median": 260,
+       "p95": 267,
+       "max": 269
+      },
+      "prefix_reused": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 23,
+       "min": 25467,
+       "median": 29879,
+       "p95": 41060,
+       "max": 43575
+      },
+      "prefill_tps": {
+       "n": 23,
+       "min": 6.06,
+       "median": 8.78,
+       "p95": 10.09,
+       "max": 10.29
+      },
+      "generated": {
+       "n": 23,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 2893,
+       "max": 2934
+      },
+      "completion_tokens": {
+       "n": 23,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 23,
+       "min": 27125.272,
+       "median": 37497.598,
+       "p95": 46529.71,
+       "max": 61927.906
+      },
+      "load_ms": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 14932,
+       "max": 20334
+      },
+      "prefill_ms": {
+       "n": 23,
+       "min": 25467,
+       "median": 29879,
+       "p95": 41060,
+       "max": 43575
+      },
+      "decode_ms": {
+       "n": 23,
+       "min": 0,
+       "median": 0,
+       "p95": 2893,
+       "max": 2934
+      },
+      "prefill_tokens": {
+       "n": 23,
+       "min": 254,
+       "median": 260,
+       "p95": 267,
+       "max": 269
+      },
+      "generated": {
+       "n": 23,
+       "min": 1,
+       "median": 1,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 41097.129,
+       "median": 41105.52,
+       "p95": 61927.906,
+       "max": 61927.906
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 14421,
+       "median": 14932,
+       "p95": 20334,
+       "max": 20334
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 25467,
+       "median": 25880,
+       "p95": 40431,
+       "max": 40431
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 267,
+       "p95": 347,
+       "max": 347
+      }
+     },
+     "later_calls": {
+      "n": 20,
+      "ms": {
+       "n": 20,
+       "min": 27125.272,
+       "median": 32939.949,
+       "p95": 41674.762,
+       "max": 46529.71
+      },
+      "load_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 20,
+       "min": 26471,
+       "median": 30113.0,
+       "p95": 41060,
+       "max": 43575
+      },
+      "decode_ms": {
+       "n": 20,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2893,
+       "max": 2934
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "hierarchy": {
+     "trials": 32,
+     "calls": 32,
+     "rows_with_calls": 32,
+     "row_errors": 32,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.6,
+       "median": 37.1,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 44,
+       "median": 82.5,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173812,
+       "median": 177804.0,
+       "p95": 184516,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 7672.532,
+       "median": 12353.619,
+       "p95": 24127.914,
+       "max": 24343.451
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 4,
+      "UNPLUGGED": 28
+     },
+     "http": {
+      "200": 32
+     },
+     "service": {
+      "reply": 32
+     },
+     "trace": {
+      "matched": 32
+     },
+     "link": {
+      "complete": 32
+     },
+     "raw_kind": {
+      "other_text": 32
+     },
+     "finish": {
+      "length": 20,
+      "stop": 12
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 32,
+       "min": 7670.455,
+       "median": 12352.631,
+       "p95": 24127.049,
+       "max": 24342.578
+      },
+      "chars": {
+       "n": 32,
+       "min": 283,
+       "median": 314.5,
+       "p95": 338,
+       "max": 343
+      },
+      "limit": {
+       "n": 32,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 32,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "schemas": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 32,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 32,
+       "min": 75,
+       "median": 86.0,
+       "p95": 94,
+       "max": 95
+      },
+      "estimated_spare": {
+       "n": 32,
+       "min": 1633,
+       "median": 1642.0,
+       "p95": 1649,
+       "max": 1653
+      },
+      "logged_messages": {
+       "n": 32,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "dropped_messages": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 32,
+       "min": 3999,
+       "median": 4008.0,
+       "p95": 4012,
+       "max": 4014
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15054,
+       "max": 15088
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 66,
+       "median": 72.0,
+       "p95": 79,
+       "max": 81
+      },
+      "prefix_reused": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 6328,
+       "median": 8464.5,
+       "p95": 12377,
+       "max": 14293
+      },
+      "prefill_tps": {
+       "n": 32,
+       "min": 5.04,
+       "median": 8.515,
+       "p95": 10.75,
+       "max": 10.92
+      },
+      "generated": {
+       "n": 32,
+       "min": 2,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 244,
+       "median": 2249.0,
+       "p95": 3597,
+       "max": 4011
+      },
+      "completion_tokens": {
+       "n": 32,
+       "min": 2,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 32,
+       "min": 7670.455,
+       "median": 12352.631,
+       "p95": 24127.049,
+       "max": 24342.578
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 15054,
+       "max": 15088
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 6328,
+       "median": 8464.5,
+       "p95": 12377,
+       "max": 14293
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 244,
+       "median": 2249.0,
+       "p95": 3597,
+       "max": 4011
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 66,
+       "median": 72.0,
+       "p95": 79,
+       "max": 81
+      },
+      "generated": {
+       "n": 32,
+       "min": 2,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 4,
+      "ms": {
+       "n": 4,
+       "min": 23539.729,
+       "median": 24023.806,
+       "p95": 24342.578,
+       "max": 24342.578
+      },
+      "load_ms": {
+       "n": 4,
+       "min": 14210,
+       "median": 14969.5,
+       "p95": 15088,
+       "max": 15088
+      },
+      "prefill_ms": {
+       "n": 4,
+       "min": 6328,
+       "median": 6801.0,
+       "p95": 7299,
+       "max": 7299
+      },
+      "decode_ms": {
+       "n": 4,
+       "min": 1589,
+       "median": 1976.5,
+       "p95": 2175,
+       "max": 2175
+      }
+     },
+     "later_calls": {
+      "n": 28,
+      "ms": {
+       "n": 28,
+       "min": 7670.455,
+       "median": 11647.703,
+       "p95": 15777.32,
+       "max": 16667.629
+      },
+      "load_ms": {
+       "n": 28,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 28,
+       "min": 6688,
+       "median": 8948.0,
+       "p95": 12377,
+       "max": 14293
+      },
+      "decode_ms": {
+       "n": 28,
+       "min": 244,
+       "median": 2391.0,
+       "p95": 3597,
+       "max": 4011
+      }
+     },
+     "observed_positive_loads": 4,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "rules": {
+     "trials": 32,
+     "calls": 0,
+     "rows_with_calls": 0,
+     "row_errors": 0,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.6,
+       "median": 37.35,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 47,
+       "median": 80.5,
+       "p95": 97,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173860,
+       "median": 177804.0,
+       "p95": 182284,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 0.155,
+       "median": 10.107,
+       "p95": 16.204,
+       "max": 16.498
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 7,
+      "UNPLUGGED": 25
+     },
+     "http": {},
+     "service": {},
+     "trace": {},
+     "link": {},
+     "raw_kind": {},
+     "finish": {},
+     "call_metrics": {},
+     "connect_totals_per_calling_trial": {},
+     "first_call": {
+      "n": 0
+     },
+     "later_calls": {
+      "n": 0
+     },
+     "observed_positive_loads": 0,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "demonstrated": {
+     "trials": 32,
+     "calls": 32,
+     "rows_with_calls": 32,
+     "row_errors": 18,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.6,
+       "median": 37.4,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 61,
+       "median": 89.0,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173464,
+       "median": 177996.0,
+       "p95": 184052,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 16845.419,
+       "median": 24885.577,
+       "p95": 49922.29,
+       "max": 72127.789
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 8.193,
+       "median": 15.07,
+       "p95": 76.151,
+       "max": 82.793
+      },
+      "executionMs": {
+       "n": 12,
+       "min": 3.243,
+       "median": 342.294,
+       "p95": 2652.697,
+       "max": 2652.697
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 3,
+      "UNPLUGGED": 29
+     },
+     "http": {
+      "200": 32
+     },
+     "service": {
+      "reply": 32
+     },
+     "trace": {
+      "matched": 32
+     },
+     "link": {
+      "complete": 32
+     },
+     "raw_kind": {
+      "decision_name": 12,
+      "other_text": 18,
+      "skip": 2
+     },
+     "finish": {
+      "length": 13,
+      "stop": 19
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 32,
+       "min": 16824.668,
+       "median": 23808.848,
+       "p95": 49900.491,
+       "max": 72094.029
+      },
+      "chars": {
+       "n": 32,
+       "min": 747,
+       "median": 778.5,
+       "p95": 836,
+       "max": 841
+      },
+      "limit": {
+       "n": 32,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 32,
+       "min": 10,
+       "median": 10.0,
+       "p95": 10,
+       "max": 10
+      },
+      "schemas": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 32,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 32,
+       "min": 214,
+       "median": 224.0,
+       "p95": 241,
+       "max": 243
+      },
+      "estimated_spare": {
+       "n": 32,
+       "min": 1485,
+       "median": 1504.0,
+       "p95": 1513,
+       "max": 1514
+      },
+      "logged_messages": {
+       "n": 32,
+       "min": 10,
+       "median": 10.0,
+       "p95": 10,
+       "max": 10
+      },
+      "dropped_messages": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 32,
+       "min": 3904,
+       "median": 3912.0,
+       "p95": 3921,
+       "max": 3921
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 21994,
+       "max": 22454
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 159,
+       "median": 168.0,
+       "p95": 175,
+       "max": 176
+      },
+      "prefix_reused": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 14281,
+       "median": 20329.0,
+       "p95": 28673,
+       "max": 71506
+      },
+      "prefill_tps": {
+       "n": 32,
+       "min": 2.43,
+       "median": 8.425,
+       "p95": 10.94,
+       "max": 11.34
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 6.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 945.5,
+       "p95": 4200,
+       "max": 4761
+      },
+      "completion_tokens": {
+       "n": 32,
+       "min": 1,
+       "median": 6.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 32,
+       "min": 16824.668,
+       "median": 23808.848,
+       "p95": 49900.491,
+       "max": 72094.029
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 21994,
+       "max": 22454
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 14281,
+       "median": 20329.0,
+       "p95": 28673,
+       "max": 71506
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 945.5,
+       "p95": 4200,
+       "max": 4761
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 159,
+       "median": 168.0,
+       "p95": 175,
+       "max": 176
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 6.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 7,
+      "ms": {
+       "n": 7,
+       "min": 28078.365,
+       "median": 31866.502,
+       "p95": 49900.491,
+       "max": 49900.491
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 13180,
+       "median": 14386,
+       "p95": 22454,
+       "max": 22454
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 14281,
+       "median": 17231,
+       "p95": 25755,
+       "max": 25755
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 266,
+       "p95": 3057,
+       "max": 3057
+      }
+     },
+     "later_calls": {
+      "n": 25,
+      "ms": {
+       "n": 25,
+       "min": 16824.668,
+       "median": 22839.095,
+       "p95": 33724.853,
+       "max": 72094.029
+      },
+      "load_ms": {
+       "n": 25,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 25,
+       "min": 15918,
+       "median": 20351,
+       "p95": 28673,
+       "max": 71506
+      },
+      "decode_ms": {
+       "n": 25,
+       "min": 0,
+       "median": 1970,
+       "p95": 4200,
+       "max": 4761
+      }
+     },
+     "observed_positive_loads": 7,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "original": {
+     "trials": 32,
+     "calls": 32,
+     "rows_with_calls": 32,
+     "row_errors": 17,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.6,
+       "median": 37.15,
+       "p95": 38.7,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 43,
+       "median": 80.0,
+       "p95": 98,
+       "max": 98
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173464,
+       "median": 177960.0,
+       "p95": 184052,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 95085.669,
+       "median": 112362.775,
+       "p95": 151905.815,
+       "max": 159082.328
+      },
+      "executionMs": {
+       "n": 15,
+       "min": 9.382,
+       "median": 35.305,
+       "p95": 2380.701,
+       "max": 2380.701
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 6,
+      "UNPLUGGED": 26
+     },
+     "http": {
+      "200": 26,
+      "500": 6
+     },
+     "service": {
+      "http_500_with_generated_markup": 6,
+      "reply": 26
+     },
+     "trace": {
+      "matched": 32
+     },
+     "link": {
+      "complete": 32
+     },
+     "raw_kind": {
+      "multiple_tool_blocks": 3,
+      "other_text": 8,
+      "other_tool_markup": 1,
+      "outer_closed": 4,
+      "outer_unclosed": 15,
+      "skip_variant": 1
+     },
+     "finish": {
+      "length": 1,
+      "missing": 6,
+      "stop": 8,
+      "tool_calls": 17
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 32,
+       "min": 95081.267,
+       "median": 112346.051,
+       "p95": 151904.906,
+       "max": 159071.259
+      },
+      "chars": {
+       "n": 32,
+       "min": 3524,
+       "median": 3555.5,
+       "p95": 3579,
+       "max": 3584
+      },
+      "limit": {
+       "n": 32,
+       "min": 128,
+       "median": 128.0,
+       "p95": 128,
+       "max": 128
+      },
+      "messages": {
+       "n": 32,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "schemas": {
+       "n": 32,
+       "min": 20,
+       "median": 20.0,
+       "p95": 20,
+       "max": 20
+      },
+      "prompt_budget": {
+       "n": 32,
+       "min": 3904,
+       "median": 3904.0,
+       "p95": 3904,
+       "max": 3904
+      },
+      "estimate": {
+       "n": 32,
+       "min": 1030,
+       "median": 1041.0,
+       "p95": 1049,
+       "max": 1050
+      },
+      "estimated_spare": {
+       "n": 32,
+       "min": 2854,
+       "median": 2863.0,
+       "p95": 2870,
+       "max": 2874
+      },
+      "logged_messages": {
+       "n": 32,
+       "min": 2,
+       "median": 2.0,
+       "p95": 2,
+       "max": 2
+      },
+      "dropped_messages": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 32,
+       "min": 3227,
+       "median": 3236.0,
+       "p95": 3240,
+       "max": 3242
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 17869,
+       "max": 18564
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 726,
+       "median": 732.0,
+       "p95": 739,
+       "max": 741
+      },
+      "prefix_reused": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 92209,
+       "median": 98720.0,
+       "p95": 130669,
+       "max": 133469
+      },
+      "prefill_tps": {
+       "n": 32,
+       "min": 5.47,
+       "median": 7.4,
+       "p95": 7.92,
+       "max": 7.98
+      },
+      "generated": {
+       "n": 32,
+       "min": 2,
+       "median": 48.5,
+       "p95": 107,
+       "max": 128
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 318,
+       "median": 9801.5,
+       "p95": 24739,
+       "max": 25815
+      },
+      "completion_tokens": {
+       "n": 26,
+       "min": 2,
+       "median": 48.0,
+       "p95": 71,
+       "max": 128
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 32,
+       "min": 95081.267,
+       "median": 112346.051,
+       "p95": 151904.906,
+       "max": 159071.259
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 17869,
+       "max": 18564
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 92209,
+       "median": 98720.0,
+       "p95": 130669,
+       "max": 133469
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 318,
+       "median": 9801.5,
+       "p95": 24739,
+       "max": 25815
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 726,
+       "median": 732.0,
+       "p95": 739,
+       "max": 741
+      },
+      "generated": {
+       "n": 32,
+       "min": 2,
+       "median": 48.5,
+       "p95": 107,
+       "max": 128
+      }
+     },
+     "first_call": {
+      "n": 6,
+      "ms": {
+       "n": 6,
+       "min": 116104.654,
+       "median": 134423.688,
+       "p95": 159071.259,
+       "max": 159071.259
+      },
+      "load_ms": {
+       "n": 6,
+       "min": 14680,
+       "median": 15008.0,
+       "p95": 18564,
+       "max": 18564
+      },
+      "prefill_ms": {
+       "n": 6,
+       "min": 92265,
+       "median": 108562.0,
+       "p95": 130317,
+       "max": 130317
+      },
+      "decode_ms": {
+       "n": 6,
+       "min": 318,
+       "median": 8735.0,
+       "p95": 12559,
+       "max": 12559
+      }
+     },
+     "later_calls": {
+      "n": 26,
+      "ms": {
+       "n": 26,
+       "min": 95081.267,
+       "median": 110466.416,
+       "p95": 146722.62,
+       "max": 151904.906
+      },
+      "load_ms": {
+       "n": 26,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 26,
+       "min": 92209,
+       "median": 98131.5,
+       "p95": 130669,
+       "max": 133469
+      },
+      "decode_ms": {
+       "n": 26,
+       "min": 2476,
+       "median": 10496.5,
+       "p95": 24739,
+       "max": 25815
+      }
+     },
+     "observed_positive_loads": 6,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "shortlist": {
+     "trials": 32,
+     "calls": 32,
+     "rows_with_calls": 32,
+     "row_errors": 19,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 35.3,
+       "median": 37.4,
+       "p95": 38.9,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 47,
+       "median": 86.0,
+       "p95": 96,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173444,
+       "median": 177606.0,
+       "p95": 180984,
+       "max": 184516
+      },
+      "ms": {
+       "n": 32,
+       "min": 11640.858,
+       "median": 15316.172,
+       "p95": 39117.862,
+       "max": 76365.469
+      },
+      "miniMs": {
+       "n": 32,
+       "min": 9.152,
+       "median": 15.22,
+       "p95": 72.476,
+       "max": 82.553
+      },
+      "executionMs": {
+       "n": 10,
+       "min": 13.315,
+       "median": 384.815,
+       "p95": 3653.58,
+       "max": 3653.58
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 9,
+      "UNPLUGGED": 23
+     },
+     "http": {
+      "200": 32
+     },
+     "service": {
+      "reply": 32
+     },
+     "trace": {
+      "matched": 32
+     },
+     "link": {
+      "complete": 32
+     },
+     "raw_kind": {
+      "decision_name": 10,
+      "other_text": 19,
+      "skip": 3
+     },
+     "finish": {
+      "length": 10,
+      "stop": 22
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 32,
+       "min": 11568.074,
+       "median": 15224.637,
+       "p95": 39100.978,
+       "max": 76283.09
+      },
+      "chars": {
+       "n": 32,
+       "min": 452,
+       "median": 492.5,
+       "p95": 696,
+       "max": 704
+      },
+      "limit": {
+       "n": 32,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 32,
+       "min": 4,
+       "median": 4.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 32,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 32,
+       "min": 128,
+       "median": 141.0,
+       "p95": 202,
+       "max": 204
+      },
+      "estimated_spare": {
+       "n": 32,
+       "min": 1524,
+       "median": 1587.0,
+       "p95": 1597,
+       "max": 1600
+      },
+      "logged_messages": {
+       "n": 32,
+       "min": 4,
+       "median": 4.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 32,
+       "min": 3924,
+       "median": 3972.0,
+       "p95": 3980,
+       "max": 3981
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 19439,
+       "max": 35493
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 99,
+       "median": 108.0,
+       "p95": 153,
+       "max": 156
+      },
+      "prefix_reused": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 9866,
+       "median": 12306.5,
+       "p95": 23340,
+       "max": 38907
+      },
+      "prefill_tps": {
+       "n": 32,
+       "min": 3.42,
+       "median": 9.015,
+       "p95": 10.68,
+       "max": 11.82
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 6.5,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 893.5,
+       "p95": 3031,
+       "max": 3604
+      },
+      "completion_tokens": {
+       "n": 32,
+       "min": 1,
+       "median": 6.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 32,
+       "min": 11568.074,
+       "median": 15224.637,
+       "p95": 39100.978,
+       "max": 76283.09
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 19439,
+       "max": 35493
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 9866,
+       "median": 12306.5,
+       "p95": 23340,
+       "max": 38907
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 893.5,
+       "p95": 3031,
+       "max": 3604
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 99,
+       "median": 108.0,
+       "p95": 153,
+       "max": 156
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 6.5,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 7,
+      "ms": {
+       "n": 7,
+       "min": 25815.506,
+       "median": 29518.069,
+       "p95": 76283.09,
+       "max": 76283.09
+      },
+      "load_ms": {
+       "n": 7,
+       "min": 14487,
+       "median": 15482,
+       "p95": 35493,
+       "max": 35493
+      },
+      "prefill_ms": {
+       "n": 7,
+       "min": 9866,
+       "median": 10946,
+       "p95": 38907,
+       "max": 38907
+      },
+      "decode_ms": {
+       "n": 7,
+       "min": 0,
+       "median": 534,
+       "p95": 1677,
+       "max": 1677
+      }
+     },
+     "later_calls": {
+      "n": 25,
+      "ms": {
+       "n": 25,
+       "min": 11568.074,
+       "median": 14704.461,
+       "p95": 22021.246,
+       "max": 24133.41
+      },
+      "load_ms": {
+       "n": 25,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 25,
+       "min": 10090,
+       "median": 12311,
+       "p95": 20237,
+       "max": 22145
+      },
+      "decode_ms": {
+       "n": 25,
+       "min": 0,
+       "median": 1906,
+       "p95": 3031,
+       "max": 3604
+      }
+     },
+     "observed_positive_loads": 7,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    },
+    "flat": {
+     "trials": 32,
+     "calls": 32,
+     "rows_with_calls": 32,
+     "row_errors": 6,
+     "samples": {
+      "temperature": {
+       "n": 32,
+       "min": 34.5,
+       "median": 37.3,
+       "p95": 38.8,
+       "max": 38.9
+      },
+      "percentage": {
+       "n": 32,
+       "min": 46,
+       "median": 81.5,
+       "p95": 96,
+       "max": 97
+      },
+      "rssKB": {
+       "n": 32,
+       "min": 173812,
+       "median": 178108.0,
+       "p95": 182212,
+       "max": 184052
+      },
+      "ms": {
+       "n": 32,
+       "min": 26910.843,
+       "median": 30633.465,
+       "p95": 43588.435,
+       "max": 63389.417
+      },
+      "executionMs": {
+       "n": 24,
+       "min": 3.788,
+       "median": 148.693,
+       "p95": 2234.515,
+       "max": 2939.2
+      }
+     },
+     "plugged": {
+      "PLUGGED_AC": 13,
+      "UNPLUGGED": 19
+     },
+     "http": {
+      "200": 32
+     },
+     "service": {
+      "reply": 32
+     },
+     "trace": {
+      "matched": 32
+     },
+     "link": {
+      "complete": 32
+     },
+     "raw_kind": {
+      "decision_name": 24,
+      "other_text": 6,
+      "skip": 2
+     },
+     "finish": {
+      "length": 5,
+      "stop": 27
+     },
+     "call_metrics": {
+      "ms": {
+       "n": 32,
+       "min": 24725.307,
+       "median": 30551.281,
+       "p95": 43586.723,
+       "max": 62793.544
+      },
+      "chars": {
+       "n": 32,
+       "min": 1160,
+       "median": 1191.5,
+       "p95": 1215,
+       "max": 1220
+      },
+      "limit": {
+       "n": 32,
+       "min": 16,
+       "median": 16.0,
+       "p95": 16,
+       "max": 16
+      },
+      "messages": {
+       "n": 32,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "schemas": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prompt_budget": {
+       "n": 32,
+       "min": 1728,
+       "median": 1728.0,
+       "p95": 1728,
+       "max": 1728
+      },
+      "estimate": {
+       "n": 32,
+       "min": 356,
+       "median": 367.0,
+       "p95": 375,
+       "max": 376
+      },
+      "estimated_spare": {
+       "n": 32,
+       "min": 1352,
+       "median": 1361.0,
+       "p95": 1368,
+       "max": 1372
+      },
+      "logged_messages": {
+       "n": 32,
+       "min": 8,
+       "median": 8.0,
+       "p95": 8,
+       "max": 8
+      },
+      "dropped_messages": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "ctx_minus_prefill_and_limit": {
+       "n": 32,
+       "min": 3811,
+       "median": 3820.0,
+       "p95": 3824,
+       "max": 3826
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13736,
+       "max": 21145
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 254,
+       "median": 260.0,
+       "p95": 267,
+       "max": 269
+      },
+      "prefix_reused": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 24076,
+       "median": 29331.5,
+       "p95": 40839,
+       "max": 41970
+      },
+      "prefill_tps": {
+       "n": 32,
+       "min": 6.1,
+       "median": 8.905,
+       "p95": 10.07,
+       "max": 10.55
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2861,
+       "max": 3511
+      },
+      "completion_tokens": {
+       "n": 32,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "connect_totals_per_calling_trial": {
+      "ms": {
+       "n": 32,
+       "min": 24725.307,
+       "median": 30551.281,
+       "p95": 43586.723,
+       "max": 62793.544
+      },
+      "load_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 13736,
+       "max": 21145
+      },
+      "prefill_ms": {
+       "n": 32,
+       "min": 24076,
+       "median": 29331.5,
+       "p95": 40839,
+       "max": 41970
+      },
+      "decode_ms": {
+       "n": 32,
+       "min": 0,
+       "median": 0.0,
+       "p95": 2861,
+       "max": 3511
+      },
+      "prefill_tokens": {
+       "n": 32,
+       "min": 254,
+       "median": 260.0,
+       "p95": 267,
+       "max": 269
+      },
+      "generated": {
+       "n": 32,
+       "min": 1,
+       "median": 1.0,
+       "p95": 16,
+       "max": 16
+      }
+     },
+     "first_call": {
+      "n": 3,
+      "ms": {
+       "n": 3,
+       "min": 41464.807,
+       "median": 43586.723,
+       "p95": 62793.544,
+       "max": 62793.544
+      },
+      "load_ms": {
+       "n": 3,
+       "min": 12484,
+       "median": 13736,
+       "p95": 21145,
+       "max": 21145
+      },
+      "prefill_ms": {
+       "n": 3,
+       "min": 26508,
+       "median": 28294,
+       "p95": 40839,
+       "max": 40839
+      },
+      "decode_ms": {
+       "n": 3,
+       "min": 0,
+       "median": 304,
+       "p95": 2861,
+       "max": 2861
+      }
+     },
+     "later_calls": {
+      "n": 29,
+      "ms": {
+       "n": 29,
+       "min": 24725.307,
+       "median": 30203.538,
+       "p95": 40953.885,
+       "max": 42480.61
+      },
+      "load_ms": {
+       "n": 29,
+       "min": 0,
+       "median": 0,
+       "p95": 0,
+       "max": 0
+      },
+      "prefill_ms": {
+       "n": 29,
+       "min": 24076,
+       "median": 29394,
+       "p95": 40351,
+       "max": 41970
+      },
+      "decode_ms": {
+       "n": 29,
+       "min": 0,
+       "median": 0,
+       "p95": 2644,
+       "max": 3511
+      }
+     },
+     "observed_positive_loads": 3,
+     "observed_dropped_turn_calls": 0,
+     "logged_engine_errors": 0
+    }
+   }
+  }
+ },
+ "notes": [
+  "Rows and calls are separate denominators. A two-step routing trial can have two Connect calls.",
+  "Connect totals sum across all calls in a trial. Each field requires that field for every call.",
+  "Metrics list n, min, median, nearest-rank p95 and max. Missing fields are excluded per metric.",
+  "First call means Connect ordinal zero in a fresh probe process. Positive load_ms is measured separately.",
+  "Engine memory is VK_ENGINE_READY only. rssKB is the Node process high-water mark at the trial boundary.",
+  "Temperature is battery Celsius. Percentage and plug state are whole-phone samples before each trial.",
+  "No current or voltage series was recorded. Energy per method cannot be inferred.",
+  "prompt_budget and estimate follow the Connect text and automatic-tool paths. They are estimates.",
+  "ctx_minus_prefill_and_limit uses measured prefill with no prefix reuse and the logged engine limit.",
+  "HTTP errors are observed statuses. Raw markup and estimated over-budget flags are diagnostic associations.",
+  "No error body was retained. Missing and ambiguous joins never receive another call’s timing."
+ ]
+}
