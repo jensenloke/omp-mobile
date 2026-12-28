@@ -88,6 +88,7 @@ The local 32K TensorFold profile (`qwen4-35b-a3b-32k`) uses the existing plugin 
 * Ask “Which fare is cheaper? Compare phone-lab/bus.txt and phone-lab/train.md.” For a supported question naming up to four simple paths, OMP proposes each read separately. Check the path and approve each one. Only the verified text goes into the final question alongside the user's request. That step offers no tools. The interpretation is model-generated, so check the original receipts.
 * A request to group file names can use a reviewed directory snapshot. The preview is limited to 20 entries. An incomplete page cannot establish a total.
 * A supported charging question uses the native Termux battery reading. The power source and charge state are separate fields. This lookup can finish without loading model weights.
+* If a text-only answer describes a pending approval or prints command syntax without making a call, the 35B plugin can summarize the tools offered for that turn. The summary triggers no automatic read. A specific supported lookup such as “What’s my battery percentage?” keeps its verified read and one retry.
 * Drafting and discussion-only requests can omit the tool catalog. Other turns retain the ordinary approval rules. File content never supplies the next path.
 
 These changes apply to the local 35B profile. The 4B default and DGX path retain their existing behavior. Keep the phone cool during sustained use. The independent USB test monitor is separate from the plugin.

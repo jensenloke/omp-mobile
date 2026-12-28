@@ -48,6 +48,36 @@ function compactCatalog(payload) {
   return {...payload,tools};
 }
 
+// Describe only known functions from this request. Never echo command text,
+// descriptions or arbitrary tool names from the model or provider.
+function describeMenu(tools) {
+  const lines = [];
+  for (const {type, function:fn} of tools ?? []) {
+    const params = fn?.parameters, fields = params?.properties;
+    if (type !== "function" || !fields) return;
+    const has = (...keys) => keys.every(k => fields[k]?.type === "string");
+    // Only the compact launcher schema justifies the full capability list.
+    // For example, an enum may limit Workbench to listing a directory.
+    const standard = Object.keys(params).every(k => ["type","properties","required","additionalProperties","$schema"].includes(k)) &&
+      (!params.type || params.type === "object") &&
+      (!params.required || (Array.isArray(params.required) && params.required.every(k => fn.name === "bash" && k === "command")));
+    const plain = field => field?.type === "string" && Object.keys(field).length === 1;
+    if (fn.name === "bash" && has("command")) {
+      lines.push(standard && plain(fields.command) ? "Bash can run shell commands after you approve them." :
+        "Bash was offered for this turn.");
+    } else if (fn.name === "workbench" && has("op","query","command","path","order","limit","review")) {
+      if (!standard || !Object.values(fields).every(plain)) {
+        lines.push("Workbench was offered for this turn.");
+        continue;
+      }
+      lines.push("Workbench can check device stats, look up saved app details and search permitted files.");
+      if (process.env.OMP_COMPACT_TOOLS !== "1" && has("content","old","new"))
+        lines.push("It can edit and test code in phone-lab.");
+    } else return;
+  }
+  if (lines.length) return lines.join(" ") + " No tool was called.";
+}
+
 const wantsAnalysis = (question, path) => {
   // Remove the actual path and other filename-shaped tokens before intent checks.
   const text = question.replaceAll(path, " ").replace(/\b[^\s/]+\.[a-z0-9]{1,8}\b/gi, " ");
@@ -164,7 +194,7 @@ export default function phoneOutput(api) {
   // A hidden continuation also fires before_agent_start, so keep its gate
   // until session_stop, even when the model attempts a second call.
   let retryRead = false, retryUsed = false, missedRead = false;
-  let lookup, continuing = false;
+  let lookup, continuing = false, menu;
   let clarification, local = false, chatOnly = false, history = [], requestText = "";
   let completed, coding = false;
   let fileCall, fileReceipt, fileArgs, fileSource, fileAnalysis = false, fileTurn = false, previousFind, followupText, followupClarification, followupArgs;
@@ -174,6 +204,7 @@ export default function phoneOutput(api) {
   const resetPlan = () => { plan = expected = authorized = undefined; sources = []; seenIds = new Set(); discuss = false; };
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
+    menu = undefined;
     clarification = undefined;
     local = chatOnly = small = preview = tensor = false;
     resetPlan();
@@ -252,12 +283,14 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
+    menu = undefined;
     if (tensor && !fileCall && !chatOnly && !lookup && !completed && !listing && !gate && !retryRead &&
         Array.isArray(payload?.messages) && [undefined,"auto"].includes(payload.tool_choice) &&
         payload.model === tensorModel) {
       const scope = plan?.[sources.length];
       const result = tensorRequest(payload, scope, discuss);
       if (scope && result) expected = scope;
+      if (!scope && !fileTurn && !inventory && !history.length) menu = describeMenu(result?.tools);
       return result;
     }
     if (fileCall && fileSource !== undefined && fileAnalysis && Array.isArray(payload?.messages)) {
@@ -311,7 +344,7 @@ export default function phoneOutput(api) {
     const presentedFile = safeAnalysis ? "Model-generated analysis (unverified):\n" + reply : fileReceipt;
     const replacement = followupClarification || clarification || lookup?.report() || presentedFile || (fileCall && "File lookup did not return a verified result.") || completed ||
       (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
-      (unverified && approvalStatus(history)) ||
+      (unverified && (menu || approvalStatus(history))) ||
       (chatOnly && "Offline answer · not verified live\n" + reply);
     if (!replacement) return;
     let shown = false;
@@ -327,6 +360,8 @@ export default function phoneOutput(api) {
     const missed = missedRead;
     missedRead = retryRead = false;
     gate = undefined;
+    // A menu summary is final. Never follow it with a speculative device read.
+    if (missed && menu) return;
     const last = event.last_assistant_message;
     if (lookup) {
       if (event.messages) lookup.observe(event.messages.slice(event.messages.findLastIndex(m => m.role === "user")+1));
@@ -353,7 +388,18 @@ export default function phoneOutput(api) {
     if (!/\b(check|show|give|list|which|what|find|read|look up|tell|how (?:much|many))\b/i.test(request) ||
         !/\b(phone-lab|my (?:phone|device)|this (?:phone|device)|installed|storage|battery|ram|available memory|downloads|on here)\b/i.test(request) ||
         /\b(no|not|never|don.t|without|avoid|example|pretend|explain|write|replace|edit|fix|execute|remove|delete|send|upload|install|modify)\b/i.test(request)) return;
-    if (!missed && !/\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/i.test(messageText(last))) return;
+    // With a known 35B menu, an example or a statement of ability alone
+    // cannot trigger a read. A later explicit action cue still counts.
+    const cues = /\b(let me|i will|i.ll|i should|i need to|i can|going to)\s+(?:first\s+)?(?:use|run|check|see|read|find|list|gather|inspect|look|fetch|retrieve|verify)|"command"\s*:|"op"\s*:|didn't obtain a verified reading/gi;
+    if (!missed) {
+      let retry = false;
+      for (const [cue, phrase] of messageText(last).matchAll(cues)) {
+        if (menu && (phrase?.toLowerCase() === "i can" || cue.startsWith('"'))) continue;
+        retry = true;
+        break;
+      }
+      if (!retry) return;
+    }
     retryRead = true;
     retryUsed = false;
     return {continue:true, additionalContext:
@@ -488,6 +534,7 @@ export default function phoneOutput(api) {
   });
 
   api.on("context", (event,ctx) => {
+    menu = undefined;
     const user = event.messages.findLast(m => m.role === "user");
     const provider = ctx?.model?.provider;
     local = !provider || ["mobile","phone"].includes(provider);

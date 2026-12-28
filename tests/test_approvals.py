@@ -26,7 +26,12 @@ class Probe(BaseHTTPRequestHandler):
         self.server.tools.append({t["function"]["name"] for t in body.get("tools", [])})
         calls.append(body.get("messages", []))
         idx = len(calls)
-        if self.server.recovery == "phantom":
+        if self.server.recovery in ("capabilities", "ordinary"):
+            delta = dict(content="I can run tests with Workbench. Bash requires approval."
+                         if self.server.recovery == "ordinary" else
+                         "A Bash command is sent for approval only when you request one.")
+            finish = "stop"
+        elif self.server.recovery == "phantom":
             delta = dict(content="The Bash command has been submitted. Please approve it to run.")
             finish = "stop"
         elif self.server.recovery and idx == 1:
@@ -69,7 +74,7 @@ class Probe(BaseHTTPRequestHandler):
             chunk = dict(
                 id=f"chatcmpl-{idx}",
                 object="chat.completion.chunk",
-                model="policy-test",
+                model=body["model"],
                 choices=[dict(index=0, delta=part, finish_reason=reason)],
             )
             self.wfile.write(("data: " + json.dumps(chunk) + "\n\n").encode())
@@ -80,6 +85,12 @@ class Probe(BaseHTTPRequestHandler):
 class GateTest(unittest.TestCase):
     def test_omp_gate(self):
         self.exercise(False)
+
+    def test_35b_capabilities(self):
+        self.exercise("capabilities")
+
+    def test_35b_ordinary_explanation(self):
+        self.exercise("ordinary")
 
     def test_phantom_approval(self):
         self.exercise("phantom")
@@ -100,6 +111,8 @@ class GateTest(unittest.TestCase):
             server.tools = []
             thread = threading.Thread(target=server.serve_forever, daemon=True)
             thread.start()
+            tool_help = recovery in ("capabilities", "ordinary")
+            model = "qwen4-35b-a3b-32k" if tool_help else "policy-test"
             (Path(d) / "models.yml").write_text(
                 f"""providers:
   phone:
@@ -108,7 +121,7 @@ class GateTest(unittest.TestCase):
     apiKey: local-test
     auth: apiKey
     models:
-      - id: policy-test
+      - id: {model}
         name: Offline gate test
         reasoning: false
         supportsTools: true
@@ -123,9 +136,9 @@ class GateTest(unittest.TestCase):
                     [
                         os.environ.get("OMP_MOBILE_BIN", "omp"),
                         "--model",
-                        "phone/policy-test",
+                        f"phone/{model}",
                         "--models",
-                        "phone/policy-test",
+                        f"phone/{model}",
                         "--no-extensions",
                         "--no-skills",
                         "--no-rules",
@@ -150,12 +163,14 @@ class GateTest(unittest.TestCase):
                         "--system-prompt",
                         "Follow the local test.",
                         "-p",
+                        "What kinds of tools can you call on my phone?" if tool_help else
                         "Use Bash to run printf PROBE" if recovery == "phantom" else
                         "Check the installed Git version on my phone." if recovery else "Check the tools",
                     ],
                     cwd=d,
                     env=dict(HOME=d, PATH=os.environ["PATH"], PI_CODING_AGENT_DIR=d,
-                             OMP_MOBILE_PROFILE="phone", OMP_MOBILE_USE_EXISTING="1"),
+                             OMP_MOBILE_PROFILE="phone", OMP_MOBILE_USE_EXISTING="1",
+                             OMP_MOBILE_FILES="1" if tool_help else "0"),
                     capture_output=True,
                     stdin=subprocess.DEVNULL,
                     timeout=50,
@@ -169,6 +184,17 @@ class GateTest(unittest.TestCase):
             self.assertTrue(all(t == {"bash", "workbench"} for t in server.tools), server.tools)
             events = [json.loads(s) for s in proc.stdout.splitlines() if s.startswith("{")]
             replies = [e for e in events if e.get("type") == "tool_execution_end"]
+            if tool_help:
+                self.assertFalse(replies)
+                self.assertEqual(len(server.calls), 1)
+                final = [e["message"] for e in events if e.get("type") == "message_end" and e["message"]["role"] == "assistant"][-1]
+                answer = str(final["content"])
+                self.assertIn("Workbench", answer)
+                self.assertIn("Bash", answer)
+                self.assertIn("No tool was called." if recovery == "capabilities" else "I can run tests", answer)
+                self.assertNotIn("No Bash approval", answer)
+                self.assertNotIn("sent for approval", answer)
+                return
             if recovery == "phantom":
                 self.assertEqual(len(server.calls), 1)
                 self.assertFalse(replies)

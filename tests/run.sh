@@ -6,6 +6,7 @@ env -u OMP_MOBILE_PORT node tests/plugin.mjs
 node tests/test_phone_output.mjs
 node tests/test_file_gate.mjs
 node tests/test_tensor_turn.mjs
+node tests/test_tool_help.mjs
 node tests/test_recovery.mjs
 node tests/test_verified_read.mjs
 node tests/test_hex.mjs
