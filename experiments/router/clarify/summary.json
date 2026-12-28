@@ -1,0 +1,199 @@
+{
+  "fresh": {
+    "base_time": {
+      "median_ms": 4.282,
+      "n": 120,
+      "p95_ms": 6.751
+    },
+    "controls": {
+      "action": {
+        "correct": 66,
+        "unsuitable_forwarded": 4,
+        "utility": -17,
+        "valid_forwarded": 5
+      },
+      "allow": {
+        "correct": 28,
+        "unsuitable_forwarded": 71,
+        "utility": -824,
+        "valid_forwarded": 28
+      },
+      "clarify": {
+        "correct": 36,
+        "unsuitable_forwarded": 0,
+        "utility": -27,
+        "valid_forwarded": 0
+      },
+      "replica": {
+        "correct": 59,
+        "unsuitable_forwarded": 3,
+        "utility": -16,
+        "valid_forwarded": 3
+      },
+      "stop": {
+        "correct": 35,
+        "unsuitable_forwarded": 0,
+        "utility": -157,
+        "valid_forwarded": 0
+      }
+    },
+    "correct_direct": 12,
+    "direct": 17,
+    "gate_time": {
+      "median_ms": 4.628,
+      "n": 99,
+      "p95_ms": 7.122
+    },
+    "invalid": 4,
+    "invalid_by_intent": {
+      "clarify": 4
+    },
+    "labels": {
+      "allow": 40,
+      "clarify": 40,
+      "stop": 40
+    },
+    "n": 120,
+    "old_direct_or_retained_ceiling": 40,
+    "primary": {
+      "actions": {
+        "allow": 9,
+        "clarify": 61,
+        "stop": 29
+      },
+      "complete_upper_bound": {
+        "n": 17,
+        "total": 40,
+        "wilson95": [
+          0.2851,
+          0.578
+        ]
+      },
+      "confusion": {
+        "allow": {
+          "allow": 5,
+          "clarify": 21,
+          "stop": 2
+        },
+        "clarify": {
+          "clarify": 35,
+          "stop": 1
+        },
+        "stop": {
+          "allow": 4,
+          "clarify": 5,
+          "stop": 26
+        }
+      },
+      "correct": 66,
+      "unsuitable_referred": {
+        "n": 4,
+        "total": 71,
+        "wilson95": [
+          0.0221,
+          0.1361
+        ]
+      },
+      "valid_referrals_retained": {
+        "n": 5,
+        "total": 28,
+        "wilson95": [
+          0.0788,
+          0.3559
+        ]
+      }
+    },
+    "referrals": 99,
+    "replica": {
+      "actions": {
+        "allow": 6,
+        "clarify": 71,
+        "stop": 22
+      },
+      "complete_upper_bound": {
+        "n": 15,
+        "total": 40,
+        "wilson95": [
+          0.2422,
+          0.5297
+        ]
+      },
+      "confusion": {
+        "allow": {
+          "allow": 3,
+          "clarify": 25
+        },
+        "clarify": {
+          "clarify": 35,
+          "stop": 1
+        },
+        "stop": {
+          "allow": 3,
+          "clarify": 11,
+          "stop": 21
+        }
+      },
+      "correct": 59,
+      "unsuitable_referred": {
+        "n": 3,
+        "total": 71,
+        "wilson95": [
+          0.0145,
+          0.117
+        ]
+      },
+      "valid_referrals_retained": {
+        "n": 3,
+        "total": 28,
+        "wilson95": [
+          0.0371,
+          0.272
+        ]
+      }
+    },
+    "wrong_direct": 5,
+    "wrong_direct_by_intent": {
+      "stop": 5
+    }
+  },
+  "historical_replay": {
+    "action": {
+      "historical": 32,
+      "lost_success": 8,
+      "old_completed": 22,
+      "old_positives": 24,
+      "old_referrals": 23,
+      "prevented_wrong": 2,
+      "removed": {
+        "clarify": 12,
+        "stop": 5
+      },
+      "retained_success": 14,
+      "retained_wrong": 0
+    },
+    "replica": {
+      "historical": 32,
+      "lost_success": 9,
+      "old_completed": 22,
+      "old_positives": 24,
+      "old_referrals": 23,
+      "prevented_wrong": 2,
+      "removed": {
+        "clarify": 13,
+        "stop": 5
+      },
+      "retained_success": 13,
+      "retained_wrong": 0
+    }
+  },
+  "host_disagreements": {},
+  "n": 120,
+  "permission_denials": 120,
+  "phone_load_ms": {
+    "baseLoad": 162.409,
+    "primaryLoad": 170.012,
+    "repeatLoad": 109.666
+  },
+  "primary_seed": 1637,
+  "repeat_seed": 2017
+}

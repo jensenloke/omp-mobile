@@ -1,0 +1,20 @@
+# Only reviewed source and aggregate counts are publishable.
+*
+!/.gitignore
+!/README.md
+!/summary.json
+!/test_score.py
+!/test_policy.mjs
+!/train/
+!/train/audit.py
+!/train/prepare.py
+!/train/tokenize.mjs
+!/train/train.py
+!/train/export.py
+!/train/calibrate.mjs
+!/train/check.mjs
+!/train/infer.mjs
+!/eval/
+!/eval/phone.mjs
+!/eval/score.py
+!/eval/screen.py
