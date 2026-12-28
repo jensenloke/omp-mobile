@@ -2,7 +2,7 @@
 
 Use [Oh My Pi (OMP)](https://github.com/can1357/oh-my-pi) on Android to check battery and storage, find recent camera photos, or edit and test a small Python project. Run inference on the same phone with an OpenAI-compatible server. The plugin works in **Debian inside Termux** and leaves the OMP executable alone.
 
-**Experimental · tested with OMP 19.6.1.** Bring a running inference server and your own model. This repository contains the OMP plugin, launcher, and bounded phone workspace. It includes no model weights, native inference binaries or private server credentials.
+**Experimental · tested with OMP 19.6.1 and 19.7.1.** Bring a running inference server and your own model. This repository contains the OMP plugin, launcher, and bounded phone workspace. It includes no model weights, native inference binaries or private server credentials.
 
 ## Where this came from
 
@@ -147,6 +147,12 @@ Use `/phone status` to see the selected profile. Start a new session to change p
 - Bash has the permissions of the Debian/Termux user and can reach beyond the workspace. Review every approval. A local model can still make mistakes.
 - OMP may persist prompts and tool results on the device. Keep personal files, keys and session data out of issues.
 
+### If OMP reports a session lease timeout
+
+Keep the affected OMP window open. If OMP says entries remain in memory, use `/export` with a new private HTML path **inside that conversation**. Check that the file contains the missing exchange before exiting. An export preserves a snapshot only. A recap or a saved input alone cannot restore the session. A second Ctrl+C at the unsaved-exit warning can discard the remaining messages.
+
+On the Find N5, a deliberately stalled session service reproduced a missing journal with OMP 19.6.1. OMP 19.7.1 waited for the timeout, then saved offline and reopened the exchange in a fresh process. The [fallback lives in OMP core](https://github.com/can1357/oh-my-pi/blob/v19.7.1/packages/coding-agent/src/session/lease-client.ts#L110-L128). Installing this plugin leaves your OMP version unchanged.
+
 ## Development and removal
 
 ```bash
@@ -159,6 +165,8 @@ python3 tests/smoke.py
 ```
 
 The integration test installs the plugin in a temporary home, checks a workspace listing and a synthetic app snapshot, then reproduces a missed test call and a wrong-target retry using a scripted provider. Linux-only isolation tests skip on macOS.
+
+The [session regression checks](tests/session/README.md) cover interactive `/exit`, reopening a journal, moving between OMP versions and a stalled lease service. They use disposable sessions and a scripted loopback provider.
 
 To remove the plugin manager link run `omp plugin uninstall omp-mobile`. Remove the launcher symlink you created in `~/.local/bin` and restart OMP. Model files, workspaces and any separately installed server remain in place.
 
