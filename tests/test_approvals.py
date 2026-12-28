@@ -170,6 +170,7 @@ class GateTest(unittest.TestCase):
                     cwd=d,
                     env=dict(HOME=d, PATH=os.environ["PATH"], PI_CODING_AGENT_DIR=d,
                              OMP_MOBILE_PROFILE="phone", OMP_MOBILE_USE_EXISTING="1",
+                             PI_INTENT_TRACING="1" if tool_help else "0",
                              OMP_MOBILE_FILES="1" if tool_help else "0"),
                     capture_output=True,
                     stdin=subprocess.DEVNULL,
@@ -192,6 +193,10 @@ class GateTest(unittest.TestCase):
                 self.assertIn("Workbench", answer)
                 self.assertIn("Bash", answer)
                 self.assertIn("No tool was called." if recovery == "capabilities" else "I can run tests", answer)
+                if recovery == "capabilities":
+                    self.assertIn("Bash can run shell commands after you approve them.", answer)
+                    self.assertIn("Workbench can check device stats", answer)
+                    self.assertIn("edit and test code in phone-lab", answer)
                 self.assertNotIn("No Bash approval", answer)
                 self.assertNotIn("sent for approval", answer)
                 return

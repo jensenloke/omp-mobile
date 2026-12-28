@@ -53,6 +53,26 @@ process.env.OMP_COMPACT_TOOLS="1";
 turn([wb]);
 assert.ok(!presented(generic).includes("edit"));
 delete process.env.OMP_COMPACT_TOOLS;
+// Interactive OMP adds a required intent label to both tools. It does
+// not restrict which operations are available or authorize any call.
+const traced = structuredClone([bash,wb]);
+for (const tool of traced) {
+  const params = tool.function.parameters;
+  params.properties.i = {type:"string", description:"Intent label"};
+  params.required = tool.function.name === "bash" ? ["command","i"] : ["i"];
+}
+const tracedRequest = turn(traced);
+assert.deepEqual(tracedRequest.tools.map(t => t.function.parameters.required), [["command","i"],["i"]]);
+const helpWithIntent = presented(generic);
+assert.ok(helpWithIntent.includes("Bash can run shell commands after you approve them."));
+assert.ok(helpWithIntent.includes("Workbench can check device stats"));
+assert.ok(helpWithIntent.includes("edit and test code in phone-lab"));
+assert.equal(stop(question,completion(helpWithIntent)),undefined);
+traced[0].function.parameters.properties.i.enum = ["restricted"];
+traced[1].function.parameters.properties.i.type = "boolean";
+turn(traced);
+const limited = presented(generic);
+assert.ok(!limited.includes("run shell commands") && !limited.includes("edit and test"));
 // A restricted tool contract is not evidence for the full set of actions.
 for (const narrow of [
   p => { p.properties.op.enum = ["list"]; },

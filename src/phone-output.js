@@ -58,10 +58,13 @@ function describeMenu(tools) {
     const has = (...keys) => keys.every(k => fields[k]?.type === "string");
     // Only the compact launcher schema justifies the full capability list.
     // For example, an enum may limit Workbench to listing a directory.
+    const plain = field => field?.type === "string" && Object.keys(field).length === 1;
+    // OMP's interactive intent tracing adds a plain string "i" to each
+    // tool. Keep it in the request and ignore it only for this description.
+    const expected = k => (k === "i" && plain(fields.i)) || (fn.name === "bash" && k === "command");
     const standard = Object.keys(params).every(k => ["type","properties","required","additionalProperties","$schema"].includes(k)) &&
       (!params.type || params.type === "object") &&
-      (!params.required || (Array.isArray(params.required) && params.required.every(k => fn.name === "bash" && k === "command")));
-    const plain = field => field?.type === "string" && Object.keys(field).length === 1;
+      (!params.required || (Array.isArray(params.required) && params.required.every(expected)));
     if (fn.name === "bash" && has("command")) {
       lines.push(standard && plain(fields.command) ? "Bash can run shell commands after you approve them." :
         "Bash was offered for this turn.");
