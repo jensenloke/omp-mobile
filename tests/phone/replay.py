@@ -180,6 +180,14 @@ def launcher_for(plugin, folder, loc, guest):
     src = (guest/'home/jensen/.local/bin/omp-phone').read_text()
     assignment = 'mobile="$HOME/.local/share/omp-mobile"'
     check(src.count(assignment) == 1, 'unrecognised launcher layout')
+    # The versioned daily override wins over the default assignment on 35B.
+    # Change only the effective assignment in this disposable launcher.
+    current = installed_plugin(guest/'home/jensen')
+    if current.name != 'omp-mobile':
+        assignment = 'mobile="$HOME/.local/share/' + current.name + '"'
+        check(src.count(assignment) == 1, 'ambiguous versioned launcher')
+    check(sum(line.strip().startswith('mobile=') for line in src.splitlines())
+          == (1 if current.name == 'omp-mobile' else 2), 'unrecognised mobile override')
     out = folder/'omp-candidate'
     out.write_text(src.replace(assignment, 'mobile=' + shlex.quote(str(plugin))))
     out.chmod(0o700)
@@ -254,9 +262,14 @@ def wait_start(ui, folder, offset):
             break
     else:
         raise Failure('35B PTY or safety extension failed to start')
-    ui.pump(1)
+    startup = ui.pump(2.5)
+    # OMP's year-end recap can open before the editor in fresh disposable
+    # sessions. Escape dismisses the offer, Enter would start a presentation.
+    if all(label in startup for label in (b'wrapped', b'is ready', b'play', b'not now')):
+        check(os.write(ui.fd, b'\x1b') == 1, 'could not dismiss Wrapped')
+        ui.pump(1)
     ui.send('/phone')
-    limit = time.monotonic() + 9
+    limit = time.monotonic() + 20
     while time.monotonic() < limit and ui.status is None:
         if b'profile phone' in ui.pump(.3):
             ui.pump(.7)

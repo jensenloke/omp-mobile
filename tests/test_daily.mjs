@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import {createDaily, parsePlan, receipt} from '../src/daily.js'
+import {directLevel} from '../src/level.js'
 import phoneOutput from '../src/phone-output.js'
 
 const model = 'qwen4-35b-a3b-32k'
@@ -44,7 +45,7 @@ function only(p,expected) {
   assert.ok(!JSON.stringify(p).includes('SYNTHETIC_REQUEST'))
 }
 
-function harness(plan,{classifier=()=>abstain,branch=[],confirm=async()=>true}={}) {
+function harness(plan,{classifier=()=>abstain,branch=[],confirm=async()=>true,initial}={}) {
   const controller = new AbortController()
   const h = {branch,controller,plans:[],consents:0,pass:0}
   h.api = {appendEntry(customType,data) {
@@ -68,9 +69,86 @@ function harness(plan,{classifier=()=>abstain,branch=[],confirm=async()=>true}={
   }
   h.request = (p=payload) => h.daily.request(p,'Fixture help',()=>{ h.pass++; return 'passthrough' })
   h.state = () => branch.findLast(e=>e.customType==='mobile-task-v1')?.data
-  h.begin()
+  h.begin(initial)
   return h
 }
+
+const levelQuestion='How full is my battery?'
+const levelGuess={ready:1,source:'active',choice:'percentage',direct:.9994,risk:.0003,reviewed:false}
+function levelTurn(initial=levelQuestion,previous,proposal=levelGuess) {
+  const branch=previous ? [{customType:'mobile-task-v1',data:previous}] : []
+  return harness(['cancel'],{classifier:()=>proposal,branch,initial})
+}
+
+test('battery shortcut requires agreement on the whole question and the percentage field',async()=>{
+  assert.equal(directLevel(levelQuestion,levelGuess),true)
+  for (const patch of [{ready:0},{source:'scale'},{choice:'status'},{reviewed:true},
+    {direct:.95},{direct:Infinity},{risk:.02},{risk:NaN}]) {
+    const proposal={...levelGuess,...patch}
+    assert.equal(directLevel(levelQuestion,proposal),false)
+    const h=levelTurn(levelQuestion,undefined,proposal)
+    noTools(await h.request())
+    assert.equal(h.plans.length,1)
+  }
+  for (const text of ['How full is my battery in the screenshot?', '"How full is my battery?"',
+    'How full is my storage?', 'How full is my battery qzx?', 'How full is my battery? Actually stop.',
+    'How full is my battery?\nCheck storage too.']) {
+    assert.equal(directLevel(text,levelGuess),false,text)
+    const h=levelTurn(text)
+    noTools(await h.request())
+    assert.equal(h.plans[0].text,text)
+    assert.ok((await h.daily.call(event(battery),h.ctx)).block)
+  }
+})
+
+test('unfinished, unrelated or unverified tasks keep the battery question on the planner',async()=>{
+  const completed={state:'complete',tasks:['battery'],done:['battery'],ids:['old'],inFlight:false}
+  for (const patch of [{state:'pending',done:[],ids:[]},{state:'incomplete',done:[],ids:[]},
+    {inFlight:true},{ids:[]},{tasks:['storage'],done:['storage']}]) {
+    const prior={...completed,...patch}
+    const h=levelTurn(levelQuestion,prior)
+    noTools(await h.request())
+    assert.deepEqual(h.plans[0].previous,{state:prior.state,tasks:prior.tasks})
+  }
+})
+
+test('direct battery answers skip planning but each requires its own live receipt',async()=>{
+  const h=levelTurn()
+  for (const percentage of [52,51]) {
+    if (percentage===51) h.begin(levelQuestion)
+    only(await h.request(),battery)
+    assert.equal(h.state().source,'minilm+level')
+    const call=event(battery,'level-'+percentage)
+    assert.ok((await h.daily.call(event(storage),h.ctx)).block)
+    assert.deepEqual(await h.daily.call(call,h.ctx),{input:battery})
+    assert.ok((await h.daily.call(call,h.ctx)).block)
+    h.daily.result(reply(event(battery,'wrong-id'),'{"percentage":99}'))
+    assert.deepEqual(h.state().done,[])
+    h.daily.result(reply(call,JSON.stringify({percentage})))
+    noTools(await h.request())
+    assert.equal(h.state().state,'complete')
+    assert.deepEqual(h.state().ids,[call.toolCallId])
+    assert.ok(answer(h).startsWith(percentage+'%'))
+  }
+  assert.equal(h.plans.length,0)
+})
+
+test('direct battery path respects the tool schema and rejects invalid results without retry',async()=>{
+  const h=levelTurn(), limited=structuredClone(payload)
+  limited.tools[0].function.parameters.properties.command.enum=['free -h']
+  noTools(await h.request(limited))
+  assert.ok((await h.daily.call(event(battery),h.ctx)).block)
+  assert.equal(h.state().state,'incomplete')
+  const bad=levelTurn(), call=event(battery)
+  only(await bad.request(),battery)
+  await bad.daily.call(call,bad.ctx)
+  bad.daily.result(reply(call,'{"percentage":120}'))
+  noTools(await bad.request())
+  assert.equal(bad.state().state,'incomplete')
+  assert.deepEqual(bad.state().ids,[])
+  assert.ok((await bad.daily.call(event(battery,'retry'),bad.ctx)).block)
+  assert.equal(h.plans.length+bad.plans.length,0)
+})
 
 test('plan grammar rejects unknown actions, arguments, mixed control labels and malformed replies',()=>{
   assert.deepEqual(parsePlan('{"labels": ["screen_text"]}'),['screen_text'])

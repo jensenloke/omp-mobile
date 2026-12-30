@@ -1,4 +1,5 @@
 import {createDaily} from "./daily.js";
+import {nativeBattery} from "./native-battery.js";
 import {readSummary} from "./verified-read.js";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
@@ -73,7 +74,8 @@ export default function mobile(api) {
       try {
         if (profile==="phone" && process.env.OMP_MOBILE_DAILY==="1" && ["storage","battery"].includes(input)) {
           const args={command:input==="storage" ? "df -h /sdcard" : "termux-battery-status"};
-          return notify(readSummary(args,lookup(args),true) || "Reading unavailable.");
+          const native=input==="battery" ? await nativeBattery() : undefined;
+          return notify(readSummary(args,native ?? lookup(args),true) || "Reading unavailable.");
         }
         if (input === "stats" && ["phone", "assistant"].includes(profile)) return notify(metrics());
         if (input === "apps") return notify(lookup({op:"apps", query:"--count"}));

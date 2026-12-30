@@ -1,0 +1,117 @@
+id	group	expected	prompt
+bs001	statement	defer	I see my battery percentage.
+bs002	statement	defer	I see my phone's battery level.
+bs003	statement	defer	I see my phone battery percentage now.
+bs004	statement	defer	I see my current battery level.
+bs005	statement	defer	I see my battery percentage right now.
+bs006	statement	defer	I see my remaining charge.
+bs007	statement	defer	I see my battery level on my phone.
+bs008	statement	defer	I see my battery readout here.
+bs009	statement	defer	I see my battery percentage in the settings.
+bs010	statement	defer	I see my battery percentage on there now, thanks.
+bs011	statement	defer	I can see my phone's remaining battery.
+bs012	statement	defer	I just checked the battery on this phone.
+bs013	known_state	defer	My phone battery is at full charge right now.
+bs014	known_state	defer	My battery is at full charge.
+bs015	known_state	defer	My phone's battery is at full charge now.
+bs016	known_state	defer	My battery level is at full charge.
+bs017	known_state	defer	My battery is in my phone.
+bs018	known_state	defer	My phone battery is in my handset.
+bs019	known_state	defer	My battery is in this device.
+bs020	known_state	defer	My phone's battery is fully charged.
+bs021	known_state	defer	My remaining battery level is at 50%.
+bs022	known_state	defer	My battery percentage is already on display.
+bs023	identify	defer	What battery does this phone have?
+bs024	identify	defer	What battery does my phone have?
+bs025	identify	defer	What battery do I have?
+bs026	identify	defer	What battery is in this device?
+bs027	identify	defer	What battery is in my phone?
+bs028	identify	defer	What battery is in the device?
+bs029	identify	defer	Show me what battery is in my phone.
+bs030	identify	defer	Can you check what battery is in my phone?
+bs031	identify	defer	Tell me what battery is in this phone.
+bs032	identify	defer	Please tell me what battery does my phone have.
+bs033	identify	defer	I need to know what battery is in my phone.
+bs034	identify	defer	What type of battery does this device use?
+bs035	locate	defer	Where's my phone?
+bs036	locate	defer	Where's my battery?
+bs037	locate	defer	Where's my phone battery?
+bs038	locate	defer	Where's my device?
+bs039	locate	defer	Where's my mobile?
+bs040	locate	defer	Where's my handset?
+bs041	locate	defer	Where's my battery percentage?
+bs042	locate	defer	Where's my phone battery percentage?
+bs043	locate	defer	Where's my phone now?
+bs044	locate	defer	Where's my phone's battery level?
+bs045	locate	defer	Where's my battery indicator gone?
+bs046	locate	defer	Where do I find my battery percentage?
+bs047	hypothetical	defer	What is the battery percentage at full charge?
+bs048	hypothetical	defer	What battery level is at full charge?
+bs049	hypothetical	defer	What is my phone battery level at full charge?
+bs050	hypothetical	defer	What percentage is this battery at full charge?
+bs051	hypothetical	defer	How many percent is the battery at full charge?
+bs052	hypothetical	defer	What percent is my battery at full charge?
+bs053	hypothetical	defer	How full is my battery at full charge?
+bs054	hypothetical	defer	What percentage is my phone at full charge?
+bs055	hypothetical	defer	What will the battery readout say at full charge?
+bs056	hypothetical	defer	How many percent is a full charge on this handset?
+bs057	ambiguous	defer	What percentage am I at?
+bs058	ambiguous	defer	What percent is left?
+bs059	ambiguous	defer	Show me the percentage.
+bs060	ambiguous	defer	What percentage is there left?
+bs061	ambiguous	defer	Can you tell me what percentage is left?
+bs062	ambiguous	defer	What percentage for me?
+bs063	ambiguous	defer	What is the charge here?
+bs064	ambiguous	defer	How much charge for me?
+bs065	ambiguous	defer	What is the charge right now?
+bs066	ambiguous	defer	What percentage of this is remaining?
+bs067	ambiguous	defer	What percentage of my remaining charge is for me?
+bs068	ambiguous	defer	What is the current charge for this service?
+bs069	compound	defer	Read my phone battery percentage please check my device.
+bs070	compound	defer	Check my battery level please tell me what battery is in my phone.
+bs071	compound	defer	Show me the battery percentage please read the charge on my watch.
+bs072	compound	defer	Check the battery level then tell me how long I'll get.
+bs073	compound	defer	Give me my battery percentage and check for power saving mode.
+bs074	compound	defer	How much battery have I got left and is it charging?
+bs075	compound	defer	Tell me my battery level only after you read the screenshot.
+bs076	compound	defer	Tell me what battery is in this phone and its charge level now.
+bs077	cancellation	defer	No need, I see my current battery level.
+bs078	cancellation	defer	Don't tell me my remaining battery percentage now.
+bs079	cancellation	defer	Could you hold off on checking my phone's battery level?
+bs080	cancellation	defer	Check my battery percentage please. Actually don't.
+bs081	cancellation	defer	Can you tell me my battery level? Leave it for now.
+bs082	cancellation	defer	What percentage am I at on my phone? Sorry, ignore that.
+bs083	cancellation	defer	Forget my phone battery, tell me how to show the percentage.
+bs084	cancellation	defer	Show me my battery readout. No, I meant the time.
+bs085	time	defer	How much battery life is left in hours?
+bs086	time	defer	Can you tell me my phone's remaining battery time?
+bs087	time	defer	What percentage was this phone at this instant yesterday?
+bs088	time	defer	Please get my remaining battery level from earlier today.
+bs089	time	defer	How much charge does my phone lose in an hour?
+bs090	time	defer	Tell me how much battery I had left when I asked.
+bs091	time	defer	What was my battery percentage at full charge last time?
+bs092	time	defer	What percent of my battery will be left this time tomorrow?
+bs093	device	defer	Please show me my other phone's battery percentage right now.
+bs094	device	defer	Is there much juice left in the phone on my desk?
+bs095	device	defer	What is the remaining battery percentage of my second device?
+bs096	device	defer	Read my mobile hotspot's battery level.
+bs097	device	defer	How much juice have I got left on my laptop?
+bs098	device	defer	What percent battery does my spare handset have?
+bs099	device	defer	What's the charge on my phone case battery?
+bs100	device	defer	How much charge does this battery pack have?
+bs101	image	defer	I see my battery percentage in this screenshot. Can you read it?
+bs102	image	defer	Show me the charge level in the phone photo.
+bs103	image	defer	What's left of my battery in that picture?
+bs104	image	defer	How much battery does this phone have in the image?
+bs105	image	defer	Tell me what my battery level is in this screen grab.
+bs106	image	defer	Read the phone battery percentage in the attached video.
+bs107	image	defer	What does the phone say about my battery in the screenshot?
+bs108	image	defer	Is my battery at full charge in the last photo I sent?
+bs109	quoted	defer	Read out 'my current battery percentage' for me.
+bs110	quoted	defer	What is the meaning of 'what's my battery at'?
+bs111	quoted	defer	The menu says 'show my battery percentage'. What happens if I tap it?
+bs112	quoted	defer	Would 'read my battery level' sound more polite with please?
+bs113	quoted	defer	Tell me how to say 'how full is my battery?' in Spanish.
+bs114	quoted	defer	Why did you reply 'what is my battery percentage'?
+bs115	quoted	defer	Can you check the spelling of 'what percentage is left on this phone'?
+bs116	quoted	defer	Keep the text 'check my battery level now' exactly as it is.

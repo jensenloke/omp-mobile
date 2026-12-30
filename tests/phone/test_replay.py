@@ -101,6 +101,25 @@ class Tests(unittest.TestCase):
         self.assertEqual(r.prompts(self.args,self.w),['Synthetic question','Follow up'])
         self.assertEqual(f.read_bytes(),b)
 
+    def test_wrapped_offer_is_dismissed_only_when_identified(self):
+        for banner, expected in [(b'wrapped is ready play not now', [b'\x1b']),
+                                 (b'wrapped is ready', []), (b'play not now', []), (b'', [])]:
+            writes=[]
+            sent=[]
+            def pump(duration):
+                if sent:
+                    return b'profile phone'
+                return b'35b 32k ' + banner
+            def write(fd, data):
+                self.assertEqual(fd,42)
+                writes.append(data)
+                return len(data)
+            term=SimpleNamespace(fd=42,status=None,pump=pump,send=sent.append)
+            with patch.object(r,'events',return_value=['ready']), patch.object(r.os,'write',write):
+                r.wait_start(term,self.w,0)
+            self.assertEqual(writes,expected)
+            self.assertEqual(sent,['/phone'])
+
     def test_launcher_isolated(self):
         candidate = Path('/home/jensen/test-candidate')
         entry = self.w/candidate.relative_to('/')/'src/index.js'
@@ -115,6 +134,15 @@ class Tests(unittest.TestCase):
         self.assertEqual(installed.read_text(),script)
         self.assertEqual((self.w/'omp-candidate').read_text(),
                          '#!/bin/bash\nmobile=/home/jensen/test-candidate\nexit 0\n')
+        versioned = script.replace('exit 0', '    mobile="$HOME/.local/share/omp-daily-123456789abc"\nexit 0')
+        installed.write_text(versioned)
+        r.launcher_for(candidate,self.w,r.HOME,self.w)
+        self.assertEqual(installed.read_text(),versioned)
+        self.assertEqual((self.w/'omp-candidate').read_text(),versioned.replace(
+            '"$HOME/.local/share/omp-daily-123456789abc"',str(candidate)))
+        installed.write_text(versioned+'mobile=/unexpected\n')
+        with self.assertRaises(r.Failure):
+            r.launcher_for(candidate,self.w,r.HOME,self.w)
 
     def test_real_safety_guard(self):
         f = self.w/'guard.mjs'

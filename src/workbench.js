@@ -2,6 +2,7 @@
 // to this extension. Every arbitrary shell command uses OMP's separate Bash gate.
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
+import {nativeBattery} from "./native-battery.js";
 const base = fileURLToPath(new URL("../runtime/", import.meta.url));
 export default function(api, createOnly = () => false, consumeReview = () => false) {
   const versions = new Map();
@@ -17,6 +18,15 @@ export default function(api, createOnly = () => false, consumeReview = () => fal
       const input={...params};
       if (["find", "extract"].includes(input.op) && !files) return {content:[{type:"text",text:"File search is not enabled."}],isError:true};
       const result=(text,isError=false)=>({content:[{type:"text",text}],isError});
+      if (files && process.env.OMP_MOBILE_PROFILE==="phone" && process.env.OMP_MOBILE_DAILY==="1" &&
+          Object.keys(input).length===1 && input.command==="termux-battery-status") {
+        try {
+          const battery=await nativeBattery();
+          if (battery!==undefined) return result(battery);
+        } catch {
+          return result("Battery reading unavailable.",true);
+        }
+      }
       // The tool_call hook confirms model proposals before execution.
       if (input.review === "confirm" && ["find","extract"].includes(input.op)) delete input.review;
       if (input.op==="phone_review") {

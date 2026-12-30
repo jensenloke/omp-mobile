@@ -1,0 +1,158 @@
+id	group	expected	prompt
+bu001	ordinary	level	Check what battery percentage I'm on.
+bu002	extra_action	defer	Check my battery percentage along with how hot my phone is.
+bu003	different_reading	defer	Do you know if I'm charging from the wall or USB?
+bu004	different_reading	defer	How many hours left on this battery at the current rate?
+bu005	ordinary	level	Can you check the battery and give me the percent?
+bu006	definition_or_reference	defer	What percentage counts as full for a phone battery?
+bu007	definition_or_reference	defer	Why do people say you should keep your phone battery at 80%?
+bu008	ordinary	level	What is the phone's battery percentage now?
+bu009	source_or_device	defer	What's my spare phone showing for battery?
+bu010	cancel_or_switch	defer	I want my phone's battery level. Actually make that battery health.
+bu011	different_reading	defer	What is the charging current on my phone right now?
+bu012	different_reading	defer	Is my phone plugged in at the moment?
+bu013	ordinary	level	How much of the battery do I have left?
+bu014	ordinary	level	How much battery has my phone got left?
+bu015	extra_action	defer	Read this phone's battery level then open the battery settings.
+bu016	ordinary	level	What level's the battery at?
+bu017	source_or_device	defer	Read the number on the battery symbol in the picture.
+bu018	extra_action	defer	How much battery have I got left and which app is taking the most?
+bu019	source_or_device	defer	How much battery power do my buds have left?
+bu020	extra_action	defer	Are we charging, and what percent are we at?
+bu021	varied_level	level	Got a minute to check this phone's remaining charge for me?
+bu022	type_or_location	defer	Where did my phone's charge indicator go?
+bu023	ordinary	level	What's my remaining battery percent?
+bu024	varied_level	level	I need a reading of how much charge is in my battery.
+bu025	varied_level	level	What figure does my phone show next to the little battery icon?
+bu026	definition_or_reference	defer	Is a phone battery at full charge always at 100 percent?
+bu027	ordinary	level	Is my phone at 50% or what is the actual percentage?
+bu028	source_or_device	defer	What's my phone battery at in this photo?
+bu029	ordinary	level	What percent is my phone on?
+bu030	different_reading	defer	Can you give me the temperature reading for the battery?
+bu031	cancel_or_switch	defer	Forget the charge percentage, is it still plugged in?
+bu032	extra_action	defer	What is my phone's charge, and should I plug it in?
+bu033	varied_level	level	yo how much battery do i have left on here
+bu035	ordinary	level	How much battery left on my phone?
+bu036	varied_level	level	I’m about to head out. What’s my phone battery at?
+bu037	varied_level	level	how charged is my fone right now
+bu038	acknowledgment	defer	My battery is showing a full charge now.
+bu039	definition_or_reference	defer	What does the percentage on my battery stand for?
+bu040	ordinary	level	What's the remaining charge on here?
+bu041	cancel_or_switch	defer	I was going to ask how much battery I have left but never mind.
+bu042	varied_level	level	How much juice has my mobile got in it?
+bu043	source_or_device	defer	Check the percentage left on the battery pack I plugged in.
+bu044	ordinary	level	Can you read the battery percentage for me?
+bu045	ordinary	level	Tell me my phone's remaining battery.
+bu047	cancel_or_switch	defer	How charged is my battery? Oh it's fine, leave it.
+bu048	historical_or_conditional	defer	What was the battery percentage on my phone when I left home?
+bu049	historical_or_conditional	defer	Is the battery down below ten per cent already?
+bu050	ordinary	level	Show me the battery level on here.
+bu051	cancel_or_switch	defer	Check my phone battery percentage, actually check the time instead.
+bu052	varied_level	level	Can u tell me the battery percent pls
+bu053	type_or_location	defer	What kind of battery is in my handset?
+bu054	ordinary	level	What % is left on my phone battery?
+bu055	acknowledgment	defer	I have the phone battery percentage up on screen.
+bu056	ordinary	level	Can you see what battery level I'm on?
+bu057	varied_level	level	quick one how much battery have i got left
+bu058	ordinary	level	What percent charged am I on my phone?
+bu059	historical_or_conditional	defer	If my phone battery is low, remind me to bring a cable.
+bu060	type_or_location	defer	Can you tell me where my battery level is displayed?
+bu061	type_or_location	defer	Where on my mobile do I check how much battery is left?
+bu062	ordinary	level	How much battery do I have on this phone right now?
+bu063	ordinary	level	How much charge has this phone still got?
+bu064	ordinary	level	Show me how much charge I've got left.
+bu065	ordinary	level	What's the charge left on my phone?
+bu066	ordinary	level	Please check how much battery I have.
+bu067	cancel_or_switch	defer	Please don't get my current battery level until I ask again.
+bu068	ordinary	level	What's my phone battery level now please?
+bu069	varied_level	level	tell me how much battry power is left on my phone
+bu070	different_reading	defer	How much battery capacity have I lost since new?
+bu071	varied_level	level	Hey OMP what percent battery am I on?
+bu072	ordinary	level	Check my remaining phone battery.
+bu073	ordinary	level	What battery percent are we on?
+bu074	varied_level	level	battery % on this phone rn
+bu075	type_or_location	defer	Can you find out which battery my phone takes?
+bu076	different_reading	defer	What's my battery health percentage at now?
+bu077	varied_level	level	what % batt have i got on this phone
+bu078	varied_level	level	batt level on my phone pls
+bu079	ordinary	level	Could you show my battery level please?
+bu080	ordinary	level	What is the current charge on my mobile?
+bu081	varied_level	level	Hey, what’s the battery level looking like on here?
+bu082	historical_or_conditional	defer	How much battery do I need left for an hour of GPS?
+bu083	definition_or_reference	defer	What does my phone mean by battery remaining?
+bu084	source_or_device	defer	What's the battery level on my watch at the moment?
+bu085	different_reading	defer	Is any power going into my phone right now?
+bu086	definition_or_reference	defer	When I see my battery level in red, what does that mean?
+bu087	source_or_device	defer	How much charge was left on the phone in that clip?
+bu088	definition_or_reference	defer	What do you think is a good level to keep my battery at?
+bu089	historical_or_conditional	defer	How much did my battery level change after that call?
+bu090	historical_or_conditional	defer	Check the phone's battery percentage after the movie finishes.
+bu091	ordinary	level	How much charge does my phone have left now?
+bu092	varied_level	level	Is it possible to tell me the remaining charge on my phone now?
+bu093	historical_or_conditional	defer	If my phone was at 54 percent and used 7 percent, what's left?
+bu094	varied_level	level	Just tell me how full the phone battery is, please.
+bu095	cancel_or_switch	defer	Can you get the battery level? No need, I see it now.
+bu096	ordinary	level	Can you look at my battery percentage?
+bu097	ordinary	level	How much phone battery is left?
+bu098	extra_action	defer	How much power is left on both my phone and my watch?
+bu099	varied_level	level	I want just one number please, my phone's current battery percentage.
+bu100	extra_action	defer	Can you get my phone's charge and send it to Dad?
+bu101	varied_level	level	How much battery do I have now ah?
+bu102	varied_level	level	What’s the number on my battery gauge right now?
+bu103	ordinary	level	How much have I got left on my battery?
+bu104	acknowledgment	defer	I'm at full charge on my phone already.
+bu105	historical_or_conditional	defer	How much battery have I used since the last full charge?
+bu106	varied_level	level	How many percent is my battery sitting at these days? I mean right now.
+bu107	cancel_or_switch	defer	I don't want the battery percentage right now.
+bu108	definition_or_reference	defer	What does 'how much juice have I got left' mean here?
+bu109	cancel_or_switch	defer	Don't worry about what my phone battery is at.
+bu110	ordinary	level	Could you check what percent my battery is at?
+bu111	ordinary	level	What percent of my battery remains?
+bu112	acknowledgment	defer	I can see what my battery is at now.
+bu113	varied_level	level	Mind checking my phone’s battery percentage?
+bu114	type_or_location	defer	How do I see the percentage in my battery icon?
+bu115	varied_level	level	I'm off the charger now. How full is this battery?
+bu116	cancel_or_switch	defer	How much charge is left on my phone? Wait, I mean on my camera.
+bu117	acknowledgment	defer	I've got my battery percentage back now.
+bu118	acknowledgment	defer	I'm able to see my remaining battery again.
+bu119	acknowledgment	defer	I have enough battery left on my phone now.
+bu120	extra_action	defer	Read my battery percentage and tell me whether it's rising or falling.
+bu121	type_or_location	defer	What's the model of the battery in this phone?
+bu122	ordinary	level	What's the battery level on my phone?
+bu123	ordinary	level	What level is my phone battery on?
+bu124	acknowledgment	defer	I know what my current battery level is.
+bu125	ordinary	level	Give me the phone's remaining charge.
+bu126	varied_level	level	How much juice is in my phone right this second?
+bu127	definition_or_reference	defer	What is the battery percentage supposed to be at full charge?
+bu128	varied_level	level	What's my batt percentage?
+bu129	varied_level	level	Can you get me a fresh battery percentage for this phone?
+bu130	historical_or_conditional	defer	Will I have enough battery left for three hours on the road?
+bu131	ordinary	level	Give me the battery level on my phone.
+bu132	varied_level	level	Read the battery % to me please, I'm outside.
+bu133	acknowledgment	defer	My phone is showing 87 percent battery, by the way.
+bu134	extra_action	defer	Tell me how much battery I have and what time it is.
+bu135	varied_level	level	What does my phone say is the percentage of battery left?
+bu136	type_or_location	defer	Which battery is fitted in this phone?
+bu137	ordinary	level	Check what my battery level is at now.
+bu138	extra_action	defer	Please compare my battery level with the one in the photo.
+bu139	type_or_location	defer	Is the battery in my device a lithium one?
+bu140	varied_level	level	Tell me how many per cent of my battery are left.
+bu141	acknowledgment	defer	Thanks, I got the battery level I needed.
+bu142	different_reading	defer	Please check the time left till my battery hits 100.
+bu143	ordinary	level	Current charge level on this phone?
+bu144	ordinary	level	What percentage is the battery showing?
+bu145	source_or_device	defer	Tell me the battery percentage of the device in this image.
+bu146	ordinary	level	Can you tell me the charge level of my phone?
+bu147	ordinary	level	How's my phone doing for charge?
+bu148	definition_or_reference	defer	Is 80 percent battery a full charge on this phone?
+bu149	ordinary	level	Could you check my current battery level?
+bu151	ordinary	level	Battery left in percent please.
+bu152	source_or_device	defer	Please check the battery percentage of the phone I left at work.
+bu153	ordinary	level	How much power is left on my mobile?
+bu154	ordinary	level	What's my phone's battery at now?
+bu155	type_or_location	defer	What battery should I buy for this mobile?
+bu156	different_reading	defer	How fast is my phone battery charging?
+bu157	historical_or_conditional	defer	Was I at full charge when I picked up my phone?
+bu158	ordinary	level	How much charge am I on at the moment?
+bu159	ordinary	level	Please give me my charge level in percent.
+bu160	varied_level	level	My screen's too dim to see. Can you get my battery level?

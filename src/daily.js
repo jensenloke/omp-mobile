@@ -6,6 +6,7 @@ import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
 import {planPrompt,scopePrompt} from "./daily-plan.js";
+import {directLevel} from "./level.js";
 
 const home = "/data/data/com.termux/files/home";
 const taskType = "mobile-task-v1";
@@ -201,10 +202,12 @@ export function createDaily(api, classifier=propose, planner=plan) {
       guess?.source==="scale" && ["memory","model"].includes(guess.choice) ? guess.choice : undefined;
     t.source="qwen";
     let labels;
-    // Independent whole-turn check. Confidence alone still accepts quotes,
-    // screenshot questions and cancelled requests in the challenge set.
+    // Only a supported whole utterance and an unambiguous MiniLM level
+    // decision can skip planning. Keep the original fallback intact.
     const prev=previous?.tasks.length ? {state:previous.state,tasks:previous.tasks} : null;
-    try { labels=await planner(t.text,prev,t.ctx.signal); } catch {}
+    const fast=directLevel(t.text,guess,previous);
+    if (fast) labels=["battery"];
+    else try { labels=await planner(t.text,prev,t.ctx.signal); } catch {}
     if (t!==turn || t.ctx.signal?.aborted) return;
     labels=parsePlan(JSON.stringify(labels));
     if (!labels && previous?.tasks.length) {
@@ -228,7 +231,7 @@ export function createDaily(api, classifier=propose, planner=plan) {
         stop(t,"The two checks disagreed about the requested reading. Please clarify what to check. No tool ran.");
         return;
       }
-      t.source=guess.reviewed ? "minilm-review+qwen" : "minilm+qwen";
+      t.source=fast ? "minilm+level" : guess.reviewed ? "minilm-review+qwen" : "minilm+qwen";
     }
     t.decision=k;
     if (k==="chat" || k==="other") {

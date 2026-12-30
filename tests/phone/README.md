@@ -53,3 +53,9 @@ For a private synthetic OCR check use Debian Python with `python3 -IB synthetic_
 For scenario replays, pass `--case today`, `--case dec17`, `--case history` or `--case controls`. The replay guard intersects the explicit read list with the expected reads on each turn. Each input is allowed at most once on its assigned turn. After a resume the schedule starts at the next input. A rejected attempt fails the semantic check even if the final answer appears correct.
 
 Run `judge.py` first. When testing a staged release, run `release_check.py candidate CASE REPORT` or `release_check.py installed CASE REPORT` from the directory containing the trusted `deploy/manifest.json`. This compares the recorded plugin hashes, actual receipt IDs and follow-up decisions with the expected release and task. It supplements verification of the launcher and all files before and after the run. The files `test_replay.py` and `test_release_check.py` run on the host with synthetic fixtures.
+
+## Battery latency
+
+In native Termux run `python3 -IB time_ui.py --repeat 3` on the installed release. Add `--plugin-dir /home/jensen/path/to/candidate` for an isolated candidate, `--prompt "How much battery do I have left?"` for different wording or `--slash` to time the explicit command. Every trial opens a fresh disposable session, waits for the UI and safety guard and verifies a clean exit. The conversational path checks the displayed value against a successful matching Workbench receipt and a completed task. The slash command has no model or session turn.
+
+`enter_to_visible_s` starts when Enter is sent and ends when the percentage first appears. `replay_elapsed_s` includes typing and journal settling. Startup, thermal holds between sessions and shutdown are outside both clocks. The shared model process may already be warm. Run `python3 -B -m unittest test_time_ui` on the host for synthetic tests.
