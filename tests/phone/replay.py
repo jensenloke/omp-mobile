@@ -137,17 +137,25 @@ def safe(adapter):
         free = int(next(l for l in Path('/proc/meminfo').read_text().splitlines()
                         if l.startswith('MemAvailable:')).split()[1]) // 1024
         check(status['percentage']>20 and status['temperature']>0,'device needs power or a valid thermal reading')
-        if status['temperature']<39 and free>=1500:
-            break
+        if status['temperature']>=39:
+            reason='cooling'
+        elif free<1500:
+            reason='free memory'
+        else:
+            reason='idle provider'
+            lock=adapter/'inference.lock'
+            try:
+                if lock.exists():
+                    with lock.open('r') as f:
+                        fcntl.flock(f,fcntl.LOCK_SH | fcntl.LOCK_NB)
+                if not (adapter/'inference-queue.json').exists():
+                    return
+            except BlockingIOError:
+                pass
         if sample%4==0:
-            print('Waiting for cooling' if status['temperature']>=39 else 'Waiting for free memory',flush=True)
+            print('Waiting for '+reason,flush=True)
         time.sleep(15)
-    else:
-        raise Failure('device still needs cooling or free memory')
-    lock = adapter/'inference.lock'
-    if lock.exists():
-        with lock.open('r') as f:
-            fcntl.flock(f, fcntl.LOCK_SH | fcntl.LOCK_NB)
+    raise Failure('provider remains busy, hot, or low on memory')
 
 
 def command(loc, launcher, sid, allow, proxy):
@@ -434,6 +442,8 @@ def main():
         run(args, report)
     except Exception as exc:
         report['failure'] = str(exc) if isinstance(exc,Failure) else type(exc).__name__
+        import traceback
+        report['stage'] = [(x.name,x.lineno) for x in traceback.extract_tb(exc.__traceback__) if Path(x.filename).name==Path(__file__).name]
     finally:
         if stream:
             with stream:

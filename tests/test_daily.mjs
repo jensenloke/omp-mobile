@@ -73,6 +73,11 @@ function harness(plan,{classifier=()=>abstain,branch=[],confirm=async()=>true}={
 }
 
 test('plan grammar rejects unknown actions, arguments, mixed control labels and malformed replies',()=>{
+  assert.deepEqual(parsePlan('{"labels": ["screen_text"]}'),['screen_text'])
+  assert.deepEqual(parsePlan('{"labels": ["battery", "storage"]}'),['battery','storage'])
+  for (const bad of ['{"labels":["chat"],"labels":["battery"]}', '{"labels":["screen_text"],"path":"secret"}',
+        '{"labels":["cancel","storage"]}','{"labels":{"labels":["battery"]}}','[`"screen_text`"]',
+        '{"labels":["new_tool"]}', '{"labels":["battery","battery"]}']) assert.equal(parsePlan(bad),undefined)
   assert.deepEqual(parsePlan('["storage","screenshots"]'),['storage','screenshots'])
   assert.deepEqual(parsePlan('["chat","help"]'),['help'])
   assert.deepEqual(parsePlan('[{"label":"cancel"}]'),['cancel'])
@@ -397,6 +402,11 @@ test('real extension hooks keep chat passive, gate daily reads, and redact OCR a
       assert.ok(!JSON.stringify(result?.messages || messages).includes(extracted.text))
       assert.ok(JSON.stringify(messages).includes(extracted.text))
     }
+    hooks.context({messages:[message('Check the battery'),message('I still do not see an approval'),message('Where is the approval?')]},h.ctx)
+    const confirmation=await send()
+    assert.deepEqual(confirmation.messages,[{role:'user',content:'Reply only OK.'}])
+    assert.equal(confirmation.max_tokens,12)
+    assert.equal(confirmation.tools,undefined)
     process.env.OMP_MOBILE_DAILY='0'
     context('How much storage is left?')
     assert.equal(h.daily.present,false)

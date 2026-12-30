@@ -23,15 +23,19 @@ const match = (expected,input) => expected && input &&
   Object.keys(input).length === Object.keys(expected).length && Object.keys(expected).every(k=>expected[k]===input[k]);
 
 export function parsePlan(raw) {
+  if (typeof raw!=="string" || raw.length>1024) return;
   let ids;
   try { ids = JSON.parse(raw); } catch { return; }
-  // Accept the two wire shapes emitted by the handset. No extra fields,
-  // mixed encodings, ambiguous duplicate keys or executable arguments.
-  if (Array.isArray(ids) && ids.length && ids.every(item=>typeof item?.label==="string" && Object.keys(item).length===1)) {
-    const canonical=Array.from(raw).filter(c=>!" \n\r\t".includes(c)).join("");
-    if (canonical!==JSON.stringify(ids)) return;
-    ids=ids.map(item=>item.label);
+  // Some models wrap the same array under a single labels key. Check
+  // canonical JSON first, so duplicate keys and extra instructions fail.
+  const canonical=Array.from(raw).filter(c=>!" \n\r\t".includes(c)).join("");
+  if (canonical!==JSON.stringify(ids)) return;
+  if (!Array.isArray(ids)) {
+    if (!Array.isArray(ids?.labels) || Object.keys(ids).length!==1) return;
+    ids=ids.labels;
   }
+  if (ids.length && ids.every(item=>typeof item?.label==="string" && Object.keys(item).length===1))
+    ids=ids.map(item=>item.label);
   if (Array.isArray(ids) && ids.length===2 && ids.includes("chat") && ids.includes("help")) return ["help"];
   if (!Array.isArray(ids) || ids.length < 1 || ids.length > 5 || new Set(ids).size !== ids.length) return;
   if (ids.length===1 && controls.has(ids[0])) return ids;

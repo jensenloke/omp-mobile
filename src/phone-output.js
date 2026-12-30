@@ -326,6 +326,9 @@ export default function phoneOutput(api, daily=createDaily(api)) {
     if (chatOnly && Array.isArray(payload?.messages)) {
       const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base} = payload;
       // A clarification must never submit a command, including on a resumed chat.
+      // The phone adapter can acknowledge an already resolved question
+      // locally. Only the recorded approval history supplies the answer.
+      if (clarification && tensor && dailyEnabled()) return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
       if (clarification) return {...base,max_tokens:8,messages:[{role:"user",content:"Reply with only OK."}]};
       const year = new Date().getFullYear();
       return {...base,messages:[{role:"system",content:"It is " + year +

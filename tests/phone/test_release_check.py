@@ -58,6 +58,15 @@ class TestGuard(unittest.TestCase):
             r.safe(Path(td))
             self.assertEqual(sleep.call_count,2)
 
+    def test_wait_for_busy_inference_lock(self):
+        from unittest.mock import patch
+        status=json.dumps(dict(percentage=50,temperature=32)).encode()
+        with TemporaryDirectory() as td,patch.object(r.subprocess,'check_output',return_value=status),patch.object(Path,'read_text',return_value='MemAvailable: 3000000 kB'),patch.object(r.time,'sleep') as pause:
+            (Path(td)/'inference.lock').touch()
+            with patch.object(r.fcntl,'flock',side_effect=[BlockingIOError(),None]):
+                r.safe(Path(td))
+            pause.assert_called_once_with(15)
+
     def test_no_override_for_insufficient_power(self):
         from unittest.mock import patch
         status=json.dumps(dict(percentage=19,temperature=32)).encode()
