@@ -9,6 +9,8 @@ The daily 35B extension offers eleven read-only choices in `/phone menu`. A ques
 3. Cancel is first for every other result. When scores are available the two nearest remaining checks appear below Cancel. A manual menu uses a fixed order. The UI accepts one explicit selection, rechecks the active profile and permissions, and looks up fixed inputs from a table. No command, file path, tool parameters or consent come from the model. There are no new routing patterns.
 4. The plugin displays verified output. For two-part checks the first failure stops later work. The native battery adapter can fall back to the Debian helper only on a missing endpoint. Screenshot review here reads metadata only.
 
+The selector’s built-in timeout can return the highlighted option. The command instead aborts the selector after 45 seconds. Both wall time and elapsed time are checked again before accepting a returned choice. The keyboard suite starts with a real unattended timeout.
+
 This is an opt-in command. It leaves the two-model conversational router, Qwen fallback, direct commands, permission settings, registered tools and journal handling intact. It needs the existing private Find N5 environment described in [daily phone tasks](../../DAILY-TASKS.md). The small suggestion coefficients are included here. The encoder assets and phone adapter are not bundled.
 
 ## What the tests measure

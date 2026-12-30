@@ -80,7 +80,7 @@ test("all eleven choices are bounded and show only the requested receipts", asyn
       assert.equal(new Set(options).size,12);
       assert.equal(options[1],"Cancel");
       assert.equal(config.initialIndex,0);
-      assert.ok(!config.signal.aborted && config.timeout===45000);
+      assert.ok(!config.signal.aborted && !("timeout" in config));
       return options[0];
     };
     await h.run();
@@ -134,6 +134,19 @@ test("Esc, unknown choice, timeout or Cancel are never permission",async()=>{
     assert.deepEqual(h.reads,[]);
     assert.ok(h.notes[0].text.includes("No phone check ran"));
   }
+});
+test("elapsed time cannot turn the highlighted row into permission",async t=>{
+  const h=setup();
+  let now=Date.now();
+  t.mock.method(Date,"now",()=>now);
+  h.choose=(options,config)=>{
+    assert.equal("timeout" in config,false);
+    now+=45000; // JS timers may still be paused immediately after device sleep.
+    return options[0];
+  };
+  await h.run();
+  assert.deepEqual(h.reads,[]);
+  assert.ok(h.notes[0].text.includes("No phone check ran"));
 });
 test("an active profile and an idle, interactive Workbench session are required before and after selection",async()=>{
   for (const revoke of [

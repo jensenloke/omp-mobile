@@ -33,6 +33,7 @@ def scenario(name, query, expected, *, title=SUGGEST, initial=None, keys=(ENTER,
 
 
 BASIC = [
+    scenario("no_key", "Am I charging?", BATT, keys=(), proof=CANCEL[1]),
     scenario("escape", "Am I charging?", BATT, keys=(ESC,), proof=CANCEL[1]),
     scenario("decline", "Cancel my request", CANCEL, title=UNCLEAR),
     scenario("manual", "menu", BATT, title=MANUAL, initial="Cancel", keys=(DOWN, ENTER)),
@@ -112,6 +113,21 @@ def exercise(ui, folder, cases, stats=None):
         ui.pump(.15)
         r.check(r.events(folder) == ["ready"] and mtime() == baseline, "unexpected model activity")
         r.check(r.journal(folder)[1:] == old, "command changed the conversation before confirmation")
+        if not keys:
+            # Leave a highlighted read strictly unattended. No Enter or Escape.
+            ui.data.clear()
+            stopped = wait(ui, folder, lambda out: b"no phone check ran" in out or b"% charged" in out,
+                           53, "unattended picker failed to close")
+            ui.pump(.3)
+            r.check(42 <= stopped-ready <= 53 and b"no phone check ran" in ui.data.lower()
+                    and b"% charged" not in ui.data.lower(), "unattended picker accepted a read")
+            r.check(r.events(folder) == ["ready"] and mtime() == baseline and r.journal(folder)[1:] == old,
+                    "provider or chat activity on expiry")
+            record = dict(case=name, menu_ms=round((ready-start)*1000), result_ms=None,
+                          expired_ms=round((stopped-ready)*1000), cancelled=True)
+            records.append(record)
+            print(json.dumps(record),flush=True)
+            continue
         if keys[0] == DOWN:
             target = "Cancel" if name == "different_choice" else BATT[0]
             key(ui, DOWN)

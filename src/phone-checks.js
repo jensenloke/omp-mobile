@@ -144,6 +144,25 @@ function allowed(api, ctx) {
     api.getActiveTools?.()?.includes?.("workbench") === true;
 }
 
+// OMP's own dialog timeout selects the highlighted row. Never set it on a
+// confirmation. Abort the picker instead and reject even a late resolved label.
+// The wall clock covers sleep on devices that suspend a monotonic clock.
+async function choose(ui, title, labels, signal) {
+  const expiry = new AbortController();
+  const picker = AbortSignal.any([signal, expiry.signal]);
+  const lifetime = 45000;
+  const wall = Date.now(), start = performance.now();
+  const timer = setTimeout(() => expiry.abort(), lifetime);
+  try {
+    const label = await ui.select(title, labels, {signal:picker, initialIndex:0});
+    if (picker.aborted || Date.now() - wall >= lifetime || performance.now() - start >= lifetime)
+      return;
+    return label;
+  } catch (err) {
+    if (!picker.aborted) throw err;
+  } finally { clearTimeout(timer); }
+}
+
 export function createPhoneChecks(api, lookup,
     {rank = suggest, battery = nativeBattery, inventory = screenshotSizes} = {}) {
   let current;
@@ -177,7 +196,7 @@ export function createPhoneChecks(api, lookup,
       const {first, ordered} = menuFor(ranking);
       const title = first ? "Suggested check · Enter to run · Esc cancels" :
         question === "menu" ? "Choose a phone check" : "No clear match · choose a check";
-      const label = await ctx.ui.select(title, [...ordered.keys()], {signal, timeout:45000, initialIndex:0});
+      const label = await choose(ctx.ui, title, [...ordered.keys()], signal);
       if (!active()) return;
       const key = ordered.get(label);
       if (!key) return ctx.ui.notify("Cancelled. No phone check ran.", "info");
