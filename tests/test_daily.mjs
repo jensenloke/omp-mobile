@@ -1,0 +1,509 @@
+// Host-only checks. No real model, workbench, phone, network or persisted session.
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {createDaily, parsePlan, receipt} from '../src/daily.js'
+import phoneOutput from '../src/phone-output.js'
+
+const model = 'qwen4-35b-a3b-32k'
+const properties = Object.fromEntries(['op','query','command','path','order','limit','review','i'].map(k => [k,{type:'string'}]))
+const workspace = {type:'function',function:{name:'workbench',description:'op=extract',parameters:{
+  type:'object',properties,additionalProperties:false
+}}}
+const payload = {
+  model, messages:[{role:'user',content:'SYNTHETIC_REQUEST'}],
+  tools:[workspace,{type:'function',function:{name:'bash',parameters:{properties:{command:{type:'string'}}}}}],
+  tool_choice:'auto',parallel_tool_calls:true,max_completion_tokens:64
+}
+const storage = {command:'df -h /sdcard'}
+const battery = {command:'termux-battery-status'}
+const meta = {op:'phone_review',query:'screenshots'}
+const ocr = {op:'phone_review',query:'screen_text'}
+const disk = 'fixture 20G 12G 8G 60% /sdcard'
+const photos = {ok:true,query:'screenshots',count:2,bytes:3072,items:[{bytes:1024,mtime:2},{bytes:2048,mtime:1}]}
+const extracted = {ok:true,query:'screen_text',count:2,bytes:3072,items:[photos.items[0]],text:'PRIVATE_OCR_FIXTURE'}
+const abstain = {ready:1,source:'abstain',choice:null,reviewed:false}
+const guess = {ready:1,source:'active',choice:'free',direct:.98,risk:.01,reviewed:false}
+const event = (input,id='fixture-id') => ({toolName:'workbench',toolCallId:id,input})
+const reply = (call,text,extra={}) => ({...call,isError:false,content:[{type:'text',text}],...extra})
+const message = text => ({role:'user',content:text})
+const answer = h => h.daily.finish().content[0].text
+const noTools = p => {
+  for (const key of ['tools','tool_choice','parallel_tool_calls','max_completion_tokens']) assert.equal(p[key],undefined)
+  assert.equal(p.messages.length,1)
+  assert.ok(!JSON.stringify(p).includes('PRIVATE_OCR_FIXTURE'))
+}
+function only(p,expected) {
+  assert.equal(p.tool_choice,'required')
+  assert.equal(p.tools.length,1)
+  const fn = p.tools[0].function
+  assert.equal(fn.name,'workbench')
+  assert.equal(fn.parameters.additionalProperties,false)
+  assert.deepEqual(fn.parameters.required,Object.keys(expected))
+  assert.deepEqual(fn.parameters.properties,Object.fromEntries(
+    Object.entries(expected).map(([k,v]) => [k,{type:'string',enum:[v]}])))
+  assert.ok(!JSON.stringify(p).includes('SYNTHETIC_REQUEST'))
+}
+
+function harness(plan,{classifier=()=>abstain,branch=[],confirm=async()=>true}={}) {
+  const controller = new AbortController()
+  const h = {branch,controller,plans:[],consents:0,pass:0}
+  h.api = {appendEntry(customType,data) {
+    assert.equal(customType,'mobile-task-v1')
+    assert.ok(!JSON.stringify(data).includes('PRIVATE_OCR_FIXTURE'))
+    assert.ok(!JSON.stringify(data).includes('SYNTHETIC_REQUEST'))
+    branch.push({customType,data:structuredClone(data)})
+  }}
+  h.ctx = {
+    hasUI:true, model:{provider:'phone',id:model},signal:controller.signal,
+    sessionManager:{getBranch:()=>branch},
+    ui:{async confirm(...args){ h.consents++; return confirm(...args) }}
+  }
+  h.daily = createDaily(h.api,classifier,async (text,previous,signal)=>{
+    h.plans.push({text,previous,signal})
+    return typeof plan==='function' ? plan() : plan
+  })
+  h.begin = (text='SYNTHETIC_REQUEST') => {
+    branch.push({message:message(text)})
+    h.daily.begin(text,h.ctx)
+  }
+  h.request = (p=payload) => h.daily.request(p,'Fixture help',()=>{ h.pass++; return 'passthrough' })
+  h.state = () => branch.findLast(e=>e.customType==='mobile-task-v1')?.data
+  h.begin()
+  return h
+}
+
+test('plan grammar rejects unknown actions, arguments, mixed control labels and malformed replies',()=>{
+  assert.deepEqual(parsePlan('["storage","screenshots"]'),['storage','screenshots'])
+  assert.deepEqual(parsePlan('["chat","help"]'),['help'])
+  assert.deepEqual(parsePlan('[{"label":"cancel"}]'),['cancel'])
+  assert.deepEqual(parsePlan('[{"label":"storage"}, {"label":"battery"}]'),['storage','battery'])
+  for (const raw of ['[{"label":"cancel","label":"storage"}]', '','null','{}','[]','"battery"','["bash"]','["storage","storage"]',
+    '["memory","continue"]','[{"label":"storage","args":{}}]','[{"label":"chat","command":"x"}]',
+    '["battery","storage","stats","screen_text","model","memory"]','["storage"] trailing',
+    '[["storage"]]','["other","battery"]','["screen_text","cancel"]']) {
+    assert.equal(parsePlan(raw),undefined)
+  }
+})
+
+test('typed receipts require consistent evidence for the requested data',()=>{
+  assert.ok(receipt('storage',disk).includes('8G free'))
+  assert.ok(receipt('battery','{"percentage":42,"status":"CHARGING"}').includes('42%'))
+  assert.ok(receipt('memory','Mem: 8Gi 3Gi 1Gi 0B 4Gi 5Gi').includes('5Gi available'))
+  assert.ok(receipt('model','Sample A').includes('Sample A'))
+  assert.ok(receipt('screenshots',JSON.stringify(photos)).includes('2 screenshots'))
+  assert.ok(receipt('screen_text',JSON.stringify(extracted)).includes(extracted.text))
+  for (const [key,value] of [
+    ['storage','fixture 3G 9G 10G 173% /other'],['storage','unavailable'],['battery','{"percentage":112}'],['battery','{"present":false,"percentage":1}'],
+    ['memory','Mem: 8Gi 3Gi 1Gi 0B 4Gi 5..Gi'],['model','No output'],['model','two\nlines'],
+    ['stats','{}'],['arbitrary','some prose'],['screenshots','not JSON'],['screenshots',JSON.stringify(extracted)],
+    ['screen_text',JSON.stringify(photos)],['screen_text',JSON.stringify({...extracted,text:'   '})],
+    ['screenshots',JSON.stringify({...photos,count:9})],['screenshots',JSON.stringify({...photos,bytes:2048})],
+    ['screenshots',JSON.stringify({...photos,items:[...photos.items].reverse()})],
+    ['screenshots',JSON.stringify({...photos,ok:false})],['screenshots','x'.repeat(65537)]
+  ]) assert.equal(receipt(key,value),undefined,key)
+})
+
+test('only the agreed lookup is offered, and each journal marker follows the matching receipt',async()=>{
+  const h = harness(['storage','screenshots'],{classifier:()=>guess})
+  only(await h.request(),storage)
+  assert.equal(h.state().state,'pending')
+  assert.deepEqual(h.state().done,[])
+  assert.deepEqual(h.state().tasks,['storage','screenshots'])
+  assert.equal(h.state().source,'minilm+qwen')
+  const start = event(storage,'one')
+  assert.deepEqual(await h.daily.call(start,h.ctx),{input:storage})
+  assert.ok((await h.daily.call(start,h.ctx)).block)
+  h.daily.result(reply({...start,toolCallId:'different'},disk))
+  assert.deepEqual(h.state().done,[])
+  h.daily.result(reply(start,disk))
+  assert.deepEqual(h.state().done,['storage'])
+  assert.equal(h.state().state,'pending')
+  only(await h.request(),meta)
+  assert.ok((await h.daily.call(event(meta,'one'),h.ctx)).block)
+  const next = event(meta,'two')
+  assert.deepEqual(await h.daily.call(next,h.ctx),{input:meta})
+  assert.equal(h.consents,0)
+  assert.equal(h.daily.consume('two',ocr),false)
+  assert.equal(h.daily.consume('two',meta),true)
+  assert.equal(h.daily.consume('two',meta),false)
+  h.daily.result(reply(next,JSON.stringify(photos)))
+  assert.equal(h.state().state,'metadata_only')
+  assert.deepEqual(h.state().ids,['one','two'])
+  assert.deepEqual(h.state().done,['storage','screenshots'])
+  noTools(await h.request())
+  assert.ok(answer(h).includes('8G free'))
+  assert.ok(answer(h).includes('2 screenshots'))
+  assert.ok(answer(h).includes('sizes and dates only'))
+  assert.equal(h.plans.length,1)
+  assert.equal(h.pass,0)
+})
+
+test('unexpected calls, missing IDs and extra arguments never authorize execution',async()=>{
+  for (const bad of [
+    event(meta),event({...ocr,path:'not-allowed'}),event({...ocr,command:'extra'}),
+    {...event(ocr),toolName:'bash'},event(ocr,''),event({...ocr,i:{}}),event({})
+  ]) {
+    const h = harness(['screen_text'])
+    await h.request()
+    assert.ok((await h.daily.call(bad,h.ctx)).block)
+    assert.equal(h.consents,0)
+    assert.equal(h.daily.consume(bad.toolCallId,ocr),false)
+    noTools(await h.request())
+    assert.deepEqual(h.state().done,[])
+    assert.equal(h.state().state,'incomplete')
+  }
+})
+
+test('single explicit OCR approval binds a call ID, arguments, and one turn',async()=>{
+  const h = harness(['screen_text'])
+  only(await h.request(),ocr)
+  const c = event(ocr)
+  assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+  assert.deepEqual(await h.daily.call(c,h.ctx),{input:ocr})
+  assert.equal(h.consents,1)
+  assert.equal(h.daily.consume('other',ocr),false)
+  assert.equal(h.daily.consume(c.toolCallId,{...ocr,extra:true}),false)
+  assert.equal(h.daily.consume(c.toolCallId,ocr),true)
+  assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+  h.daily.result(reply(c,JSON.stringify(extracted)))
+  assert.equal(h.state().state,'complete')
+  noTools(await h.request())
+  assert.ok(answer(h).includes(extracted.text))
+  assert.ok((await h.daily.call(c,h.ctx)).block)
+  h.begin()
+  assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+})
+
+test('denial or unavailable consent leaves prior results intact and cannot be replayed',async()=>{
+  for (const choice of [false,undefined,'yes','no-ui','throw']) {
+    const h = harness(['storage','screen_text'],{confirm:async()=>{
+      if (choice==='throw') throw Error('UI unavailable')
+      return choice
+    }})
+    await h.request()
+    const first = event(storage,'disk')
+    await h.daily.call(first,h.ctx)
+    h.daily.result(reply(first,disk))
+    await h.request()
+    if (choice==='no-ui') h.ctx.hasUI=false
+    const c = event(ocr)
+    assert.ok((await h.daily.call(c,h.ctx)).block)
+    assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+    h.daily.result(reply(c,JSON.stringify(extracted)))
+    assert.equal(h.state().state,'incomplete')
+    assert.deepEqual(h.state().done,['storage'])
+    assert.deepEqual(h.state().ids,['disk'])
+    assert.ok(answer(h).includes('8G free'))
+    assert.ok(!answer(h).includes(extracted.text))
+    noTools(await h.request())
+    const next = harness(['continue'],{branch:h.branch})
+    noTools(await next.request())
+    assert.ok(answer(next).includes('Unverified'))
+    assert.ok(answer(next).includes('screen_text'))
+    assert.equal(next.consents,0)
+    assert.equal(next.daily.consume(c.toolCallId,ocr),false)
+  }
+})
+
+test('a receipt without a consumed capability cannot complete OCR',async()=>{
+  const h = harness(['screen_text'])
+  await h.request()
+  const c = event(ocr)
+  await h.daily.call(c,h.ctx)
+  h.daily.result(reply(c,JSON.stringify(extracted)))
+  assert.ok(!answer(h).includes(extracted.text))
+  assert.deepEqual(h.state().done,[])
+  assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+})
+
+test('a delayed approval is invalid after reset, abort, or a newer turn',async()=>{
+  for (const action of ['reset','abort','replace']) {
+    let resolve
+    const h = harness(['screen_text'],{confirm:()=>new Promise(f=>{resolve=f})})
+    await h.request()
+    const c = event(ocr)
+    const pending = h.daily.call(c,h.ctx)
+    assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+    if (action==='reset') h.daily.reset()
+    if (action==='abort') h.controller.abort()
+    if (action==='replace') h.begin('Next fixture')
+    resolve(true)
+    assert.ok((await pending).block)
+    assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+    assert.deepEqual(h.state().done,[])
+  }
+})
+
+test('abort revokes issued permits and prevents ordinary phone calls',async()=>{
+  const h = harness(['screen_text'])
+  await h.request()
+  await h.daily.call(event(ocr),h.ctx)
+  h.controller.abort()
+  assert.equal(h.daily.consume('fixture-id',ocr),false)
+  const other = harness(['battery'])
+  await other.request()
+  other.controller.abort()
+  assert.ok((await other.daily.call(event(battery),other.ctx)).block)
+})
+
+test('mismatched, missing, failed and malformed receipts halt all remaining work',async()=>{
+  for (const patch of [{input:battery},{toolName:'bash'},{isError:true},{isError:undefined},
+    {content:{type:'text',text:'Bogus'}},{content:[{type:'text',text:'invalid'}]},{input:{...storage,other:'bad'}},null]) {
+    const h = harness(['storage','screenshots'])
+    await h.request()
+    const c = event(storage)
+    await h.daily.call(c,h.ctx)
+    if (patch) h.daily.result(reply(c,disk,patch))
+    noTools(await h.request())
+    assert.deepEqual(h.state().done,[])
+    assert.equal(h.state().state,'incomplete')
+    assert.ok(!answer(h).includes('8G free'))
+    assert.ok((await h.daily.call(event(meta,'second'),h.ctx)).block)
+  }
+})
+
+test('an interrupted turn is reported after restart without restoring a permit or retrying',async()=>{
+  const h = harness(['storage','screen_text'])
+  await h.request()
+  const first = event(storage)
+  await h.daily.call(first,h.ctx)
+  h.daily.result(reply(first,disk))
+  await h.request()
+  await h.daily.call(event(ocr,'pending-review'),h.ctx)
+  assert.equal(h.state().state,'pending')
+  const saved = structuredClone(h.branch)
+  const restarted = harness(['progress'],{branch:saved})
+  noTools(await restarted.request())
+  assert.equal(restarted.daily.consume('pending-review',ocr),false)
+  assert.deepEqual(restarted.plans[0].previous,{state:'pending',tasks:['storage','screen_text']})
+  assert.ok(answer(restarted).includes('checked storage'))
+  assert.ok(answer(restarted).includes('Unverified: screen_text'))
+  assert.equal(restarted.consents,0)
+  const failed = harness(()=>{ throw Error('planner offline') },{branch:saved})
+  noTools(await failed.request())
+  assert.ok(answer(failed).includes('Unverified: screen_text'))
+  const next = harness(['continue'],{branch:saved})
+  noTools(await next.request())
+  assert.deepEqual(next.state().done,['storage'])
+  assert.ok(answer(next).includes('Unverified: screen_text'))
+  const cancelled = harness(['cancel'],{branch:saved})
+  noTools(await cancelled.request())
+  assert.equal(cancelled.state().state,'cancelled')
+  const later = harness(['continue'],{branch:saved})
+  noTools(await later.request())
+  assert.ok(answer(later).includes('cancelled'))
+  assert.deepEqual(later.state().tasks,[])
+})
+
+test('prior state must come from this branch and the immediately preceding turn',async()=>{
+  const marker = {customType:'mobile-task-v1',data:{tasks:['storage'],done:['storage'],state:'complete'}}
+  for (const branch of [
+    [],[marker,{message:message('A different task')}],[{...marker,customType:'different'}],
+    [{...marker,data:{...marker.data,done:['battery']}}],[{...marker,data:{...marker.data,tasks:['other']}}]
+  ]) {
+    const h = harness(['progress'],{branch})
+    noTools(await h.request())
+    assert.equal(h.plans[0].previous,null)
+    assert.ok(!answer(h).includes('checked storage'))
+  }
+})
+
+test('classifier confidence alone cannot authorize a lookup or override planner controls',async()=>{
+  for (const plan of [undefined,null,[],['bogus'],['battery','help'],['storage','storage'],
+    ['battery'],()=>{ throw Error('model unavailable') }]) {
+    const h = harness(plan,{classifier:()=>guess})
+    noTools(await h.request())
+    assert.ok((await h.daily.call(event(storage),h.ctx)).block)
+    assert.deepEqual(h.state().done,[])
+    assert.equal(h.pass,0)
+  }
+  const help = harness(['help'],{classifier:()=>guess})
+  noTools(await help.request())
+  assert.equal(answer(help),'Fixture help')
+  const reviewed = harness(['memory'],{classifier:()=>({source:'scale',choice:'memory',ready:1,reviewed:true})})
+  only(await reviewed.request(),{command:'free -h'})
+  assert.equal(reviewed.state().source,'minilm-review+qwen')
+  const fallback = harness(['storage'],{classifier:()=>{ throw Error('classifier unavailable') }})
+  only(await fallback.request(),storage)
+  assert.equal(fallback.state().source,'qwen')
+  assert.equal(fallback.state().ready,false)
+})
+
+test('respect restricted schemas, passthrough and explicitly disabled tool selection',async()=>{
+  for (const restriction of [{tools:[]},{tools:undefined},{tool_choice:'none'},{tool_choice:'required'}]) {
+    const h = harness(['storage'])
+    assert.equal(await h.request({...payload,...restriction}),'passthrough')
+    assert.equal(h.plans.length,0)
+    assert.equal(h.daily.present,false)
+  }
+  for (const label of ['chat','other']) {
+    const h = harness([label])
+    assert.equal(await h.request(),'passthrough')
+    assert.equal(h.daily.active,false)
+    assert.equal(h.daily.chat,label==='chat')
+    assert.equal(h.pass,1)
+    assert.equal(h.state(),undefined)
+  }
+  for (const restriction of [{properties:{}},{required:['path']},
+    {properties:{command:{type:'string',enum:['free -h']}}}]) {
+    const h = harness(['storage'])
+    const limited = structuredClone(payload)
+    Object.assign(limited.tools[0].function.parameters,restriction)
+    noTools(await h.request(limited))
+    assert.ok((await h.daily.call(event(storage),h.ctx)).block)
+    assert.deepEqual(h.state().done,[])
+  }
+})
+
+test('real extension hooks keep chat passive, gate daily reads, and redact OCR after provider changes',async()=>{
+  const options = {OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1',OMP_MOBILE_PROFILE:'phone'}
+  const saved = Object.fromEntries(Object.keys(options).map(k=>[k,process.env[k]]))
+  Object.assign(process.env,options)
+  try {
+    const hooks = {}
+    let plan = ['chat']
+    const h = harness(()=>plan)
+    phoneOutput({...h.api,on:(name,fn)=>{ hooks[name]=fn }},h.daily)
+    const context = (content,ctx=h.ctx) => hooks.context({messages:[message(content)]},ctx)
+    const send = () => hooks.before_provider_request({payload})
+    const assistant = () => hooks.assistant_message({message:{stopReason:'stop',content:[{type:'text',text:'Unverified model prose'}]}})
+    hooks.session_start()
+    context('Explain energy efficiency in plain English.')
+    assert.equal((await send()).tools,undefined)
+    assert.ok((await hooks.tool_call(event(battery),h.ctx)).block)
+    assert.equal(h.daily.chat,true)
+    plan=['help']
+    context('What functions are available offline?')
+    noTools(await send())
+    assert.ok(assistant().content[0].text.includes('Workbench'))
+    plan=['storage']
+    context('How many gigabytes are unused here?')
+    only(await send(),storage)
+    const c = event({...storage,i:'intent trace'})
+    assert.deepEqual(await hooks.tool_call(c,h.ctx),{input:storage})
+    hooks.tool_result(reply(c,disk))
+    noTools(await send())
+    assert.ok(assistant().content[0].text.includes('8G free'))
+    hooks.session_start()
+    assert.ok((await hooks.tool_call(event(ocr),h.ctx)).block)
+    const transcripts = [
+      {role:'assistant',content:'Offline OCR · latest screenshot · text may contain errors\n'+extracted.text},
+      {role:'toolResult',...reply(event(ocr),JSON.stringify(extracted))},
+      {role:'assistant',content:[{type:'text',text:'Offline OCR · latest screenshot\n'+extracted.text}]}
+    ]
+    for (const provider of ['phone','other']) {
+      const messages = [...transcripts,message('Next fixture')]
+      const result = hooks.context({messages},{...h.ctx,model:{provider,id:model}})
+      assert.ok(!JSON.stringify(result?.messages || messages).includes(extracted.text))
+      assert.ok(JSON.stringify(messages).includes(extracted.text))
+    }
+    process.env.OMP_MOBILE_DAILY='0'
+    context('How much storage is left?')
+    assert.equal(h.daily.present,false)
+  } finally {
+    for (const [key,value] of Object.entries(saved)) {
+      if (value===undefined) delete process.env[key]
+      else process.env[key]=value
+    }
+  }
+})
+
+test('a receipt arriving during the confirmation dialog cannot issue a later permit',async()=>{
+  let resolve
+  const h = harness(['screen_text'],{confirm:()=>new Promise(f=>{resolve=f})})
+  await h.request()
+  const c = event(ocr)
+  const pending = h.daily.call(c,h.ctx)
+  h.daily.result(reply(c,JSON.stringify(extracted)))
+  resolve(true)
+  assert.ok((await pending).block)
+  assert.equal(h.daily.consume(c.toolCallId,ocr),false)
+  assert.deepEqual(h.state().done,[])
+  assert.ok(!answer(h).includes(extracted.text))
+})
+
+test('after metadata-only completion a vague continuation never starts OCR',async()=>{
+  const h = harness(['screenshots'])
+  await h.request()
+  const c = event(meta)
+  await h.daily.call(c,h.ctx)
+  assert.equal(h.daily.consume(c.toolCallId,meta),true)
+  h.daily.result(reply(c,JSON.stringify(photos)))
+  assert.equal(h.state().state,'metadata_only')
+  const next = harness(['continue'],{branch:structuredClone(h.branch)})
+  noTools(await next.request())
+  assert.ok(answer(next).includes('sizes and dates only'))
+  assert.ok((await next.daily.call(event(ocr),next.ctx)).block)
+  assert.equal(next.consents,0)
+  assert.equal(next.daily.consume(c.toolCallId,ocr),false)
+  assert.equal(next.state().state,'metadata_only')
+  assert.deepEqual(next.state().done,['screenshots'])
+})
+
+test('explicit continuation after restart runs only the remaining unissued read',async()=>{
+  const h=harness(['storage','battery'])
+  await h.request()
+  const first=event(storage,'a')
+  await h.daily.call(first,h.ctx)
+  const inFlight=harness(['continue'],{branch:structuredClone(h.branch)})
+  noTools(await inFlight.request())
+  h.daily.result(reply(first,disk))
+  const resume=harness(['continue'],{branch:structuredClone(h.branch)})
+  only(await resume.request(),battery)
+  const second=event(battery,'b')
+  await resume.daily.call(second,resume.ctx)
+  resume.daily.result(reply(second,'{"percentage":35}'))
+  noTools(await resume.request())
+  assert.deepEqual(resume.state().ids,['a','b'])
+  assert.ok(answer(resume).includes('35%'))
+  assert.equal(resume.state().state,'complete')
+})
+
+test('resolve data source separately from topic',async()=>{
+  const {reconcileSource}=await import('../src/daily.js')
+  assert.deepEqual(reconcileSource(['battery'],'PICTURE'),['visual'])
+  assert.deepEqual(reconcileSource(['battery'],'WORDS'),['chat'])
+  assert.deepEqual(reconcileSource(['battery'],'STOP'),['cancel'])
+  assert.deepEqual(reconcileSource(['battery'],'LIVE'),['battery'])
+  assert.deepEqual(reconcileSource(['memory','storage'],'SPACE'),['storage'])
+  assert.deepEqual(reconcileSource(['memory','storage'],'BOTH'),['memory','storage'])
+  assert.equal(reconcileSource(['battery'],'LIVE\nmore'),undefined)
+  assert.equal(reconcileSource(['battery'],'OTHER'),undefined)
+  const h=harness(['visual'],{classifier:()=>({...guess,choice:"percentage"})})
+  noTools(await h.request())
+  assert.ok(answer(h).includes('screenshot'))
+  assert.ok((await h.daily.call(event(battery),h.ctx)).block)
+})
+
+test('live scope check has no access to previous private data or model decisions',async()=>{
+  const {plan}=await import('../src/daily.js')
+  const previous={state:'pending',tasks:['storage','screenshots']}
+  for (const [outputs,want] of [
+    [['["battery"]','PICTURE'],['visual']],
+    [['["battery"]','WORDS'],['chat']],
+    [['["battery"]','STOP'],['cancel']],
+    [['["battery"]','LIVE'],['battery']],
+    [['["battery"]','LIVE or WORDS'],undefined],
+    [['[{"label":"memory"},{"label":"storage"}]','SPACE'],['storage']],
+    [['[{"label":"storage"},{"label":"battery"}]'],['storage','battery']],
+    [['["storage","screenshots"]'],['storage','screenshots']],
+    [['["screen_text"]'],['screen_text']],
+    [['["progress"]'],['progress']],
+    [['["cancel","battery"]'],undefined]
+  ]) {
+    let n=0
+    const value=await plan('A synthetic question',previous,undefined,async(system,input)=>{
+      assert.ok(system.length)
+      assert.ok(input.includes('A synthetic question'))
+      if (n===0) assert.ok(input.includes('pending'))
+      else {
+        assert.ok(!input.includes('pending'))
+        assert.ok(!input.includes('screenshots'))
+        assert.ok(!input.includes(outputs[0]))
+      }
+      return outputs[n++]
+    })
+    assert.deepEqual(value,want)
+    assert.equal(n,outputs.length)
+  }
+})

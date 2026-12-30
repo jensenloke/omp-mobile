@@ -1,3 +1,4 @@
+import {createDaily} from "../src/daily.js";
 import * as approval from '../src/approval.js';
 import * as reads from '../src/verified-read.js';
 import * as recovery from '../src/recovery.js';
@@ -5,8 +6,8 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {runInNewContext} from 'node:vm';
 const handlers = {};
-const code = readFileSync('src/phone-output.js','utf8').replace('import {readFileSync} from "node:fs";','').replace(/^import .*(?:recovery|verified-read|approval).js";$/gm,'').replace('export default function phoneOutput','function phoneOutput');
-runInNewContext(code+'\nphoneOutput(api);', {...approval,...reads,...recovery, process:{env:{HOME:'/tmp',OMP_MOBILE_FILES:'1'}}, api:{on:(n,f)=>handlers[n]=f},readFileSync, setInterval,clearInterval});
+const code = readFileSync('src/phone-output.js','utf8').replace('import {createDaily} from "./daily.js";','').replace('import {readFileSync} from "node:fs";','').replace(/^import .*(?:recovery|verified-read|approval).js";$/gm,'').replace('export default function phoneOutput','function phoneOutput');
+runInNewContext(code+'\nphoneOutput(api);', {createDaily,...approval,...reads,...recovery, process:{env:{HOME:'/tmp',OMP_MOBILE_FILES:'1'}}, api:{on:(n,f)=>handlers[n]=f},readFileSync, setInterval,clearInterval});
 const call = {toolName:'workbench',toolCallId:'1',input:{op:'find',path:'Download',query:'.pdf'}};
 const prepare = () => handlers.context({messages:[{role:'user',content:'Find PDF files in Download'}]},{model:{provider:'mobile'}});
 prepare();

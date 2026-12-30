@@ -3,7 +3,7 @@
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 const base = fileURLToPath(new URL("../runtime/", import.meta.url));
-export default function(api, createOnly = () => false) {
+export default function(api, createOnly = () => false, consumeReview = () => false) {
   const versions = new Map();
   const compact = process.env.OMP_COMPACT_TOOLS === "1" && process.env.OMP_MOBILE_PROFILE !== "dgx";
   const files = (compact || process.env.OMP_MOBILE_FILES === "1") && process.env.OMP_MOBILE_PROFILE !== "dgx";
@@ -19,6 +19,17 @@ export default function(api, createOnly = () => false) {
       const result=(text,isError=false)=>({content:[{type:"text",text}],isError});
       // The tool_call hook confirms model proposals before execution.
       if (input.review === "confirm" && ["find","extract"].includes(input.op)) delete input.review;
+      if (input.op==="phone_review") {
+        if (!files || !consumeReview(id,input)) return result("No approved screenshot lookup.",true);
+        const run=spawnSync("/usr/bin/python3",["-IB",base+"/phone_review.py"],{
+          cwd:"/",input:JSON.stringify(input),encoding:"utf8",timeout:18000,maxBuffer:32768
+        });
+        if (run.error || run.status!==0) return result("The screenshot lookup was unavailable.",true);
+        const data=JSON.parse(run.stdout);
+        // Never store private filenames in the journal. Expose only dates and sizes.
+        data.items=data.items.map(({bytes,mtime})=>({bytes,mtime}));
+        return result(JSON.stringify(data));
+      }
       const prior=versions.get(input.path);
       if (input.op === "write" && prior?.partial)
         return result("Partial read. Use a unique literal replace instead of overwriting this file.",true);

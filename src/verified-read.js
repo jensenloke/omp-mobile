@@ -2,32 +2,33 @@
 // assistant text, partial matches, file contents or an earlier conversation.
 import {inventoryQuestion, messageText} from "./recovery.js";
 
-export function readIntent(text) {
+export function readIntent(text, workspaceOnly=false) {
   if (text.length > 200 || /[\r\n]/.test(text)) return;
   if (inventoryQuestion(text)) return {op:"apps",query:"--count"};
   const q = text.toLowerCase().trim().replace(/’/g,"'").replace(/ +/g," ")
     .replace(/^(?:please )?(?:(?:can|could|would) you |are you able to )?/, "")
     .replace(/(?: (?:right now|now|please))?[.?!]*$/, "");
-  // Match the entire question. Combining two approved reads must never
-  // turn an embedded command or a negated request into a lookup.
-  if (/^(?:(?:tell me )?(?:what(?:'s| is| are)|how(?:'s| is| are)) |(?:check|show(?: me)?|tell me about|give me) )?(?:(?:my|the|this) )?(?:phone(?:'s)? )?(?:(?:storage(?: space)?|free space) (?:and|&) (?:my )?battery(?: health| status| level)?|battery(?: health| status| level)? (?:and|&) (?:my )?(?:storage(?: space)?|free space))(?: like)?$/.test(q))
-    return {op:"device_stats"};
   if (/^(?:ok(?:ay)? )?(?:now )?(?:give me a list of|list|show(?: me)?|find) (?:the |my )?(?:10 )?(?:largest|biggest) (?:camera )?photos(?: on my phone)?$/.test(q))
     return {op:"list",path:"/sdcard/DCIM/Camera",query:"largest"};
   if (/^(?:list|show) (?:the |my )?(?:phone-lab )?workspace(?: using (?:workbench|the available function))?$/.test(q) ||
       /^(?:(?:list|show|check)(?: me)? (?:the )?(?:(?:files|contents|directory|files and folders) (?:in|of) )?|what(?:'s|s| is| files are) in )(?:my )?phone-lab(?: directory| folder)?$/.test(q))
     return {op:"list",path:"."};
+  const photo = /^(?:show|list|find)(?: me)? (?:my |the )?(?:(?:last|latest|most recent) (10|[1-9]|five)|(10|[1-9]|five) (?:latest|most recent)) (?:camera )?photos(?: (?:with |and show (?:their )?)(?:filenames and )?sizes(?: in bytes)?)?$/.exec(q);
+  if (photo) {
+    const n = photo[1] || photo[2];
+    return {command:"ls -t /sdcard/DCIM/Camera | head -" + (n === "five" ? 5 : n)};
+  }
+  if (workspaceOnly) return;
+  // Match the entire question. Combining two approved reads must never
+  // turn an embedded command or a negated request into a lookup.
+  if (/^(?:(?:tell me )?(?:what(?:'s| is| are)|how(?:'s| is| are)) |(?:check|show(?: me)?|tell me about|give me) )?(?:(?:my|the|this) )?(?:phone(?:'s)? )?(?:(?:storage(?: space)?|free space) (?:and|&) (?:my )?battery(?: health| status| level)?|battery(?: health| status| level)? (?:and|&) (?:my )?(?:storage(?: space)?|free space))(?: like)?$/.test(q))
+    return {op:"device_stats"};
   if (/^(?:(?:check|show(?: me)?|tell me) (?:my |the )?|(?:what(?:'s|s| is| about)|how(?:'s| is)) (?:my |the ))(?:current )?(?:phone(?:'s)? )?battery(?: (?:charge|percentage|level|status|health|temperature|percent)(?: and (?:temperature|health|charge))?)?$/.test(q))
     return {command:"termux-battery-status"};
   if (/^(?:(?:show(?: me)?|give me|tell me (?:more )?about|what(?:'s|s| are| is)|check) )?(?:my |this |the )?(?:phone|device)(?:'s)? (?:stats|statistics|status|specs|details|overview)$/.test(q))
     return {op:"device_stats"};
   if (/^(?:(?:check|show(?: me)?) (?:my )?(?:phone )?(?:storage|free space)|how much (?:free )?(?:storage|space)(?: do i have(?: left)?| is (?:left|free|available))(?: on my phone)?)$/.test(q))
     return {command:"df -h /sdcard"};
-  const photo = /^(?:show|list|find)(?: me)? (?:my |the )?(?:(?:last|latest|most recent) (10|[1-9]|five)|(10|[1-9]|five) (?:latest|most recent)) (?:camera )?photos(?: (?:with |and show (?:their )?)(?:filenames and )?sizes(?: in bytes)?)?$/.exec(q);
-  if (photo) {
-    const n = photo[1] || photo[2];
-    return {command:"ls -t /sdcard/DCIM/Camera | head -" + (n === "five" ? 5 : n)};
-  }
 }
 
 function battery(text, power = false) {

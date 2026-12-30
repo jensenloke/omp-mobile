@@ -1,3 +1,4 @@
+import {createDaily} from "../src/daily.js";
 import * as approval from "../src/approval.js";
 import * as reads from "../src/verified-read.js";
 import * as recovery from "../src/recovery.js";
@@ -8,11 +9,12 @@ const handlers = {};
 let refresh, status;
 const jobs = [[2,"35B"],[3,"4B"]];
 const code = readFileSync("src/phone-output.js","utf8")
+  .replace('import {createDaily} from "./daily.js";','')
   .replace('import {readFileSync} from "node:fs";','')
   .replace(/^import .*(?:recovery|verified-read|approval).js";$/gm,"")
   .replace("export default function phoneOutput","function phoneOutput");
 runInNewContext(code+"\nphoneOutput(api);", {
-  ...recovery, ...reads, ...approval,
+  createDaily, ...recovery, ...reads, ...approval,
   process: {env:{HOME:"/home/probe"}},
   api: {on: (name, fn) => handlers[name] = fn},
   setInterval: fn => { refresh=fn; return 1; },

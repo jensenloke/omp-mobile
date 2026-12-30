@@ -1,0 +1,25 @@
+# Daily phone tasks
+
+The 35B launcher can opt in with `OMP_MOBILE_DAILY=1` on the existing phone profile, local adapter, original model registry and Workbench. The extension also needs `OMP_MOBILE_FILES=1` and OMP journal support. Other profiles keep their existing behavior. This implementation assumes the private handset's Debian paths and native Termux router lab. Weights, credentials, user prompts, device logs and private screenshots are excluded from this repository.
+
+## Execution
+
+1. On each new plain-text request the extension starts a fresh task. Existing file, snapshot, coding, public-fact and approval handlers keep their own boundaries.
+2. A short-lived Debian Node process checks both manifests, loads the frozen MiniLM proposer, and consults its trained reviewer under the research policy. The larger menu also has a verifier. A model failure removes its proposal. A high score by itself cannot authorize a tool.
+3. Local Qwen independently selects requested outcomes from a closed list. A separate source check distinguishes live data from language requests and images, and resolves ambiguous RAM and disk requests. No model input reaches a shell. Incompatible plans stop. Chat or other tasks return to normal OMP processing with its existing approval policy.
+4. A fixed mapping turns each accepted label into one specific Workbench input. The adapter proposes only that exact call. The extension checks its ID and arguments, and waits for a matching successful tool result with validated data. On failure the response names unfinished work. It cannot advance to another step without a receipt.
+5. The journal stores requested operations, completed operations, receipt IDs and status under `mobile-task-v1`. A restart never transfers permission. A follow-up can resume an unissued remainder after verified work. A missing result, denial or text extraction requires a fresh request. A vague continuation never opens a screenshot.
+
+For a direct, explicit reading, `/phone battery` and `/phone storage` run a fixed lookup without either model. Conversational requests have additional inference cost. The 35B path keeps camera and workspace handling separate and bypasses legacy battery, storage and charging patterns. It skips the generic speculative retry for daily-managed turns.
+
+## Screenshot boundaries
+
+An inventory reads sizes and modification dates in the standard screenshot folders and reports a count, total size and up to five recent items. The Workbench receipt omits filenames. The assistant distinguishes this inventory from an image-content review.
+
+A separate request for words in the newest screenshot requires an interactive confirmation tied to that single operation. It uses local English Tesseract on a bounded PNG or JPEG. The text can contain mistakes and remains in the private session journal. It is removed from subsequent provider context. The extension cannot interpret graphs, layout or visual meaning. It does not install or enable a vision model.
+
+## Verification
+
+Run `bash tests/run.sh` and optionally `node tests/test_daily_model.mjs /path/to/verified-private-lab`. [Phone replay instructions](tests/phone/README.md) cover the disposable terminal, source session extraction, clean close and restart, semantic checks, command smoke tests and synthetic OCR. The adapter installer at `runtime/patch_phone_review.py` accepts the audited adapter functions and generates a separate candidate file. Back up and check the running version before any switch.
+
+Session persistence depends on the underlying OMP journal. A successful restart checks the observed run. It cannot guarantee that a future Android process eviction or session lease timeout will never occur.

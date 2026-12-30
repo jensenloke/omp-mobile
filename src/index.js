@@ -1,3 +1,5 @@
+import {createDaily} from "./daily.js";
+import {readSummary} from "./verified-read.js";
 import { readFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -69,11 +71,17 @@ export default function mobile(api) {
       if (!active) return notify("Start a fresh shell session with omp-mobile local, phone, assistant or dgx.");
       const input = args.trim();
       try {
+        if (profile==="phone" && process.env.OMP_MOBILE_DAILY==="1" && ["storage","battery"].includes(input)) {
+          const args={command:input==="storage" ? "df -h /sdcard" : "termux-battery-status"};
+          return notify(readSummary(args,lookup(args),true) || "Reading unavailable.");
+        }
         if (input === "stats" && ["phone", "assistant"].includes(profile)) return notify(metrics());
         if (input === "apps") return notify(lookup({op:"apps", query:"--count"}));
         const match = /^photos(?: ([1-9]|10))?$/.exec(input);
         if (match) return notify(photos(match[1] || 5));
-        const help = ["phone", "assistant"].includes(profile) ? " · /phone stats" : "";
+        const help = profile==="phone" && process.env.OMP_MOBILE_DAILY==="1"
+          ? " · /phone battery · /phone storage · /phone stats"
+          : ["phone", "assistant"].includes(profile) ? " · /phone stats" : "";
         notify("Profile " + profile + " · /phone apps · /phone photos [1-10]" + help);
       } catch (err) {
         ctx.ui.notify("Mobile data unavailable. Check local permissions or adapter state.", "warning");
@@ -83,12 +91,13 @@ export default function mobile(api) {
   if (!active) return;
   registerHex(api);
   let createOnly;
+  const daily=createDaily(api);
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.
     if (profile === "local" || process.env.OMP_MOBILE_USE_EXISTING !== "1") {
       api.registerProvider("mobile", localProvider(profile));
     }
-    createOnly = phoneOutput(api);
+    createOnly = phoneOutput(api,daily);
   }
-  workbench(api, createOnly);
+  workbench(api, createOnly,daily.consume);
 }

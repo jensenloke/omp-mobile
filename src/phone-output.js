@@ -1,3 +1,4 @@
+import {createDaily} from "./daily.js";
 import {readFileSync} from "node:fs";
 import {testSummary, firstAction, startTask, messageText, inventoryQuestion, pendingTest, recoveryGate, recoveryPrompt} from "./recovery.js";
 import {readIntent, verifiedRead, powerQuery} from "./verified-read.js";
@@ -163,7 +164,9 @@ const fields = ["ro.product.manufacturer", "ro.product.model", "ro.soc.model",
 const summary = 'for key in ' + fields.join(" ") +
     '; do printf "%s = " "$key"; getprop "$key"; done';
 
-export default function phoneOutput(api) {
+export default function phoneOutput(api, daily=createDaily(api)) {
+  const dailyEnabled = () => process.env.OMP_MOBILE_PROFILE==="phone" &&
+    process.env.OMP_MOBILE_DAILY==="1" && typeof api.appendEntry==="function";
   let timer, ui;
   const clear = () => {
     if (timer) clearInterval(timer);
@@ -207,6 +210,7 @@ export default function phoneOutput(api) {
   const resetPlan = () => { plan = expected = authorized = undefined; sources = []; seenIds = new Set(); discuss = false; };
   let gate, inventory = false, listing = false;
   api.on("session_start", () => {
+    daily.reset();
     menu = undefined;
     clarification = undefined;
     local = chatOnly = small = preview = tensor = false;
@@ -221,7 +225,9 @@ export default function phoneOutput(api) {
     coding = inventory = listing = false;
     fileCall = fileReceipt = fileArgs = fileSource = previousFind = followupText = followupClarification = followupArgs = undefined;
   });
+  api.on("session_shutdown",()=>daily.reset());
   api.on("tool_result", event => {
+    if (daily.active) return daily.result(event);
     if (fileCall && !fileReceipt && event.toolName === "workbench" && event.toolCallId === fileCall) {
       try {
         if (event.isError !== false || JSON.stringify(event.input) !== fileArgs) throw Error();
@@ -286,6 +292,16 @@ export default function phoneOutput(api) {
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
   api.on("before_provider_request", ({payload}) => {
+    if (daily.active && payload?.model===tensorModel && Array.isArray(payload.messages)) {
+      const tools=compactCatalog(payload)?.tools;
+      const help=(describeMenu(tools)?.replace(" No tool was called.","") || "Phone workspace is available.") +
+        " I can also check screenshot sizes and dates. Reading text requires your approval. This model is text-only.";
+      return daily.request(payload,help,()=>normalRequest(payload));
+    }
+    return normalRequest(payload);
+  });
+  function normalRequest(payload) {
+    if (daily.chat) discuss=true;
     menu = undefined;
     if (tensor && !fileCall && !chatOnly && !lookup && !completed && !listing && !gate && !retryRead &&
         Array.isArray(payload?.messages) && [undefined,"auto"].includes(payload.tool_choice) &&
@@ -293,7 +309,7 @@ export default function phoneOutput(api) {
       const scope = plan?.[sources.length];
       const result = tensorRequest(payload, scope, discuss);
       if (scope && result) expected = scope;
-      if (!scope && !fileTurn && !inventory && !history.length) menu = describeMenu(result?.tools);
+      if (!daily.present && !scope && !fileTurn && !inventory && !history.length) menu = describeMenu(result?.tools);
       return result;
     }
     if (fileCall && fileSource !== undefined && fileAnalysis && Array.isArray(payload?.messages)) {
@@ -330,10 +346,11 @@ export default function phoneOutput(api) {
     const {tools, tool_choice, parallel_tool_calls, ...request} = payload;
     const instructions = request.messages.filter(m => ["system","developer"].includes(m.role));
     return {...request, messages:[...instructions, {role:"user",content:"Reply with only " + completed}]};
-  });
+  }
   api.on("assistant_message", ({message}) => {
     if (!["stop","length"].includes(message.stopReason) || !Array.isArray(message.content) ||
         !message.content.some(c => c.type === "text") || message.content.some(c => c.type === "toolCall")) return;
+    if (daily.active) return daily.finish();
     const reply = messageText(message);
     const rawCommand = /"command"\s*:/.test(reply) &&
       !/\b(example|explain|format|schema|json|show me how|template)\b/i.test(requestText);
@@ -359,6 +376,7 @@ export default function phoneOutput(api) {
     })};
   });
   api.on("session_stop", event => {
+    if (daily.present) return;
     if (fileCall || fileTurn || followupClarification || discuss) return;
     const missed = missedRead;
     missedRead = retryRead = false;
@@ -410,6 +428,8 @@ export default function phoneOutput(api) {
   });
 
   api.on("tool_call", (event, ctx) => {
+    if (daily.active) return daily.call(event,ctx);
+    if (event.input?.op==="phone_review") return {block:true,reason:"No active screenshot request."};
     if (followupClarification) return {block:true,reason:followupClarification};
     if (discuss) return {block:true,reason:"Discussion only. No device action authorized."};
     if (fileCall) return {block:true,reason:"File lookup already attempted. Return its receipt."};
@@ -542,7 +562,8 @@ export default function phoneOutput(api) {
     const provider = ctx?.model?.provider;
     local = !provider || ["mobile","phone"].includes(provider);
     tensor = local && filesEnabled() && ctx?.model?.id === tensorModel;
-    if (!tensor || user === event.messages.at(-1)) resetPlan();
+    if (!tensor || user === event.messages.at(-1)) { resetPlan(); daily.reset(); }
+    const useDaily=tensor && ctx?.model?.provider==="phone" && dailyEnabled();
     small = local && filesEnabled() && ctx?.model?.id === "qwen3.5-4b-32k";
     missedRead = false;
     requestText = messageText(user);
@@ -561,7 +582,7 @@ export default function phoneOutput(api) {
       }
       previousFind = undefined;
     }
-    if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText) && (sourceQuestion(requestText) || /\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) || /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(requestText)) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
+    if (user === event.messages.at(-1)) fileTurn = filesEnabled() && !readIntent(requestText,useDaily) && (sourceQuestion(requestText) || /\b(?:find|search|list|read|extract|show|open)\b/i.test(requestText) || /^\s*(?:what does|what is in)\s+["'][^"'\n]+["']\s+(?:in|under|from) phone-lab(?: say)?\s*\?\s*$/i.test(requestText)) && /\b(?:files?|pdfs?|photos?|images?|download(?:s)?|documents|dcim|phone[ -]lab)\b|\.[a-z0-9]{1,8}\b/i.test(requestText);
     if (user && user === event.messages.at(-1)) {
       preview = small && !fileTurn && !readIntent(requestText) && !startTask(requestText) && unresolvedSource(requestText);
       if (preview) fileTurn = true;
@@ -575,14 +596,21 @@ export default function phoneOutput(api) {
       continuing = false;
     } else if (!continuing && user && user === event.messages.at(-1)) {
       const plain = typeof user.content === "string" || (user.content?.length === 1 && user.content[0].type === "text");
-      const args = plain && !gate && !retryRead && (readIntent(messageText(user)) ||
-        (tensor && powerQuery(requestText) && {command:"termux-battery-status"}));
+      // Keep legacy camera, workspace and snapshot operations separate.
+      // The daily router owns device questions, including conjunctions.
+      const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
+      const args = useDaily ? legacy : legacy ||
+        (plain && !gate && !retryRead && tensor && powerQuery(requestText) && {command:"termux-battery-status"});
       if (tensor && plain && !args && !chatOnly && !gate && !retryRead && !followupText && !startTask(requestText)) {
         plan = sourcePlan(requestText);
         if (plan) fileTurn = true;
         discuss = !plan && mobileChat(requestText);
       }
       lookup = args ? verifiedRead(args, tensor) : undefined;
+      if (useDaily && plain && !args && !plan && !clarification && !fileTurn && !gate && !retryRead &&
+          !followupText && !followupClarification && !startTask(requestText) && !publicQuestion(requestText)) {
+        daily.begin(requestText,ctx);
+      }
     }
     if (lookup && user) lookup.observe(event.messages.slice(event.messages.lastIndexOf(user)+1));
     inventory = inventoryQuestion(messageText(user));
@@ -609,6 +637,15 @@ export default function phoneOutput(api) {
           messageText(m) + "\nKeep existing files. If source and tests already exist, run the matching tests. Use one workbench call per response. No narration.";
         return {...m,content:[{type:"text",text}]};
       }
+      // A provider switch or compacted-away call must not expose OCR contents.
+      if ((m.role==="assistant" && messageText(m).includes("Offline OCR · latest screenshot")) ||
+          (m.role==="toolResult" && m.toolName==="workbench" && (() => {
+            try { return ["screen_text","screenshots"].includes(JSON.parse(messageText(m)).query); }
+            catch { return false; }
+          })())) {
+        changed=true;
+        return {...m,content:[{type:"text",text:"Screenshot result displayed locally. Content omitted."}]};
+      }
       if (!Array.isArray(m.content)) return m;
       if (local && m.role === "toolResult" && fileIds.has(m.toolCallId)) {
         changed = true;
@@ -621,7 +658,7 @@ export default function phoneOutput(api) {
         }
         for (const c of m.content) {
           if (c.type === "toolCall" && c.name === "workbench" && c.id &&
-              ["find","extract"].includes(c.arguments?.op)) fileIds.add(c.id);
+              ["find","extract","phone_review"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);

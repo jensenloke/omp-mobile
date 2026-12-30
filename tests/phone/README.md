@@ -1,0 +1,50 @@
+# Daily OMP 35B replay
+
+Run the standalone `replay.py` in native Termux Python. It starts the Debian entry point `/home/jensen/.local/bin/omp 35b` through a real terminal with a temporary profile, daemon directory and workspace. The local model registry is linked from the installed profile. The harness checks the 35B terminal banner, the mobile extension's `/phone` response and registration of a separate safety extension before sending any question.
+
+Use trusted, single-line conversational input. Supply either a private JSON array of strings or the UUID of a local source session. The latter extracts only user text. It never resumes or writes the original session, and excludes prior model responses and tools. This deliberately tests what the current version does with the same questions. Avoid simultaneous inference because adapter measurements are shared.
+
+```sh
+umask 077
+private=$(mktemp -d "$HOME/omp-test-XXXXXXXX")
+printf '%s\n' '["What can you help with?", "Which of those actions require approval?"]' > "$private/turns.json"
+python3 -IB replay.py --turns "$private/turns.json" --resume-after 1 --report "$private/check.json"
+```
+
+Replace `--turns "$private/turns.json"` with `--session-id "$SOURCE_UUID"` to replay an existing conversation. Repeat `--resume-after N` to quit with `/exit` after turn N and reopen the disposable session via `omp --resume UUID` before the next question. The UI must exit cleanly. The session identity, messages and `mobile-task-v1` data must persist unchanged through each restart. A final clean exit is mandatory. The timeout defaults to 240 seconds per question.
+
+For an isolated trusted candidate use `--plugin-dir /home/jensen/path/to/candidate`. This copies the installed Debian `omp-phone` launcher into the test directory and changes only its mobile plugin path. The regular mode uses installed `omp` directly. Both modes add the safety extension.
+
+By default the extension blocks every model tool. Repeat `--allow-input '{"command":"termux-battery-status"}'` or use `--allow-input '{"op":"phone_review","query":"screenshots"}'` for screenshot metadata. Image text extraction cannot be authorized through this flag. Each approved input must match exactly, except the display label `i`. The harness never responds to approval dialogs. The guard controls model tool calls. Internal plugin code still runs normally and must already be trusted.
+
+## Reading the result
+
+- `verified` checks transcript and transport integrity only. A saved wrong answer, an unnecessary clarification or an error receipt can still pass this check. Inspect active tasks, replies and tool outcomes against the case expectations before declaring a fix.
+- The optional new private report is created with mode 0600. It can contain device information in replies, tool arguments and task data. Keep it on the phone. The console shows counters and operational diagnostics only. Discarded test profiles include all test journals and raw tool responses.
+- `attempted_provider_requests` counts extension events. `stats_updates` samples changes to the shared local adapter file. Neither count alone proves which request generated a given reply. `elapsed_s` includes input and journal settling and is unsuitable as a model benchmark.
+- Run `python3 -B -m unittest test_replay -v` in this directory on the Mac for synthetic checks using Python PTYs and Node. These checks never connect to a phone or call a model.
+
+## Synthetic OCR test
+
+Inside Debian, run the following with the absolute path of the trusted candidate.
+
+```sh
+/usr/bin/python3 -IB synthetic_ocr.py /home/jensen/path/to/candidate/runtime/phone_review.py
+```
+
+The test replaces the imported helper's root with a new empty temporary tree. It generates a grayscale PNG of HELLO in memory and uses the candidate's unchanged `/usr/bin/tesseract`. It also checks format and path rejection, symlink exclusion and metadata-only results. The first JSON line reports safety checks. Require exit zero and the second line with `exact_match` for a successful OCR test. This covers the OCR helper on one synthetic English word. The daily UI still needs a separate end-to-end check of consent handling.
+
+## Daily task checks
+
+Use the on-device private report with `judge.py` to check meaning as well as transport. The cases `today`, `dec17` and `history` identify the expected task sequences. The original questions, session IDs and private report contents do not belong in the repository. The `controls` case uses the synthetic input in this directory. This harness refuses to auto-approve Bash, image access or OCR. It allows only the fixed reads named on the command line.
+
+```sh
+python3 -IB replay.py --turns controls.json \
+  --allow-input '{"command":"termux-battery-status"}' --report "$private/controls.json"
+python3 -IB judge.py controls "$private/controls.json"
+python3 -IB smoke_commands.py
+```
+
+For the two-check screenshot inventory case, add both `--allow-input '{"command":"df -h /sdcard"}'` and `--allow-input '{"op":"phone_review","query":"screenshots"}'`. The persistent session must contain a verified disk result and a separately verified inventory. The tool must clearly disclose that it did not understand the contents of the images. Two follow-ups after reopening should make no new calls.
+
+For a private synthetic OCR check use Debian Python with `python3 -IB synthetic_ocr.py /absolute/path/to/runtime/phone_review.py`. The script substitutes a temporary screenshot directory before calling the helper. The engine must read HELLO from the synthetic PNG and ignore a symlink. It never opens user screenshots.
