@@ -1,3 +1,4 @@
+import {createPhoneChecks} from "./phone-checks.js";
 import {createDaily} from "./daily.js";
 import {nativeBattery} from "./native-battery.js";
 import {readSummary} from "./verified-read.js";
@@ -65,8 +66,11 @@ function photos(n) {
 export default function mobile(api) {
   const profile = process.env.OMP_MOBILE_PROFILE;
   const active = ["phone", "assistant", "local", "dgx"].includes(profile);
+  const checks = profile === "phone" && process.env.OMP_MOBILE_DAILY === "1"
+    ? createPhoneChecks(api, lookup) : undefined;
   api.registerCommand("phone", {
-    description: "Mobile profile, adapter stats, app count or recent photos",
+    description: checks ? "Ask for a phone check, then confirm · /phone menu" :
+      "Mobile profile, adapter stats, app count or recent photos",
     handler: async (args, ctx) => {
       const notify = text => ctx.ui.notify(text, "info");
       if (!active) return notify("Start a fresh shell session with omp-mobile local, phone, assistant or dgx.");
@@ -81,8 +85,9 @@ export default function mobile(api) {
         if (input === "apps") return notify(lookup({op:"apps", query:"--count"}));
         const match = /^photos(?: ([1-9]|10))?$/.exec(input);
         if (match) return notify(photos(match[1] || 5));
+        if (checks && !["", "help", "status"].includes(input)) return await checks.run(input, ctx);
         const help = profile==="phone" && process.env.OMP_MOBILE_DAILY==="1"
-          ? " · /phone battery · /phone storage · /phone stats"
+          ? " · /phone battery · /phone storage · /phone stats\nTry /phone Am I charging? or /phone menu. Enter runs the selected check. Esc cancels."
           : ["phone", "assistant"].includes(profile) ? " · /phone stats" : "";
         notify("Profile " + profile + " · /phone apps · /phone photos [1-10]" + help);
       } catch (err) {

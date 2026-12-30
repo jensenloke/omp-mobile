@@ -59,3 +59,16 @@ Run `judge.py` first. When testing a staged release, run `release_check.py candi
 In native Termux run `python3 -IB time_ui.py --repeat 3` on the installed release. Add `--plugin-dir /home/jensen/path/to/candidate` for an isolated candidate, `--prompt "How much battery do I have left?"` for different wording or `--slash` to time the explicit command. Every trial opens a fresh disposable session, waits for the UI and safety guard and verifies a clean exit. The conversational path checks the displayed value against a successful matching Workbench receipt and a completed task. The slash command has no model or session turn.
 
 `enter_to_visible_s` starts when Enter is sent and ends when the percentage first appears. `replay_elapsed_s` includes typing and journal settling. Startup, thermal holds between sessions and shutdown are outside both clocks. The shared model process may already be warm. Run `python3 -B -m unittest test_time_ui` on the host for synthetic tests.
+
+## Confirmed checks in a disposable 35B terminal
+
+Use native Termux Python when the benchmark and other sessions are idle. Run the script from a trusted QA copy next to `replay.py`. Choose new, private report paths.
+
+```sh
+python3 -IB check_menu.py --report "$private/keyboard.json"
+python3 -IB check_menu.py --timing --report "$private/battery-commands.json"
+```
+
+The normal path goes through installed `omp 35b`. Use `--plugin-dir` with the absolute Debian candidate path for a preactivation check. The first script exercises all eleven options, Escape, Cancel, the manual list and an uncertain choice. It checks the expected focused row before pressing Enter. A real confirmation runs its fixed read. The guard permits no model tool calls. The script checks the journal, provider events, adapter stats timestamp and clean exit. It never answers Bash or file-access prompts. Only aggregate results and code hashes are written.
+
+The timing run uses ten known battery phrasings in a fresh terminal. Measure submission to picker and confirmation to visible result separately. The sum omits startup, typing and human time to read the menu. These are successful-path speed checks, not samples of natural routing accuracy.

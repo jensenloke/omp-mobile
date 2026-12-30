@@ -1,6 +1,23 @@
 # Daily phone tasks
 
-The 35B launcher can opt in with `OMP_MOBILE_DAILY=1` on the existing phone profile, local adapter, original model registry and Workbench. The extension also needs `OMP_MOBILE_FILES=1` and OMP journal support. Other profiles keep their existing behavior. This implementation assumes the private handset's Debian paths and native Termux router lab. Weights, credentials, user prompts, device logs and private screenshots are excluded from this repository.
+The 35B launcher can opt in with `OMP_MOBILE_DAILY=1` on the existing phone profile, local adapter, original model registry and Workbench. The extension also needs `OMP_MOBILE_FILES=1` and OMP journal support. Other profiles keep their existing behavior. This implementation assumes the private handset's Debian paths and native Termux router lab. Private encoder weights, credentials, user prompts, device logs and private screenshots are excluded from this repository.
+
+## Quick checks with confirmation
+
+Open a fresh `omp 35b` session. Type a slash command at its prompt. Review what the menu highlights before pressing Enter. Escape dismisses the menu. The arrow keys let you change the proposed action.
+
+| Command | What to expect |
+| --- | --- |
+| `/phone Am I charging?` | Battery level, status, power source, temperature and Android’s health label |
+| `/phone How much space do I have left?` | Shared storage capacity, used and free space |
+| `/phone Show me my RAM` | Available and total RAM |
+| `/phone Check storage and screenshots` | Shared storage plus screenshot sizes and dates |
+| `/phone menu` | All eleven options with Cancel first, even when the model is unavailable |
+| `/phone` or `/phone status` | Profile and shortcuts |
+
+The full list also includes battery with storage, screenshot inventory alone, model, Android version, API level, chipset and the **saved** app count. A failed read is reported as unavailable. The screenshot inventory does not open images or recognize text. The old exact shortcuts such as `/phone battery` run immediately, without the suggestion menu.
+
+The [MiniLM suggestion layer](experiments/phone-checks/README.md) runs only on a question following `/phone`. It can put two alternatives below Cancel even when the score is too low to preselect a check. The choice expires after 45 seconds. If the model, session, permission or active tool changes, ask again. Confirmed checks display a local notification and do not issue a chat request or modify the journal of conversational tasks. Use ordinary chat if you need the answer to be part of a conversation.
 
 ## Execution
 

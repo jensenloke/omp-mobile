@@ -1,0 +1,13 @@
+{
+  "battery": ["phone battery level", "battery charge", "battery percentage", "charging status", "battery temperature", "power source", "charge remaining", "battery condition", "battery health", "charger connection"],
+  "memory": ["RAM usage", "free RAM", "RAM size", "total RAM", "working memory", "system memory", "available RAM", "free memory for processes"],
+  "storage": ["available disk space", "space left", "phone storage", "storage capacity", "space remaining", "disk usage", "room for videos", "free storage"],
+  "model": ["phone model", "hardware model", "handset ID", "device model number", "mobile model", "model of the phone"],
+  "android": ["Android version", "Android release", "OS version", "current Android", "operating system release"],
+  "sdk": ["SDK level", "API level", "Android developer API", "Android SDK", "API number", "platform SDK"],
+  "chipset": ["phone processor", "system on chip", "SoC model", "phone chip", "CPU type", "chipset model"],
+  "appcount": ["app total", "installed apps count", "how many applications I have", "number of installed apps", "installed package count", "total app count"],
+  "screenshots": ["screen capture count", "screenshot sizes", "screenshot dates", "screen grab storage use", "screenshot folder size", "number of screenshots"],
+  "power_space": ["battery level and disk space", "storage and charge", "power plus storage", "remaining charge and available space", "battery and storage health"],
+  "space_screens": ["storage and screenshots", "disk space plus screenshot count", "remaining space and screenshot sizes", "screen captures and free storage", "storage usage and screen grabs"]
+}

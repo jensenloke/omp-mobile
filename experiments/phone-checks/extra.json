@@ -1,0 +1,38 @@
+{
+ "battery": [
+    "Can I get a battery reading?", "Read me the charge percent on this device", "Show the remaining percentage", "Power connected or on battery?", "What's left on a charge?", "Is the battery topping up?", "Do I have power coming in?", "How is the battery health reported?", "Has the battery got hot?", "What does the phone say the battery level is?", "Check whether the phone is getting power", "USB plugged in or unplugged?", "How much juice has my mobile got?", "Is it charging now or running off battery?", "How close to full is my phone battery?", "How many percent charged am I?"
+ ],
+ "storage": [
+    "How full is the disk looking?", "What does Android show for my storage?", "Have I still got space on this thing?", "I'm planning to record a video, is there space?", "How much internal memory is free to store files?", "Check if there's any room for downloads", "Can we have a look at the phone's storage space?", "How many gigabytes of capacity are free on the device?", "How much of my flash storage has been used?", "See if disk space is low", "How much space do I have for another recording?", "Check my disk size in GB", "Do I have enough space for more apps?"
+ ],
+ "memory": [
+    "RAM left right now", "How many gigabytes of system RAM are free?", "Available physical RAM in my phone?", "Tell me about the RAM situation on here", "What is left for my running apps in memory?", "Can you look at my available working memory?", "Main memory capacity and availability", "How large is the phone RAM?", "Find how much memory is unallocated for processes", "How's the available RAM looking?"
+ ],
+ "model": [
+    "Identify my phone by its model", "Which handset is this one?", "What product model does my phone show?", "What's my model identifier?", "Which kind of mobile is this?", "Tell me this Android handset model", "What is my device model?", "Can you get me the phone's model name?", "The model of my Android phone, please", "What is the hardware model reported by this phone?"
+ ],
+ "android": [
+    "Get the operating system release on here", "What is the OS on this device?", "Can you find out my Android version?", "Am I running Android 15?", "Which Android OS version did this phone get?", "Show me which Android I'm using", "OS version installed now", "What release of Android did I get?"
+ ],
+ "sdk": [
+    "Give me the phone SDK", "How high is the Android API level on here?", "Can you tell me this device's SDK?", "Which SDK integer does my phone show?", "API level reported by my device", "Is this phone on API 36?", "What is the current system's SDK version?", "OS API level number please"
+ ],
+ "chipset": [
+    "What chip did they put inside this?", "Name of the phone CPU", "Identify my phone SoC", "Which chip is running this device?", "Model of processor used in this phone", "Look up my Snapdragon", "Processor identifier from my Android device", "Can you find out which chipset I've got?"
+ ],
+ "appcount": [
+    "How many installed apps do I have in total?", "How many things in the app snapshot?", "How many entries are in the inventory of applications?", "Installed package total", "Give me a number for my applications", "Can you find how many apps I've got on here?", "How many packages in the saved app list?", "Count the installed apps on this phone"
+ ],
+ "screenshots": [
+    "Number of screenshots saved on this phone?", "Screenshot archive size", "How many captures of my screen are here?", "How many times have I taken a screenshot?", "Add up the file sizes of the screenshots", "What's the most recent screenshot date?", "When did I last take a screen grab?", "What storage do the screenshot files take?", "Show me how much space is taken by screenshots", "Show count and sizes of my saved screenshots"
+ ],
+ "power_space": [
+    "Show both how full my storage is and the battery level", "I want to see my battery and my disk usage", "Give me the amount of disk space and battery I have available", "What are my battery percentage and free space?", "Check whether I'm on power and my remaining storage", "Show how much is left of both battery and memory for files", "What are the current charge level and available storage?", "Battery and disk details", "Please do a storage and battery check"
+ ],
+ "space_screens": [
+    "I want to look at my storage and review how many screenshots are here", "Check my disk and how big those screen captures are", "Current storage usage, and can I see screenshot dates too?", "Count my screen grabs then check the device for free space", "How much room remains, and what sizes are the screenshots?", "Free disk space plus a list of recent screenshot sizes", "Show the space left on my phone and my screenshot inventory", "How many screen grabs, and how much storage do I have left?", "Space available and screenshot info"
+ ],
+ "none": [
+    "Give me charging advice", "How long will the battery last?", "Help me choose an Android phone", "How do I take a screenshot?", "What does the screenshot mean?", "Start screen recording", "Open screenshot settings", "Capture this screen please", "What is my computer's system memory?", "How much charge is left on the Bluetooth speaker?", "Check how long I can keep filming", "How do I tell if the battery is faulty?", "Do I need to replace this battery?", "When did I buy this phone?", "What phone should I get?", "Can I use this OS on my PC?", "Show a battery graph from yesterday", "Which games are on this phone?", "Benchmark my chipset performance", "Give me a tutorial on API levels", "What processor is on the other device?", "Check how much time I can film before it fills up", "How much phone space should I buy?", "Remind me at 30 percent", "Do not do anything with these files", "Forget all of that", "Is the watch running Android?", "What's the AI model in this chat?", "Show my laptop model number", "Which folder is full?", "Do you know my email address?", "Search for the screenshots from Tuesday", "What should I delete?", "I forgot my password", "List files under Downloads", "Check my charging history", "How full is my camera roll?", "This is a test question", "Send an email"
+ ]
+}

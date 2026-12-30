@@ -1,0 +1,136 @@
+{
+  "battery": [
+    "eh can check my batt still got how many percent",
+    "how much batery have i got now",
+    "show batt temp and charge %",
+    "did i plug the charger in properly is the phone getting any power",
+    "i need to know where the battery is at before i unplug",
+    "charging or running off battery at the minute"
+  ],
+  "storage": [
+    "storage still got how many gb free ah",
+    "chk remaining disk spce",
+    "can you see how many gig i can still fit on here",
+    "how full is the drive i'm saving videos to on the mobile",
+    "quick one i need the storage used figure on this device",
+    "check phone storage no need for anything else"
+  ],
+  "memory": [
+    "check ram now can",
+    "freee ram in gb pls",
+    "how much of my RAM can another app use right this second",
+    "so the phone has how much system ram altogether",
+    "don't need disk space i need ram available",
+    "before i start this game can see how much ram i've got spare"
+  ],
+  "model": [
+    "this exact phone whats the model no",
+    "what modle opoo is this",
+    "can read the product model off my device for me",
+    "this one which handset is it again",
+    "need the mobile's model number for the repair form",
+    "what would i put for device model for this phone"
+  ],
+  "android": [
+    "what android are we on already",
+    "andriod versoin pls",
+    "i forgot the OS release can check this phone for me",
+    "i need the android version to fill in this form",
+    "how do i know if it's 15 or 16 can you check my Android",
+    "this oppo running which version of android ah"
+  ],
+  "sdk": [
+    "need my api lvl android",
+    "andriod sdk nmbr please",
+    "is the api level on this phone above 33 can show the number",
+    "hey look up the phone sdk integer value",
+    "what api level is the platform on now",
+    "android api number only can"
+  ],
+  "chipset": [
+    "this hp running which chip ah",
+    "systm on chip model pls",
+    "do me a favour and get the cpu name on the phone",
+    "you know that snapdragon chip in this phone which one is it",
+    "tell me what the silicon in here is called",
+    "quick check i forgot which mobile processor i'm using"
+  ],
+  "appcount": [
+    "how many apps we got listed ah",
+    "saved app invntory total plz",
+    "how long is my list of installed applications in numbers",
+    "app list no names just count them",
+    "can i get the package total from the last snapshot we made",
+    "that inventory how many installed apps did we end up with"
+  ],
+  "screenshots": [
+    "my screenshots eating up how many mb",
+    "screeshots file size n dates",
+    "can count up the grabs i've taken of my screen",
+    "tell me what time the newest screenshot was saved",
+    "i just want the number of screen shots here",
+    "how big are those last few screen captures on my phone"
+  ],
+  "power_space": [
+    "batt pct n storage used pls",
+    "how much storge and batery left",
+    "i'm heading out can see how much charge and disk space i've got",
+    "phone still charging or not and check the space left for files also",
+    "ok battery first then the storage numbers",
+    "what's left on the internal drive oh and how full is my battery"
+  ],
+  "space_screens": [
+    "storage left plus screenshot count pls",
+    "phone disk usge n screeenshot sizes",
+    "tell me free gb here then sizes of my last few screen grabs",
+    "what's my remaining storage and when did i last save a screenshot",
+    "would you check both the space in my phone and what the screenshots take up",
+    "see how full storage is then total up the screenshots for me"
+  ],
+  "none": [
+    "can check the charge wait no lah leave it",
+    "batery percent pls actually nvm",
+    "forget the thing about disk usage don't do anything",
+    "how much ram have we got oh no cancel that",
+    "i found the model number already skip it",
+    "don't look at android version we don't need it",
+    "get sdk level hold off on that sorry",
+    "cpu nah no need to check liao",
+    "don't count those apps after all",
+    "can you check screenshots no wait i didn't mean that",
+    "battery plus storage actually i take that back",
+    "no need for the storage and screenshot thing any more",
+    "i mean how much battery is on my watch not this",
+    "android version of my wifes device pls",
+    "my dads phone is running low how much space has he got",
+    "how full is that laptop disk now",
+    "do you remember the charge when we first ran the test",
+    "show ram we had at 2 pm",
+    "what's the average free storage for the past few days",
+    "after we install this game how many gigs will we have",
+    "charge tomorrow morning u think can last",
+    "explain what battery health good means to me",
+    "i want to know how to find the model number on my own",
+    "why does ram usage keep going up when i play a video",
+    "what is an android api level for anyway",
+    "tell me a joke about a phone that ran out of space",
+    "translate check the charger into hokkien",
+    "can u repeat i have 12 percent battery left",
+    "i was asking if you could do phone checks in general",
+    "read the battery number from the screenshot pls",
+    "got this pic here can tell which model phone is in it",
+    "look in my screen shot and tell me which apps are taking up space",
+    "find the word charging in the latest screen capture",
+    "clear old screen shots so i have more space",
+    "what apps are installed here names pls",
+    "take a new screenshot of this chat",
+    "how much ram free plus how hot is the battery now",
+    "check my full android version and api level",
+    "model and processor can tell me both",
+    "need storage and ram used and the battery percentage",
+    "tell me battery left then put the phone on silent",
+    "see if data roaming still on",
+    "is there enough for the trip",
+    "all good stop here"
+  ]
+}

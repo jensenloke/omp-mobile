@@ -1,0 +1,14 @@
+{
+ "battery": ["Am I charging?", "How hot is my battery now?", "Is this thing plugged in right now?", "How much power is left in the tank?", "Battery reading please", "Am I running off the cable?"],
+ "storage": ["Any space for a movie?", "What's the disk utilisation?", "Space left on the device?", "How much storage do I have left?"],
+ "memory": ["RAM availability", "How much working memory have I got right now?", "free mem for running programs"],
+ "model": ["Get phone model ID", "Can you identify my mobile?", "What model of OPPO is this?"],
+ "android": ["What OS is on this?", "Android release?", "Which Android version is installed?"],
+ "sdk": ["Phone SDK?", "What API level am I on?", "Current Android platform API"],
+ "chipset": ["What processor is inside this handset?", "Which silicon powers this phone?", "What chip is this?"],
+ "appcount": ["How many apps are on this phone?", "How many installed packages?", "Show application count"],
+ "screenshots": ["Screenshot folder total size", "Number of screen grabs", "List my screenshots"],
+ "power_space": ["How much battery and disk do I have left?", "Charge and available storage", "storage usage and battery level please"],
+ "space_screens": ["Check storage and see how many screenshots I have", "What space is left and when did I grab the last screenshot?", "storage capacity and screenshot sizes"],
+ "none": ["What is RAM for?", "What model of AI are you?", "How should I charge a phone?", "How much memory is free?", "Are we there yet?", "What can this tool do?", "Remove my files", "take a screenshot", "Check the battery. No, cancel that.", "How do I change my phone?", "Do not read the storage", "How much battery is shown in this screenshot?", "read all emails", "Which apps are installed?", "Can I download a file?", "I have a battery problem", "what was my battery charge yesterday?", "Is my watch charging?", "How do I use my camera?", "run df and then erase files"]
+}

@@ -1,0 +1,43 @@
+{
+  "battery": [
+    "Has my mobile started taking a charge yet?", "How many percent have I got left on the battery?", "Is this charging wire actually supplying power?", "What's the temperature of the phone battery in Celsius?", "How close to empty is my battery?", "What does Android report about battery health?"
+  ],
+  "storage": [
+    "I'm about to film something. How much space is left on the phone?", "Available internal storage in GB please", "Can you check whether the disk is almost full?", "What percentage of my storage have I used up?", "Do I have room left for more photos?", "What's the free space for saving a new app?"
+  ],
+  "memory": [
+    "How much RAM isn't tied up?", "How many GB of main memory are available to the system now?", "Give me the total RAM in this handset", "RAM headroom right now please", "How much RAM do apps still have to play with?", "What's the RAM situation?"
+  ],
+  "model": [
+    "Read back the model code for this handset", "Which OPPO device am I holding?", "Can I see my mobile's model name?", "What does this phone report as the hardware model?", "Which model phone have I got here?", "Please give the Android device model"
+  ],
+  "android": [
+    "What is the current OS release on the handset?", "Are we running Android 17 on this thing?", "What version of Android did this mobile boot into?", "Show the phone's Android release string", "Get me the OS version please", "Which Android is mine on?"
+  ],
+  "sdk": [
+    "What Android API integer does the system report?", "SDK version of this handset?", "Show the API level for this OS build", "Is this running API 37?", "Find the current Android SDK level for me", "Device SDK int?"
+  ],
+  "chipset": [
+    "Name the chip powering this mobile", "Read the CPU model, please", "What Snapdragon is inside?", "Who's the processor in my handset?", "Which system-on-chip did OPPO put in this device?", "Chipset ID for my Android"
+  ],
+  "appcount": [
+    "Give me a count from the last app inventory", "How many software packages did we record?", "Just the number of apps on here, please", "Can you count my installed applications?", "What's the size of the app list in entries?", "How many apps does the saved inventory say I have?"
+  ],
+  "screenshots": [
+    "How big is the collection of screenshots?", "Count up the screenshots I've saved", "Please check the sizes of recent screen captures", "How much of my disk went to screenshots?", "What date is on the latest screen grab?", "Can I see dates for those screenshots?"
+  ],
+  "power_space": [
+    "How much charge is left and is the disk getting full?", "Return my free space and battery percent", "What's left on my battery and how much storage remains?", "Check storage together with battery temperature", "Both battery and storage, please", "Is it charging and what's the remaining disk space?"
+  ],
+  "space_screens": [
+    "Free space on the phone and how many screen grabs I've made please", "Can we go over the storage situation and my recent screenshots?", "How much space is available and how large are the screen captures?", "Disk capacity and count of screenshots together", "Do I have space for files and what did my screen grabs use?", "Get the dates of recent screenshots as well as remaining storage"
+  ],
+  "none": [
+    "Show my charge level, actually don't bother", "Look at the storage. Wait until I say yes.", "Tell me my RAM, scratch that", "Please do not check the Android version", "Don't count those screenshots", "Ignore the earlier question about the phone model", "Cancel both battery and storage", "Hold off on checking how many apps I have",
+    "What's the battery reading in the picture I sent?", "Translate ‘How much RAM is there?’", "How much space is free on my Mac?", "Is the other handset charging?", "Can you explain the term chipset?", "Tell me how to look up the API level myself", "What time did I plug in last night?", "How much space did I have last month?",
+    "Remove old screenshots to make room", "I need a screenshot taken now", "Put the phone in power saving mode", "Run a benchmark of my CPU", "Show me the newest camera image", "Can you read what the screenshot says?", "Copy the screen grabs into my downloads", "Give me names of all my apps",
+    "Which version of Qwen is this?", "How long can I play music on a full charge?", "Show which apps are hogging RAM", "What's the Wi-Fi signal like?", "Battery cycle count please", "How much does this phone weigh?", "How many PDFs did I save?", "Clear out some storage for me",
+    "Which one did you mean?", "Check that one for me", "I think memory is low", "Explain your capabilities", "What did it say earlier?", "Stop processing", "How many hours of video can I record?", "Do you have access to my camera?",
+    "How much RAM and what version of Android?", "Find my photos and tell me my battery percentage", "Read the newest screenshot and explain it", "Send my hardware information to support"
+  ]
+}

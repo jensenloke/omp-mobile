@@ -124,6 +124,12 @@ If the model writes `inc.py` and then prints a proposed action, the plugin can r
 
 This works with the generic loopback profile and requires no private adapter. DGX keeps its normal turn handling. Use a fresh OMP session after updating the plugin.
 
+## Fast checks in the daily 35B profile
+
+In an interactive `omp 35b` session with [daily phone tasks](DAILY-TASKS.md) enabled, type `/phone Am I charging?` or `/phone How much space do I have left?`. Look at the highlighted check before pressing **Enter**. Use the arrows to change it or **Esc** to cancel. For the full list, use `/phone menu`. The exact commands `/phone battery` and `/phone storage` still run immediately.
+
+The [local suggestion model](experiments/phone-checks/README.md) orders the choices. An uncertain match leaves Cancel highlighted. Quick checks use fixed, read-only operations. They do not start a Qwen chat turn. The ordinary conversational path remains available for explanations and follow-up tasks.
+
 ## Profiles
 
 | Shell command | Requires |
