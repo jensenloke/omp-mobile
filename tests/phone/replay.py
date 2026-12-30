@@ -29,10 +29,17 @@ import {isDeepStrictEqual} from "node:util";
 export default function safety(api) {
   const dir=process.env.PI_CODING_AGENT_DIR;
   const allowed=JSON.parse(process.env.OMP_REPLAY_READS);
+  const schedule=JSON.parse(process.env.OMP_REPLAY_SCHEDULE||'null');
+  let turn=0;
+  let used=new Set();
   function log(kind) {appendFileSync(dir+"/events",kind+"\\n",{mode:0o600});}
   api.on("tool_call",event=>{
     const {i,...args}=event.input||{};
-    if(event.toolName==="workbench" && allowed.some(x=>isDeepStrictEqual(args,x))){
+    const group=schedule ? schedule[turn]||[] : allowed;
+    const index=group.findIndex(x=>isDeepStrictEqual(args,x));
+    if(event.toolName==="workbench" && index>=0 && (!schedule || !used.has(index)) &&
+       allowed.some(x=>isDeepStrictEqual(args,x))){
+      used.add(index);
       log("allowed");
       return;
     }
@@ -40,7 +47,7 @@ export default function safety(api) {
     return {block:true,reason:"Replay permits only listed read-only Workbench inputs. Action blocked."};
   });
   api.on("before_provider_request",()=>{log("provider");});
-  api.on("agent_end",()=>{log("end");});
+  api.on("agent_end",()=>{turn++;used.clear();log("end");});
   log("ready");
 }
 """
@@ -292,6 +299,8 @@ def observe(ui, folder, before, prompt, timeout, adapter, allow):
             if c['id'] in successful:
                 x = {k:v for k,v in c['arguments'].items() if k != 'i'}
                 check(c['name']=='workbench' and x in allow, 'unapproved tool receipt')
+        if calls and len(states)>len(old_states) and 'ids' in states[-1]:
+            check(states[-1]['ids'][-len(calls):]==[c['id'] for c in calls], 'checkpoint not linked to the actual tool calls')
         answer = text(new[-1])
         public = dict(elapsed_s=round(time.monotonic()-start,2), calls=len(calls),
                       receipts=len(results), errors=sum(bool(m.get('isError')) for m in results),
@@ -305,6 +314,14 @@ def observe(ui, folder, before, prompt, timeout, adapter, allow):
     raise Failure('timed out or PTY exited without a durable completed turn')
 
 
+def schedule(case):
+    storage={"command":"df -h /sdcard"}
+    battery={"command":"termux-battery-status"}
+    screens={"op":"phone_review","query":"screenshots"}
+    return {"today":[[],[storage,screens],[],[]],"dec17":[[],[storage,battery],[],[]],
+            "history":[[],[storage]],"controls":[[battery],[battery],[],[]]}[case]
+
+
 def drive(folder, location, launcher, inputs, args, allow, proxy, adapter, report):
     before = (None, [], [])
     ui = None
@@ -314,6 +331,10 @@ def drive(folder, location, launcher, inputs, args, allow, proxy, adapter, repor
             if ui is None:
                 offset = len(events(folder))
                 cmd = command(location, launcher, before[0][1] if before[0] else None, allow, proxy)
+                if getattr(args,"case",None):
+                    groups=schedule(args.case)
+                    check(len(groups)==len(inputs),'turn count differs from scenario')
+                    cmd.insert(cmd.index('env')+1,'OMP_REPLAY_SCHEDULE='+json.dumps(groups[i-1:]))
                 ui = Terminal(cmd)
                 wait_start(ui, folder, offset)
                 if before[0]:
@@ -394,6 +415,7 @@ def main():
     p.add_argument('--allow-input', action='append', default=[])
     p.add_argument('--timeout', type=int, default=240)
     p.add_argument('--plugin-dir', type=Path)
+    p.add_argument('--case',choices=['today','dec17','history','controls'])
     p.add_argument('--report', type=Path)
     args = p.parse_args()
     os.umask(0o077)

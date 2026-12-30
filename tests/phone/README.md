@@ -39,7 +39,7 @@ The test replaces the imported helper's root with a new empty temporary tree. It
 Use the on-device private report with `judge.py` to check meaning as well as transport. The cases `today`, `dec17` and `history` identify the expected task sequences. The original questions, session IDs and private report contents do not belong in the repository. The `controls` case uses the synthetic input in this directory. This harness refuses to auto-approve Bash, image access or OCR. It allows only the fixed reads named on the command line.
 
 ```sh
-python3 -IB replay.py --turns controls.json \
+python3 -IB replay.py --case controls --turns controls.json \
   --allow-input '{"command":"termux-battery-status"}' --report "$private/controls.json"
 python3 -IB judge.py controls "$private/controls.json"
 python3 -IB smoke_commands.py
@@ -48,3 +48,8 @@ python3 -IB smoke_commands.py
 For the two-check screenshot inventory case, add both `--allow-input '{"command":"df -h /sdcard"}'` and `--allow-input '{"op":"phone_review","query":"screenshots"}'`. The persistent session must contain a verified disk result and a separately verified inventory. The tool must clearly disclose that it did not understand the contents of the images. Two follow-ups after reopening should make no new calls.
 
 For a private synthetic OCR check use Debian Python with `python3 -IB synthetic_ocr.py /absolute/path/to/runtime/phone_review.py`. The script substitutes a temporary screenshot directory before calling the helper. The engine must read HELLO from the synthetic PNG and ignore a symlink. It never opens user screenshots.
+
+
+For scenario replays, pass `--case today`, `--case dec17`, `--case history` or `--case controls`. The replay guard intersects the explicit read list with the expected reads on each turn. Each input is allowed at most once on its assigned turn. After a resume the schedule starts at the next input. A rejected attempt fails the semantic check even if the final answer appears correct.
+
+Run `judge.py` first. When testing a staged release, run `release_check.py candidate CASE REPORT` or `release_check.py installed CASE REPORT` from the directory containing the trusted `deploy/manifest.json`. This compares the recorded plugin hashes, actual receipt IDs and follow-up decisions with the expected release and task. It supplements verification of the launcher and all files before and after the run. The files `test_replay.py` and `test_release_check.py` run on the host with synthetic fixtures.
