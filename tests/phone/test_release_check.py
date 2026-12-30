@@ -49,4 +49,19 @@ assert.equal(call(disk).block,true);
             fake=deepcopy(report)
             fake['turns'][2]['tasks'][-1].update(change)
             with self.assertRaises(ValueError):do(fake)
+
+class TestGuard(unittest.TestCase):
+    def test_cooling_suspends_before_next_input(self):
+        from unittest.mock import patch
+        status=[json.dumps(dict(percentage=80,temperature=t)).encode() for t in [39.1,39,38.5]]
+        with TemporaryDirectory() as td,patch.object(r.subprocess,'check_output',side_effect=status),patch.object(r.time,'sleep') as sleep,patch.object(Path,'read_text',return_value='MemAvailable: 3200000 kB'):
+            r.safe(Path(td))
+            self.assertEqual(sleep.call_count,2)
+
+    def test_no_override_for_insufficient_power(self):
+        from unittest.mock import patch
+        status=json.dumps(dict(percentage=19,temperature=32)).encode()
+        with TemporaryDirectory() as td,patch.object(r.subprocess,'check_output',return_value=status),patch.object(Path,'read_text',return_value='MemAvailable: 3200000 kB'):
+            with self.assertRaises(r.Failure):r.safe(Path(td))
+
 if __name__=='__main__':unittest.main()

@@ -129,12 +129,21 @@ def events(folder):
 
 
 def safe(adapter):
-    status = json.loads(subprocess.check_output(['termux-battery-status'], timeout=10,
-                                                stderr=subprocess.DEVNULL))
-    free = int(next(l for l in Path('/proc/meminfo').read_text().splitlines()
-                    if l.startswith('MemAvailable:')).split()[1]) // 1024
-    check(0 < status['temperature'] < 39 and status['percentage'] > 20 and free >= 1500,
-          'device needs cooling, power or free memory')
+    # A hot handset should pause between inputs. Do not throw away a
+    # verified conversation prefix just because the next turn has to wait.
+    for sample in range(41):
+        status = json.loads(subprocess.check_output(['termux-battery-status'],timeout=10,
+                                                    stderr=subprocess.DEVNULL))
+        free = int(next(l for l in Path('/proc/meminfo').read_text().splitlines()
+                        if l.startswith('MemAvailable:')).split()[1]) // 1024
+        check(status['percentage']>20 and status['temperature']>0,'device needs power or a valid thermal reading')
+        if status['temperature']<39 and free>=1500:
+            break
+        if sample%4==0:
+            print('Waiting for cooling' if status['temperature']>=39 else 'Waiting for free memory',flush=True)
+        time.sleep(15)
+    else:
+        raise Failure('device still needs cooling or free memory')
     lock = adapter/'inference.lock'
     if lock.exists():
         with lock.open('r') as f:
