@@ -38,3 +38,11 @@ The optional patch in `runtime/patch_battery.py` takes the audited adapter after
 Use [the terminal benchmark](../../tests/phone/README.md) for actual user-visible times. Record the release and source, one matching receipt, and Enter-to-display separately from the replay time.
 
 The adapter tests take a path to the compatible phone adapter source before the battery patch. `python3 -IB experiments/battery/check_adapter.py /path/to/omp_api.py` checks auth, shape, failure handling, fresh readings and existing direct calls with in-memory HTTP fixtures. No listener or handset is required.
+
+## Slow planner handoff
+
+A cold charging check on the first installed revision exposed a separate timing problem. The first 35B pass took 29.67 seconds. OMP rejected a proposed read before its authorization was ready, then a late decision appeared during the following cancellation. The failed run is excluded from successful checks.
+
+The extension now starts one side-effect-free decision during preparation. A second provider-request callback validates the actual request and commits the decision once. The two phases have bounded waits of 18.5 and 24 seconds, each below the 30-second handler limit observed in the host runner source. If the decision is still missing, the user gets a timeout with no new lookup. Replaced or ended turns cannot accept a delayed result. The planner can still time out on a busy device.
+
+A staged cold replay took 33.44 seconds including terminal and journal overhead. The charging result and its ID were recorded before the later cancellation, which made no call. Battery-level inference and the learned gate are unchanged.

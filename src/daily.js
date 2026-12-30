@@ -178,9 +178,23 @@ function ack(payload) {
   return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
 }
 
-export function createDaily(api, classifier=propose, planner=plan) {
+// The host limits each extension callback. A cold two-pass planner can
+// outlast a single callback. The preparation phase has no tool or journal
+// side effects. The request phase alone may accept a decision for this turn.
+async function bounded(promise,ms) {
+  let timer;
+  try {
+    return await Promise.race([promise,new Promise(resolve=>{
+      timer=setTimeout(()=>resolve(undefined),ms);
+    })]);
+  } finally { clearTimeout(timer); }
+}
+const eligible = payload=>payload?.tools?.some(tool=>tool.function?.name==="workbench") &&
+  [undefined,"auto"].includes(payload.tool_choice);
+export function createDaily(api, classifier=propose, planner=plan,
+                            {prepareMs=18500,requestMs=24000}={}) {
   let turn, permit;
-  function reset(){ turn=permit=undefined; }
+  function reset(){ turn?.controller.abort(); turn=permit=undefined; }
   const save=t=>{
     const {state,tasks,done,source,reviewed,ready,decision,ids}=t;
     api.appendEntry(taskType,{state,tasks:[...tasks],done:[...done],source,reviewed,ready,decision,ids:[...ids],inFlight:Boolean(t.inFlight)});
@@ -192,24 +206,27 @@ export function createDaily(api, classifier=propose, planner=plan) {
     permit=undefined;
     save(t);
   }
-  async function select(t) {
+  async function decide(t) {
     const previous=prior(t.ctx);
     let guess;
     try { guess=classifier(t.text); } catch {}
-    t.ready=guess?.ready===1;
-    t.reviewed=guess?.reviewed===true;
     const id=guess?.source==="active" ? direct.get(guess.choice) :
       guess?.source==="scale" && ["memory","model"].includes(guess.choice) ? guess.choice : undefined;
-    t.source="qwen";
     let labels;
     // Only a supported whole utterance and an unambiguous MiniLM level
     // decision can skip planning. Keep the original fallback intact.
     const prev=previous?.tasks.length ? {state:previous.state,tasks:previous.tasks} : null;
     const fast=directLevel(t.text,guess,previous);
     if (fast) labels=["battery"];
-    else try { labels=await planner(t.text,prev,t.ctx.signal); } catch {}
-    if (t!==turn || t.ctx.signal?.aborted) return;
-    labels=parsePlan(JSON.stringify(labels));
+    else try { labels=await planner(t.text,prev,t.signal); } catch {}
+    return {previous,guess,id,fast,labels:parsePlan(JSON.stringify(labels))};
+  }
+  function decision(t) {
+    return t.planning ??= decide(t).catch(()=>({}));
+  }
+  function commit(t,{previous,guess,id,fast,labels}) {
+    t.ready=guess?.ready===1;
+    t.reviewed=guess?.reviewed===true;
     if (!labels && previous?.tasks.length) {
       Object.assign(t,previous);
       t.decision="unresolved";
@@ -264,21 +281,35 @@ export function createDaily(api, classifier=propose, planner=plan) {
     begin(text,ctx) {
       reset();
       if (!text?.trim() || text.length>2048) return;
-      turn={text,ctx,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
+      const controller=new AbortController();
+      const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal;
+      turn={text,ctx,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
     },
     get active(){return Boolean(turn && !turn.pass);},
     get present(){return Boolean(turn);},
     get chat(){return turn?.pass==="chat";},
+    async prepare(payload) {
+      const t=turn;
+      if (!t || t.started || t.planning || t.signal.aborted || !eligible(payload)) return;
+      await bounded(decision(t),prepareMs);
+    },
     async request(payload,help,fallback) {
       const t=turn;
       if (!t.started) {
-        if (!payload.tools?.some(tool=>tool.function?.name==="workbench") ||
-            ![undefined,"auto"].includes(payload.tool_choice)) { reset(); return fallback(); }
+        if (!eligible(payload)) { reset(); return fallback(); }
         t.help=help || "Phone workspace is available.";
         t.started=true;
-        await select(t);
+        const result=await bounded(decision(t),requestMs);
+        if (t!==turn || t.signal.aborted || t.halted) return ack(payload);
+        if (result===undefined) {
+          t.controller.abort();
+          stop(t,"Planning took too long. No lookup ran. Please try again.");
+          return ack(payload);
+        }
+        commit(t,result);
+        t.selected=true;
       }
-      if (t!==turn || t.ctx.signal?.aborted) return ack(payload);
+      if (t!==turn || t.signal.aborted || !t.selected) return ack(payload);
       if (t.pass) return fallback();
       if (t.current && !t.halted) stop(t,"No matching tool result arrived. No further read ran.");
       if (t.answer || t.halted || t.done.length===t.tasks.length) return ack(payload);
@@ -351,6 +382,10 @@ export function createDaily(api, classifier=propose, planner=plan) {
     },
     finish() {
       const t=turn;
+      if (!t.selected && !t.halted) {
+        t.controller.abort();
+        stop(t,"The request ended before planning completed. No lookup ran.");
+      }
       if (!t.answer && t.done.length!==t.tasks.length) stop(t,"The lookup ended without a verified result.");
       return {content:[{type:"text",text:[...t.lines,t.answer].filter(Boolean).join("\n") || "No verified result."}]};
     }

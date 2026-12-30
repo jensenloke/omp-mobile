@@ -291,6 +291,12 @@ export default function phoneOutput(api, daily=createDaily(api)) {
   });
   // With a confirmed runner receipt the remaining turn is presentation only.
   // Keep the journal intact and remove tools from this one model request.
+  // OMP awaits handlers in registration order. The first starts read-only
+  // planning. The second validates the actual payload and owns execution.
+  api.on("before_provider_request", async ({payload}) => {
+    if (daily.active && payload?.model===tensorModel && Array.isArray(payload.messages))
+      await daily.prepare(payload);
+  });
   api.on("before_provider_request", ({payload}) => {
     if (daily.active && payload?.model===tensorModel && Array.isArray(payload.messages)) {
       const tools=compactCatalog(payload)?.tools;

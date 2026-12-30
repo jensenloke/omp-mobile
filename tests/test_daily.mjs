@@ -595,3 +595,61 @@ test('live scope check has no access to previous private data or model decisions
     assert.equal(n,outputs.length)
   }
 })
+
+test('preparation hands off one slow decision without committing or executing it',async()=>{
+  let finish
+  const records=[]
+  const ctx={sessionManager:{getBranch:()=>[]}}
+  let requests=0
+  const daily=createDaily({appendEntry:(_,s)=>records.push(s)},()=>abstain,
+    ()=>{requests++;return new Promise(resolve=>{finish=resolve})},{prepareMs:2,requestMs:500})
+  daily.begin('current reading',ctx)
+  await daily.prepare(payload)
+  assert.equal(requests,1)
+  assert.equal(records.length,0)
+  assert.ok((await daily.call(event(battery),ctx)).block)
+  const send=daily.request(payload,'help',()=>assert.fail('fallback'))
+  finish(['battery'])
+  only(await send,battery)
+  assert.equal(requests,1)
+  assert.equal(records.length,1)
+  assert.equal(records[0].state,'pending')
+})
+
+test('timed out planning and replacements cannot create late journal entries or reads',async()=>{
+  for(const action of ['timeout','replace','finish','reset']){
+    const records=[]
+    let finish,signal
+    const ctx={sessionManager:{getBranch:()=>[]}}
+    const daily=createDaily({appendEntry:(_,s)=>records.push(s)},()=>abstain,
+      (_,__,s)=>{signal=s;return new Promise(r=>{finish=r})},{prepareMs:2,requestMs:5})
+    daily.begin('slow',ctx)
+    await daily.prepare(payload)
+    const response=daily.request(payload,'help',()=>assert.fail('fallback'))
+    if(action==='replace')daily.begin('replacement',ctx)
+    if(action==='finish')daily.finish()
+    if(action==='reset')daily.reset()
+    noTools(await response)
+    assert.equal(signal.aborted,true)
+    assert.equal(records.length,action==='timeout'||action==='finish' ? 1 : 0)
+    assert.ok(records.every(s=>s.state==='incomplete' && s.tasks.length===0))
+    const before=structuredClone(records)
+    finish(['battery'])
+    await new Promise(resolve=>setImmediate(resolve))
+    assert.deepEqual(records,before)
+    assert.ok((await daily.call(event(battery),ctx)).block)
+  }
+})
+
+test('preparation respects missing permissions and rechecks the final tool choice',async()=>{
+  const h=harness(['battery'])
+  const disabled={...payload,tool_choice:'none'}
+  await h.daily.prepare(disabled)
+  assert.equal(h.plans.length,0)
+  await h.daily.prepare(payload)
+  assert.equal(h.plans.length,1)
+  assert.equal(h.state(),undefined)
+  assert.equal(await h.request(disabled),'passthrough')
+  assert.equal(h.state(),undefined)
+  assert.ok((await h.daily.call(event(battery),h.ctx)).block)
+})
