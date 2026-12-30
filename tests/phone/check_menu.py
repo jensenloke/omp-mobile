@@ -155,7 +155,9 @@ def exercise(ui, folder, cases, stats=None):
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--plugin-dir", type=Path)
-    p.add_argument("--timing", action="store_true")
+    mode=p.add_mutually_exclusive_group()
+    mode.add_argument("--timing", action="store_true")
+    mode.add_argument("--battery-panel", type=Path, help="Pinned prior synthetic battery TSV")
     p.add_argument("--report", type=Path, required=True)
     args = p.parse_args()
     os.umask(0o077)
@@ -185,13 +187,20 @@ def main():
             ui = r.Terminal(r.command(loc, launcher, None, [], "http://127.0.0.1:"+str(deny.getsockname()[1])))
             try:
                 r.wait_start(ui,d,0)
-                results = exercise(ui, d, TIMING if args.timing else BASIC, adapter/"last-stats.json")
+                if args.battery_panel:
+                    import field_menu
+                    results = field_menu.exercise(ui, d, args.battery_panel, adapter/"last-stats.json",
+                                                  lambda: r.safe(adapter))
+                else:
+                    results = exercise(ui, d, TIMING if args.timing else BASIC, adapter/"last-stats.json")
             finally:
                 ui.close()
     r.check(before==digests(), "plugin files changed")
     report = dict(candidate=bool(args.plugin_dir),timing=args.timing,plugin=plugin.name,
                   files=before,results=results,clean_exit=True,provider_events=0,adapter_stats_updates=0,
                   tool_events=0,journal_changes=0)
+    if args.battery_panel:
+        report["panel_sha"]=field_menu.PANEL_SHA
     with args.report.open("x") as f:
         json.dump(report,f,indent=2)
     print("Verified",len(results),"keyboard checks with no chat provider, model tools or chat entries.",flush=True)

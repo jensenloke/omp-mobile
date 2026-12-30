@@ -72,3 +72,13 @@ python3 -IB check_menu.py --timing --report "$private/battery-commands.json"
 The normal path goes through installed `omp 35b`. Use `--plugin-dir` with the absolute Debian candidate path for a preactivation check. The first script leaves a highlighted battery check unattended for 45 seconds and requires cancellation. It then exercises all eleven options, Escape, Cancel, the manual list and an uncertain choice. It checks the expected focused row before pressing Enter. A real confirmation runs its fixed read. The guard permits no model tool calls. The script checks the journal, provider events, adapter stats timestamp and clean exit. It never answers Bash or file-access prompts. Only aggregate results and code hashes are written.
 
 The timing run uses ten known battery phrasings in a fresh terminal. Measure submission to picker and confirmation to visible result separately. The sum omits startup, typing and human time to read the menu. These are successful-path speed checks, not samples of natural routing accuracy.
+
+### Fixed battery sample with recovery
+
+The optional field replay covers the previous [synthetic battery set](../../experiments/battery/heldout.tsv). The SHA-256 check rejects different inputs. The script sorts case IDs within groups by the hash of `find-n5-confirmed-20261230/` followed by the ID. It takes twelve ordinary and twelve varied level questions. It also presses Esc on all ten cancellation or switch controls. The positive cases can run a battery lookup, so use a quiet phone. The script checks the exact focus before sending Enter. It tries at most two Down keys from Cancel, then dismisses the picker and reopens the fixed menu for a further miss. The report records manual recoveries separately.
+
+```sh
+python3 -IB check_menu.py --battery-panel "$private/heldout.tsv" --report "$private/field.json"
+```
+
+Keep `field_menu.py` beside the other test scripts. This is an end-to-end replay on a previously scored synthetic corpus. The sample does not estimate independent user accuracy. Use the timing suite for question-to-result times, since recovering a missed suggestion involves extra user input.
