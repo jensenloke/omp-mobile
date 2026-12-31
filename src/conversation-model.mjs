@@ -9,9 +9,10 @@ async function run() {
   const text=readFileSync(0,'utf8')
   if(!text.trim() || text.length>512)return null
   const model=JSON.parse(readFileSync(new URL('./conversation-weights.json',import.meta.url)))
+  const score=decoder(model,{requireReviews:true})
   const embed=await verifiedEncoder(process.argv[2])
   const x=await embed(text)
   if(!x)return null
-  return decoder(model)(text,x)
+  return score(text,x)
 }
 process.stdout.write(JSON.stringify(await run().catch(()=>null))+'\n')

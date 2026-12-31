@@ -34,14 +34,20 @@ function headSet(model,wordCheck) {
 }
 
 // The optional reviews see the same embedding and tokens as the proposer.
-// Their output keys are fixed. Neither can replace a proposal or grant access.
-export function decoder(model) {
-  if(Object.hasOwn(model.heads,'scopeWords') || model.wordCheck || model.purpose?.wordCheck)
+// Their output keys are fixed. No review can replace a proposal or grant access.
+export function decoder(model,{requireReviews=false}={}) {
+  // Single-input ablations are useful offline. The installed client requires
+  // all trained reviews and the contextual date decision in its own bundle.
+  if(requireReviews && (!model.dense || !model.sparse || !model.reviewer?.wordCheck ||
+     !model.purpose || !model.continuation ||
+     !['intent','mode','folder','period','role','referencePeriod'].every(k=>model.heads?.[k])))
+    throw Error('Incomplete conversation model')
+  if(Object.hasOwn(model.heads,'scopeWords') || model.wordCheck || model.purpose?.wordCheck || model.continuation?.wordCheck)
     throw Error('Unexpected scope check')
   const propose=headSet(model)
   const reviews=[]
   let needsVector=model.dense
-  for(const [group,key] of [[model.reviewer,'applicability'],[model.purpose,'control']]) {
+  for(const [group,key] of [[model.reviewer,'applicability'],[model.purpose,'control'],[model.continuation,'resume']]) {
     if(!group)continue
     if(Object.keys(group.heads).length!==1 || !Object.hasOwn(group.heads,key) || Object.hasOwn(model.heads,key))
       throw Error('Unexpected reviewer heads')

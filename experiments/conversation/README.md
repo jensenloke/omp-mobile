@@ -15,15 +15,16 @@ node "$exp/vectorize.mjs" train.json
 cp "$exp/train.py" .
 shasum -a 256 -c "$exp/inputs.sha256"
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
-mkdir reviewer subject purpose period
+mkdir reviewer subject complete purpose period follow
 python3 -IB "$exp/applicability.py" train.json "$exp/reviewer-excluded.sha256" > reviewer/train.json
 python3 -IB "$exp/subject.py" reviewer/train.json "$exp/subject-excluded.sha256" > subject/train.json
-cp anchors.json "$exp/train.py" subject/
+python3 -IB "$exp/complete.py" subject/train.json "$exp/complete-excluded.sha256" > complete/train.json
+cp anchors.json "$exp/train.py" complete/
 (
-  cd subject
+  cd complete
   node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
   node "$exp/vectorize.mjs" train.json applicability
-  shasum -a 256 -c "$exp/subject-inputs.sha256"
+  shasum -a 256 -c "$exp/complete-inputs.sha256"
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
 )
 python3 -IB "$exp/control.py" train.json "$exp/control-excluded.sha256" > purpose/train.json
@@ -44,7 +45,16 @@ cp anchors.json "$exp/train.py" period/
   shasum -a 256 -c "$exp/period-inputs.sha256"
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
 )
-node "$exp/package.mjs" . conversation-weights.json subject purpose period
+python3 -IB "$exp/follow.py" train.json "$exp/follow-excluded.sha256" > follow/train.json
+cp anchors.json "$exp/train.py" follow/
+(
+  cd follow
+  node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
+  node "$exp/vectorize.mjs" train.json resume
+  shasum -a 256 -c "$exp/follow-inputs.sha256"
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
+)
+node "$exp/package.mjs" . conversation-weights.json complete purpose period follow
 shasum -a 256 conversation-weights.json
 ```
 
@@ -52,9 +62,15 @@ The fit used CPython 3.12.3, NumPy 2.1.0 and SciPy 1.18.0 on an ARM64 DGX Spark 
 
 The control classifier distinguishes a question about a previous action from a withdrawal or a different request. It uses 16,135 rows, including 5,622 from proposal training, with SHA-256 38f75a38ccd1372f7f2b50b4d40190574af723d712c05588874b271bdda1a323. It shares the existing 384 features and has its own sparse vocabulary. A request for progress can resemble a cancellation or a question about capabilities. If the last task finished and the corresponding receipts still verify, OMP can report what happened. Only a non-executing answer is eligible for conversion to progress. An uncertain stop can be checked by Qwen, and only an explicit progress label can change that response. A strong withdrawal also vetoes a photo proposal.
 
-The expanded reviewer uses 65,366 rows, including all 30,909 original examples. It contrasts requests for images with similar requests about other files and device readings. The training input SHA-256 is 575879016e5e80fa5b9107d779180d78397611fb4a38896efea6e3f23b71b14e. A supported scope must win in both classifiers and reach an average score of 0.75. This threshold was chosen on development contrasts. The score has no calibrated probability interpretation.
+The intermediate pool uses 65,366 rows, including the 30,909 original reviewer examples. It contrasts requests for images with similar requests about other files and device readings. The pool SHA-256 is 575879016e5e80fa5b9107d779180d78397611fb4a38896efea6e3f23b71b14e.
 
-The extra date classifier applies only to replies about a previous request. For example, “all of them are in Documents” can preserve yesterday’s filter, while “Documents, all dates” changes it. Its 20,962 examples use the proposal vocabulary, with training input SHA-256 3eb9633c5529f45de2a3a112a4b220e6eef93f8916c55f47e7c54424ff2ef2a9. Fresh requests retain the original date classifier. Across all training sources there are 100,979 distinct strings after normalization. The 1,188,285-byte package has SHA-256 eebdbfd409ff21bbdec28b4f932715eb515f7ff32c1a366242cf6db5c1ac8874.
+The extra date classifier applies only to replies about a previous request. It distinguishes references to all the images from a request to include all dates. Its 20,962 examples use the proposal vocabulary, with training input SHA-256 3eb9633c5529f45de2a3a112a4b220e6eef93f8916c55f47e7c54424ff2ef2a9. Fresh requests retain the original date classifier.
+
+The selected scope reviewer trains on a seeded sample from that pool plus matched variations that change who is asking, the target device, cancellation, file type, date comparison or a filter that would require seeing the image. Its 64,048 rows have SHA-256 685f58db5fa450731e7ca2c74ffd7c91302287b13752515671c11ee65facc671. For a supported scope, both classifiers must agree, each must score at least 0.60 and their average must reach 0.75. These thresholds were selected on development contrasts. They are not calibrated probabilities.
+
+A separate check distinguishes requests for a new page or retry from cancellations and questions about repeating a search. It uses 14,620 rows with SHA-256 cb3645cebb76c697905661da6978a0ca9de4e91d0677a50799390598ea62d6db. Both the original intent and this additional prediction must agree on the requested continuation and the latter must score at least 0.90. Each fresh read still needs a scoped confirmation.
+
+There are 117,390 distinct normalized strings across the five training sets used for the packaged weights. The 1,396,127-byte package has SHA-256 043f544168ec5423de164da7f58bf8312b9da7e9efde5d339ac42c4d8ee5e320. This size excludes the shared encoder.
 
 The 71-item development comparison is a tuning aid. After five rounds the MiniLM-only, sparse-only and combined intent heads classified 65, 69 and 71 cases correctly. On a separate set of 44 development examples the respective progress and withdrawal classifiers scored 40, 41 and 42. These figures do not measure tool execution, handoff, permission handling, full conversations or real-world accuracy. Test the complete release with a fresh comparison set before rollout. Never train on a user's session or on the held-out evaluation labels.
 

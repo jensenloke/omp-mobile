@@ -6,7 +6,8 @@ import {periodName,answerFor,requestFor,verifyPhotos} from '../src/photo-evidenc
 import workbench from '../src/workbench.js'
 import phoneOutput from '../src/phone-output.js'
 const s=(intent,mode='none',folder='none',period='none',amounts=[])=>({
-  intent:[[intent,.98]],mode:[[mode,.99]],folder:[[folder,.97]],period:[[period,.98]],amounts
+  intent:[[intent,.98]],mode:[[mode,.99]],folder:[[folder,.97]],period:[[period,.98]],amounts,
+  ...(['retry','next'].includes(intent)?{resume:[[intent,.98]]}:{})
 })
 const initial=interpret(s('photo','list','none','recent'))
 const scope=interpret(s('scope','none','camera'),initial.media)
@@ -301,6 +302,52 @@ test('a second view of the scope can veto a read and cannot override a withdrawa
   }
   assert.equal(interpret({...input,control:[['withdraw',.85]]}).kind,'cancel')
   assert.equal(interpret({...input,applicability:[['withdraw',.8]]}).kind,'cancel')
+  assert(!interpret({...input,applicability:[['supported',.58]],scopeWords:[['supported',.99]]}).args)
+  assert.equal(interpret({...input,applicability:[['visual',.99]]}).kind,'visual')
+  assert.equal(interpret({...input,applicability:[['explain',.99]]}).kind,'question')
+})
+
+test('a continuation needs both models to request the same read and cannot undo a refusal',()=>{
+  const d={...proof,items:Array(10),count:15}
+  const p={...scope.media,phase:'complete',id:'id1',proof:d,at:Date.now()-60000}
+  for(const kind of ['retry','next']) {
+    const v=s(kind)
+    const yes=interpret(v,p)
+    assert.equal(yes.args.offset,kind==='next'?'10':'0')
+    for(const resume of [undefined,[],[['other',.99]],[[kind,.89]],[[kind,NaN]],[[kind,2]],
+      [[kind==='next'?'retry':'next',1]]]) {
+      const held=interpret({...v,resume},p)
+      assert.equal(held.kind,'clarify')
+      assert(!held.args)
+      assert.equal(held.media.at,p.at)
+      assert.equal(held.media.id,p.id)
+    }
+    const stop=interpret({...v,resume:[['cancel',.99]]},p)
+    assert(!stop.args && !stop.media)
+    assert.equal(stop.kind,'cancel')
+  }
+  for(const kind of ['next','retry','ambiguous']) {
+    const out=interpret(s(kind),{...p,phase:'declined'})
+    assert.equal(out.kind,'declined')
+    assert(!out.args && !out.media)
+  }
+})
+
+test('an uncertain answer mentioning a folder cannot trigger a workspace guess',()=>{
+  const v={...s('other'),mentions:['camera'],applicability:[['supported',.91]]}
+  const reply=interpret(v,initial.media)
+  assert.equal(reply.kind,'where')
+  assert.equal(reply.media.period,'recent')
+  assert.equal(reply.media.mode,'list')
+  assert(!reply.args)
+  assert.equal(interpret({...v,applicability:[['withdraw',.9]]},initial.media).kind,'cancel')
+  const uncertain=interpret({...v,applicability:[['withdraw',.41]]},initial.media)
+  assert(!uncertain.args)
+  assert.equal(uncertain.kind,'where')
+  assert.equal(uncertain.media.folder,null)
+  assert.deepEqual(interpret(s('scope','none','camera'),uncertain.media).args,args)
+  assert.equal(interpret({...v,mentions:[]},initial.media),undefined)
+  assert.equal(interpret(v),undefined)
 })
 
 test('a reference can retain the pending range without changing a fresh all-dates request',()=>{
@@ -315,23 +362,32 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   const {decoder}=await import('../src/conversation-infer.mjs')
   const {readFileSync}=await import('node:fs')
   const pack=JSON.parse(readFileSync(new URL('../src/conversation-weights.json',import.meta.url)))
-  const {reviewer,purpose,...original}=pack
+  const {reviewer,purpose,continuation,...original}=pack
   assert.deepEqual(Object.keys(reviewer.heads),['applicability'])
   assert.deepEqual(Object.keys(purpose.heads),['control'])
+  assert.deepEqual(Object.keys(continuation.heads),['resume'])
   const run=decoder(pack)
+  assert.doesNotThrow(()=>decoder(pack,{requireReviews:true}))
+  for(const name of ['reviewer','continuation','purpose']) {
+    assert.throws(()=>decoder({...pack,[name]:undefined},{requireReviews:true}))
+  }
+  assert.throws(()=>decoder({...pack,reviewer:{...reviewer,wordCheck:null}},{requireReviews:true}))
+  assert.throws(()=>decoder({...pack,heads:{...pack.heads,referencePeriod:null}},{requireReviews:true}))
   assert.equal(run('photo',[]),null)
   const x=new Float32Array(384).fill(1/Math.sqrt(384))
-  const {applicability,scopeWords,control,...proposal}=run('photo',x)
+  const {applicability,scopeWords,control,resume,...proposal}=run('photo',x)
   assert.deepEqual(proposal,decoder(original)('photo',x))
   assert.equal(applicability.length,2)
   assert.equal(scopeWords.length,2)
   assert.equal(proposal.referencePeriod.length,2)
   assert.equal(control.length,2)
+  assert.deepEqual(resume,decoder({...original,continuation})('photo',x).resume)
   assert.deepEqual(control,decoder({...original,purpose})('photo',x).control)
   assert.deepEqual(applicability,decoder({...original,reviewer})('photo',x).applicability)
   const wrong={...reviewer,heads:{...reviewer.heads,folder:reviewer.heads.applicability}}
   assert.throws(()=>decoder({...pack,reviewer:wrong}))
   assert.throws(()=>decoder({...pack,purpose:reviewer}))
+  assert.throws(()=>decoder({...pack,continuation:purpose}))
   assert.throws(()=>decoder({...pack,heads:{...original.heads,control:purpose.heads.control}}))
   const {wordCheck}=reviewer
   assert.throws(()=>decoder({...pack,wordCheck}))

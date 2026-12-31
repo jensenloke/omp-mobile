@@ -2,7 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {features,project} from '../../src/conversation-features.mjs'
 const data=JSON.parse(readFileSync(process.argv[2]))
 const anchors=JSON.parse(readFileSync('anchors.json'))
-const review=['applicability','control','period'].includes(process.argv[3])
+const review=['applicability','control','period','resume'].includes(process.argv[3])
 const tally=new Map()
 for (const [q] of data) {
  for(const key of features(q,anchors).keys.keys())tally.set(key,(tally.get(key)||0)+1)
