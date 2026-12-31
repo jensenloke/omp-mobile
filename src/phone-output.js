@@ -610,7 +610,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
       // Keep the existing largest-file operation. Newest-first metadata
       // cannot substitute for a size ranking.
-      const dialogue=useDaily && legacy?.query!=="largest" && plain && !gate && !retryRead && !followupText && !followupClarification &&
+      const dialogue=useDaily && !clarification && legacy?.query!=="largest" && plain && !gate && !retryRead && !followupText && !followupClarification &&
         !startTask(requestText) && daily.inspect?.(requestText,ctx);
       if (dialogue) {
         // The typed task takes precedence over workspace paths and general

@@ -202,6 +202,18 @@ function prior(ctx) {
   return {state:data.state,tasks:[...data.tasks],done:[...data.done],ids:[...ids],
     inFlight:data.inFlight!==false};
 }
+function settled(s,ctx) {
+  if (!s || !["complete","metadata_only"].includes(s.state) || s.inFlight ||
+      !s.done.length || s.done.length!==s.tasks.length || s.ids.length!==s.done.length ||
+      (s.state==="metadata_only")!==(s.done.includes("screenshots") && !s.done.includes("screen_text"))) return false;
+  const branch=ctx?.sessionManager?.getBranch?.() || [];
+  return s.ids.every((id,i)=>{
+    const rows=branch.filter(e=>e.message?.role==="toolResult" && e.message.toolCallId===id);
+    const result=rows[0]?.message;
+    return id && rows.length===1 && result.toolName==="workbench" && result.isError===false &&
+      Boolean(receipt(s.done[i],messageText(result)));
+  });
+}
 function ack(payload) {
   const {tools,tool_choice,parallel_tool_calls,max_completion_tokens,...base}=payload;
   return {...base,max_tokens:12,messages:[{role:"user",content:"Reply only OK."}]};
@@ -236,8 +248,27 @@ export function createDaily(api, classifier=propose, planner=plan,
     save(t);
   }
   async function decide(t) {
-    if (t.dialogue) return {dialogue:t.dialogue};
     const previous=prior(t.ctx);
+    if (t.dialogue) {
+      const {kind,control}=t.dialogue;
+      // A question about a finished action can look like a new stop order
+      // or a capability question. Only review an already non-executing reply.
+      if (["cancel","help","question"].includes(kind) && control && settled(previous,t.ctx)) {
+        const [act,p]=control;
+        const certain=Number.isFinite(p) && p>=.85 && p<=1;
+        let progress=act==="progress" && certain;
+        const uncertain=kind==="cancel" && (!certain || !["progress","withdraw"].includes(act));
+        if (uncertain) {
+          try {
+            const answer=await planner(t.text,{state:previous.state,tasks:previous.tasks},t.signal);
+            progress=Array.isArray(answer) && answer.length===1 && answer[0]==="progress";
+          } catch {}
+        }
+        if (progress) return {previous,dialogue:{kind:"progress",answer:status(previous)},consulted:uncertain};
+        return {dialogue:t.dialogue,consulted:uncertain};
+      }
+      return {dialogue:t.dialogue};
+    }
     let guess;
     try { guess=classifier(t.text); } catch {}
     const id=guess?.source==="active" ? direct.get(guess.choice) :
@@ -266,11 +297,12 @@ export function createDaily(api, classifier=propose, planner=plan,
   function decision(t) {
     return t.planning ??= decide(t).catch(()=>({}));
   }
-  function commit(t,{previous,guess,id,fast,labels,dialogue}) {
+  function commit(t,{previous,guess,id,fast,labels,dialogue,consulted}) {
     if (dialogue) {
       t.decision=dialogue.kind;
-      t.source="minilm-conversation";
+      t.source=consulted?"qwen":"minilm-conversation";
       t.ready=true;
+      if (dialogue.kind==="progress" && previous) Object.assign(t,previous);
       t.media=dialogue.media;
       t.answer=dialogue.kind==="help" ? t.help : dialogue.answer;
       if (dialogue.kind==="cancel") t.state="cancelled";

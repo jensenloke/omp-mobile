@@ -163,7 +163,12 @@ export function inspect(text,ctx,predictor=predict) {
   const previous=mediaState(ctx)
   try {
     const scores=predictor(text)
-    if(scores)return interpret(scores,previous)
+    if(scores) {
+      const dialogue=interpret(scores,previous)
+      if(!previous && ['cancel','help','question'].includes(dialogue?.kind) && scores.control?.[0])
+        return {...dialogue,control:scores.control[0]}
+      return dialogue
+    }
   } catch {}
   if(previous)return say('clarify','The local intent check was unavailable. No photo search ran.')
 }

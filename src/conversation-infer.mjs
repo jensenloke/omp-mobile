@@ -31,19 +31,24 @@ function headSet(model) {
   }
 }
 
-// The optional scope reviewer sees the same embedding and tokens as the
-// proposer. It can withhold a plan but has no access to tools or arguments.
+// The optional reviews see the same embedding and tokens as the proposer.
+// Their output keys are fixed. Neither can replace a proposal or grant access.
 export function decoder(model) {
   const propose=headSet(model)
-  const reviewer=model.reviewer
-  if(reviewer && (Object.keys(reviewer.heads).length!==1 || !reviewer.heads.applicability))
-    throw Error('Unexpected reviewer heads')
-  const review=reviewer && headSet(reviewer)
+  const reviews=[]
+  let needsVector=model.dense
+  for(const [group,key] of [[model.reviewer,'applicability'],[model.purpose,'control']]) {
+    if(!group)continue
+    if(Object.keys(group.heads).length!==1 || !Object.hasOwn(group.heads,key) || Object.hasOwn(model.heads,key))
+      throw Error('Unexpected reviewer heads')
+    needsVector ||= group.dense
+    reviews.push([key,headSet(group)])
+  }
   return (text,x)=>{
-    if((model.dense || reviewer?.dense) && x?.length!==384)return null
+    if(needsVector && x?.length!==384)return null
     const {keys,amounts,mentions}=features(text,model.anchors)
     const scores=propose(keys,x)
-    if(review)scores.applicability=review(keys,x).applicability
+    for(const [key,review] of reviews)scores[key]=review(keys,x)[key]
     return {...scores,amounts,mentions}
   }
 }

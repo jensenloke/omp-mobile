@@ -294,16 +294,22 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   const {decoder}=await import('../src/conversation-infer.mjs')
   const {readFileSync}=await import('node:fs')
   const pack=JSON.parse(readFileSync(new URL('../src/conversation-weights.json',import.meta.url)))
-  const {reviewer,...original}=pack
+  const {reviewer,purpose,...original}=pack
   assert.deepEqual(Object.keys(reviewer.heads),['applicability'])
+  assert.deepEqual(Object.keys(purpose.heads),['control'])
   const run=decoder(pack)
   assert.equal(run('photo',[]),null)
   const x=new Float32Array(384).fill(1/Math.sqrt(384))
-  const {applicability,...proposal}=run('photo',x)
+  const {applicability,control,...proposal}=run('photo',x)
   assert.deepEqual(proposal,decoder(original)('photo',x))
   assert.equal(applicability.length,2)
+  assert.equal(control.length,2)
+  assert.deepEqual(control,decoder({...original,purpose})('photo',x).control)
+  assert.deepEqual(applicability,decoder({...original,reviewer})('photo',x).applicability)
   const wrong={...reviewer,heads:{...reviewer.heads,folder:reviewer.heads.applicability}}
   assert.throws(()=>decoder({...pack,reviewer:wrong}))
+  assert.throws(()=>decoder({...pack,purpose:reviewer}))
+  assert.throws(()=>decoder({...pack,heads:{...original.heads,control:purpose.heads.control}}))
 })
 
 test('the old largest-file request does not become a newest-first list',async()=>{
@@ -318,6 +324,8 @@ test('the old largest-file request does not become a newest-first list',async()=
     const ctx={...h.ctx,model:{id:payload.model,provider:'phone'}}
     hooks.session_start()
     hooks.context({messages:[{role:'user',content:'Show me the largest camera photos'}]},ctx)
+    assert.equal(count,0)
+    hooks.context({messages:[{role:'user',content:'Where is the Bash approval?'}]},ctx)
     assert.equal(count,0)
     hooks.context({messages:[{role:'user',content:'Which photos are in DCIM today?'}]},ctx)
     assert.equal(count,1)

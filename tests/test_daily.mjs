@@ -378,6 +378,63 @@ test('an interrupted turn is reported after restart without restoring a permit o
   assert.deepEqual(later.state().tasks,[])
 })
 
+test('a question about stopping reports only proven past checks, never a new reading',async()=>{
+  const {inspect}=await import('../src/conversation.js')
+  const marker={customType:'mobile-task-v1',data:{state:'metadata_only',inFlight:false,
+    tasks:['storage','screenshots'],done:['storage','screenshots'],ids:['a','b']}}
+  const row=(id,input,text)=>({message:{role:'toolResult',...reply(event(input,id),text)}})
+  const branch=[row('a',storage,disk),row('b',meta,JSON.stringify(photos)),marker]
+  async function verify(control,plan,expected,called=0,entries=branch,kind='cancel') {
+    const h=harness(plan,{branch:structuredClone(entries)})
+    const dialogue=inspect('SYNTHETIC_REQUEST',h.ctx,()=>({intent:[[kind,.94]],control:[control]}))
+    h.daily.begin('SYNTHETIC_REQUEST',h.ctx,dialogue)
+    noTools(await h.request())
+    assert.equal(h.plans.length,called)
+    assert.equal(h.state().decision,expected)
+    assert.equal(h.consents,0)
+    assert.equal(h.state().ready,true)
+    assert.equal(h.state().inFlight,false)
+    assert.equal((await h.daily.call(event(meta,'new'),h.ctx)).block,true)
+    assert.equal(h.daily.consume('b',meta),false)
+    if(expected==='progress'){
+      assert.deepEqual(h.state().ids,['a','b'])
+      assert.equal(h.state().state,'metadata_only')
+      assert(answer(h).includes('storage and screenshot metadata'))
+      assert(answer(h).includes('sizes and dates only'))
+      assert(!answer(h).includes('8G free'))
+    } else if(expected==='cancel') {
+      assert.deepEqual(h.state().ids,[])
+      assert.equal(h.state().state,'cancelled')
+      assert(!answer(h).includes('checked'))
+    } else {
+      assert.deepEqual(h.state().ids,[])
+      assert.equal(h.state().state,'idle')
+      assert(!answer(h).includes('I checked storage'))
+    }
+  }
+  await verify(['progress',.98],['storage'],'progress')
+  for (const kind of ['help','question']) {
+    await verify(['progress',.98],['storage'],'progress',0,branch,kind)
+    await verify(['progress',.71],['progress'],kind,0,branch,kind)
+    await verify(['withdraw',.98],['cancel'],kind,0,branch,kind)
+    await verify(['progress',.98],['progress'],kind,0,[],kind)
+  }
+  await verify(['withdraw',.94],['progress'],'cancel')
+  await verify(['other',.97],['progress'],'progress',1)
+  await verify(['progress',.51],['progress'],'progress',1)
+  for (const label of [['storage'],['continue'],['progress','storage'],['cancel'],['screen_text'],undefined])
+    await verify(['progress',.7],label,'cancel',1)
+  await verify(['other',.95],()=>{throw Error('offline')},'cancel',1)
+  for (const entries of [
+    [],branch.slice(1),[...branch,branch[0]],[...branch,{message:message('new subject')}],
+    [row('a',storage,'bad receipt'),...branch.slice(1)],
+    [{message:{...branch[0].message,isError:true}},...branch.slice(1)],
+    ...[{inFlight:true},{state:'cancelled'},{state:'pending'},{ids:['a','a']},{ids:[]},
+        {state:'complete'},{ids:['b','a']}].map(fields=>[...branch.slice(0,2),
+          {...marker,data:{...marker.data,...fields}}])
+  ])await verify(['progress',.98],['progress'],'cancel',0,entries)
+})
+
 test('prior state must come from this branch and the immediately preceding turn',async()=>{
   const marker = {customType:'mobile-task-v1',data:{tasks:['storage'],done:['storage'],state:'complete'}}
   for (const branch of [

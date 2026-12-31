@@ -25,12 +25,24 @@ cp anchors.json "$exp/train.py" reviewer/
   shasum -a 256 -c "$exp/reviewer-inputs.sha256"
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
 )
-node "$exp/package.mjs" . conversation-weights.json reviewer
+mkdir purpose
+python3 -IB "$exp/control.py" train.json "$exp/control-excluded.sha256" > purpose/train.json
+cp anchors.json "$exp/train.py" purpose/
+(
+  cd purpose
+  node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
+  node "$exp/vectorize.mjs" train.json control
+  shasum -a 256 -c "$exp/control-inputs.sha256"
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
+)
+node "$exp/package.mjs" . conversation-weights.json reviewer purpose
 ```
 
-The fit used CPython 3.12.3, NumPy 2.1.0 and SciPy 1.18.0 on an ARM64 DGX Spark with a 900 MiB memory limit. The existing inference workloads stayed running. The generator produced 37,060 distinct synthetic strings after normalized overlap exclusion. Thirteen generated question hashes were excluded. Historical positive training examples come from the original phone-checks training sources. No original phone chats are used. The generator output SHA-256 was e60c286eef6388acafb674e13bb70b31c586ed33d0fc4f143ba71fb69e6261ba. Encoder output may vary across CPU platforms. The five proposal heads alone have packaged SHA-256 679e2db78ae0a870d761d444200317975721dd2d83a9796eca385fd5913c3407. The reviewer used 30,909 synthetic rows, including 16,453 reused proposal-training embeddings. Its other examples deliberately contrast withdrawals, references to earlier actions, unsupported date ranges, different sorts, multiple requests and other locations. These two training counts overlap. The reviewer training set has SHA-256 50b747e7e7eed11c182d356c8f894f84d6c9a673587b3a244fd67b06977e0512. The combined 761,032-byte file has SHA-256 7137b39b8fba51c428b08ef3bc444f4a4464e49b7020dec3f331604cfb0a4fac.
+The fit used CPython 3.12.3, NumPy 2.1.0 and SciPy 1.18.0 on an ARM64 DGX Spark with a 900 MiB memory limit. The existing inference workloads stayed running. The generator produced 37,060 distinct synthetic strings after normalized overlap exclusion. Thirteen generated question hashes were excluded. Historical positive training examples come from the original phone-checks training sources. No original phone chats are used. The generator output SHA-256 was e60c286eef6388acafb674e13bb70b31c586ed33d0fc4f143ba71fb69e6261ba. Encoder output may vary across CPU platforms. The five proposal heads alone have packaged SHA-256 679e2db78ae0a870d761d444200317975721dd2d83a9796eca385fd5913c3407. The reviewer used 30,909 synthetic rows, including 16,453 reused proposal-training embeddings. Its other examples deliberately contrast withdrawals, references to earlier actions, unsupported date ranges, different sorts, multiple requests and other locations. These two training counts overlap. The reviewer training set has SHA-256 50b747e7e7eed11c182d356c8f894f84d6c9a673587b3a244fd67b06977e0512. The 761,032-byte package with the scope reviewer alone has SHA-256 7137b39b8fba51c428b08ef3bc444f4a4464e49b7020dec3f331604cfb0a4fac.
 
-The 71-item development comparison is a tuning aid. After five rounds the MiniLM-only, sparse-only and combined intent heads classified 65, 69 and 71 cases correctly. These figures do not measure tool execution, handoff, permission handling, full conversations or real-world accuracy. Test the complete release with a fresh comparison set before rollout. Never train on a user's session or on the held-out evaluation labels.
+The final review distinguishes a question about a previous action from a withdrawal or a different request. It uses 16,135 rows, including 5,622 from proposal training, with SHA-256 38f75a38ccd1372f7f2b50b4d40190574af723d712c05588874b271bdda1a323. It shares the existing 384 features and has its own sparse vocabulary. It runs only as an advisory check. A request for progress can resemble a cancellation or a question about capabilities. If the last task finished and the corresponding receipts still verify, OMP can report what happened. Only a non-executing answer is eligible for this review. An uncertain stop can be checked by Qwen, and only an explicit progress label can change the response. Neither outcome can trigger a new tool. The final 907,715-byte package has SHA-256 6e536ee204a3ad0abbd7a27be76661ff68c54cee98dbf52e36f5cf5a8d60d8fe.
+
+The 71-item development comparison is a tuning aid. After five rounds the MiniLM-only, sparse-only and combined intent heads classified 65, 69 and 71 cases correctly. On a separate set of 44 development examples the respective progress and withdrawal classifiers scored 40, 41 and 42. These figures do not measure tool execution, handoff, permission handling, full conversations or real-world accuracy. Test the complete release with a fresh comparison set before rollout. Never train on a user's session or on the held-out evaluation labels.
 
 ## Execution boundary
 
