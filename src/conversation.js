@@ -15,6 +15,8 @@ const cancelled='Cancelled. No further actions will run.'
 export const declined='Photo search declined. I didn’t read the folder. Ask again to start a new check.'
 const orphan='No active photo request. What should I check, and for which dates?'
 const uncertain='I’m unsure what you want me to check. Please specify the type of file, folder and dates. No lookup ran.'
+const noPhoto='I can count or list image files in one folder. I couldn’t verify that you wanted a photo check on this phone. No lookup ran.'
+const chooseCheck='I couldn’t tell which phone check you wanted to keep. Use /phone menu to choose one. No lookup ran.'
 const timeQuestion='Which period should I use for the photos? Try “today”, “yesterday”, “last 3 days”, “latest 5” or “all”. Dates use file modification time.'
 function predict(text) {
   const r=spawnSync('/home/jensen/.local/bin/node',[model,bundle],{cwd:'/',encoding:'utf8',input:text,timeout:5500,maxBuffer:4096})
@@ -112,11 +114,23 @@ export function interpret(scores,p) {
   // or different task as a supported read, even with a confident folder.
   if(k==='scope'||k==='photo') {
     if(check==='withdraw')return say('cancel',cancelled)
+    const [purpose,probability]=scores.control?.[0]||[]
+    if(purpose==='withdraw' && probability>=.85)return say('cancel',cancelled)
+    if(check==='files')return say('clarify',noPhoto)
+    if(check==='device')return say('clarify',chooseCheck)
     if(check==='past')return say('past','I took that as a comment about an earlier check. No new search ran. Ask for a fresh photo check if you need one.')
     if(check==='outside')return say('clarify','I can check one folder on this phone, without subfolders. Choose DCIM/Camera, Downloads or Documents and tell me what to count or list. No lookup ran.')
     if(check==='multiple')return say('clarify','I can do one photo check at a time. Which part would you like first? No lookup ran.')
-    if(scores.applicability && (!['order','time','supported'].includes(check) || certainty<.55))
+    if((scores.applicability || scores.scopeWords) &&
+       (!['order','time','supported'].includes(check) || !Number.isFinite(certainty) || certainty<.55 || certainty>1))
       return say('clarify',uncertain)
+    // Both views of the scope must agree. Their average score is a
+    // development threshold for abstention, never authorization to read.
+    if(scores.scopeWords) {
+      const [wordScope,w]=scores.scopeWords[0]||[]
+      if(check==='supported' && (wordScope!=='supported' || ![w,certainty].every(x=>Number.isFinite(x)&&x>=0&&x<=1)
+          || (w+certainty)/2<.75))return say('clarify',noPhoto)
+    }
   }
   if(check==='order' && (k==='photo'||k==='scope'||(k==='visual' && certainty>=.90)))
     return say('clarify','This photo check lists files by modification date, newest first. Ask for the latest few photos or for a count and total size. No lookup ran.')
@@ -133,7 +147,11 @@ export function interpret(scores,p) {
     return
   }
   if(k==='scope' && confidence<.54)return p?say('clarify',uncertain):undefined
-  const [mode,mc]=scores.mode[0], [folder,fc]=scores.folder[0], [period,tc]=scores.period[0]
+  const [mode,mc]=scores.mode[0], [folder,fc]=scores.folder[0]
+  // A location can refer to all of the previously requested images. A
+  // separate date prediction for a reply may preserve the existing range.
+  const periodScores=k==='scope' && p && scores.referencePeriod ? scores.referencePeriod : scores.period
+  const [period,tc]=periodScores[0]
   if(k==='scope' && !p)return folders.has(folder) && fc>.6 ? say('orphan',orphan) : undefined
   if(k==='scope' && ['declined','paused'].includes(p.phase))return reference('recap',p)
   const prior=k==='scope'?p:undefined

@@ -8,4 +8,18 @@ for(const [key,dir] of [['reviewer',process.argv[4]],['purpose',process.argv[5]]
   const other=file=>JSON.parse(readFileSync(resolve(dir,file)))
   model[key]={...other('mixed.json'),vocab:other('vocabulary.json')}
 }
+if(process.argv[6]){
+  const dir=resolve(process.argv[6])
+  const calendar=file=>JSON.parse(readFileSync(resolve(dir,file)))
+  const ref=calendar('mixed.json')
+  const words=JSON.parse(readFileSync(resolve(process.argv[4],'sparse.json')))
+  const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+  if(!ref.dense || !ref.sparse || words.dense || !words.sparse ||
+     !same(calendar('vocabulary.json'),model.vocab) || !same(calendar('anchors.json'),model.anchors) ||
+     !same(ref.heads.period.labels,model.heads.period.labels) ||
+     !same(words.heads.applicability.labels,model.reviewer.heads.applicability.labels))
+    throw Error('Incompatible feature or label order')
+  model.heads.referencePeriod=ref.heads.period
+  model.reviewer.wordCheck=words.heads.applicability
+}
 writeFileSync(process.argv[3], JSON.stringify(model)+'\n')

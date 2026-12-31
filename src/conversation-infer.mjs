@@ -2,11 +2,13 @@ import {features,project} from './conversation-features.mjs'
 
 // Load only the data bundled with this release. The trained heads predict
 // concepts. Policy, authority, evidence and all state live outside this module.
-function headSet(model) {
+function headSet(model,wordCheck) {
   if (model.version!==1 || !Array.isArray(model.vocab)) throw Error('Conversation model mismatch')
   const vocab=new Map(model.vocab.map((s,i)=>[s,i]))
-  const start=model.dense?384:0
-  const heads=Object.entries(model.heads).map(([key,{weights,bias,scale,labels}])=>{
+  const entries=Object.entries(model.heads)
+  if(wordCheck)entries.push(['scopeWords',wordCheck])
+  const heads=entries.map(([key,{weights,bias,scale,labels}])=>{
+    const start=model.dense && key!=='scopeWords'?384:0
     const k=labels.length
     const bytes=Buffer.from(weights,'base64')
     const coeff=new Int8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength)
@@ -34,6 +36,8 @@ function headSet(model) {
 // The optional reviews see the same embedding and tokens as the proposer.
 // Their output keys are fixed. Neither can replace a proposal or grant access.
 export function decoder(model) {
+  if(Object.hasOwn(model.heads,'scopeWords') || model.wordCheck || model.purpose?.wordCheck)
+    throw Error('Unexpected scope check')
   const propose=headSet(model)
   const reviews=[]
   let needsVector=model.dense
@@ -42,13 +46,16 @@ export function decoder(model) {
     if(Object.keys(group.heads).length!==1 || !Object.hasOwn(group.heads,key) || Object.hasOwn(model.heads,key))
       throw Error('Unexpected reviewer heads')
     needsVector ||= group.dense
-    reviews.push([key,headSet(group)])
+    if(group.wordCheck && (!group.sparse ||
+       JSON.stringify(group.wordCheck.labels)!==JSON.stringify(group.heads[key].labels)))
+      throw Error('Incompatible scope checks')
+    reviews.push(headSet(group,group.wordCheck))
   }
   return (text,x)=>{
     if(needsVector && x?.length!==384)return null
     const {keys,amounts,mentions}=features(text,model.anchors)
     const scores=propose(keys,x)
-    for(const [key,review] of reviews)scores[key]=review(keys,x)[key]
+    for(const review of reviews)Object.assign(scores,review(keys,x))
     return {...scores,amounts,mentions}
   }
 }

@@ -290,6 +290,27 @@ test('whole-request reviewer can veto a confident folder, never grant a read',()
   assert.equal(interpret({...s('scope','none','none','today'),applicability:[['supported',1]]},unsupported.media).args.order,'today')
 })
 
+test('a second view of the scope can veto a read and cannot override a withdrawal',()=>{
+  const input={...s('photo','stats','camera','today'),applicability:[['supported',.80]],scopeWords:[['supported',.70]]}
+  assert.equal(interpret(input).args.order,'today')
+  for(const scopeWords of [[],[['supported',.69]],[['supported',NaN]],[['supported',2]],[['device',.97]]]) {
+    assert(!interpret({...input,scopeWords}).args)
+  }
+  for(const applicability of [undefined,[],[['supported',NaN]],[['files',.9]],[['device',.98]]]) {
+    assert(!interpret({...input,applicability}).args)
+  }
+  assert.equal(interpret({...input,control:[['withdraw',.85]]}).kind,'cancel')
+  assert.equal(interpret({...input,applicability:[['withdraw',.8]]}).kind,'cancel')
+})
+
+test('a reference can retain the pending range without changing a fresh all-dates request',()=>{
+  const input={...s('scope','none','camera','all'),referencePeriod:[['none',.99]]}
+  assert.equal(interpret(input,initial.media).args.order,'recent')
+  assert.equal(interpret(input).kind,'orphan')
+  assert.equal(interpret({...input,...s('photo','stats','camera','all')},initial.media).args.order,'all')
+  assert.equal(interpret({...input,referencePeriod:[['yesterday',.89]]},initial.media).args.order,'yesterday')
+})
+
 test('reviewer uses the proposer embedding and has no path to overwrite another head',async()=>{
   const {decoder}=await import('../src/conversation-infer.mjs')
   const {readFileSync}=await import('node:fs')
@@ -300,9 +321,11 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   const run=decoder(pack)
   assert.equal(run('photo',[]),null)
   const x=new Float32Array(384).fill(1/Math.sqrt(384))
-  const {applicability,control,...proposal}=run('photo',x)
+  const {applicability,scopeWords,control,...proposal}=run('photo',x)
   assert.deepEqual(proposal,decoder(original)('photo',x))
   assert.equal(applicability.length,2)
+  assert.equal(scopeWords.length,2)
+  assert.equal(proposal.referencePeriod.length,2)
   assert.equal(control.length,2)
   assert.deepEqual(control,decoder({...original,purpose})('photo',x).control)
   assert.deepEqual(applicability,decoder({...original,reviewer})('photo',x).applicability)
@@ -310,6 +333,13 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   assert.throws(()=>decoder({...pack,reviewer:wrong}))
   assert.throws(()=>decoder({...pack,purpose:reviewer}))
   assert.throws(()=>decoder({...pack,heads:{...original.heads,control:purpose.heads.control}}))
+  const {wordCheck}=reviewer
+  assert.throws(()=>decoder({...pack,wordCheck}))
+  assert.throws(()=>decoder({...pack,purpose:{...purpose,wordCheck}}))
+  assert.throws(()=>decoder({...pack,heads:{...original.heads,scopeWords:wordCheck}}))
+  for(const change of [{weights:'AA=='},{labels:wordCheck.labels.toReversed()}]) {
+    assert.throws(()=>decoder({...pack,reviewer:{...reviewer,wordCheck:{...wordCheck,...change}}}))
+  }
 })
 
 test('the old largest-file request does not become a newest-first list',async()=>{
