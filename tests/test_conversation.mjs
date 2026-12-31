@@ -1,13 +1,36 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {inspect,interpret,mediaState,approvePhotos,completedMedia} from '../src/conversation.js'
 import {periodName,answerFor,requestFor,verifyPhotos} from '../src/photo-evidence.js'
 import workbench from '../src/workbench.js'
 import phoneOutput from '../src/phone-output.js'
+test('every reader period, folder, summary and list passes the real client receipt checks',()=>{
+  const script=fileURLToPath(new URL('./photo_receipts.py',import.meta.url))
+  const result=spawnSync('python3',['-IB',script],{encoding:'utf8',timeout:60000,maxBuffer:4*1024*1024})
+  assert.equal(result.status,0,String(result.error||result.stderr))
+  const folders=new Map([['DCIM/Camera','camera'],['Download','download'],['Documents','documents']])
+  const rows=result.stdout.trim().split('\n')
+  // Three folders, all 136 periods, both queries and 19 additional pages per folder.
+  assert.equal(rows.length,3*(136*2+19))
+  for(const row of rows) {
+    const [req,d,now]=JSON.parse(row)
+    const actual=requestFor({mode:req.query,period:req.order,folder:folders.get(req.path),
+      offset:Number(req.offset),snapshot:req.review})
+    assert.deepEqual(actual,req)
+    assert.deepEqual(verifyPhotos(actual,JSON.stringify(d),now),d)
+    assert.equal(verifyPhotos(actual,JSON.stringify(d),now+86400000),undefined)
+    const answer=answerFor(d)
+    assert(answer.includes(d.path) && answer.includes(periodName(d.order)))
+    assert(d.items.every(i=>answer.includes(i.name)))
+    assert.equal(answer.includes('Say “next”'),req.query==='list'&&d.offset+d.items.length<d.count)
+  }
+})
 const s=(intent,mode='none',folder='none',period='none',amounts=[])=>({
   intent:[[intent,.98]],mode:[[mode,.99]],folder:[[folder,.97]],period:[[period,.98]],amounts,
-  ...(['retry','next'].includes(intent)?{resume:[[intent,.98]]}:{})
+  ...(['retry','next'].includes(intent)?{resume:[[intent,.98]],navigation:[[intent,.98]]}:{})
 })
 const initial=interpret(s('photo','list','none','recent'))
 const scope=interpret(s('scope','none','camera'),initial.media)
@@ -307,14 +330,25 @@ test('a second view of the scope can veto a read and cannot override a withdrawa
   assert.equal(interpret({...input,applicability:[['explain',.99]]}).kind,'question')
 })
 
-test('a continuation needs both models to request the same read and cannot undo a refusal',()=>{
+test('mentioned and withdrawn checks cannot produce photo offers',()=>{
+  for(const v of [s('photo','stats','camera','recent'),s('scope','none','camera')]) {
+    assert(interpret(v,initial.media).args)
+    for(const [act,kind] of [['mention','clarify'],['cancel','cancel']]) {
+      const d=interpret({...v,resume:[[act,.9]]},initial.media)
+      assert.equal(d.kind,kind)
+      assert(!d.args && !d.media)
+    }
+  }
+})
+
+test('a continuation needs agreement on the read and cannot undo a refusal',()=>{
   const d={...proof,items:Array(10),count:15}
   const p={...scope.media,phase:'complete',id:'id1',proof:d,at:Date.now()-60000}
   for(const kind of ['retry','next']) {
     const v=s(kind)
     const yes=interpret(v,p)
     assert.equal(yes.args.offset,kind==='next'?'10':'0')
-    for(const resume of [undefined,[],[['other',.99]],[[kind,.89]],[[kind,NaN]],[[kind,2]],
+    for(const resume of [undefined,[],[['other',.99]],[[kind,.79]],[[kind,NaN]],[[kind,2]],
       [[kind==='next'?'retry':'next',1]]]) {
       const held=interpret({...v,resume},p)
       assert.equal(held.kind,'clarify')
@@ -325,6 +359,18 @@ test('a continuation needs both models to request the same read and cannot undo 
     const stop=interpret({...v,resume:[['cancel',.99]]},p)
     assert(!stop.args && !stop.media)
     assert.equal(stop.kind,'cancel')
+    assert(interpret({...v,navigation:[[kind,.8]]},p).args)
+    assert(interpret({...v,resume:[[kind,.8]]},p).args)
+    assert(!interpret({...v,resume:[[kind,.88]],navigation:[[kind,.88]]},p).args)
+    for(const navigation of [undefined,[],[['other',.98]],[['cancel',.4]],[[kind,.79]],[[kind,NaN]],[[kind,2]],
+                            [[kind==='next'?'retry':'next',1]]]) {
+      const blocked=interpret({...v,navigation},p)
+      assert(!blocked.args)
+      assert.equal(blocked.kind,'clarify')
+    }
+    const withdrawal=interpret({...v,navigation:[['cancel',.6]]},p)
+    assert.equal(withdrawal.kind,'cancel')
+    assert(!withdrawal.media && !withdrawal.args)
   }
   for(const kind of ['next','retry','ambiguous']) {
     const out=interpret(s(kind),{...p,phase:'declined'})
@@ -362,32 +408,35 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   const {decoder}=await import('../src/conversation-infer.mjs')
   const {readFileSync}=await import('node:fs')
   const pack=JSON.parse(readFileSync(new URL('../src/conversation-weights.json',import.meta.url)))
-  const {reviewer,purpose,continuation,...original}=pack
+  const {reviewer,purpose,continuation,navigation,...original}=pack
   assert.deepEqual(Object.keys(reviewer.heads),['applicability'])
   assert.deepEqual(Object.keys(purpose.heads),['control'])
   assert.deepEqual(Object.keys(continuation.heads),['resume'])
+  assert.deepEqual(Object.keys(navigation.heads),['navigation'])
   const run=decoder(pack)
   assert.doesNotThrow(()=>decoder(pack,{requireReviews:true}))
-  for(const name of ['reviewer','continuation','purpose']) {
+  for(const name of ['reviewer','continuation','purpose','navigation']) {
     assert.throws(()=>decoder({...pack,[name]:undefined},{requireReviews:true}))
   }
   assert.throws(()=>decoder({...pack,reviewer:{...reviewer,wordCheck:null}},{requireReviews:true}))
   assert.throws(()=>decoder({...pack,heads:{...pack.heads,referencePeriod:null}},{requireReviews:true}))
   assert.equal(run('photo',[]),null)
   const x=new Float32Array(384).fill(1/Math.sqrt(384))
-  const {applicability,scopeWords,control,resume,...proposal}=run('photo',x)
+  const {applicability,scopeWords,control,resume,navigation:nav,...proposal}=run('photo',x)
   assert.deepEqual(proposal,decoder(original)('photo',x))
   assert.equal(applicability.length,2)
   assert.equal(scopeWords.length,2)
   assert.equal(proposal.referencePeriod.length,2)
   assert.equal(control.length,2)
   assert.deepEqual(resume,decoder({...original,continuation})('photo',x).resume)
+  assert.deepEqual(nav,decoder({...original,navigation})('photo',x).navigation)
   assert.deepEqual(control,decoder({...original,purpose})('photo',x).control)
   assert.deepEqual(applicability,decoder({...original,reviewer})('photo',x).applicability)
   const wrong={...reviewer,heads:{...reviewer.heads,folder:reviewer.heads.applicability}}
   assert.throws(()=>decoder({...pack,reviewer:wrong}))
   assert.throws(()=>decoder({...pack,purpose:reviewer}))
   assert.throws(()=>decoder({...pack,continuation:purpose}))
+  assert.throws(()=>decoder({...pack,navigation:continuation}))
   assert.throws(()=>decoder({...pack,heads:{...original.heads,control:purpose.heads.control}}))
   const {wordCheck}=reviewer
   assert.throws(()=>decoder({...pack,wordCheck}))

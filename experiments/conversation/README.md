@@ -15,7 +15,7 @@ node "$exp/vectorize.mjs" train.json
 cp "$exp/train.py" .
 shasum -a 256 -c "$exp/inputs.sha256"
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
-mkdir reviewer subject complete purpose period follow
+mkdir reviewer subject complete purpose period follow act
 python3 -IB "$exp/applicability.py" train.json "$exp/reviewer-excluded.sha256" > reviewer/train.json
 python3 -IB "$exp/subject.py" reviewer/train.json "$exp/subject-excluded.sha256" > subject/train.json
 python3 -IB "$exp/complete.py" subject/train.json "$exp/complete-excluded.sha256" > complete/train.json
@@ -54,7 +54,16 @@ cp anchors.json "$exp/train.py" follow/
   shasum -a 256 -c "$exp/follow-inputs.sha256"
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
 )
-node "$exp/package.mjs" . conversation-weights.json complete purpose period follow
+python3 -IB "$exp/act.py" follow/train.json complete/train.json "$exp/act-excluded.sha256" > act/train.json
+cp anchors.json "$exp/train.py" act/
+(
+  cd act
+  node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
+  node "$exp/vectorize.mjs" train.json resume
+  shasum -a 256 -c "$exp/act-inputs.sha256"
+  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
+)
+node "$exp/package.mjs" . conversation-weights.json complete purpose period act follow
 shasum -a 256 conversation-weights.json
 ```
 
@@ -68,9 +77,11 @@ The extra date classifier applies only to replies about a previous request. It d
 
 The selected scope reviewer trains on a seeded sample from that pool plus matched variations that change who is asking, the target device, cancellation, file type, date comparison or a filter that would require seeing the image. Its 64,048 rows have SHA-256 685f58db5fa450731e7ca2c74ffd7c91302287b13752515671c11ee65facc671. For a supported scope, both classifiers must agree, each must score at least 0.60 and their average must reach 0.75. These thresholds were selected on development contrasts. They are not calibrated probabilities.
 
-A separate check distinguishes requests for a new page or retry from cancellations and questions about repeating a search. It uses 14,620 rows with SHA-256 cb3645cebb76c697905661da6978a0ca9de4e91d0677a50799390598ea62d6db. Both the original intent and this additional prediction must agree on the requested continuation and the latter must score at least 0.90. Each fresh read still needs a scoped confirmation.
+A navigation check distinguishes requests for a new page or retry from cancellations and questions about repeating a search. It uses 14,620 rows with SHA-256 cb3645cebb76c697905661da6978a0ca9de4e91d0677a50799390598ea62d6db. The broader speech act classifier uses these and other examples to recognise direct requests, mere mentions and withdrawals. Its 51,310 rows have SHA-256 94c0567cb9fc8a9575b16d8360cfa4da15359286967fe412483d2d5ed33e2a3c. Both classifiers see the same input and share training examples. Their agreement is a conservative decision rule. It gives no independent estimate of correctness.
 
-There are 117,390 distinct normalized strings across the five training sets used for the packaged weights. The 1,396,127-byte package has SHA-256 043f544168ec5423de164da7f58bf8312b9da7e9efde5d339ac42c4d8ee5e320. This size excludes the shared encoder.
+A confident mention or cancellation can block a photo offer. For another page or a retry the original intent and both extra predictions must agree. Both extra scores must reach 0.80 and one must reach 0.90. The specialist can veto a requested continuation even if the broader classifier was sure. On disagreement OMP withholds the proposal. Each fresh read still needs a scoped confirmation.
+
+There are 140,503 distinct normalized strings across the six training sets used for the packaged weights. The 1,580,774-byte package has SHA-256 9ada5e2dcadbe02660e71a4419db8833f61e27258c7463efe47c950fc7f29ea5. This size excludes the shared encoder.
 
 The 71-item development comparison is a tuning aid. After five rounds the MiniLM-only, sparse-only and combined intent heads classified 65, 69 and 71 cases correctly. On a separate set of 44 development examples the respective progress and withdrawal classifiers scored 40, 41 and 42. These figures do not measure tool execution, handoff, permission handling, full conversations or real-world accuracy. Test the complete release with a fresh comparison set before rollout. Never train on a user's session or on the held-out evaluation labels.
 

@@ -104,11 +104,16 @@ function followUp(kind,p,scores) {
   if(['declined','paused'].includes(p.phase))return reference('recap',p)
   const [label,score]=scores.resume?.[0]||[]
   if(label==='cancel' && Number.isFinite(score) && score>=.8 && score<=1)return say('cancel',cancelled)
+  // A specialist can veto a continuation even when the broader speech
+  // classifier is confident. Neither prediction can initiate a read.
+  const [nav,weight]=scores.navigation?.[0]||[]
+  if(nav==='cancel' && Number.isFinite(weight) && weight>=.5 && weight<=1)return say('cancel',cancelled)
   const decision=reference(kind,p)
   if(!decision.args)return decision
   // A reference can describe an action without requesting it. Every proposed
   // extra read must have its own positive decision and fresh confirmation.
-  if(label===kind && Number.isFinite(score) && score>=.9 && score<=1)return decision
+  if(nav===kind && label===kind && [weight,score].every(n=>Number.isFinite(n)&&n>=.8&&n<=1) &&
+     Math.max(weight,score)>=.9)return decision
   const media=p.phase==='complete'?completedMedia(p,p.proof,p.id,p.at):asState(p,p.phase)
   return say('clarify','No new search ran. Say “next page” to continue a list, “retry” to repeat a check, or “cancel” to stop.',media)
 }
@@ -143,6 +148,11 @@ export function interpret(scores,p) {
     if(check==='files')return say('clarify',noPhoto)
     if(check==='device')return say('clarify',chooseCheck)
     if(check==='past')return say('past','I took that as a comment about an earlier check. No new search ran. Ask for a fresh photo check if you need one.')
+    const [act,strength]=scores.resume?.[0]||[]
+    if(Number.isFinite(strength) && strength>=.8 && strength<=1) {
+      if(act==='cancel')return say('cancel',cancelled)
+      if(act==='mention')return say('clarify','I didn’t take that as a request to search. No lookup ran. To start one, ask for a photo count or a list of names.')
+    }
     if(check==='outside')return say('clarify',oneFolder)
     if(check==='multiple')return say('clarify','I can do one photo check at a time. Which part would you like first? No lookup ran.')
     if((scores.applicability || scores.scopeWords) &&
