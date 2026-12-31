@@ -1,0 +1,35 @@
+import {features,project} from './conversation-features.mjs'
+
+// Load only the data bundled with this release. The four heads predict
+// concepts. Policy, authority, evidence and all state live outside this module.
+export function decoder(model) {
+  if (model.version!==1 || !Array.isArray(model.vocab)) throw Error('Conversation model mismatch')
+  const vocab=new Map(model.vocab.map((s,i)=>[s,i]))
+  const start=model.dense?384:0
+  const heads=Object.entries(model.heads).map(([key,{weights,bias,scale,labels}])=>{
+    const k=labels.length
+    const bytes=Buffer.from(weights,'base64')
+    const coeff=new Int8Array(bytes.buffer,bytes.byteOffset,bytes.byteLength)
+    if(coeff.length!==(start+(model.sparse?vocab.size:0))*k || scale.length!==k || bias.length!==k)
+      throw Error('Invalid dimensions')
+    return [key,(x,s)=>{
+      const logits=new Float64Array(k)
+      for(let i=0;i<start;i++) for(let j=0;j<k;j++) logits[j]+=x[i]*coeff[i*k+j]
+      if(model.sparse)for(const [i,v] of s)for(let j=0;j<k;j++)logits[j]+=v*coeff[(i+start)*k+j]
+      for(let j=0;j<k;j++) logits[j]=logits[j]*scale[j]+bias[j]
+      const max=Math.max(...logits)
+      const exp=logits.map(v=>Math.exp(v-max)),total=exp.reduce((a,b)=>a+b,0)
+      const ranking=Array.from(labels, (label,i)=>[label,Math.round(1e5*exp[i]/total)/1e5])
+      ranking.sort((a,b)=>b[1]-a[1])
+      if(!Number.isFinite(total)) throw Error('Invalid model output')
+      return ranking.slice(0,2)
+    }]
+  })
+  return (text,x)=>{
+    if(model.dense && x?.length!==384)return null
+    const {keys,amounts}=features(text)
+    const s=model.sparse?project(keys,vocab):[]
+    const scores=Object.fromEntries(heads.map(([name,fn])=>[name,fn(x,s)]))
+    return {...scores,amounts}
+  }
+}

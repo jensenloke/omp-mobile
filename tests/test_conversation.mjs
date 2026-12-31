@@ -1,0 +1,205 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {createDaily} from '../src/daily.js'
+import {inspect,interpret,mediaState,approvePhotos,completedMedia} from '../src/conversation.js'
+import {periodName,answerFor,requestFor,verifyPhotos} from '../src/photo-evidence.js'
+import workbench from '../src/workbench.js'
+import phoneOutput from '../src/phone-output.js'
+const s=(intent,mode='none',folder='none',period='none',amounts=[])=>({
+  intent:[[intent,.98]],mode:[[mode,.99]],folder:[[folder,.97]],period:[[period,.98]],amounts
+})
+const initial=interpret(s('photo','list','none','recent'))
+const scope=interpret(s('scope','none','camera'),initial.media)
+const args=scope.args
+const day=new Date().toISOString().slice(0,10)
+const proof={op:'photo_inventory',path:'DCIM/Camera',query:'list',order:'recent',offset:0,
+  zone:'UTC',day,count:2,bytes:120,snapshot:'a'.repeat(64),
+  items:[{name:'private-test.jpg',bytes:70,date:day,modified:Date.parse(day)+200},
+         {name:'other.jpg',bytes:50,date:day,modified:Date.parse(day)}]}
+const user={role:'user',content:'Synthetic request'}
+const schema=Object.fromEntries(['op','path','order','limit','offset','query','review','command','i'].map(k=>[k,{type:'string'}]))
+const wb={type:'function',function:{name:'workbench',parameters:{type:'object',properties:schema}}}
+const payload={model:'qwen4-35b-a3b-32k',tools:[wb],messages:[user]}
+const call={toolName:'workbench',toolCallId:'receipt1',input:{...args}}
+const result={role:'toolResult',...call,isError:false,content:[{type:'text',text:JSON.stringify(proof)}]}
+const entry=message=>({message})
+function harness(pick=1) {
+  const branch=[entry(user)],dialogs=[]
+  const api={appendEntry:(customType,data)=>branch.push({customType,data:structuredClone(data)})}
+  const ctx={sessionManager:{getBranch:()=>branch},signal:new AbortController().signal,hasUI:true,
+    ui:{select:async (title,labels,opts)=>{
+      dialogs.push(title)
+      assert.equal(opts.initialIndex,0)
+      assert.equal(labels[0],'Cancel')
+      assert.equal(opts.timeout,undefined)
+      return labels[pick]
+    }}}
+  const daily=createDaily(api,()=>assert.fail(),()=>assert.fail())
+  return {branch,dialogs,ctx,api,daily,
+    start:async(plan=scope,body=payload)=>{daily.begin('fixture',ctx,plan);await daily.prepare(body);return daily.request(body,'help',()=>({fallback:true}))},
+    answer:()=>daily.finish().content[0].text}
+}
+
+test('follow-up retains the task, withholds authority and scopes one page',()=>{
+  assert.equal(initial.kind,'where')
+  assert(initial.answer.includes('3 calendar days'))
+  assert(!initial.args)
+  assert.deepEqual(args,{op:'photo_inventory',path:'DCIM/Camera',query:'list',order:'recent',limit:'10',offset:'0',review:'start'})
+  assert.equal(interpret(s('scope','none','camera')).kind,'orphan')
+  const r=interpret(s('photo','stats','none','days',[4]))
+  const x=interpret(s('scope','none','documents'),r.media)
+  assert.deepEqual([x.args.order,x.args.path,x.args.query],['days-4','Documents','stats'])
+  assert.equal(interpret(s('photo','list','none','today'),r.media).kind,'where')
+  assert.equal(interpret(s('cancel'),r.media).media,undefined)
+  assert.equal(interpret(s('other'),r.media),undefined)
+  for (const k of ['help','attribution','question','visual','cancel'])assert(!interpret(s(k),r.media).args)
+})
+test('unsupported times, quantities and locations clarify before presenting a tool',()=>{
+  for(const v of [s('photo','list','camera','unclear'),s('photo','list','camera','days',[]),s('photo','stats','camera','days',[0]),
+    s('photo','stats','camera','days',[32]),s('photo','stats','camera','top',[101]),s('photo','stats','camera','today',[5]),
+    s('photo','stats','camera','top',[3,5]),s('photo','stats','unknown','today')]){
+    assert(!interpret(v).args)
+  }
+  const when=interpret(s('photo','list','camera','unclear')).media
+  assert.equal(interpret(s('scope','none','none','yesterday'),when).args.order,'yesterday')
+  assert.equal(interpret(s('photo','stats','camera','top',[5])).args.order,'top-5')
+  assert.notEqual(periodName('calendar'),periodName('days-7'))
+  assert(!requestFor({folder:'/sdcard',mode:'list',period:'all'}))
+  assert(!requestFor({folder:'camera',mode:'list',period:'all',offset:10}))
+})
+test('avoid new model process for supported battery levels',()=>{
+  let count=0
+  inspect('How full is my battery?',{},()=>{count++})
+  assert.equal(count,0)
+})
+test('the UI has a visible exact scope. Only matching single use can finish',async()=>{
+  const h=harness()
+  const req=await h.start()
+  assert.equal(h.dialogs.length,1)
+  assert(h.dialogs[0].includes('DCIM/Camera')&&h.dialogs[0].includes('3 calendar days'))
+  assert.equal(req.tool_choice,'required')
+  assert.equal(req.tools.length,1)
+  assert.equal(req.tools[0].function.parameters.additionalProperties,false)
+  assert(!h.daily.consume(call.toolCallId,args))
+  assert.deepEqual((await h.daily.call(call,h.ctx)).input,args)
+  assert((await h.daily.call(call,h.ctx)).block)
+  assert(!h.daily.consume('wrong',args))
+  assert(!h.daily.consume(call.toolCallId,{...args,query:'stats'}))
+  assert(h.daily.consume(call.toolCallId,args))
+  assert(!h.daily.consume(call.toolCallId,args))
+  h.daily.result(result)
+  const ack=await h.daily.request(payload)
+  assert(!ack.tools && !JSON.stringify(ack).includes('private-test'))
+  assert(h.answer().includes('private-test.jpg') && h.answer().includes('120 bytes'))
+  assert.deepEqual(h.branch.at(-1).data.done,['photos'])
+})
+test('no action on decline, missing UI, late, expired or abandoned choice',async()=>{
+  for(const pick of [0,2]) {
+    const h=harness(pick)
+    const req=await h.start()
+    assert(!req.tools)
+    assert((await h.daily.call(call,h.ctx)).block)
+    assert(!h.daily.consume(call.toolCallId,args))
+    assert(h.answer().includes('declined'))
+    const p=mediaState(h.ctx)
+    for (const k of ['retry','next','recap','scope']) assert(!interpret(s(k,'none','camera'),p).args)
+  }
+  const h=harness()
+  h.ctx.hasUI=false
+  assert(!(await h.start()).tools)
+  h.ctx.hasUI=true
+  h.ctx.ui.select=async(_,labels)=>{await new Promise(r=>setTimeout(r,12));return labels[1]}
+  assert(!await approvePhotos(h.ctx,args,h.ctx.signal,2))
+  const pending=h.start()
+  await new Promise(r=>setTimeout(r,4))
+  h.daily.reset()
+  assert(!(await pending).tools)
+  assert(!h.daily.consume(call.toolCallId,args))
+})
+test('incorrect proposal, missing authority or missing receipt never becomes an answer',async()=>{
+  for (const bad of [{toolName:'bash'},{input:{...args,offset:'10'}},{input:{...args,path:'Documents'}},{input:{...args,extra:'x'}},{toolCallId:''}]) {
+    const h=harness()
+    await h.start()
+    assert((await h.daily.call({...call,...bad},h.ctx)).block)
+    assert(!h.daily.consume(call.toolCallId,args))
+    const ack=await h.daily.request(payload)
+    assert(!ack.tools)
+    assert(!h.answer().includes('120 bytes'))
+  }
+  for(const bad of [{toolCallId:'wrong'},{input:{...args,query:'stats'}},{isError:true},{toolName:'bash'},{}]) {
+    const h=harness()
+    await h.start()
+    await h.daily.call(call,h.ctx)
+    if(Object.keys(bad).length)h.daily.consume(call.toolCallId,args)
+    h.daily.result({...result,...bad})
+    assert(!(await h.daily.request(payload)).tools)
+    assert(!h.answer().includes('120 bytes'))
+  }
+})
+test('a failed operation stops with no workspace guess. A retry requires new approval',async()=>{
+  const h=harness()
+  await h.start()
+  await h.daily.call(call,h.ctx)
+  h.daily.consume(call.toolCallId,args)
+  h.daily.result({...result,isError:true,content:'missing'})
+  assert(h.answer().includes('missing')&&h.answer().includes('retry'))
+  assert(!(await h.daily.request(payload)).tools)
+  const retry=interpret(s('retry'),mediaState(h.ctx))
+  assert.equal(retry.args.path,'DCIM/Camera')
+  assert.equal((await h.start(retry)).tool_choice,'required')
+  assert.equal(h.dialogs.length,2)
+})
+test('recap after resume verifies original receipt and drops stale scope',()=>{
+  const h=harness()
+  const checked=completedMedia(scope.media,proof,'receipt1')
+  h.branch.push(entry(result))
+  h.api.appendEntry('mobile-task-v1',{state:'complete',done:['photos'],ids:['receipt1'],media:checked,inFlight:false})
+  h.branch.push(entry({role:'assistant',content:'invented 999 bytes'}),entry(user))
+  const p=mediaState(h.ctx)
+  const recap=interpret(s('recap'),p)
+  assert(!recap.args&&recap.answer.includes('120 bytes')&&!recap.answer.includes('999'))
+  assert.equal(interpret(s('next'),p).args,undefined)
+  h.branch.push(entry(user))
+  assert(!mediaState(h.ctx))
+  h.branch.shift();h.branch.shift();h.branch.pop()
+  assert.equal(mediaState(h.ctx).phase,'paused')
+  assert(!interpret(s('recap'),mediaState(h.ctx)).answer.includes('120 bytes'))
+})
+test('continuation requires a matching snapshot and page',()=>{
+  const d={...proof,count:18,bytes:5000,items:Array.from({length:10},(_,i)=>({name:i+'.jpg',modified:Date.parse(day)-i+50,date:day,bytes:1}))}
+  const p={mode:'list',period:'recent',folder:'camera',phase:'complete',proof:d,id:'receipt1',at:Date.now()}
+  const next=interpret(s('next'),p)
+  assert.equal(next.args.review,d.snapshot)
+  assert.equal(next.args.offset,'10')
+  assert(!verifyPhotos(next.args,JSON.stringify(d)))
+  assert(!verifyPhotos(next.args,JSON.stringify({...d,offset:10,snapshot:'c'.repeat(64),items:d.items.slice(0,8)})))
+  assert(verifyPhotos(next.args,JSON.stringify({...d,offset:10,items:d.items.slice(0,8)})))
+})
+test('cross-scope, incomplete, out-of-order or unsafe evidence is rejected',()=>{
+  assert(verifyPhotos(args,JSON.stringify(proof)))
+  const [a,b]=proof.items
+  const wrong=[{op:'find'},{query:'stats'},{order:'all'},{path:'Download'},{offset:1},{items:[b,a]},
+    {items:[a]},{items:[a,a]},{items:[a,{...b,name:'bad\nfile.jpg'}]},{items:[a,{...b,date:'2020-01-01'}]},
+    {items:[a,{...b,modified:b.modified-86400000*4,date:new Date(b.modified-86400000*4).toISOString().slice(0,10)}]},
+    {items:[a,{...b,raw:'injected'}]},{count:-1},{count:1},{count:0},{bytes:121},{bytes:null},{bytes:119},
+    {zone:'undefined'},{day:'1990-01-01'},{snapshot:'wrong'},{extra:'j'}]
+  for (const patch of wrong) assert(!verifyPhotos(args,JSON.stringify({...proof,...patch})),JSON.stringify(patch))
+  assert(!verifyPhotos(args,'broken'))
+  assert.equal(answerFor(proof).includes('modification'),true)
+  console.log('malformed or mismatched receipt cases',wrong.length+1)
+})
+test('Workbench cannot use the internal operation without one-shot authority',async()=>{
+  let tool
+  workbench({on:()=>{},registerTool:value=>{tool=value}},undefined,()=>false)
+  assert.equal((await tool.execute('unknown',args)).isError,true)
+})
+test('redact filenames and untrusted metadata after a provider change',()=>{
+  const ctx={model:{provider:'other',id:'remote'}}
+  const handlers={}
+  const api={on:(k,v)=>{handlers[k]=v}}
+  phoneOutput(api)
+  const messages=[entry(user).message,result,{role:'assistant',content:answerFor(proof)},user]
+  const filtered=handlers.context({messages},ctx)
+  assert(filtered.messages)
+  assert(!JSON.stringify(filtered.messages).includes('private-test.jpg'))
+})

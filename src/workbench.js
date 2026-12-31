@@ -29,6 +29,17 @@ export default function(api, createOnly = () => false, consumeReview = () => fal
       }
       // The tool_call hook confirms model proposals before execution.
       if (input.review === "confirm" && ["find","extract"].includes(input.op)) delete input.review;
+      if (input.op==="photo_inventory") {
+        if (!files || !consumeReview(id,input)) return result("No approved photo lookup.",true);
+        const run=spawnSync("/usr/bin/python3",["-IB",base+"/photo_inventory.py"],{
+          cwd:"/",input:JSON.stringify(input),encoding:"utf8",timeout:16000,maxBuffer:32768
+        });
+        if (run.error || run.status!==0) {
+          const code=run.stdout?.trim();
+          return result(["missing","access","changed","oversize","timezone"].includes(code)?code:"unavailable",true);
+        }
+        return result(run.stdout.trim());
+      }
       if (input.op==="phone_review") {
         if (!files || !consumeReview(id,input)) return result("No approved screenshot lookup.",true);
         const run=spawnSync("/usr/bin/python3",["-IB",base+"/phone_review.py"],{

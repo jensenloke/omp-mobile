@@ -6,6 +6,8 @@ import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
 import {planPrompt,scopePrompt} from "./daily-plan.js";
+import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
+import {prefix as photoPrefix,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
 
 const home = "/data/data/com.termux/files/home";
@@ -197,7 +199,7 @@ export function createDaily(api, classifier=propose, planner=plan,
   function reset(){ turn?.controller.abort(); turn=permit=undefined; }
   const save=t=>{
     const {state,tasks,done,source,reviewed,ready,decision,ids}=t;
-    api.appendEntry(taskType,{state,tasks:[...tasks],done:[...done],source,reviewed,ready,decision,ids:[...ids],inFlight:Boolean(t.inFlight)});
+    api.appendEntry(taskType,{state,tasks:[...tasks],done:[...done],source,reviewed,ready,decision,ids:[...ids],inFlight:Boolean(t.inFlight),...(t.media?{media:t.media}:{})});
   };
   function stop(t,message) {
     t.answer=message;
@@ -207,6 +209,7 @@ export function createDaily(api, classifier=propose, planner=plan,
     save(t);
   }
   async function decide(t) {
+    if (t.dialogue) return {dialogue:t.dialogue};
     const previous=prior(t.ctx);
     let guess;
     try { guess=classifier(t.text); } catch {}
@@ -224,7 +227,24 @@ export function createDaily(api, classifier=propose, planner=plan,
   function decision(t) {
     return t.planning ??= decide(t).catch(()=>({}));
   }
-  function commit(t,{previous,guess,id,fast,labels}) {
+  function commit(t,{previous,guess,id,fast,labels,dialogue}) {
+    if (dialogue) {
+      t.decision=dialogue.kind;
+      t.source="minilm-conversation";
+      t.ready=true;
+      t.media=dialogue.media;
+      t.answer=dialogue.kind==="help" ? t.help : dialogue.answer;
+      if (dialogue.kind==="cancel") t.state="cancelled";
+      if (dialogue.args) {
+        t.tasks=["photos"];
+        t.state="pending";
+      } else if (t.media?.phase==="complete") {
+        t.state="complete";
+        t.tasks=["photos"]; t.done=["photos"]; t.ids=[t.media.id];
+      }
+      save(t);
+      return;
+    }
     t.ready=guess?.ready===1;
     t.reviewed=guess?.reviewed===true;
     if (!labels && previous?.tasks.length) {
@@ -256,7 +276,7 @@ export function createDaily(api, classifier=propose, planner=plan,
       return;
     }
     if (k==="visual") {
-      t.answer="I can’t see what the image shows with this text-only model. If the value is written in your latest screenshot, ask me to read its text. I’ll ask for approval first. No live reading was taken.";
+      t.answer=visualLimit;
     } else if (k==="progress" || k==="continue") {
       Object.assign(t,previous || {});
       // Only unfinished, unissued reads can resume. A lost receipt, a denial
@@ -278,12 +298,14 @@ export function createDaily(api, classifier=propose, planner=plan,
   }
   return {
     reset,
-    begin(text,ctx) {
+    inspect,
+    photoAnswer(text) { return text?.includes(photoPrefix); },
+    begin(text,ctx,dialogue) {
       reset();
       if (!text?.trim() || text.length>2048) return;
       const controller=new AbortController();
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal;
-      turn={text,ctx,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
+      turn={text,ctx,dialogue,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
     },
     get active(){return Boolean(turn && !turn.pass);},
     get present(){return Boolean(turn);},
@@ -315,7 +337,7 @@ export function createDaily(api, classifier=propose, planner=plan,
       if (t.answer || t.halted || t.done.length===t.tasks.length) return ack(payload);
       const key=t.tasks[t.done.length];
       const spec=payload.tools?.find(tool=>tool.type==="function" && tool.function?.name==="workbench")?.function.parameters;
-      const args=ops.get(key);
+      const args=key==="photos" ? t.dialogue.args : ops.get(key);
       if (!spec || !Object.keys(args).every(k=>{
         const f=spec.properties?.[k];
         return f?.type==="string" && Object.keys(f).every(name=>["type","description"].includes(name));
@@ -323,13 +345,28 @@ export function createDaily(api, classifier=propose, planner=plan,
         stop(t,"This tool is unavailable with the current permissions. No new action ran.");
         return ack(payload);
       }
+      if (key==="photos") {
+        if (t.reviewing) return ack(payload);
+        t.reviewing=true;
+        const approved=await approvePhotos(t.ctx,args,t.signal);
+        if (t!==turn || t.signal.aborted || t.halted) return ack(payload);
+        if (!approved) {
+          t.media={...t.media,phase:"declined"};
+          t.state="cancelled";
+          t.answer=declined;
+          save(t);
+          return ack(payload);
+        }
+        t.approved=Object.freeze({...args});
+      }
       t.current={key,args};
       return verifiedRead(t.current.args,true).request(payload) || ack(payload);
     },
     async call(event,ctx) {
       const t=turn, c=t?.current;
       const {i,...input}=event.input || {};
-      if (!c || c.id || t.halted || t.ctx.signal?.aborted || ctx?.signal?.aborted ||
+      if (!c || c.id || t.halted || t.signal.aborted || t.ctx.signal?.aborted || ctx?.signal?.aborted ||
+          (c.key==="photos" && !match(t.approved,c.args)) ||
           (i!==undefined && typeof i!=="string") || typeof event.toolCallId!=="string" || !event.toolCallId || t.ids.includes(event.toolCallId) ||
           event.toolName!=="workbench" || !match(c.args,input)) return denied;
       c.id=event.toolCallId;
@@ -347,11 +384,12 @@ export function createDaily(api, classifier=propose, planner=plan,
         }
       }
       c.authorized=true;
-      if (c.args.op==="phone_review") permit={id:c.id,args:c.args};
+      if (c.args.op==="phone_review" || c.key==="photos") permit={id:c.id,args:c.args,signal:ctx?.signal};
+      t.approved=undefined;
       return {input:{...c.args}};
     },
     consume(id,args) {
-      if (!permit || !turn?.current?.authorized || turn.ctx.signal?.aborted ||
+      if (!permit || !turn?.current?.authorized || turn.ctx.signal?.aborted || turn.signal.aborted || permit.signal?.aborted ||
           turn.halted || permit.id!==id || !match(permit.args,args)) return false;
       turn.current.consumed=true;
       permit=undefined;
@@ -365,6 +403,28 @@ export function createDaily(api, classifier=propose, planner=plan,
       const block=event.content;
       const single=typeof block==="string" || (Array.isArray(block) && block.length===1 &&
         block[0]?.type==="text" && typeof block[0].text==="string");
+      if (c.key==="photos") {
+        const valid=single && c.authorized && c.consumed && !t.signal.aborted &&
+          (i===undefined || typeof i==="string") && event.toolName==="workbench" && match(c.args,input);
+        const text=valid ? messageText(event) : "";
+        const at=Date.now();
+        const data=valid && event.isError===false && verifyPhotos(c.args,text,at);
+        if (!data) {
+          const reason=valid && event.isError===true ? text : "";
+          t.media={...t.media,phase:["changed","oversize"].includes(reason)?"paused":"failed"};
+          t.inFlight=false;
+          t.current=undefined;
+          return stop(t,problemFor(reason,c.args.path));
+        }
+        t.media=completedMedia(t.media,data,c.id,at);
+        t.inFlight=false;
+        t.state="complete";
+        t.current=undefined;
+        t.ids.push(c.id); t.done.push(c.key);
+        t.answer=answerFor(data);
+        save(t);
+        return;
+      }
       const result=single && c.authorized && !t.ctx.signal?.aborted && (c.args.op!=="phone_review" || c.consumed) &&
         (i===undefined || typeof i==="string") && event.toolName==="workbench" && event.isError===false && match(c.args,input) &&
         receipt(c.key,messageText(event));

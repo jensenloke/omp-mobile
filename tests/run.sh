@@ -10,6 +10,7 @@ node tests/test_tool_help.mjs
 node tests/test_recovery.mjs
 node tests/test_verified_read.mjs
 node tests/test_daily.mjs
+node tests/test_conversation.mjs
 node tests/test_native.mjs
 node tests/test_daily_model.mjs
 node tests/test_phone_checks.mjs

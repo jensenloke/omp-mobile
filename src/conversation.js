@@ -1,0 +1,146 @@
+// The model supplies concepts only. Permissions, paths, date interpretation,
+// evidence and continuation all belong to this client.
+import {spawnSync} from 'node:child_process'
+import {fileURLToPath} from 'node:url'
+import {messageText} from './recovery.js'
+import {supportedLevel} from './level.js'
+import {folders,requestFor,periodName,verifyPhotos,totals,prefix,title} from './photo-evidence.js'
+
+const model=fileURLToPath(new URL('./conversation-model.mjs',import.meta.url))
+const bundle='/data/data/com.termux/files/home/router-lab-v1'
+export const visualLimit='This chat has text-only input. The phone connection can’t send images to the model. I can read English text in the newest screenshot if you ask and approve. No live reading was taken.'
+const attribution='I can check total and available RAM, but I can’t see a reliable breakdown by app here. A single total can’t identify the cause. Check Android Settings → Developer options → Memory for app usage, if available.'
+const explain='This chat has text-only input. With your permission I can count photos or list names, sizes and file modification dates in one folder. I show the folder and date range for you to confirm first. I can’t see image contents here. No lookup ran.'
+const cancelled='Cancelled. No further actions will run.'
+export const declined='Photo search declined. I didn’t read the folder. Ask again to start a new check.'
+const orphan='No active photo request. What should I check, and for which dates?'
+const uncertain='I’m unsure what you want me to check. Please specify the type of file, folder and dates. No lookup ran.'
+const timeQuestion='Which period should I use for the photos? Try “today”, “yesterday”, “last 3 days”, “latest 5” or “all”. Dates use file modification time.'
+function predict(text) {
+  const r=spawnSync('/home/jensen/.local/bin/node',[model,bundle],{cwd:'/',encoding:'utf8',input:text,timeout:5500,maxBuffer:4096})
+  return r.status===0 ? JSON.parse(r.stdout) : undefined
+}
+
+export function mediaState(ctx) {
+  // Only the last mobile task on this branch may be continued. Confirmations
+  // and in-flight operations are deliberately never reconstructed.
+  const branch=ctx?.sessionManager?.getBranch?.()||[]
+  const entry=branch.findLast(e=>e.customType==='mobile-task-v1')
+  const data=entry?.data
+  const c=data?.media
+  if(!c || c.version!==1 || !['list','stats'].includes(c.mode) ||
+      ![...folders.keys(),null].includes(c.folder)||!(c.period===null || periodName(c.period)) ||
+      !['where','when','failed','declined','complete','paused'].includes(c.phase) ||
+      !Number.isSafeInteger(c.at)||c.at>Date.now()+10000 || Date.now()-c.at>12*3600*1000)return
+  const tail=branch.slice(branch.lastIndexOf(entry)+1)
+  if(tail.filter(e=>e.message?.role==='user').length>1)return
+  const scope={mode:c.mode,folder:c.folder,period:c.period,phase:c.phase}
+  if(data.inFlight!==false || c.phase==='paused')return {...scope,phase:'paused'}
+  if(c.phase!=='complete')return scope
+  if(!c.id || typeof c.id!=='string' || data.ids?.length!==1 || data.ids[0]!==c.id ||
+      data.done?.length!==1 || data.done[0]!=='photos')return {...scope,phase:'paused'}
+  // Recheck the original tool result. Never trust a previous assistant answer
+  // or an unverified task checkpoint to provide a total or page cursor.
+  const rows=branch.filter(e=>e.message?.role==='toolResult' && e.message.toolCallId===c.id)
+  const event=rows[0]?.message
+  const args=requestFor({...scope,offset:c.offset,snapshot:c.token})
+  const proof=rows.length===1 && event.toolName==='workbench' && event.isError===false && args &&
+    verifyPhotos(args,messageText(event),c.at)
+  if(!proof)return {...scope,phase:'paused'}
+  return {...scope,proof,id:c.id,at:c.at}
+}
+const asState=(p,phase,more={})=>({version:1,at:Date.now(),mode:p.mode,folder:p.folder||null,period:p.period||null,phase,...more})
+export function completedMedia(p,d,id,at=Date.now()) {
+  return asState(p,'complete',{at,id,offset:d.offset,token:d.offset?d.snapshot:'start'})
+}
+const say=(kind,answer,media)=>({kind,answer,media})
+function plan(p) {
+  if(!p.period)return say('when',timeQuestion,asState(p,'when'))
+  if(!p.folder) {
+    const output=p.mode==='stats'?'count and total size':'list of names and sizes'
+    return say('where','Which folder should I use for the photo '+output+'? DCIM/Camera, Downloads or Documents?\nI’ll use file modification dates · '+periodName(p.period)+'.',asState(p,'where'))
+  }
+  const args=requestFor(p)
+  if(!args)return say('clarify',uncertain)
+  return {kind:'photos',args,media:asState(p,'paused')}
+}
+function periodOf(key,amounts) {
+  if(!Array.isArray(amounts)||amounts.length>1)return null
+  if(['days','top'].includes(key)) {
+    if(amounts.length!==1)return null
+    const x=key+'-'+amounts[0]
+    return periodName(x)?x:null
+  }
+  if(amounts.length)return null
+  if(key==='two')return 'days-2'
+  if(key==='week')return 'calendar'
+  return periodName(key)?key:null
+}
+function reference(kind,p) {
+  if(p.phase==='declined')return say('declined',declined)
+  if(p.phase==='paused')return say('paused','That search has no verified result. Please request a new photo check.')
+  if(kind==='retry' && ['failed','complete'].includes(p.phase))return plan(p)
+  if(p.phase==='failed')return say('failed','The last folder check failed. Say “retry” to review a fresh search.',asState(p,'failed'))
+  if(p.phase!=='complete')return plan(p)
+  const d=p.proof
+  if(kind==='next' && d.query==='list' && d.offset+d.items.length<d.count)
+    return plan({...p,offset:d.offset+d.items.length,snapshot:d.snapshot})
+  const lead=kind==='next'?(d.query==='list'?'End of the list. ':'That was a count only. '):''
+  return say('recap',prefix+lead+totals(d)+' in '+d.path+'. Previously checked by modification date · '+
+    periodName(d.order)+' · '+d.day+' · '+d.zone+'. No new lookup.',completedMedia(p,d,p.id,p.at))
+}
+
+// Pure policy. A follow-up prediction carries no privilege. It can complete
+// the scope of a pending request, but cannot create one all by itself.
+export function interpret(scores,p) {
+  const [k,confidence]=scores.intent[0]
+  if(k==='cancel' && confidence>=.52)return say('cancel',cancelled)
+  if(k==='help' && confidence>=.67)return {kind:'help'}
+  if(k==='attribution' && confidence>=.51)return say(k,attribution)
+  if(k==='question' && confidence>=.60)return say(k,explain)
+  if(k==='visual' && confidence>=.62)return say(k,visualLimit)
+  if(['next','recap','retry'].includes(k))return p && confidence>=.5 ? reference(k,p) : undefined
+  if(!['scope','photo'].includes(k)) {
+    if(p && k!=='other')return say('clarify',uncertain)
+    return
+  }
+  if(k==='photo' && confidence<.73)return p?say('clarify',uncertain):undefined
+  if(k==='scope' && confidence<.54)return p?say('clarify',uncertain):undefined
+  const [mode,mc]=scores.mode[0], [folder,fc]=scores.folder[0], [period,tc]=scores.period[0]
+  if(k==='scope' && !p)return folders.has(folder) && fc>.6 ? say('orphan',orphan) : undefined
+  if(k==='scope' && ['declined','paused'].includes(p.phase))return reference('recap',p)
+  const prior=k==='scope'?p:undefined
+  const output=mode==='none'?prior?.mode:mc>=.62?mode:undefined
+  if(!['list','stats'].includes(output))return say('clarify',uncertain)
+  const place=folder==='none'?prior?.folder:fc>=.7 && folders.has(folder)?folder:null
+  const time=period==='none'&&!scores.amounts?.length?(prior?prior.period:'recent'):
+    tc>=.54?periodOf(period,scores.amounts):null
+  if(prior && folder==='none' && period==='none' && mode==='none')return say('clarify',uncertain)
+  return plan({mode:output,folder:place,period:time})
+}
+export function inspect(text,ctx,predictor=predict) {
+  if(!text || text.length>512 || supportedLevel(text))return
+  const previous=mediaState(ctx)
+  try {
+    const scores=predictor(text)
+    if(scores)return interpret(scores,previous)
+  } catch {}
+  if(previous)return say('clarify','The local intent check was unavailable. No photo search ran.')
+}
+
+// No built-in picker timeout. It accepts the highlighted row in OMP.
+// Abort instead, including late replies after sleep or a cancelled turn.
+export async function approvePhotos(ctx,args,signal,lifetime=18000) {
+  if(!ctx?.hasUI||signal.aborted||typeof ctx.ui?.select!=='function')return false
+  const expiry=new AbortController()
+  const picker=AbortSignal.any([signal,expiry.signal])
+  const wall=Date.now(),mono=performance.now()
+  const timer=setTimeout(()=>expiry.abort(),lifetime)
+  const label='Read photo metadata once'
+  try {
+    const result=await ctx.ui.select(title(args),['Cancel',label],{signal:picker,initialIndex:0})
+    return !picker.aborted && result===label && Date.now()-wall<lifetime && performance.now()-mono<lifetime
+  } catch {
+    return false
+  } finally {clearTimeout(timer)}
+}

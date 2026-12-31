@@ -301,7 +301,8 @@ export default function phoneOutput(api, daily=createDaily(api)) {
     if (daily.active && payload?.model===tensorModel && Array.isArray(payload.messages)) {
       const tools=compactCatalog(payload)?.tools;
       const help=(describeMenu(tools)?.replace(" No tool was called.","") || "Phone workspace is available.") +
-        " I can also check screenshot sizes and dates. Reading text requires your approval. This model is text-only.";
+        "\nTry /phone battery or ask “List yesterday’s camera photos.” I’ll ask you to approve photo metadata or screenshot text first." +
+        "\nThis offline chat has text-only input. I can’t see pictures through this connection.";
       return daily.request(payload,help,()=>normalRequest(payload));
     }
     return normalRequest(payload);
@@ -438,6 +439,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
 
   api.on("tool_call", (event, ctx) => {
     if (daily.active) return daily.call(event,ctx);
+    if (event.input?.op==="photo_inventory") return {block:true,reason:"No active confirmed photo search."};
     if (event.input?.op==="phone_review") return {block:true,reason:"No active screenshot request."};
     if (followupClarification) return {block:true,reason:followupClarification};
     if (discuss) return {block:true,reason:"Discussion only. No device action authorized."};
@@ -605,20 +607,30 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       continuing = false;
     } else if (!continuing && user && user === event.messages.at(-1)) {
       const plain = typeof user.content === "string" || (user.content?.length === 1 && user.content[0].type === "text");
-      // Keep legacy camera, workspace and snapshot operations separate.
-      // The daily router owns device questions, including conjunctions.
-      const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
-      const args = useDaily ? legacy : legacy ||
-        (plain && !gate && !retryRead && tensor && powerQuery(requestText) && {command:"termux-battery-status"});
-      if (tensor && plain && !args && !chatOnly && !gate && !retryRead && !followupText && !startTask(requestText)) {
-        plan = sourcePlan(requestText);
-        if (plan) fileTurn = true;
-        discuss = !plan && mobileChat(requestText);
-      }
-      lookup = args ? verifiedRead(args, tensor) : undefined;
-      if (useDaily && plain && !args && !plan && !clarification && !fileTurn && !gate && !retryRead &&
-          !followupText && !followupClarification && !startTask(requestText) && !publicQuestion(requestText)) {
-        daily.begin(requestText,ctx);
+      const dialogue=useDaily && plain && !gate && !retryRead && !followupText && !followupClarification &&
+        !startTask(requestText) && daily.inspect?.(requestText,ctx);
+      if (dialogue) {
+        // The typed task takes precedence over workspace paths and general
+        // chat. The actual request will recheck tools and require approval.
+        lookup=plan=clarification=undefined;
+        discuss=fileTurn=chatOnly=false;
+        daily.begin(requestText,ctx,dialogue);
+      } else {
+        // Keep legacy camera, workspace and snapshot operations separate.
+        // The daily router owns device questions, including conjunctions.
+        const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
+        const args = useDaily ? legacy : legacy ||
+          (plain && !gate && !retryRead && tensor && powerQuery(requestText) && {command:"termux-battery-status"});
+        if (tensor && plain && !args && !chatOnly && !gate && !retryRead && !followupText && !startTask(requestText)) {
+          plan = sourcePlan(requestText);
+          if (plan) fileTurn = true;
+          discuss = !plan && mobileChat(requestText);
+        }
+        lookup = args ? verifiedRead(args, tensor) : undefined;
+        if (useDaily && plain && !args && !plan && !clarification && !fileTurn && !gate && !retryRead &&
+            !followupText && !followupClarification && !startTask(requestText) && !publicQuestion(requestText)) {
+          daily.begin(requestText,ctx);
+        }
       }
     }
     if (lookup && user) lookup.observe(event.messages.slice(event.messages.lastIndexOf(user)+1));
@@ -646,6 +658,16 @@ export default function phoneOutput(api, daily=createDaily(api)) {
           messageText(m) + "\nKeep existing files. If source and tests already exist, run the matching tests. Use one workbench call per response. No narration.";
         return {...m,content:[{type:"text",text}]};
       }
+      // Keep filenames on device, including across a provider change and
+      // when the tool call that introduced them has already been compacted.
+      if ((m.role==="assistant" && daily.photoAnswer?.(messageText(m))) ||
+          (m.role==="toolResult" && m.toolName==="workbench" && (() => {
+            try { return JSON.parse(messageText(m)).op==="photo_inventory"; }
+            catch { return false; }
+          })())) {
+        changed=true;
+        return {...m,content:[{type:"text",text:"Photo metadata displayed locally. Names and results omitted."}]};
+      }
       // A provider switch or compacted-away call must not expose OCR contents.
       if ((m.role==="assistant" && messageText(m).includes("Offline OCR · latest screenshot")) ||
           (m.role==="toolResult" && m.toolName==="workbench" && (() => {
@@ -667,7 +689,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         }
         for (const c of m.content) {
           if (c.type === "toolCall" && c.name === "workbench" && c.id &&
-              ["find","extract","phone_review"].includes(c.arguments?.op)) fileIds.add(c.id);
+              ["find","extract","phone_review","photo_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);
