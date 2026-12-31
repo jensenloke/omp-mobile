@@ -27,9 +27,9 @@ export function decoder(model) {
   })
   return (text,x)=>{
     if(model.dense && x?.length!==384)return null
-    const {keys,amounts}=features(text)
+    const {keys,amounts,mentions}=features(text,model.anchors)
     const s=model.sparse?project(keys,vocab):[]
     const scores=Object.fromEntries(heads.map(([name,fn])=>[name,fn(x,s)]))
-    return {...scores,amounts}
+    return {...scores,amounts,mentions}
   }
 }

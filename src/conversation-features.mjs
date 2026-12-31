@@ -8,7 +8,7 @@ function number(token) {
   if (token && [...token].every(c => c >= '0' && c <= '9')) return Math.min(10000, Number(token))
   return null
 }
-export function features(text) {
+export function features(text,anchors={}) {
   const tokens=[], amounts=[], keys=new Map()
   const put=(key,value)=>keys.set(key,Math.max(value,keys.get(key)||0))
   const source=text.normalize('NFKC').toLowerCase().replaceAll('’',"'")
@@ -29,7 +29,40 @@ export function features(text) {
     if (i<2) put('l '+word,.37)
     if (i+2>=tokens.length) put('r '+word,.45)
   }
-  return {keys, amounts}
+  // Give all pairs of folders the same learned notion of first and
+  // second mention. The discriminative span vocabulary is fitted offline.
+  const mentions=[],abstract=[]
+  for(const token of tokens) {
+    const entity=Object.hasOwn(anchors,token)?anchors[token]:null
+    if(!entity) {abstract.push(token);continue}
+    if(mentions.at(-1)===entity)continue
+    const position=mentions.length
+    mentions.push(entity)
+    abstract.push('@'+position)
+  }
+  if(mentions.length) {
+    put('n '+mentions.length,1.1)
+    for(let i=0;i<abstract.length;i++) {
+      const value=abstract[i]
+      if(!value.startsWith('@'))continue
+      // Relative positions allow the model to tell which entity was
+      // rejected, even when the two surface names are exchanged.
+      for(let j=Math.max(0,i-4);j<=Math.min(abstract.length-1,i+4);j++) {
+        if(j===i)continue
+        const x=abstract[j]
+        put('c '+value+' '+(j<i?'L':'R')+' '+x,.8)
+        put('d '+value+' '+(j-i)+' '+x,.64)
+      }
+    }
+    if(mentions.length>1) {
+      let section=0
+      for(const t of abstract) {
+        if(t.startsWith('@'))section++
+        else put('e '+section+' '+t,1.1)
+      }
+    }
+  }
+  return {keys, amounts,mentions}
 }
 
 export function project(keys, mapping) {

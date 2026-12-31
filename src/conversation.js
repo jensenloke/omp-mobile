@@ -28,9 +28,9 @@ export function mediaState(ctx) {
   const entry=branch.findLast(e=>e.customType==='mobile-task-v1')
   const data=entry?.data
   const c=data?.media
-  if(!c || c.version!==1 || !['list','stats'].includes(c.mode) ||
+  if(!c || c.version!==1 || (!(c.phase==='what'&&c.mode===null) && !['list','stats'].includes(c.mode)) ||
       ![...folders.keys(),null].includes(c.folder)||!(c.period===null || periodName(c.period)) ||
-      !['where','when','failed','declined','complete','paused'].includes(c.phase) ||
+      !['where','when','what','failed','declined','complete','paused'].includes(c.phase) ||
       !Number.isSafeInteger(c.at)||c.at>Date.now()+10000 || Date.now()-c.at>12*3600*1000)return
   const tail=branch.slice(branch.lastIndexOf(entry)+1)
   if(tail.filter(e=>e.message?.role==='user').length>1)return
@@ -55,6 +55,11 @@ export function completedMedia(p,d,id,at=Date.now()) {
 }
 const say=(kind,answer,media)=>({kind,answer,media})
 function plan(p) {
+  if(!p.mode) {
+    const detail=[folders.get(p.folder),periodName(p.period)].filter(Boolean).join(' · ')
+    return say('what','Do you want photo names and sizes, or just the count and total size? Reply “names” or “just statistics”.'+
+      (detail?'\n'+detail:''),asState({...p,mode:null},'what'))
+  }
   if(!p.period)return say('when',timeQuestion,asState(p,'when'))
   if(!p.folder) {
     const output=p.mode==='stats'?'count and total size':'list of names and sizes'
@@ -74,6 +79,8 @@ function periodOf(key,amounts) {
   if(amounts.length)return null
   if(key==='two')return 'days-2'
   if(key==='week')return 'calendar'
+  if(key==='seven')return 'days-7'
+  if(key==='one')return 'top-1'
   return periodName(key)?key:null
 }
 function reference(kind,p) {
@@ -94,29 +101,49 @@ function reference(kind,p) {
 // the scope of a pending request, but cannot create one all by itself.
 export function interpret(scores,p) {
   const [k,confidence]=scores.intent[0]
+  if(k==='ambiguous')return p ? plan({...p,folder:null}) :
+    say('clarify','I can check one folder at a time. Which folder do you want and what should I look for?')
   if(k==='cancel' && confidence>=.52)return say('cancel',cancelled)
   if(k==='help' && confidence>=.67)return {kind:'help'}
-  if(k==='attribution' && confidence>=.51)return say(k,attribution)
+  if(k==='attribution' && confidence>=.65)return say(k,attribution)
   if(k==='question' && confidence>=.60)return say(k,explain)
-  if(k==='visual' && confidence>=.62)return say(k,visualLimit)
+  if(k==='visual' && (confidence>=.62 || (confidence>=.5 && scores.intent[1]?.[0]==='photo')))return say(k,visualLimit)
   if(['next','recap','retry'].includes(k))return p && confidence>=.5 ? reference(k,p) : undefined
   if(!['scope','photo'].includes(k)) {
     if(p && k!=='other')return say('clarify',uncertain)
     return
   }
-  if(k==='photo' && confidence<.73)return p?say('clarify',uncertain):undefined
+  if(k==='photo' && confidence<.73) {
+    const alternative=scores.intent[1]?.[0]
+    if(alternative==='visual'||alternative==='question')return say('question',explain)
+    if(p || alternative==='cancel')return say('clarify',uncertain)
+    return
+  }
   if(k==='scope' && confidence<.54)return p?say('clarify',uncertain):undefined
   const [mode,mc]=scores.mode[0], [folder,fc]=scores.folder[0], [period,tc]=scores.period[0]
   if(k==='scope' && !p)return folders.has(folder) && fc>.6 ? say('orphan',orphan) : undefined
   if(k==='scope' && ['declined','paused'].includes(p.phase))return reference('recap',p)
   const prior=k==='scope'?p:undefined
   const output=mode==='none'?prior?.mode:mc>=.62?mode:undefined
-  if(!['list','stats'].includes(output))return say('clarify',uncertain)
-  const place=folder==='none'?prior?.folder:fc>=.7 && folders.has(folder)?folder:null
-  const time=period==='none'&&!scores.amounts?.length?(prior?prior.period:'recent'):
+  let place=folder==='none'?prior?.folder:fc>=.7 && folders.has(folder)?folder:null
+  const mentioned=scores.mentions||[]
+  if(mentioned.length) {
+    // A disagreement about the role of an explicit location requires a
+    // new choice. The original plan survives without the disputed location.
+    const [role,score]=scores.role?.[0]||[]
+    if(mentioned.length===1) {
+      // For a single location the role model adds a conservative check
+      // to marginal requests. Strong intent and location already agree.
+      if(folder!==mentioned[0] || (!(confidence>=.80 && fc>=.95) && (role!=='only'||score<.60)))place=null
+    } else {
+      const selected=role==='first'?mentioned[0]:role==='second'?mentioned[1]:null
+      place=mentioned.length===2 && score>=.90 && selected===folder && fc>.50 ? selected:null
+    }
+  }
+  const time=period==='none'&&!scores.amounts?.length?(prior?prior.period:'all'):
     tc>=.54?periodOf(period,scores.amounts):null
   if(prior && folder==='none' && period==='none' && mode==='none')return say('clarify',uncertain)
-  return plan({mode:output,folder:place,period:time})
+  return plan({mode:['list','stats'].includes(output)?output:null,folder:place,period:time})
 }
 export function inspect(text,ctx,predictor=predict) {
   if(!text || text.length>512 || supportedLevel(text))return

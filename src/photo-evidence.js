@@ -6,7 +6,7 @@ const names=new Map([
   ['yesterday','yesterday'],['calendar','this week since Monday'],['all','all dates']
 ])
 for(let i=1;i<=31;i++)names.set('days-'+i,i===1?'today':'last '+i+' calendar days including today')
-for(let i=1;i<=100;i++)names.set('top-'+i,'newest '+i)
+for(let i=1;i<=100;i++)names.set('top-'+i,i===1?'newest file':'newest '+i)
 export const periodName=k=>names.get(k)
 const integer=(x,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(x) && x>=0 && x<=hi
 const digest=x=>typeof x==='string' && x.length===64 && Array.from(x).every(c=>'0123456789abcdef'.includes(c))
@@ -82,8 +82,14 @@ export function verifyPhotos(args,text,now=Date.now()) {
   } catch { return }
 }
 export const prefix='Photo check · '
+function bytesText(value) {
+  const units=['bytes','KiB','MiB','GiB','TiB']
+  let n=value,i=0
+  while(n>=1024 && i<units.length-1) { n/=1024; i++ }
+  return value+' bytes'+(i>=2?' ('+n.toFixed(1)+' '+units[i]+')':'')
+}
 export function totals(d) {
-  return (d.count===0?'No matching photos':d.count+(d.count===1?' photo':' photos'))+' · '+d.bytes+' bytes'
+  return (d.count===0?'No matching photos':d.count+(d.count===1?' photo':' photos'))+' · '+bytesText(d.bytes)
 }
 export function answerFor(d) {
   const list=[prefix+d.path+' · '+totals(d),
@@ -93,7 +99,7 @@ export function answerFor(d) {
     const last=d.offset+d.items.length
     if(d.count>10)list.push('Showing '+(d.offset+1)+'–'+last+' of '+d.count+', newest first.')
     for(const item of d.items)
-      list.push(tick+item.name+tick+' · '+item.bytes+' bytes · '+item.date)
+      list.push(tick+item.name+tick+' · '+bytesText(item.bytes)+' · '+item.date)
     if(last<d.count)list.push('Say “next” for more.')
   }
   return list.join('\n')

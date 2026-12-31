@@ -206,3 +206,67 @@ test('redact filenames and untrusted metadata after a provider change',()=>{
   assert(filtered.messages)
   assert(!JSON.stringify(filtered.messages).includes('private-test.jpg'))
 })
+
+test('a role disagreement asks for the location again and retains the rest',()=>{
+  const row={...s('scope','none','documents'),mentions:['documents','camera'],role:[['second',.98]]}
+  const pending=interpret(row,initial.media)
+  assert.equal(pending.kind,'where')
+  assert(!pending.args)
+  assert.equal(pending.media.period,'recent')
+  row.role=[['first',.98]]
+  assert.equal(interpret(row,pending.media).args.path,'Documents')
+  row.role=[['neither',.99]]
+  assert(!interpret(row,pending.media).args)
+  row.role=[['first',.98]]
+  row.mentions.push('download')
+  assert(!interpret(row,pending.media).args)
+})
+test('uncertain output gets its own question without dropping the date or folder',()=>{
+  const row=s('photo','list','camera','top',[6])
+  row.mode=[['list',.55],['stats',.45]]
+  const dialog=interpret(row)
+  assert.equal(dialog.kind,'what')
+  assert(!dialog.args)
+  const h=harness()
+  h.api.appendEntry('mobile-task-v1',{inFlight:false,media:dialog.media})
+  const after=interpret(s('scope','stats'),mediaState(h.ctx))
+  assert.equal(after.args.path,'DCIM/Camera')
+  assert.equal(after.args.order,'top-6')
+  assert.equal(after.args.query,'stats')
+})
+test('a fresh request can replace an old task without inheriting location',()=>{
+  const old={phase:'complete',folder:'download',mode:'list',period:'yesterday'}
+  const fresh=interpret(s('photo','stats','none','today'),old)
+  assert.equal(fresh.kind,'where')
+  assert.equal(fresh.media.folder,null)
+  assert.equal(fresh.media.period,'today')
+  assert.equal(interpret(s('scope','none','documents'),fresh.media).args.path,'Documents')
+  assert.equal(interpret(s('photo','list','camera','one')).args.order,'top-1')
+  assert.equal(interpret(s('photo','list','camera','seven')).args.order,'days-7')
+})
+test('a stale or unfinished record never restores consent',()=>{
+  for(const patch of [{at:0},{at:Date.now()+100000},{version:9},{phase:'vague'},{period:'unknown'},{folder:'../'}]){
+    const h=harness()
+    h.api.appendEntry('mobile-task-v1',{inFlight:false,media:{...initial.media,...patch}})
+    assert(!mediaState(h.ctx))
+  }
+  const h=harness()
+  h.api.appendEntry('mobile-task-v1',{inFlight:true,media:scope.media})
+  const state=mediaState(h.ctx)
+  assert.equal(state.phase,'paused')
+  for (const k of ['retry','recap','next','scope'])assert(!interpret(s(k,'none','camera'),state).args)
+})
+test('new model rejects a cancelled context before presenting confirmation',async()=>{
+  const h=harness()
+  const controller=new AbortController()
+  h.ctx.signal=controller.signal
+  controller.abort()
+  assert(!(await h.start()).tools)
+  assert.equal(h.dialogs.length,0)
+  assert(!h.daily.consume('receipt1',args))
+})
+test('large totals preserve the exact byte count and show usable units',()=>{
+  const a=answerFor({...proof,items:[],bytes:33554432,query:'stats'})
+  assert(a.includes('33554432 bytes (32.0 MiB)'))
+  assert(!a.includes('.jpg'))
+})
