@@ -31,3 +31,11 @@ SPACE = just disk space, including memory for files
 BOTH = both RAM and disk space
 LIVE = read current state of the person's own phone
 OTHER = none of these`;
+
+// Deliberately independent of the local proposal. This pass cannot set
+// arguments. All other tasks stay on the ordinary multi-outcome planner.
+export const singlePrompt = `Classify only an explicit request for ONE current reading on this phone.
+B = battery level, charging, health or temperature
+D = free, used or total disk space
+X = anything else, including multiple tasks, cancellation, another device, quotes, examples, advice, earlier readings or images
+Reply with one letter.`;
