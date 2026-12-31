@@ -662,11 +662,12 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       // when the tool call that introduced them has already been compacted.
       if ((m.role==="assistant" && daily.photoAnswer?.(messageText(m))) ||
           (m.role==="toolResult" && m.toolName==="workbench" && (() => {
+            if (m.details?.photoInventory) return true;
             try { return JSON.parse(messageText(m)).op==="photo_inventory"; }
             catch { return false; }
           })())) {
         changed=true;
-        return {...m,content:[{type:"text",text:"Photo metadata displayed locally. Names and results omitted."}]};
+        return {...m,details:undefined,content:[{type:"text",text:"Photo metadata displayed locally. Names and results omitted."}]};
       }
       // A provider switch or compacted-away call must not expose OCR contents.
       if ((m.role==="assistant" && messageText(m).includes("Offline OCR · latest screenshot")) ||

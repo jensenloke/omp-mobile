@@ -7,7 +7,7 @@ import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
 import {planPrompt,scopePrompt} from "./daily-plan.js";
 import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
-import {prefix as photoPrefix,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
+import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
 
 const home = "/data/data/com.termux/files/home";
@@ -423,7 +423,10 @@ export function createDaily(api, classifier=propose, planner=plan,
         t.ids.push(c.id); t.done.push(c.key);
         t.answer=answerFor(data);
         save(t);
-        return;
+        // The terminal shows a short observation. Keep the original
+        // structured proof in local tool details for verified follow-ups.
+        return {content:[{type:"text",text:totals(data)+" · metadata only"}],
+          details:{photoInventory:data}};
       }
       const result=single && c.authorized && !t.ctx.signal?.aborted && (c.args.op!=="phone_review" || c.consumed) &&
         (i===undefined || typeof i==="string") && event.toolName==="workbench" && event.isError===false && match(c.args,input) &&

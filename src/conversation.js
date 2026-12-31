@@ -45,7 +45,7 @@ export function mediaState(ctx) {
   const event=rows[0]?.message
   const args=requestFor({...scope,offset:c.offset,snapshot:c.token})
   const proof=rows.length===1 && event.toolName==='workbench' && event.isError===false && args &&
-    verifyPhotos(args,messageText(event),c.at)
+    verifyPhotos(args,event.details?.photoInventory ? JSON.stringify(event.details.photoInventory) : messageText(event),c.at)
   if(!proof)return {...scope,phase:'paused'}
   return {...scope,proof,id:c.id,at:c.at}
 }

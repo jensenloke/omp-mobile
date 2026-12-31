@@ -87,7 +87,9 @@ test('the UI has a visible exact scope. Only matching single use can finish',asy
   assert(!h.daily.consume(call.toolCallId,{...args,query:'stats'}))
   assert(h.daily.consume(call.toolCallId,args))
   assert(!h.daily.consume(call.toolCallId,args))
-  h.daily.result(result)
+  const view=h.daily.result(result)
+  assert.deepEqual(view.details.photoInventory,proof)
+  assert.equal(view.content[0].text,'2 photos · 120 bytes · metadata only')
   const ack=await h.daily.request(payload)
   assert(!ack.tools && !JSON.stringify(ack).includes('private-test'))
   assert(h.answer().includes('private-test.jpg') && h.answer().includes('120 bytes'))
@@ -198,7 +200,8 @@ test('redact filenames and untrusted metadata after a provider change',()=>{
   const handlers={}
   const api={on:(k,v)=>{handlers[k]=v}}
   phoneOutput(api)
-  const messages=[entry(user).message,result,{role:'assistant',content:answerFor(proof)},user]
+  const compact={...result,details:{photoInventory:proof},content:'2 photos · 120 bytes · metadata only'}
+  const messages=[entry(user).message,result,compact,{role:'assistant',content:answerFor(proof)},user]
   const filtered=handlers.context({messages},ctx)
   assert(filtered.messages)
   assert(!JSON.stringify(filtered.messages).includes('private-test.jpg'))
