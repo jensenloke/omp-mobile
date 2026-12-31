@@ -19,6 +19,26 @@ The full list also includes battery with storage, screenshot inventory alone, mo
 
 The [MiniLM suggestion layer](experiments/phone-checks/README.md) runs only on a question following `/phone`. It can put two alternatives below Cancel even when the score is too low to preselect a check. The choice expires after 45 seconds. If the model, session, permission or active tool changes, ask again. Confirmed checks display a local notification and do not issue a chat request or modify the journal of conversational tasks. Use ordinary chat if you need the answer to be part of a conversation.
 
+## Ask about photos in conversation
+
+In the Find N5 daily profile, start with “How many photos have I taken recently?” If the assistant asks for a folder, reply “DCIM”. The confirmation shows exactly which folder, dates and results it will use. **Cancel** is selected first. Press **↓**, then **Enter** on **Read photo metadata once** to continue. **Esc** cancels. Leaving the menu alone for 18 seconds cancels even when the read is highlighted.
+
+| What to try | What it does |
+| --- | --- |
+| “List yesterday’s camera photos” | Lists names, sizes and dates from DCIM/Camera, up to ten at a time. |
+| “Next” | Requests a fresh confirmation for the next page. If the folder changed, start a new search. |
+| “How many was that in total?” | Uses the last verified result in this session without another read. |
+| “How much space did the photos added to Documents take today?” | Returns a count and summed size. |
+| “Cancel that” | Drops the pending request. A folder name alone cannot start a new one. |
+| “Retry” | After a failed read, requests a new confirmation. A declined search needs a new request. |
+| “Which app is using my RAM?” | Explains the limit on app-level information. For a total, use `/phone Show me my RAM`. |
+
+**Recent** means today and the previous two calendar dates in the phone’s time zone. These are **file modification dates**. Copying or editing a photo can change that date. A request with no time limit can search all dates. Other options include today, yesterday, this week since Monday, the last 1–31 days and the latest 1–100 photos. Check the period on the confirmation before continuing.
+
+The operation counts visible, supported image filenames directly in one of `DCIM/Camera`, `Download` or `Documents`. It skips hidden entries, links and subfolders. It checks extensions and file metadata only. It does not open pictures, inspect capture metadata or query a gallery database. There is a limit of 20,000 directory entries. A failed check supplies no total. Names in list results stay in your local OMP session, so take care when sharing an export.
+
+The local task model proposes the output, location and period. Only the client can build the read. An interactive approval applies to one matching call. Continuing a session cannot restore approval. A verified result can supply follow-up context for up to 12 hours on the same branch. To switch folders or recover from confusion, make a fresh, explicit request. For image contents, this connection currently accepts only text. Screenshot text extraction is a separate approved operation.
+
 ## Execution
 
 1. On each new plain-text request the extension starts a fresh task. Existing file, snapshot, coding, public-fact and approval handlers keep their own boundaries.

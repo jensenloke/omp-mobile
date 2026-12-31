@@ -1,8 +1,8 @@
 import {features,project} from './conversation-features.mjs'
 
-// Load only the data bundled with this release. The four heads predict
+// Load only the data bundled with this release. The trained heads predict
 // concepts. Policy, authority, evidence and all state live outside this module.
-export function decoder(model) {
+function headSet(model) {
   if (model.version!==1 || !Array.isArray(model.vocab)) throw Error('Conversation model mismatch')
   const vocab=new Map(model.vocab.map((s,i)=>[s,i]))
   const start=model.dense?384:0
@@ -25,11 +25,25 @@ export function decoder(model) {
       return ranking.slice(0,2)
     }]
   })
-  return (text,x)=>{
-    if(model.dense && x?.length!==384)return null
-    const {keys,amounts,mentions}=features(text,model.anchors)
+  return (keys,x)=>{
     const s=model.sparse?project(keys,vocab):[]
-    const scores=Object.fromEntries(heads.map(([name,fn])=>[name,fn(x,s)]))
+    return Object.fromEntries(heads.map(([name,fn])=>[name,fn(x,s)]))
+  }
+}
+
+// The optional scope reviewer sees the same embedding and tokens as the
+// proposer. It can withhold a plan but has no access to tools or arguments.
+export function decoder(model) {
+  const propose=headSet(model)
+  const reviewer=model.reviewer
+  if(reviewer && (Object.keys(reviewer.heads).length!==1 || !reviewer.heads.applicability))
+    throw Error('Unexpected reviewer heads')
+  const review=reviewer && headSet(reviewer)
+  return (text,x)=>{
+    if((model.dense || reviewer?.dense) && x?.length!==384)return null
+    const {keys,amounts,mentions}=features(text,model.anchors)
+    const scores=propose(keys,x)
+    if(review)scores.applicability=review(keys,x).applicability
     return {...scores,amounts,mentions}
   }
 }

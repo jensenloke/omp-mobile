@@ -270,3 +270,61 @@ test('large totals preserve the exact byte count and show usable units',()=>{
   assert(a.includes('33554432 bytes (32.0 MiB)'))
   assert(!a.includes('.jpg'))
 })
+
+test('whole-request reviewer can veto a confident folder, never grant a read',()=>{
+  const follow={...s('scope','none','camera'),mentions:['camera'],role:[['only',.96]]}
+  const check=(kind,score=.96)=>({...follow,applicability:[[kind,score]]})
+  for(const kind of ['withdraw','past','order','outside','multiple','uncertain']) {
+    const out=interpret(check(kind),initial.media)
+    assert(out.answer && !out.args && !out.media,kind)
+  }
+  assert.equal(interpret(check('withdraw',.56),initial.media).kind,'cancel')
+  assert(!interpret(check('supported',.4),initial.media).args)
+  assert(!interpret(check('supported')).args)
+  assert.deepEqual(interpret(check('supported'),initial.media).args,args)
+  assert(!interpret({...s('cancel'),applicability:[['supported',1]]},initial.media).args)
+  const unsupported=interpret({...s('photo','stats','camera','days',[3]),applicability:[['time',.96]]})
+  assert.equal(unsupported.kind,'when')
+  assert.equal(unsupported.media.period,null)
+  assert.equal(unsupported.media.folder,'camera')
+  assert.equal(interpret({...s('scope','none','none','today'),applicability:[['supported',1]]},unsupported.media).args.order,'today')
+})
+
+test('reviewer uses the proposer embedding and has no path to overwrite another head',async()=>{
+  const {decoder}=await import('../src/conversation-infer.mjs')
+  const {readFileSync}=await import('node:fs')
+  const pack=JSON.parse(readFileSync(new URL('../src/conversation-weights.json',import.meta.url)))
+  const {reviewer,...original}=pack
+  assert.deepEqual(Object.keys(reviewer.heads),['applicability'])
+  const run=decoder(pack)
+  assert.equal(run('photo',[]),null)
+  const x=new Float32Array(384).fill(1/Math.sqrt(384))
+  const {applicability,...proposal}=run('photo',x)
+  assert.deepEqual(proposal,decoder(original)('photo',x))
+  assert.equal(applicability.length,2)
+  const wrong={...reviewer,heads:{...reviewer.heads,folder:reviewer.heads.applicability}}
+  assert.throws(()=>decoder({...pack,reviewer:wrong}))
+})
+
+test('the old largest-file request does not become a newest-first list',async()=>{
+  const opts={OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1',OMP_MOBILE_PROFILE:'phone'}
+  const before=Object.fromEntries(Object.keys(opts).map(key=>[key,process.env[key]]))
+  Object.assign(process.env,opts)
+  try {
+    const h=harness(),hooks={}
+    let count=0
+    h.daily.inspect=()=>{count++;return scope}
+    phoneOutput({...h.api,on:(name,fn)=>{hooks[name]=fn}},h.daily)
+    const ctx={...h.ctx,model:{id:payload.model,provider:'phone'}}
+    hooks.session_start()
+    hooks.context({messages:[{role:'user',content:'Show me the largest camera photos'}]},ctx)
+    assert.equal(count,0)
+    hooks.context({messages:[{role:'user',content:'Which photos are in DCIM today?'}]},ctx)
+    assert.equal(count,1)
+  } finally {
+    for(const [key,value] of Object.entries(before)) {
+      if(value===undefined)delete process.env[key]
+      else process.env[key]=value
+    }
+  }
+})

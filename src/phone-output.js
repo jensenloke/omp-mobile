@@ -607,7 +607,10 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       continuing = false;
     } else if (!continuing && user && user === event.messages.at(-1)) {
       const plain = typeof user.content === "string" || (user.content?.length === 1 && user.content[0].type === "text");
-      const dialogue=useDaily && plain && !gate && !retryRead && !followupText && !followupClarification &&
+      const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
+      // Keep the existing largest-file operation. Newest-first metadata
+      // cannot substitute for a size ranking.
+      const dialogue=useDaily && legacy?.query!=="largest" && plain && !gate && !retryRead && !followupText && !followupClarification &&
         !startTask(requestText) && daily.inspect?.(requestText,ctx);
       if (dialogue) {
         // The typed task takes precedence over workspace paths and general
@@ -618,7 +621,6 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       } else {
         // Keep legacy camera, workspace and snapshot operations separate.
         // The daily router owns device questions, including conjunctions.
-        const legacy = plain && !gate && !retryRead && readIntent(messageText(user),useDaily);
         const args = useDaily ? legacy : legacy ||
           (plain && !gate && !retryRead && tensor && powerQuery(requestText) && {command:"termux-battery-status"});
         if (tensor && plain && !args && !chatOnly && !gate && !retryRead && !followupText && !startTask(requestText)) {

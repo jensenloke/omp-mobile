@@ -2,6 +2,7 @@ import {readFileSync,writeFileSync} from 'node:fs'
 import {features,project} from '../../src/conversation-features.mjs'
 const data=JSON.parse(readFileSync(process.argv[2]))
 const anchors=JSON.parse(readFileSync('anchors.json'))
+const review=process.argv[3]==='applicability'
 const tally=new Map()
 for (const [q] of data) {
  for(const key of features(q,anchors).keys.keys())tally.set(key,(tally.get(key)||0)+1)
@@ -19,11 +20,11 @@ for (const [q,...labels] of data) {
    role=selected===-1?'neither':mentions.length===1?'only':selected===0?'first':selected===1?'second':'neither'
    if(mentions.length>2)role='neither'
  }
- labels.push(role)
+ if(!review)labels.push(role)
  for(const [i,val] of project(keys,mapping)){columns.push(i);values.push(val)}
  rowptr.push(columns.length)
  y.push(labels)
 }
 for(const [file,blob] of Object.entries({values:new Float32Array(values),columns:new Int32Array(columns),rowptr:new Int32Array(rowptr)}))writeFileSync(file+'.bin',Buffer.from(blob.buffer))
-writeFileSync('labels.json',JSON.stringify({names:['intent','mode','folder','period','role'],y,d:names.length}))
+writeFileSync('labels.json',JSON.stringify({names:review?['applicability']:['intent','mode','folder','period','role'],y,d:names.length}))
 console.error({words:names.length,rows:data.length,used:columns.length})

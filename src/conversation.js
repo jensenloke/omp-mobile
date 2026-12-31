@@ -107,6 +107,19 @@ export function interpret(scores,p) {
   if(k==='help' && confidence>=.67)return {kind:'help'}
   if(k==='attribution' && confidence>=.65)return say(k,attribution)
   if(k==='question' && confidence>=.60)return say(k,explain)
+  const [check,certainty]=scores.applicability?.[0]||[]
+  // Review the whole instruction. Never reinterpret a negative, old, off-device
+  // or different task as a supported read, even with a confident folder.
+  if(k==='scope'||k==='photo') {
+    if(check==='withdraw')return say('cancel',cancelled)
+    if(check==='past')return say('past','I took that as a comment about an earlier check. No new search ran. Ask for a fresh photo check if you need one.')
+    if(check==='outside')return say('clarify','I can check one folder on this phone, without subfolders. Choose DCIM/Camera, Downloads or Documents and tell me what to count or list. No lookup ran.')
+    if(check==='multiple')return say('clarify','I can do one photo check at a time. Which part would you like first? No lookup ran.')
+    if(scores.applicability && (!['order','time','supported'].includes(check) || certainty<.55))
+      return say('clarify',uncertain)
+  }
+  if(check==='order' && (k==='photo'||k==='scope'||(k==='visual' && certainty>=.90)))
+    return say('clarify','This photo check lists files by modification date, newest first. Ask for the latest few photos or for a count and total size. No lookup ran.')
   if(k==='visual' && (confidence>=.62 || (confidence>=.5 && scores.intent[1]?.[0]==='photo')))return say(k,visualLimit)
   if(['next','recap','retry'].includes(k))return p && confidence>=.5 ? reference(k,p) : undefined
   if(!['scope','photo'].includes(k)) {
@@ -140,7 +153,7 @@ export function interpret(scores,p) {
       place=mentioned.length===2 && score>=.90 && selected===folder && fc>.50 ? selected:null
     }
   }
-  const time=period==='none'&&!scores.amounts?.length?(prior?prior.period:'all'):
+  const time=check==='time'?null:period==='none'&&!scores.amounts?.length?(prior?prior.period:'all'):
     tc>=.54?periodOf(period,scores.amounts):null
   if(prior && folder==='none' && period==='none' && mode==='none')return say('clarify',uncertain)
   return plan({mode:['list','stats'].includes(output)?output:null,folder:place,period:time})
