@@ -656,6 +656,10 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         if (useDaily && plain && !args && !plan && !clarification && !fileTurn && !gate && !retryRead &&
             !followupText && !followupClarification && !startTask(requestText) && !publicQuestion(requestText)) {
           daily.begin(requestText,ctx);
+        } else if (useDaily && plain && fileTurn && !args && !plan && !clarification && !gate && !retryRead &&
+            !followupText && !followupClarification) {
+          // Only present with the file-kinds switch on.
+          daily.beginFileTurn?.(requestText,ctx);
         }
       }
     }

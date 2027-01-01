@@ -2,6 +2,7 @@
 // after that choice is ordinary code: scope, questions, receipts and wording.
 import {folders,requestFor,periodName,verifyPhotos} from './photo-evidence.js'
 import {messageText} from './recovery.js'
+import {planPrompt} from './daily-plan.js'
 
 export const taskType='mobile-files-v1'
 export const prefix='File check · '
@@ -21,6 +22,17 @@ show me the voice notes in documents => audio list documents all all
 count the clips from my trip => video count unknown unknown other
 bin the old recordings => change
 how do I shrink a video => none`
+
+// The daily planner prompt with one more label. Used only with the switch on.
+export const filesPlanPrompt=planPrompt.replace('\nother = ',
+  '\nfiles = count, list, size, delete, move or send video, document or audio files on this phone\nother = ')
+export function picksFiles(raw) {
+  try {
+    const value=JSON.parse(raw)
+    const list=Array.isArray(value) ? value : value?.labels
+    return Array.isArray(list) && list.some(x=>x==='files'||x?.label==='files')
+  } catch { return false }
+}
 
 const types={photo:'photos',video:'videos',document:'documents',audio:'audio files',
   spreadsheet:'spreadsheets',pdf:'PDF files'}

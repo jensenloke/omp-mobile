@@ -101,7 +101,7 @@ export default function mobile(api) {
   let createOnly;
   // Videos, documents and audio stay off unless this switch is set.
   const daily=profile === "phone" && process.env.OMP_MOBILE_DAILY === "1" &&
-    process.env.OMP_MOBILE_FILE_KINDS === "1" ? withFileKinds(api,createDaily(api)) : createDaily(api);
+    process.env.OMP_MOBILE_FILE_KINDS === "1" ? withFileKinds(api,planner=>createDaily(api,undefined,planner)) : createDaily(api);
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.
     if (profile === "local" || process.env.OMP_MOBILE_USE_EXISTING !== "1") {

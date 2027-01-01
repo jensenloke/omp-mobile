@@ -1,13 +1,24 @@
-// Wraps the daily router when OMP_MOBILE_FILE_KINDS=1. Qwen chooses first.
-// Anything that is not a video, document or audio check goes to the daily
-// router unchanged, with the dialogue it would have had.
-import {classify} from './daily.js'
+// Used when OMP_MOBILE_FILE_KINDS=1. Only likely file questions pay for the
+// file planner: an earlier file check on this branch, reviewers who read the
+// request as about files, or the daily planner picking its "files" label.
+// Everything else goes to the daily router with the dialogue it would have had.
+import {classify,plan} from './daily.js'
+import {planPrompt} from './daily-plan.js'
 import {approvePhotos,declined} from './conversation.js'
 import {messageText} from './recovery.js'
 import {readIntent,verifiedRead} from './verified-read.js'
 import {supportedLevel} from './level.js'
-import {taskType,prefix,plannerPrompt,plannerQuery,parseReply,fileState,stateFor,decide,
-  title,verifyFiles,totals,answerFor,problemFor} from './file-kinds.js'
+import {taskType,prefix,plannerPrompt,filesPlanPrompt,picksFiles,plannerQuery,parseReply,fileState,
+  stateFor,decide,title,verifyFiles,totals,answerFor,problemFor} from './file-kinds.js'
+
+// Decided before any model call, from what the session and reviewers already know.
+export function filesFirst(text,ctx,base,maybeFiles) {
+  if(text.length>512||supportedLevel(text))return false
+  // Keep the exact, faster paths that already exist.
+  if(!base && (readIntent(text,true)||text.includes('phone-lab')))return false
+  // "orphan" is the photo dialogue hearing a folder with no request to attach it to.
+  return Boolean(fileState(ctx)||maybeFiles||base?.kind==='orphan')
+}
 
 const denied={block:true,reason:'Only the current confirmed phone lookup is permitted once.'}
 const match=(expected,input)=>expected && input &&
@@ -25,9 +36,18 @@ async function bounded(promise,ms) {
 const eligible=payload=>payload?.tools?.some(t=>t.function?.name==='workbench') &&
   [undefined,'auto'].includes(payload.tool_choice)
 
-export function withFileKinds(api,daily,run=classify,{prepareMs=18500,requestMs=24000,lifetime=18000}={}) {
-  let turn,permit
-  const reset=()=>{turn?.controller.abort();turn=permit=undefined;daily.reset()}
+// make builds the daily router around the planner given to it.
+export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=24000,lifetime=18000}={}) {
+  let turn,permit,picked=false
+  const daily=make((text,previous,signal)=>plan(text,previous,signal,async(instruction,query,abort)=>{
+    if(instruction!==planPrompt)return run(instruction,query,abort)
+    const raw=await run(filesPlanPrompt,query,abort)
+    if(!picksFiles(raw))return raw
+    // The daily router leaves the turn open. This wrapper takes it from there.
+    picked=true
+    return '["other"]'
+  }))
+  const reset=()=>{turn?.controller.abort();turn=permit=undefined;picked=false;daily.reset()}
   const save=state=>state && api.appendEntry(taskType,state)
   const own=()=>turn && !turn.delegated
   function stop(t,message,phase='failed') {
@@ -41,6 +61,10 @@ export function withFileKinds(api,daily,run=classify,{prepareMs=18500,requestMs=
     daily.begin(t.text,t.ctx,dialogue)
   }
   async function choose(t) {
+    // A turn headed for the older file gate never sees the daily planner, so
+    // ask for the label alone first.
+    if(t.labelOnly && !picksFiles(await run(filesPlanPrompt,
+      JSON.stringify({previous:null,request:t.text})+'\nJSON array:',t.signal)))return {kind:'delegate'}
     const previous=fileState(t.ctx)
     let reply
     try { reply=parseReply(await run(plannerPrompt,plannerQuery(t.text,previous),t.signal)) } catch {}
@@ -51,76 +75,120 @@ export function withFileKinds(api,daily,run=classify,{prepareMs=18500,requestMs=
     const choice=await bounded(t.choice??=choose(t).catch(()=>({kind:'delegate'})),ms)
     if(t!==turn||t.signal.aborted||t.routed||!choice)return Boolean(t.routed)
     t.routed=true
-    if(choice.kind==='delegate')handOver(t,t.base)
+    // A turn the daily planner already opened stays open unless it is ours.
+    if((t.passed||t.labelOnly) && ['delegate','photos'].includes(choice.kind))t.delegated=true
+    else if(choice.kind==='delegate')handOver(t,t.base)
     else if(choice.kind==='photos')handOver(t,choice.dialogue)
     else {
+      t.delegated=false
       save(choice.state)
       if(choice.kind==='say')t.answer=choice.answer
       else {t.args=choice.args;t.q=choice.q}
     }
     return true
   }
+  const wantsTurn=t=>picked && !t.routed && !t.signal.aborted
+  // The daily router, with the takeover for its "files" label.
+  function daySide(t,payload,help,fallback,deadline) {
+    return daily.request(payload,help,async()=>{
+      if(!t||t!==turn||!eligible(payload)||!wantsTurn(t))return fallback()
+      t.passed=t.started=true
+      const routed=await route(t,Math.max(0,deadline-Date.now()))
+      if(t!==turn||t.signal.aborted)return ack(payload)
+      if(!routed) {
+        t.delegated=false
+        t.controller.abort()
+        stop(t,'Planning took too long. No lookup ran.')
+      }
+      return t.delegated ? fallback() : serve(t,payload)
+    })
+  }
+  async function serve(t,payload) {
+    if(t.current && !t.halted)stop(t,'No matching tool result arrived. No further read ran.')
+    if(t.answer||t.halted||!t.args)return ack(payload)
+    const args=t.args
+    const spec=payload.tools?.find(x=>x.type==='function' && x.function?.name==='workbench')?.function.parameters
+    if(!spec || !Object.keys(args).every(k=>{
+      const f=spec.properties?.[k]
+      return f?.type==='string' && Object.keys(f).every(n=>['type','description'].includes(n))
+    }) || spec.required?.some(k=>k!=='i' && !Object.hasOwn(args,k))) {
+      stop(t,'This tool is unavailable with the current permissions. No new action ran.')
+      return ack(payload)
+    }
+    if(t.reviewing)return ack(payload)
+    t.reviewing=true
+    const approved=await approvePhotos(t.ctx,args,t.signal,lifetime,title(args,t.q),'Read file metadata once')
+    if(t!==turn||t.signal.aborted||t.halted)return ack(payload)
+    if(!approved) {
+      stop(t,declined.replace('Photo','File'),'declined')
+      return ack(payload)
+    }
+    t.approved=Object.freeze({...args})
+    t.current={args}
+    return verifiedRead(args,true).request(payload)||ack(payload)
+  }
   return {
     reset,
     inspect(text,ctx) {
       const base=daily.inspect(text,ctx)
-      // Keep the exact, faster paths that already exist.
-      if(!base && (text.length>512||supportedLevel(text)||readIntent(text,true)||text.includes('phone-lab')))return base
-      return {kind:'file-kinds',base}
+      return filesFirst(text,ctx,base,daily.maybeFiles(text)) ? {kind:'file-kinds',base} : base
     },
     begin(text,ctx,dialogue) {
       reset()
-      if(dialogue?.kind!=='file-kinds')return daily.begin(text,ctx,dialogue)
-      if(!text?.trim()||text.length>2048)return
+      const first=dialogue?.kind==='file-kinds'
+      if(!text?.trim()||text.length>2048)return daily.begin(text,ctx,first?dialogue.base:dialogue)
       const controller=new AbortController()
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal
-      turn={text,ctx,base:dialogue.base,controller,signal}
+      turn={text,ctx,base:first?dialogue.base:dialogue,delegated:!first,controller,signal}
+      if(!first)daily.begin(text,ctx,dialogue)
     },
+    // Anything that is not ours leaves the older file gate exactly as it was.
+    beginFileTurn(text,ctx) {
+      reset()
+      if(text.length>512||text.includes('phone-lab'))return
+      const controller=new AbortController()
+      const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal
+      turn={text,ctx,controller,signal,labelOnly:true}
+    },
+    maybeFiles:text=>daily.maybeFiles(text),
+    get fileChat(){return own() ? false : daily.fileChat},
     photoAnswer:text=>Boolean(daily.photoAnswer(text)||text?.includes(prefix)),
     get active(){return own() ? true : daily.active},
     get present(){return own() ? true : daily.present},
     get chat(){return own() ? false : daily.chat},
     async prepare(payload) {
       const t=turn
-      if(!t||t.delegated)return daily.prepare(payload)
-      if(t.started||t.signal.aborted||!eligible(payload))return
-      const start=Date.now()
-      if(await route(t,prepareMs) && t.delegated)
-        await bounded(daily.prepare(payload),Math.max(0,prepareMs-(Date.now()-start)))
+      if(!t)return daily.prepare(payload)
+      if(t.signal.aborted||!eligible(payload)||(!t.delegated && t.started))return
+      const deadline=Date.now()+prepareMs
+      const left=()=>Math.max(0,deadline-Date.now())
+      if(!t.delegated && !await route(t,left()))return
+      if(!t.delegated||t.labelOnly)return
+      await bounded(daily.prepare(payload),left())
+      // Start the second choice now, so one callback does not wait for both.
+      if(wantsTurn(t)) {
+        t.choice??=choose(t).catch(()=>({kind:'delegate'}))
+        await bounded(t.choice,left())
+      }
     },
     async request(payload,help,fallback) {
       const t=turn
-      if(!t||t.delegated)return daily.request(payload,help,fallback)
+      const deadline=Date.now()+requestMs
+      if(t?.labelOnly && t.delegated){turn=undefined;return fallback()}
+      if(!t||t.delegated)return daySide(t,payload,help,fallback,deadline)
       if(!t.started) {
         if(!eligible(payload)){reset();return fallback()}
         t.started=true
         const routed=await route(t,requestMs)
         if(t!==turn||t.signal.aborted)return ack(payload)
         if(!routed){t.controller.abort();stop(t,'Planning took too long. No lookup ran.')}
-        else if(t.delegated)return daily.request(payload,help,fallback)
+        else if(t.delegated) {
+          if(!t.labelOnly)return daySide(t,payload,help,fallback,deadline)
+          turn=undefined
+          return fallback()
+        }
       }
-      if(t.current && !t.halted)stop(t,'No matching tool result arrived. No further read ran.')
-      if(t.answer||t.halted||!t.args)return ack(payload)
-      const args=t.args
-      const spec=payload.tools?.find(x=>x.type==='function' && x.function?.name==='workbench')?.function.parameters
-      if(!spec || !Object.keys(args).every(k=>{
-        const f=spec.properties?.[k]
-        return f?.type==='string' && Object.keys(f).every(n=>['type','description'].includes(n))
-      }) || spec.required?.some(k=>k!=='i' && !Object.hasOwn(args,k))) {
-        stop(t,'This tool is unavailable with the current permissions. No new action ran.')
-        return ack(payload)
-      }
-      if(t.reviewing)return ack(payload)
-      t.reviewing=true
-      const approved=await approvePhotos(t.ctx,args,t.signal,lifetime,title(args,t.q),'Read file metadata once')
-      if(t!==turn||t.signal.aborted||t.halted)return ack(payload)
-      if(!approved) {
-        stop(t,declined.replace('Photo','File'),'declined')
-        return ack(payload)
-      }
-      t.approved=Object.freeze({...args})
-      t.current={args}
-      return verifiedRead(args,true).request(payload)||ack(payload)
+      return serve(t,payload)
     },
     async call(event,ctx) {
       const t=turn

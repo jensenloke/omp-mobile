@@ -8,9 +8,12 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
-import {withFileKinds} from '../src/files-turn.js'
+import {withFileKinds,filesFirst} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
-import {parseReply,decide,argsFor,verifyFiles,refusal} from '../src/file-kinds.js'
+import {parseReply,decide,argsFor,verifyFiles,refusal,filesPlanPrompt,picksFiles} from '../src/file-kinds.js'
+import {planPrompt,scopePrompt} from '../src/daily-plan.js'
+import {plan} from '../src/daily.js'
+import {createHash} from 'node:crypto'
 
 const runtime=fileURLToPath(new URL('../runtime',import.meta.url))
 const keys=['op','path','old','new','content','command','query','offset','order','limit','review','i']
@@ -50,9 +53,24 @@ function harness({dir=folder(videos),branch=[],choose=async()=>'Read file metada
   const api={appendEntry(customType,data){branch.push({customType,data:structuredClone(data)})}}
   const ctx={hasUI:true,signal:new AbortController().signal,sessionManager:{getBranch:()=>branch},
     ui:{select:async(title,rows,opts)=>{h.dialogs.push({title,rows,opts});return choose(title,rows,opts)}}}
-  const daily=createDaily(api,()=>({ready:1,source:'abstain'}),async text=>{h.base.push(text);return ['chat']})
-  daily.inspect=()=>h.dialogue
-  h.daily=withFileKinds(api,daily,async(prompt,query)=>{h.queries.push(query);return h.replies.shift()},options)
+  h.maybe=true
+  h.label='["chat"]'
+  h.labelled=[]
+  const make=planner=>{
+    const daily=createDaily(api,()=>({ready:1,source:'abstain'}),planner)
+    daily.inspect=()=>h.dialogue
+    daily.maybeFiles=()=>h.maybe
+    return daily
+  }
+  h.daily=withFileKinds(api,make,async(prompt,query)=>{
+    if(prompt===filesPlanPrompt) {
+      h.labelled.push(query)
+      h.base.push(JSON.parse(query.slice(0,query.lastIndexOf('\n'))).request)
+      return h.label
+    }
+    h.queries.push(query)
+    return h.replies.shift()
+  },options)
   h.ctx=ctx
   h.start=(text,reply)=>{
     if(reply!==undefined)h.replies.push(reply)
@@ -304,4 +322,138 @@ test('every development question has an expected reply the parser accepts',async
   assert.ok(list.length>=30)
   assert.equal(new Set(list.map(q=>q.text)).size,list.length)
   for(const q of list)assert.ok(parseReply(q.expect),q.expect)
+})
+
+test('with the switch off the daily prompt is byte-identical',async()=>{
+  const sha=x=>createHash('sha256').update(x).digest('hex')
+  // Pinned from the commit this branch started on.
+  assert.equal(sha(planPrompt),'ec409fb76efc44444fbd54a81eb0e7750d5b820e30e4db71c9d024386fdc4e9b')
+  assert.equal(sha(scopePrompt),'378e8f21b5d6efbf2983f1ab3120030722cb993a035ebe4ab5bae3d2ccbc9232')
+  const sent=[]
+  await plan('SYNTHETIC',null,undefined,async prompt=>{sent.push(prompt);return '["chat"]'})
+  assert.deepEqual(sent,[planPrompt])
+  assert.ok(!planPrompt.includes('files ='))
+  const added=filesPlanPrompt.split('\n').filter(x=>!planPrompt.split('\n').includes(x))
+  assert.equal(added.length,1)
+  assert.equal(filesPlanPrompt.replace(added[0]+'\n',''),planPrompt)
+})
+
+test('plain turns pay one daily planner call and never the file planner',async()=>{
+  const h=harness()
+  h.maybe=false
+  assert.equal(await h.start('tell me a joke'),'passthrough')
+  assert.equal(h.labelled.length,1)
+  assert.equal(h.queries.length,0)
+  assert.equal(h.daily.active,false)
+})
+
+test('the files label hands the turn to the file planner, through one confirmation',async()=>{
+  for(const label of ['["files"]','{"labels":["storage","files"]}','[{"label":"files"}]']) {
+    assert.ok(picksFiles(label))
+    const h=harness()
+    h.maybe=false
+    h.label=label
+    const sent=await h.start('clips',ask)
+    assert.equal(sent.tool_choice,'required')
+    assert.equal(h.labelled.length,1)
+    assert.equal(h.queries.length,1)
+    assert.equal(h.daily.active,true)
+    await h.run(sent)
+    noTools(await h.daily.request(payload))
+    assert.match(h.answer(),/12 videos/)
+  }
+  // The second choice may still say it is not ours.
+  const h=harness()
+  h.maybe=false
+  h.label='["files"]'
+  assert.equal(await h.start('hmm','none'),'passthrough')
+  assert.equal(h.daily.active,false)
+  assert.equal(h.dialogs.length,0)
+})
+
+test('a file planner that already declined is not asked again',async()=>{
+  const h=harness()
+  h.label='["files"]'
+  assert.equal(await h.start('hmm','none'),'passthrough')
+  assert.equal(h.queries.length,1)
+})
+
+test('only an earlier check, the reviewers or an orphan folder put the file planner first',async()=>{
+  const ctx={sessionManager:{getBranch:()=>[]}}
+  assert.equal(filesFirst('anything',ctx,undefined,false),false)
+  assert.equal(filesFirst('anything',ctx,undefined,true),true)
+  assert.equal(filesFirst('anything',ctx,{kind:'orphan'},false),true)
+  assert.equal(filesFirst('anything',ctx,{kind:'photos',args:{}},false),false)
+  const h=harness({choose:async()=>'Cancel'})
+  await h.start('clips',ask)
+  assert.equal(filesFirst('again',h.ctx,undefined,false),true)
+})
+
+test('the wrapper drops no member of the daily router',()=>{
+  const api={appendEntry(){}}
+  const inner=Object.keys(createDaily(api))
+  const outer=Object.keys(withFileKinds(api,planner=>createDaily(api,undefined,planner)))
+  assert.deepEqual(inner.filter(k=>!outer.includes(k)),[])
+  assert.equal(createDaily(api).beginFileTurn,undefined)
+})
+
+test('switch on, real hooks and reviewers: an open file chat still ends after one failed call',async()=>{
+  const options={OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1',OMP_MOBILE_PROFILE:'phone'}
+  const saved=Object.fromEntries(Object.keys(options).map(k=>[k,process.env[k]]))
+  Object.assign(process.env,options)
+  try {
+    const asked='How many voice memos did I make this week?'
+    const scores={intent:[['other',.99]],applicability:[['files',.52]],scopeWords:[['device',.4]]}
+    for(const first of [true,false]) {
+      const hooks={},branch=[],calls=[]
+      const ctx={hasUI:true,model:{provider:'phone',id:payload.model},signal:new AbortController().signal,
+        sessionManager:{getBranch:()=>branch},ui:{select:()=>assert.fail('no prompt')}}
+      const api={appendEntry:(customType,data)=>branch.push({customType,data}),on:(n,f)=>{hooks[n]=f}}
+      // first: the reviewers flag it. Otherwise the daily label does.
+      const daily=withFileKinds(api,planner=>createDaily(api,()=>({ready:1,source:'abstain'}),planner,
+        {predictor:()=>first ? scores : {...scores,applicability:[['device',.52]]}}),
+        async prompt=>{calls.push(prompt===filesPlanPrompt?'label':'files');return prompt===filesPlanPrompt?(first?'["other"]':'["files"]'):'none'})
+      phoneOutput({...api},daily)
+      hooks.session_start()
+      hooks.context({messages:[{role:'user',content:asked}]},ctx)
+      await hooks.before_provider_request({payload})
+      assert.deepEqual(calls,first?['files','label']:['label','files'])
+      const bash={toolName:'bash',toolCallId:'b1',input:{command:'ls /sdcard/Recordings'}}
+      assert.equal(await hooks.tool_call(bash,ctx),undefined)
+      // The daily label path has no reviewer flag, so nothing is cut short there.
+      assert.equal(daily.fileChat,first)
+      hooks.context({messages:[{role:'user',content:asked},
+        {role:'assistant',content:[{type:'toolCall',id:'b1',name:'bash',arguments:bash.input}]},
+        {role:'toolResult',toolName:'bash',toolCallId:'b1',isError:true,content:[{type:'text',text:'x'}]}]},ctx)
+      if(!first)continue
+      noTools(await hooks.before_provider_request({payload}))
+      assert.equal((await hooks.tool_call({...bash,toolCallId:'b2'},ctx)).block,true)
+    }
+  } finally {
+    for(const [key,value] of Object.entries(saved)) {
+      if(value===undefined)delete process.env[key]
+      else process.env[key]=value
+    }
+  }
+})
+
+test('a turn headed for the older file gate asks for the label alone and otherwise changes nothing',async()=>{
+  for(const [label,reply,read] of [['["files"]',ask,true],['["chat"]',undefined,false],['["files"]','none',false],['garbage',undefined,false]]) {
+    const h=harness()
+    h.label=label
+    if(reply)h.replies.push(reply)
+    h.branch.push({message:{role:'user',content:'list clips in Downloads'}})
+    h.daily.beginFileTurn('list clips in Downloads',h.ctx)
+    assert.equal(h.daily.active,true)
+    await h.daily.prepare(payload)
+    const sent=await h.daily.request(payload,'help',()=>'passthrough')
+    assert.equal(h.labelled.length,1)
+    if(read) { assert.equal(sent.tool_choice,'required'); assert.equal(h.dialogs.length,1) }
+    else {
+      assert.equal(sent,'passthrough')
+      assert.equal(h.daily.active,false)
+      assert.equal(h.daily.present,false)
+      assert.equal(h.state(),undefined)
+    }
+  }
 })

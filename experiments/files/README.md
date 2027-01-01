@@ -17,15 +17,15 @@ The planner run (step A) needs the copy only, not the patch.
 
 `planner.py` and `converse.py` run in native Termux, so keep a second copy of `experiments/files` there. The path given to them is the Debian one.
 
-## A. Planner choice alone
+## A. Planner choices
 
-Native Termux, from this folder. No tool is offered or run. Starts each question at 38.5 C or below and resumes if stopped.
+Native Termux, from this folder. No tool is offered or run. Each question waits for 38.5 C or below, and a stopped run resumes.
 
     python3 planner.py /home/jensen/next-files
 
-45 questions. Expected 10 to 20 minutes, a guess because this prompt has not run on the phone. Output is in `~/omp-next-files-run/planner.jsonl`.
+45 questions plus 10 battery and storage controls from `phone-checks/development.json`. For each it runs the daily prompt with the `files` label, then the file prompt only where the wrapper would. Controls run the daily prompt with and without the label. About 95 model calls. Expected 20 to 35 minutes, estimated from 7 to 8 seconds a warm call. Output is in `~/omp-next-files-run/planner.jsonl`.
 
-Go on to B if wrong scope offered is 0 or close to it and the median time is acceptable. These are development questions, not a sealed test.
+Go on to B if wrong scope offered is 0 or close to it, the controls are no worse with the label, and the time is acceptable. These are development questions, not a sealed test.
 
 ## B. Full conversations
 
@@ -33,8 +33,16 @@ Go on to B if wrong scope offered is 0 or close to it and the median time is acc
 
 Six conversations, 11 turns, synthetic folders bound over `/sdcard` and `phone-lab`. It makes a disposable copy of `omp-phone` and leaves the installed launcher alone. Expected 10 to 25 minutes, also a guess. Do not start within a few minutes of midnight. Run one conversation with `python3 converse.py /home/jensen/next-files B`.
 
+## Who pays for a second planner call
+
+The file planner runs first only after a file check on this branch, when the existing reviewers read the request as about files, or when the photo dialogue hears a folder with no request. Every other turn keeps its route. With the switch on the daily prompt gains one `files` label, and only that label calls the file planner. A turn headed for the older file-name gate, such as "show ... in Downloads", asks for that label alone first, then carries on as before if it is not picked.
+
+## Host check of converse.py
+
+`tests/test_converse.py` runs all six conversations against `tests/stub_omp.mjs`: real hooks, wrapper, guard and readers, with scripted planner replies and an imitation picker. It does not run proot, the real OMP screen, the real `omp-phone` launcher, the adapter or the phone models.
+
 ## Known limits
 
-- Every other turn costs one extra planner call while the switch is on. If that call is slow, the existing planner has less of the host callback time left. Step A gives the number to check.
-- While it is on, an ordinary request that the planner calls `none` goes to the daily router, not the older file-name gate.
+- The label call is extra on turns headed for the older file gate. Elsewhere only the file turns pay twice.
+- Two planner calls share the host callback time. Step A gives the numbers to check.
 - The answer to "which folder?" only fills the missing words. The confirmation still shows the full scope.

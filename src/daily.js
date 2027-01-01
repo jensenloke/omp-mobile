@@ -352,6 +352,8 @@ export function createDaily(api, classifier=propose, planner=plan,
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal;
       turn={text,ctx,dialogue,files,lookup,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
     },
+    // The reviewers' looser view of the request just inspected, before begin().
+    maybeFiles(text) { return seen?.text===text && seen.lookup===true; },
     // An open chat turn that the reviewers read as being about files.
     get fileChat() { return Boolean(turn?.pass && turn.lookup); },
     get active(){return Boolean(turn && !turn.pass);},
