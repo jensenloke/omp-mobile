@@ -85,7 +85,7 @@ class VisionLookTests(unittest.TestCase):
             for path in (self.dir / "absent.png", link, text, wide, self.dir):
                 with self.assertRaises(look.VisionError):
                     self.ask(path=path)
-            with patch.object(look, "MAX_BYTES", 16), self.assertRaisesRegex(look.VisionError, "8 MiB"):
+            with patch.object(look, "MAX_BYTES", 16), self.assertRaisesRegex(look.VisionError, "16 MiB"):
                 self.ask()
 
     def test_one_local_picture_reaches_one_private_socket(self):

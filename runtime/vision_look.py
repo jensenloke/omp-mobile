@@ -1,7 +1,7 @@
 """Describe one user-chosen picture with a local llama.cpp model. Off by default.
 
 Nothing here opens the network, searches for pictures or reads live phone state.
-It is not wired into the plugin. See experiments/vision/README.md.
+The phone adapter calls it through picture_service.py.
 """
 import base64
 import http.client
@@ -13,43 +13,53 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from pathlib import Path
 
 from phone_review import ReviewError, dimensions
 
 PROJECTOR_ENV = "OMP_MOBILE_VISION_PROJECTOR"
-MAX_BYTES = 8 * 1024 * 1024
-MAX_SIDE = 4096
-MAX_PIXELS = 16_000_000
+MAX_BYTES = 16 * 1024 * 1024
+MAX_SIDE = 8192  # A 50 MP camera photo is 8192 x 6144.
+MAX_PIXELS = 51_000_000
 MAX_QUESTION = 2000
 
 
 class VisionError(RuntimeError):
-    pass
+    def __init__(self, message, code="unreadable"):
+        super().__init__(message)
+        self.code = code
 
 
-def read_picture(path):
+def stamp(info):
+    return info.st_ino, info.st_size, info.st_mtime_ns
+
+
+def read_picture(path, expect=None):
     """Return the validated bytes of exactly the named file. No links, no fallback."""
     try:
         fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     except OSError:
         raise VisionError("Cannot open that picture. Nothing was sent to a model.") from None
     try:
-        if not stat.S_ISREG(os.fstat(fd).st_mode):
+        info = os.fstat(fd)
+        if not stat.S_ISREG(info.st_mode):
             raise VisionError("The picture must be a regular file.")
+        if expect is not None and stamp(info) != expect:
+            raise VisionError("The picture changed after you approved it.", "changed")
         with os.fdopen(fd, "rb", closefd=False) as source:
             data = source.read(MAX_BYTES + 1)
     finally:
         os.close(fd)
     if not 0 < len(data) <= MAX_BYTES:
-        raise VisionError("The picture is empty or larger than 8 MiB.")
+        raise VisionError("The picture is empty or larger than 16 MiB.", "too_big")
     try:
         width, height = dimensions(data)
     except ReviewError:
-        raise VisionError("Use a PNG or JPEG picture.") from None
+        raise VisionError("Use a PNG or JPEG picture.", "unsupported") from None
     if not (0 < width <= MAX_SIDE and 0 < height <= MAX_SIDE and width * height <= MAX_PIXELS):
-        raise VisionError("The picture is larger than 4096 pixels a side or 16 megapixels.")
+        raise VisionError("The picture is larger than 8192 pixels a side or 51 megapixels.", "too_big")
     return data
 
 
@@ -89,7 +99,7 @@ def request(proc, sock, data, question, deadline):
 
     while True:
         if proc.poll() is not None:
-            raise VisionError(f"The picture model failed to start ({proc.returncode}).")
+            raise VisionError(f"The picture model failed to start ({proc.returncode}).", "crashed")
         try:
             if call("GET", "/health")[0] == 200:
                 break
@@ -104,24 +114,24 @@ def request(proc, sock, data, question, deadline):
     body = dict(messages=[{"role": "user", "content": content}], max_tokens=64, temperature=0)
     status, raw = call("POST", "/v1/chat/completions", json.dumps(body))
     if status != 200:
-        raise VisionError(f"The picture model refused the request ({status}).")
+        raise VisionError(f"The picture model refused the request ({status}).", "crashed")
     reply = (json.loads(raw)["choices"][0]["message"].get("content") or "").strip()
     if not reply:
-        raise VisionError("The picture model returned nothing.")
+        raise VisionError("The picture model returned nothing.", "crashed")
     return reply
 
 
-def look(root, path, question, timeout=180, environ=os.environ):
+def look(root, path, question, timeout=180, environ=os.environ, cancelled=None, expect=None):
     """Run one picture and one question. Any exit, cancel included, kills the model process."""
     root = Path(root)
     projector = environ.get(PROJECTOR_ENV)
     if not projector:
-        raise VisionError(f"Picture input is off. Set {PROJECTOR_ENV} to a local projector file.")
+        raise VisionError(f"Picture input is off. Set {PROJECTOR_ENV} to a local projector file.", "not_installed")
     if not Path(projector).is_file():
-        raise VisionError("The local projector file is missing.")
+        raise VisionError("The local projector file is missing.", "not_installed")
     if not question.strip() or len(question) > MAX_QUESTION:
         raise VisionError("Ask one question of at most 2000 characters.")
-    data = read_picture(path)
+    data = read_picture(path, expect)
     with tempfile.TemporaryDirectory() as scratch:
         sock = str(Path(scratch) / "v.sock")
         lib = str(root / "lib")
@@ -129,13 +139,32 @@ def look(root, path, question, timeout=180, environ=os.environ):
         proc = subprocess.Popen(command(root, Path(projector).resolve(), sock), cwd=root, env=env,
                                 stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
                                 stderr=subprocess.DEVNULL, start_new_session=True, umask=0o077)
+        done, stopped = threading.Event(), threading.Event()
+
+        def watch():
+            while not done.wait(0.25):
+                if cancelled():
+                    stopped.set()
+                    os.killpg(proc.pid, signal.SIGKILL)
+                    return
+
+        watcher = threading.Thread(target=watch, daemon=True)
+        if cancelled:
+            watcher.start()
         try:
             return request(proc, sock, data, question, time.monotonic() + timeout)
-        except TimeoutError:
-            raise VisionError("The picture model timed out and was stopped.") from None
-        except (OSError, http.client.HTTPException, ValueError, KeyError):
-            raise VisionError("The picture model failed.") from None
+        except Exception as exc:
+            if stopped.is_set():
+                raise VisionError("Cancelled.", "cancelled") from None
+            if isinstance(exc, VisionError):
+                raise
+            if isinstance(exc, TimeoutError):
+                raise VisionError("The picture model timed out and was stopped.", "timeout") from None
+            raise VisionError("The picture model failed.", "crashed") from None
         finally:
+            done.set()
+            if cancelled:
+                watcher.join()
             if proc.poll() is None:
                 os.killpg(proc.pid, signal.SIGKILL)
             proc.wait()
