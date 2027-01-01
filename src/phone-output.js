@@ -461,8 +461,13 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         return {block:true,reason:fileReceipt};
       })();
     }
-    if (fileTurn && !(event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)))
+    if (fileTurn && !(event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op))) {
+      // One wrong tool ends the request. Without a receipt the model keeps
+      // proposing blocked commands until the turn fails with no answer.
+      fileCall = event.toolCallId || "blocked";
+      fileReceipt = "I couldn’t do that file check, so I stopped. No file was read. I can count or list photos in Camera, Download or Documents, or find files by name or extension in one of those folders. For example: Find .pdf files in Download.";
       return {block:true,reason:"This file request permits only the requested file lookup."};
+    }
     if (process.env.OMP_COMPACT_TOOLS === "1" && event.toolName === "workbench" &&
         ["write","replace","mkdir","test"].includes(event.input?.op))
       return {block:true,reason:"Compact workspace is read-only. Use a normal session for changes."};

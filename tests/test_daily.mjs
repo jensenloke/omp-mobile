@@ -710,3 +710,32 @@ test('preparation respects missing permissions and rechecks the final tool choic
   assert.equal(h.state(),undefined)
   assert.ok((await h.daily.call(event(battery),h.ctx)).block)
 })
+
+test('a question about particular files is never answered with a device total',async()=>{
+  const files={intent:[['other',.99]],applicability:[['files',.99]],scopeWords:[['files',.98]]}
+  const run=async(labels,{scores=files,classifier=()=>abstain,asked='SYNTHETIC_REQUEST'}={})=>{
+    const branch=[],controller=new AbortController(),ctx={hasUI:true,model:{provider:'phone',id:model},signal:controller.signal,
+      sessionManager:{getBranch:()=>branch},ui:{confirm:()=>assert.fail('no prompt')}}
+    const daily=createDaily({appendEntry:(customType,data)=>branch.push({customType,data:structuredClone(data)})},classifier,async()=>labels,{predictor:()=>scores})
+    branch.push({message:message('SYNTHETIC_REQUEST')})
+    assert.equal(daily.inspect(asked,ctx),undefined)
+    daily.begin('SYNTHETIC_REQUEST',ctx)
+    const p=await daily.request(payload,'Fixture help',()=>'passthrough')
+    return {p,daily,branch}
+  }
+  for (const labels of [['storage'],['stats'],['storage','battery']]) {
+    const {p,daily,branch}=await run(labels)
+    noTools(p)
+    assert.match(daily.finish().content[0].text,/particular files.*No lookup ran/)
+    assert.equal((await daily.call(event(storage),{})).block,true)
+    assert.deepEqual(branch.at(-1).data.ids,[])
+  }
+  // An unrelated reading, one unsure reviewer, a stale review, or MiniLM
+  // independently naming storage leaves the ordinary route alone.
+  only((await run(['battery'])).p,battery)
+  for (const change of [{scopeWords:[['files',.5]]},{applicability:[['device',.99]]},{scopeWords:undefined},{applicability:[['files',NaN]]},
+    {applicability:[['files',.7]],scopeWords:[['files',.7]]}])
+    only((await run(['storage'],{scores:{...files,...change}})).p,storage)
+  only((await run(['storage'],{asked:'AN_EARLIER_REQUEST'})).p,storage)
+  only((await run(['storage'],{classifier:()=>guess})).p,storage)
+})
