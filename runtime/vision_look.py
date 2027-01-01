@@ -81,7 +81,9 @@ class Local(http.client.HTTPConnection):
 def command(root, projector, host):
     # The installed Qwen3.5 launcher's settings, plus the projector and a small context.
     return [str(root / "bin/llama-server"), "-m", str(root / "qwen3.5-4b-q4_0.gguf"),
-            "--mmproj", str(projector), "--no-mmproj-offload", "--image-max-tokens", str(MAX_IMAGE_TOKENS), "-dev", "HTP0", "-ngl", "99",
+            # The picture encoder runs on the same NPU as the model. On the CPU it took about 90 s a photo.
+            "--mmproj", str(projector), "--mmproj-device", "HTP0", "--image-max-tokens", str(MAX_IMAGE_TOKENS),
+            "-dev", "HTP0", "-ngl", "99",
             "-t", "4", "-c", "4096", "-np", "1", "-b", "128", "-ub", "64", "--fit", "off",
             "--host", host, "--no-webui", "--no-agent", "--jinja", "--no-warmup",
             "--cache-ram", "0", "--no-slots", "--chat-template-kwargs", '{"enable_thinking":false}']

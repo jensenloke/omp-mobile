@@ -158,5 +158,10 @@ class Limits(unittest.TestCase):
         args = look.command(Path("/models"), "/models/mmproj.gguf", "/tmp/s")
         self.assertEqual(args[args.index("--image-max-tokens") + 1], "1024")
 
+    def test_the_picture_encoder_runs_on_the_npu(self):
+        args = look.command(Path("/models"), "/models/mmproj.gguf", "/tmp/s")
+        self.assertEqual(args[args.index("--mmproj-device") + 1], "HTP0")
+        self.assertNotIn("--no-mmproj-offload", args)
+
 if __name__ == "__main__":
     unittest.main()

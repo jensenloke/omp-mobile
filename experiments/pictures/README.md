@@ -39,7 +39,19 @@ Then restart the adapter (stop its `serve` process, `python3 $base/omp_api.py en
 
 ## Large pictures
 
-llama-server shrinks a picture before encoding it. `vision_look.py` caps this at 1024 image tokens (about 1 MP), half of llama.cpp's Qwen default, so a 12 MP and a 50 MP photo cost the encoder the same. Small print in a large photo may be lost. The original is still decoded in full first: about 36 MB of pixels at 12 MP and 151 MB at 50 MP, with working copies on top. `phone_path.py` measures one of each. Not yet run.
+llama-server shrinks a picture before encoding it. `vision_look.py` caps this at 1024 image tokens (about 1 MP), half of llama.cpp's Qwen default, so a 12 MP and a 50 MP photo cost the encoder the same. Small print in a large photo may be lost. The original is still decoded in full first: about 36 MB of pixels at 12 MP and 151 MB at 50 MP, with working copies on top. `phone_path.py` measures one of each.
+
+Measured on the Find N5 on 1 January 2027 with synthetic pictures, model start included:
+
+| Encoder | Tokens | 12 MP receipt photo | Answers |
+| --- | --- | --- | --- |
+| CPU, 4 threads | 1024 | 97 s | 1 of 1 |
+| CPU, 7 threads | 1024 | 58 s | 1 of 1 |
+| CPU, 7 threads | 640 | 35 s | 3 of 3 |
+| NPU (`HTP0`) | 1024 | 10 s, then 3 to 5 s a question | 16 of 16 on five pictures |
+| NPU (`HTP0`) | 2116 | 15 s, then 8 to 10 s a question | 11 of 11, stopped by heat |
+
+The encoder runs on the NPU at 1024. `GPUOpenCL` crashed on start. Many looks in a row heat the phone: a run without pauses reached 44 C at the battery, and OPPO's heat protection closed the open apps. Keep pauses in any repeated test.
 
 Neither presses the approval button. Check once by hand in OMP: ask about a picture you made for the test, approve, then try Cancel and Esc.
 
