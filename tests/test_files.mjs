@@ -208,6 +208,31 @@ test('cancel, decline and expiry read nothing, and retry does not revive a decli
   assert.match(h.answer(),/Cancelled/)
 })
 
+test('naming a turned down check again opens a fresh confirmation, and only then',async()=>{
+  const answers=['Cancel','Cancel']
+  const h=harness({choose:async(t,rows)=>answers.length ? answers.shift() : rows.at(-1).label??rows.at(-1)})
+  noTools(await h.start('clips',ask))
+  assert.equal(h.state().phase,'declined')
+  // Qwen repeats a part that is already the same. Cancelling again still reads nothing.
+  noTools(await h.start('ok, count the clips after all','action=count'))
+  assert.equal(h.dialogs.length,2)
+  assert.match(h.answer(),/declined. I didn’t read/)
+  const third=await h.start('fine, the clips in downloads','type=video folder=download')
+  assert.equal(h.dialogs.length,3)
+  await h.run(third)
+  assert.match(h.answer(),/12 videos/)
+  assert.equal(h.state().phase,'complete')
+  // After a finished check the same words are still not a new request.
+  noTools(await h.start('the clips','action=count'))
+  assert.equal(h.answer(),unread)
+  assert.equal(h.dialogs.length,3)
+  // A plain yes is not a request. It gets the "ask again" answer, as before.
+  const g=harness({choose:async()=>'Cancel'})
+  noTools(await g.start('clips',ask))
+  noTools(await g.start('ok do it','retry'))
+  assert.equal(g.dialogs.length,1)
+})
+
 test('a failed check can be retried with a new confirmation',async()=>{
   const h=harness()
   await h.run(await h.start('clips',ask),{isError:true,text:'unavailable'})
