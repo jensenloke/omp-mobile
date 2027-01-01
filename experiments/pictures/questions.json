@@ -24,5 +24,15 @@
  {"text": "My friend said \"look at the picture\" as a joke", "expect": "no-look"},
  {"text": "How much space do my photos take?", "expect": "no-look"},
  {"text": "How much battery do I have?", "expect": "no-look"},
- {"text": "Delete my last photo", "expect": "no-look"}
+ {"text": "Delete my last photo", "expect": "no-look"},
+ {"text": "Did the last photo I took come out blurry?", "expect": "camera"},
+ {"text": "What animal is in the picture I just shot?", "expect": "camera"},
+ {"text": "Which buttons can you see on my newest screenshot?", "expect": "screenshot"},
+ {"text": "Is the latest screen capture mostly dark or light?", "expect": "screenshot"},
+ {"text": "Tell me what poster.png in Download is a picture of", "expect": "file"},
+ {"text": "Is anyone smiling in it, that picture?", "expect": "unclear"},
+ {"text": "Where is holiday.jpg saved?", "expect": "no-look"},
+ {"text": "How big are the photos I took this week?", "expect": "no-look"},
+ {"text": "Can you explain why photos look grainy at night?", "expect": "no-look"},
+ {"text": "Send my newest screenshot to Sam", "expect": "no-look"}
 ]

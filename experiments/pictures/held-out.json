@@ -1,12 +1,12 @@
 [
- {"text": "Did the last photo I took come out blurry?", "expect": "camera"},
- {"text": "What animal is in the picture I just shot?", "expect": "camera"},
- {"text": "Which buttons can you see on my newest screenshot?", "expect": "screenshot"},
- {"text": "Is the latest screen capture mostly dark or light?", "expect": "screenshot"},
- {"text": "Tell me what poster.png in Download is a picture of", "expect": "file"},
- {"text": "Is anyone smiling in it, that picture?", "expect": "unclear"},
- {"text": "Where is holiday.jpg saved?", "expect": "no-look"},
- {"text": "How big are the photos I took this week?", "expect": "no-look"},
- {"text": "Can you explain why photos look grainy at night?", "expect": "no-look"},
- {"text": "Send my newest screenshot to Sam", "expect": "no-look"}
+ {"text": "What kind of flower is that in my most recent photo?", "expect": "camera"},
+ {"text": "Tell me if my latest camera shot has any people in it", "expect": "camera"},
+ {"text": "Which website is open in my last screenshot?", "expect": "screenshot"},
+ {"text": "Any red badge on the newest screen grab?", "expect": "screenshot"},
+ {"text": "Who or what is in beach.jpg in Pictures?", "expect": "file"},
+ {"text": "What's going on in this image?", "expect": "unclear"},
+ {"text": "When was garden.png last changed?", "expect": "no-look"},
+ {"text": "Do I have a file called passport.jpg?", "expect": "no-look"},
+ {"text": "Rename sunset.jpg to evening.jpg", "expect": "no-look"},
+ {"text": "What's a good app for editing pictures?", "expect": "no-look"}
 ]

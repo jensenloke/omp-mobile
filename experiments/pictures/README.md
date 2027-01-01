@@ -34,7 +34,7 @@ Then restart the adapter (stop its `serve` process, `python3 $base/omp_api.py en
 
 | Script | Where | What | Time (a guess) |
 | --- | --- | --- | --- |
-| `node experiments/pictures/choices.mjs`, then the same with `held-out` | Debian, repo root | 26 tuning questions and 10 held-out ones through the real reviewers, planners and picture choice. No file touched. Pass: `wrong_looks` 0, 23 of 26 and 9 of 10 right | 10 to 20 min |
+| `node experiments/pictures/choices.mjs`, then the same with `held-out` | Debian, repo root | 36 tuning questions and 10 held-out ones through the real reviewers, planners and picture choice. No file touched. Pass: `wrong_looks` 0, 23 of 26 and 9 of 10 right | 10 to 20 min |
 | `python3 phone_path.py` | Termux, after install | 8 small synthetic pictures and a 12 MP and 50 MP one through find and look, one cancel, then a 35B reply. Needs 38.5 C or below and 1500 MiB free | 8 to 15 min |
 
 ## Large pictures
