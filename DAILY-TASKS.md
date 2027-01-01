@@ -39,6 +39,10 @@ The operation counts visible, supported image filenames directly in one of `DCIM
 
 The local task model proposes the output, location and period. Only the client can build the read. An interactive approval applies to one matching call. Continuing a session cannot restore approval. A verified result can supply follow-up context for up to 12 hours on the same branch. To switch folders or recover from confusion, make a fresh, explicit request. For image contents, this connection currently accepts only text. Screenshot text extraction is a separate approved operation.
 
+## Videos, documents and audio
+
+The daily profile can also count or list videos, documents and audio in one of the same three folders, with one approval per read and **Cancel** selected first. Types go by the file name ending; contents are never read. Set `OMP_MOBILE_FILE_KINDS=0` to turn this off. The phone adapter needs `runtime/patch_file_inventory.py`. See [the details](experiments/files/README.md).
+
 ## Execution
 
 1. On each new plain-text request the extension starts a fresh task. Existing file, snapshot, coding, public-fact and approval handlers keep their own boundaries.

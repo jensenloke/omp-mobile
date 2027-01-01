@@ -1,6 +1,6 @@
 # Videos, documents and audio
 
-Off by default. `OMP_MOBILE_FILE_KINDS=1` turns it on, and only with the daily phone profile.
+On by default in the daily phone profile. `OMP_MOBILE_FILE_KINDS=0` turns it off completely: the daily prompt is byte-identical and behaviour is as before. Every read still needs its own approval, with Cancel selected first.
 
 Local Qwen answers with one of: `none`, `change`, a follow-up word, or type, action, folder, period and narrowing, each from a closed list. Ordinary code does the rest. Photo checks still use the existing photo path.
 
@@ -14,6 +14,8 @@ Types are decided by how the file name ends. Invoices and other topics are not t
         python3 runtime/patch_file_inventory.py /path/to/omp_api.py /path/to/omp_api.candidate.py
 
 The planner run (step A) needs the copy only, not the patch.
+
+Without the patch a file check stops with one message saying nothing was read and naming the patch. What the unpatched adapter itself replies has not been observed; it may even complete the call.
 
 `planner.py` and `converse.py` run in native Termux, so keep a second copy of `experiments/files` there. The path given to them is the Debian one.
 
@@ -35,7 +37,7 @@ Six conversations, 11 turns, synthetic folders bound over `/sdcard` and `phone-l
 
 ## Who pays for a second planner call
 
-The file planner runs first only after a file check on this branch, when the existing reviewers read the request as about files, or when the photo dialogue hears a folder with no request. Every other turn keeps its route. With the switch on the daily prompt gains one `files` label, and only that label calls the file planner. A turn headed for the older file-name gate, such as "show ... in Downloads", asks for that label alone first, then carries on as before if it is not picked.
+The file planner runs first only after a file check on this branch, when the existing reviewers read the request as about files, or when the photo dialogue hears a folder with no request. Every other turn keeps its route. When on, the daily prompt gains one `files` label, and only that label calls the file planner. A turn headed for the older file-name gate, such as "show ... in Downloads", asks for that label alone first, then carries on as before if it is not picked.
 
 ## Host check of converse.py
 

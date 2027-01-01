@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os'
 import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
-import {withFileKinds,filesFirst} from '../src/files-turn.js'
+import {withFileKinds,filesFirst,fileKindsOn,notStarted} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
 import {parseReply,decide,argsFor,verifyFiles,refusal,filesPlanPrompt,picksFiles} from '../src/file-kinds.js'
 import {planPrompt,scopePrompt} from '../src/daily-plan.js'
@@ -455,5 +455,35 @@ test('a turn headed for the older file gate asks for the label alone and otherwi
       assert.equal(h.daily.present,false)
       assert.equal(h.state(),undefined)
     }
+  }
+})
+
+test('on by default in the daily phone profile, and 0 turns it off',()=>{
+  const daily={OMP_MOBILE_PROFILE:'phone',OMP_MOBILE_DAILY:'1'}
+  assert.equal(fileKindsOn(daily),true)
+  assert.equal(fileKindsOn({...daily,OMP_MOBILE_FILE_KINDS:'1'}),true)
+  assert.equal(fileKindsOn({...daily,OMP_MOBILE_FILE_KINDS:'0'}),false)
+  assert.equal(fileKindsOn({...daily,OMP_MOBILE_DAILY:undefined}),false)
+  assert.equal(fileKindsOn({...daily,OMP_MOBILE_PROFILE:'dgx'}),false)
+})
+
+test('an adapter without the new branch gives one plain message and no loop',async()=>{
+  // It may answer in prose, call something else, or fail and be asked again.
+  for(const behaviour of ['prose','wrong call','asked again']) {
+    const h=harness()
+    const sent=await h.start('clips',ask)
+    assert.equal(sent.tool_choice,'required')
+    if(behaviour==='wrong call')
+      assert.ok((await h.daily.call({toolName:'bash',toolCallId:'b',input:{command:'ls'}},h.ctx)).block)
+    if(behaviour!=='prose') {
+      for(let i=0;i<3;i++)noTools(await h.daily.request(payload))
+    }
+    assert.equal(h.answer(),notStarted,behaviour)
+    assert.equal(h.answer(),notStarted)
+    assert.equal(h.dialogs.length,1)
+    const args=argsFor(h.state().q)
+    assert.equal(h.daily.consume('late',args),false)
+    assert.ok((await h.daily.call({toolName:'workbench',toolCallId:'late',input:args},h.ctx)).block)
+    assert.equal(h.state().phase,'failed')
   }
 })
