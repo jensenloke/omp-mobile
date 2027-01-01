@@ -15,6 +15,8 @@ Types are decided by how the file name ends. Invoices and other topics are not t
 
 The planner run (step A) needs the copy only, not the patch.
 
+`planner.py` and `converse.py` run in native Termux, so keep a second copy of `experiments/files` there. The path given to them is the Debian one.
+
 ## A. Planner choice alone
 
 Native Termux, from this folder. No tool is offered or run. Starts each question at 38.5 C or below and resumes if stopped.
