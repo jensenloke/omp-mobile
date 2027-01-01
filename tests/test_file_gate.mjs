@@ -50,7 +50,16 @@ assert.equal(handlers.tool_call(absent),undefined);
 context('Test a file');
 assert.equal(handlers.tool_call({toolName:'workbench',input:{op:"test",path:"test_main.py"}}),undefined);
 context('Find PDF files in Downloads');
-assert.equal(handlers.tool_call({toolName:'bash',input:{command:'rm -rf x'}}).block,true);
+// The first wrong tool ends the request with an explanation. Later calls stay
+// blocked, even a valid one, and the next provider request offers no tools.
+assert.equal(handlers.tool_call({toolName:'bash',toolCallId:'wrong',input:{command:'rm -rf x'}}).block,true);
+assert.equal((await handlers.tool_call(call,{hasUI:true,ui:{confirm:async()=>assert.fail('no prompt after a stop')}})).block,true);
+assert.equal(handlers.tool_call({toolName:'bash',toolCallId:'again',input:{command:'ls'}}).block,true);
+const ended=handlers.before_provider_request({payload:{messages:[],tools:[{}],max_tokens:2000}});
+assert.equal(ended.tools,undefined);
+assert.equal(ended.max_tokens,12);
+assert.match(handlers.assistant_message({message:{stopReason:'stop',content:[{type:'text',text:'OK'}]}}).content[0].text,/No file was read/);
+context('Find PDF files in Downloads');
 assert.equal(await handlers.tool_call(call,{hasUI:true,ui:{confirm:async()=>true}}),undefined);
 context('Explain how to find PDF files in Download');
 assert.equal(handlers.tool_call(call,{}).block,true);

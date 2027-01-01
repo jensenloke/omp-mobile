@@ -148,6 +148,7 @@ export function receipt(id,text) {
     return result;
   } catch { return; }
 }
+const fileTotal="That asks about particular files. I can’t total or list those yet, and the phone’s overall storage would be the wrong answer. No lookup ran. I can count or list photos in Camera, Download or Documents, or show free space if you ask for it.";
 const note="I checked sizes and dates only. I can read English text from the latest screenshot if you ask and approve. I can’t interpret its visuals.";
 function status(s) {
   if (s?.state==="cancelled") return "That request was cancelled. Nothing will restart automatically.";
@@ -206,8 +207,8 @@ async function bounded(promise,ms) {
 const eligible = payload=>payload?.tools?.some(tool=>tool.function?.name==="workbench") &&
   [undefined,"auto"].includes(payload.tool_choice);
 export function createDaily(api, classifier=propose, planner=plan,
-                            {prepareMs=18500,requestMs=24000}={}) {
-  let turn, permit;
+                            {prepareMs=18500,requestMs=24000,predictor}={}) {
+  let turn, permit, seen;
   function reset(){ turn?.controller.abort(); turn=permit=undefined; }
   const save=t=>{
     const {state,tasks,done,source,reviewed,ready,decision,ids}=t;
@@ -302,6 +303,12 @@ export function createDaily(api, classifier=propose, planner=plan,
       }
       t.source=fast ? "minilm+level" : guess.reviewed ? "minilm-review+qwen" : "minilm+qwen";
     }
+    // A whole-device total cannot answer a question about some of its files.
+    // MiniLM naming the same reading independently keeps the ordinary route.
+    if (t.files && !id && (labels.includes("storage") || labels.includes("stats"))) {
+      stop(t,fileTotal);
+      return;
+    }
     t.decision=k;
     if (k==="chat" || k==="other") {
       t.pass=k;
@@ -330,15 +337,23 @@ export function createDaily(api, classifier=propose, planner=plan,
   }
   return {
     reset,
-    inspect,
+    inspect(text,ctx) {
+      seen=undefined;
+      return inspect(text,ctx,predictor,(files,lookup)=>{ seen={text,files,lookup}; });
+    },
     photoAnswer(text) { return text?.includes(photoPrefix); },
     begin(text,ctx,dialogue) {
       reset();
+      const files=seen?.text===text && seen.files===true;
+      const lookup=seen?.text===text && seen.lookup===true;
+      seen=undefined;
       if (!text?.trim() || text.length>2048) return;
       const controller=new AbortController();
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal;
-      turn={text,ctx,dialogue,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
+      turn={text,ctx,dialogue,files,lookup,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
     },
+    // An open chat turn that the reviewers read as being about files.
+    get fileChat() { return Boolean(turn?.pass && turn.lookup); },
     get active(){return Boolean(turn && !turn.pass);},
     get present(){return Boolean(turn);},
     get chat(){return turn?.pass==="chat";},

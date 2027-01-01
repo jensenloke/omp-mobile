@@ -229,12 +229,27 @@ export function interpret(scores,p) {
   if(prior && folder==='none' && period==='none' && mode==='none')return askAgain(p)
   return plan({mode:['list','stats'].includes(output)?output:null,folder:place,period:time})
 }
-export function inspect(text,ctx,predictor=predict) {
+// Both reviewers must read the request as being about particular files.
+// This can only withhold a device total. It never selects or permits a read.
+export function aboutFiles(scores) {
+  const [a,p]=scores?.applicability?.[0]||[]
+  const [b,q]=scores?.scopeWords?.[0]||[]
+  return a==='files' && b==='files' && [p,q].every(x=>Number.isFinite(x)&&x>=.6&&x<=1) && (p+q)/2>=.75
+}
+
+// A looser view for use only after a call has failed or a reply was malformed.
+// It ends the attempt. It never blocks a first request or permits a read.
+export function maybeFiles(scores) {
+  return [scores?.applicability,scores?.scopeWords].some(x=>['files','outside'].includes(x?.[0]?.[0]))
+}
+
+export function inspect(text,ctx,predictor=predict,observe) {
   if(!text || text.length>512 || supportedLevel(text))return
   const previous=mediaState(ctx)
   try {
     const scores=predictor(text)
     if(scores) {
+      observe?.(aboutFiles(scores),maybeFiles(scores))
       const dialogue=interpret(scores,previous)
       if(!previous && ['cancel','help','question'].includes(dialogue?.kind) && scores.control?.[0])
         return {...dialogue,control:scores.control[0]}
