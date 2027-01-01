@@ -237,13 +237,19 @@ export function aboutFiles(scores) {
   return a==='files' && b==='files' && [p,q].every(x=>Number.isFinite(x)&&x>=.6&&x<=1) && (p+q)/2>=.75
 }
 
+// A looser view for use only after a call has failed or a reply was malformed.
+// It ends the attempt. It never blocks a first request or permits a read.
+export function maybeFiles(scores) {
+  return [scores?.applicability,scores?.scopeWords].some(x=>['files','outside'].includes(x?.[0]?.[0]))
+}
+
 export function inspect(text,ctx,predictor=predict,observe) {
   if(!text || text.length>512 || supportedLevel(text))return
   const previous=mediaState(ctx)
   try {
     const scores=predictor(text)
     if(scores) {
-      observe?.(aboutFiles(scores))
+      observe?.(aboutFiles(scores),maybeFiles(scores))
       const dialogue=interpret(scores,previous)
       if(!previous && ['cancel','help','question'].includes(dialogue?.kind) && scores.control?.[0])
         return {...dialogue,control:scores.control[0]}

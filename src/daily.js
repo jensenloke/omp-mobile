@@ -339,18 +339,21 @@ export function createDaily(api, classifier=propose, planner=plan,
     reset,
     inspect(text,ctx) {
       seen=undefined;
-      return inspect(text,ctx,predictor,files=>{ seen={text,files}; });
+      return inspect(text,ctx,predictor,(files,lookup)=>{ seen={text,files,lookup}; });
     },
     photoAnswer(text) { return text?.includes(photoPrefix); },
     begin(text,ctx,dialogue) {
       reset();
       const files=seen?.text===text && seen.files===true;
+      const lookup=seen?.text===text && seen.lookup===true;
       seen=undefined;
       if (!text?.trim() || text.length>2048) return;
       const controller=new AbortController();
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal;
-      turn={text,ctx,dialogue,files,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
+      turn={text,ctx,dialogue,files,lookup,controller,signal,ids:[],tasks:[],done:[],lines:[],state:"idle",reviewed:false,source:"qwen"};
     },
+    // An open chat turn that the reviewers read as being about files.
+    get fileChat() { return Boolean(turn?.pass && turn.lookup); },
     get active(){return Boolean(turn && !turn.pass);},
     get present(){return Boolean(turn);},
     get chat(){return turn?.pass==="chat";},
