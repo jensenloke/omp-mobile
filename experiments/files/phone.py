@@ -8,12 +8,13 @@ ADAPTER = Path.home() / ".local/share/local-ai-mobile"
 DEBIAN = ["proot-distro", "login", "debian", "--user", "jensen"]
 
 
-START_C, PAUSE_C = 38.5, 41.0
+START_C, PAUSE_C = 40.0, 42.0
 _resting = True
 
 
 def cool():
-    """Start at 38.5 C or below, then keep going until 41 C. Pausing before
+    """Start at 40 C or below, then keep going until 42 C. Choices, not timings,
+    are measured here, and Android reports no throttling there. Pausing before
     every question let the model unload, and each reload made more heat."""
     global _resting
     for _ in range(90):
