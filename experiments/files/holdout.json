@@ -162,7 +162,7 @@
  {
   "id": 211,
   "group": "cancel",
-  "text": "On second thoughts, don't bother",
+  "text": "Ah, forget I asked",
   "expect": "cancel",
   "previous": {
    "phase": "ask",
