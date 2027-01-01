@@ -1,5 +1,6 @@
 import {createPhoneChecks} from "./phone-checks.js";
 import {createDaily} from "./daily.js";
+import {withFileKinds} from "./files-turn.js";
 import {nativeBattery} from "./native-battery.js";
 import {readSummary} from "./verified-read.js";
 import { readFileSync } from "node:fs";
@@ -98,7 +99,9 @@ export default function mobile(api) {
   if (!active) return;
   registerHex(api);
   let createOnly;
-  const daily=createDaily(api);
+  // Videos, documents and audio stay off unless this switch is set.
+  const daily=profile === "phone" && process.env.OMP_MOBILE_DAILY === "1" &&
+    process.env.OMP_MOBILE_FILE_KINDS === "1" ? withFileKinds(api,createDaily(api)) : createDaily(api);
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.
     if (profile === "local" || process.env.OMP_MOBILE_USE_EXISTING !== "1") {

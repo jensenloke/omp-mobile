@@ -692,7 +692,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         }
         for (const c of m.content) {
           if (c.type === "toolCall" && c.name === "workbench" && c.id &&
-              ["find","extract","phone_review","photo_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
+              ["find","extract","phone_review","photo_inventory","file_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);

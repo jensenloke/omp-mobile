@@ -246,15 +246,15 @@ export function inspect(text,ctx,predictor=predict) {
 
 // No built-in picker timeout. It accepts the highlighted row in OMP.
 // Abort instead, including late replies after sleep or a cancelled turn.
-export async function approvePhotos(ctx,args,signal,lifetime=18000) {
+export async function approvePhotos(ctx,args,signal,lifetime=18000,
+    heading,label='Read photo metadata once') {
   if(!ctx?.hasUI||signal.aborted||typeof ctx.ui?.select!=='function')return false
   const expiry=new AbortController()
   const picker=AbortSignal.any([signal,expiry.signal])
   const wall=Date.now(),mono=performance.now()
   const timer=setTimeout(()=>expiry.abort(),lifetime)
-  const label='Read photo metadata once'
   try {
-    const result=await ctx.ui.select(title(args),['Cancel',label],{signal:picker,initialIndex:0})
+    const result=await ctx.ui.select(heading??title(args),['Cancel',label],{signal:picker,initialIndex:0})
     return !picker.aborted && result===label && Date.now()-wall<lifetime && performance.now()-mono<lifetime
   } catch {
     return false

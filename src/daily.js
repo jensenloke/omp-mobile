@@ -53,7 +53,7 @@ function propose(text) {
   });
   if (r.status === 0) return JSON.parse(r.stdout);
 }
-async function classify(instruction,query,signal) {
+export async function classify(instruction,query,signal) {
   const key = readFileSync(home+"/.local/share/local-ai-mobile/omp.key","utf8").trim();
   if (!key) return;
   const timeout = AbortSignal.timeout(85000);

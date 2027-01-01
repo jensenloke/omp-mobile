@@ -53,18 +53,18 @@ function outOfOrder(a,b) {
   if(a.modified!==b.modified)return a.modified<b.modified
   return Buffer.compare(Buffer.from(a.name),Buffer.from(b.name))>=0
 }
-export function verifyPhotos(args,text,now=Date.now()) {
+export function verifyPhotos(args,text,now=Date.now(),op='photo_inventory') {
   try {
     if(typeof text!=='string' || text.length>32768)return
     const d=JSON.parse(text)
     const offset=Number(args.offset)
     if(!exact(d,['op','path','query','order','offset','zone','day','count','bytes','snapshot','items']) ||
-       d.op!=='photo_inventory'||d.op!==args.op||d.path!==args.path||d.query!==args.query||
+       d.op!==op||d.op!==args.op||d.path!==args.path||d.query!==args.query||
        d.order!==args.order||d.offset!==offset||!names.has(d.order)||!integer(d.count,20000)||
        !integer(d.bytes)||!digest(d.snapshot)||(!d.count && d.bytes)||
        (offset && (args.review!==d.snapshot || offset>=d.count))||
        (d.order.startsWith('top-') && d.count>Number(d.order.slice(4)))||
-       !Array.isArray(d.items)||d.items.length!==(d.query==='stats'?0:Math.min(d.count-offset,10))||
+       !Array.isArray(d.items)||d.items.length!==(d.query.startsWith('stats')?0:Math.min(d.count-offset,10))||
        !validDate(d.day)||typeof d.zone!=='string'||!d.zone||d.zone.length>80||localDate(d.zone,now)!==d.day)return
     const seen=new Set()
     let sum=0,prev
