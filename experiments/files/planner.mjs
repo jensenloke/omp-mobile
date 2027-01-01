@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 const input=JSON.parse(readFileSync(0))
 const {plugin,question:q}=input
 const get=s=>import(pathToFileURL(resolve(plugin,'src',s)).href)
-const {filesPlanPrompt,picksFiles,askPlanner,parseReply,decide,taskType}=await get('file-kinds.js')
+const {filesPlanPrompt,lookPlannerPrompt,picksFiles,askPlanner,parseReply,decide,taskType}=await get('file-kinds.js')
 const {createDaily,plan,classify}=await get('daily.js')
 const {planPrompt}=await get('daily-plan.js')
 const {filesFirst}=await get('files-turn.js')
@@ -50,6 +50,7 @@ if(input.control) {
   // Score what the person would experience, not the exact words.
   const outcome=reply=>{
     if(!reply)return 'malformed'
+    if(reply.word==='look')return 'look '+reply.source
     if(reply.word)return reply.word==='none'?'delegate':reply.word
     const d=decide(reply,q.previous)
     if(d.kind==='delegate')return 'delegate'
@@ -66,7 +67,7 @@ if(input.control) {
       const answer=await classify(prompt,query)
       raw.push(answer??null)
       return answer
-    }))
+    },undefined,lookPlannerPrompt)) // the wording that ships, with pictures on
     got=outcome(reply)
     result.step2={raw,seconds,calls:raw.length,correct:got===want}
   }

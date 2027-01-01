@@ -169,7 +169,7 @@ test('paging needs a fresh confirmation, and changed contents stop it',async()=>
   assert.match(h.answer(),/Showing 1–10 of 12/)
   const second=await h.start('more','next')
   assert.equal(h.dialogs.length,2)
-  assert.match(h.queries[1],/^Previous: video list download all all \(complete\)/)
+  assert.match(h.queries[1],/^Last check: video list download all all \(shown\)\. Request: /)
   assert.equal(h.prompts[1],followPrompt)
   const {args}=await h.run(second)
   assert.equal(args.offset,'10')

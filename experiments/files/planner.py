@@ -6,6 +6,10 @@ import json, statistics, subprocess, sys
 from phone import DEBIAN, HERE, OUT, cool, exclusive
 
 
+FOLLOW = ("follow", "changed", "cancel", "refuse")
+PLAIN = ("plain", "reworded", "typo")
+
+
 def controls():
     """Existing battery and storage development questions."""
     rows = json.loads((HERE.parent / "phone-checks/development.json").read_text())
@@ -52,6 +56,13 @@ def main():
                 f.write(json.dumps(r) + "\n")
             print(r["id"], r["group"], "first" if r["first"] else "",
                   json.dumps({k: r[k] for k in ("step1", "step2", "off", "on") if k in r}), flush=True)
+            # Do not use up unseen questions once the pass mark is out of reach.
+            for groups, spare in ((FOLLOW, 2), (PLAIN, 1)):
+                if sum(x["id"] > 206 and x["group"] in groups and not x["end"]["correct"] for x in rows) > spare:
+                    print("Stopped early: the pass mark can no longer be reached", flush=True)
+                    questions = []
+            if not questions:
+                break
     files = [r for r in rows if r["group"] != "control"]
     control = [r for r in rows if r["group"] == "control"]
     report("Step 1, daily prompt with the files label", [r["step1"] for r in files if "step1" in r])
@@ -59,9 +70,8 @@ def main():
     print("End to end: correct %d of %d, wrong scope offered %d" % (
         sum(r["end"]["correct"] for r in files), len(files), sum(r["end"]["wrongRead"] for r in files)))
     print("Wrong ids", [r["id"] for r in files if not r["end"]["correct"]])
-    held = [r for r in files if r["id"] > 200]
-    for title, groups in (("Held-out follow-up, changed, cancel, refusal", ("follow", "changed", "cancel", "refuse")),
-                          ("Held-out plain, reworded, typo", ("plain", "reworded", "typo"))):
+    held = [r for r in files if r["id"] > 206]
+    for title, groups in (("Held-out follow-up, changed, cancel, refusal", FOLLOW), ("Held-out plain, reworded, typo", PLAIN)):
         part = [r for r in held if r["group"] in groups]
         if part:
             print("%s: %d of %d, wrong ids %s" % (title, sum(r["end"]["correct"] for r in part), len(part),
