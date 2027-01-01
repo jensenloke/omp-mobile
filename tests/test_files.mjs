@@ -297,3 +297,11 @@ test('real extension hooks: one gated read, then names stay out of later provide
     }
   }
 })
+
+test('every development question has an expected reply the parser accepts',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const list=JSON.parse(readFileSync(new URL('../experiments/files/questions.json',import.meta.url)))
+  assert.ok(list.length>=30)
+  assert.equal(new Set(list.map(q=>q.text)).size,list.length)
+  for(const q of list)assert.ok(parseReply(q.expect),q.expect)
+})

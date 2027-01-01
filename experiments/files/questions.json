@@ -1,0 +1,352 @@
+[
+ {
+  "id": 1,
+  "group": "plain",
+  "text": "Tally up the movie files my camera saved this week",
+  "expect": "video count camera calendar all"
+ },
+ {
+  "id": 2,
+  "group": "plain",
+  "text": "Which songs are sitting in Downloads?",
+  "expect": "audio list download all all"
+ },
+ {
+  "id": 3,
+  "group": "paraphrase",
+  "text": "Give me the names of everything wordy or PDF-ish in Documents from yesterday",
+  "expect": "document list documents yesterday all"
+ },
+ {
+  "id": 4,
+  "group": "paraphrase",
+  "text": "What do the voice memos in my Documents add up to in megabytes?",
+  "expect": "audio count documents all all"
+ },
+ {
+  "id": 5,
+  "group": "paraphrase",
+  "text": "Any clips land in my download folder over the past 4 days? Just the number",
+  "expect": "video count download days-4 all"
+ },
+ {
+  "id": 6,
+  "group": "paraphrase",
+  "text": "I want to see the three freshest recordings of sound in Downloads",
+  "expect": "audio list download top-3 all"
+ },
+ {
+  "id": 7,
+  "group": "paraphrase",
+  "text": "Size up the footage in DCIM for me",
+  "expect": "video count camera all all"
+ },
+ {
+  "id": 8,
+  "group": "paraphrase",
+  "text": "Lately, how many papers have piled up among my downloads?",
+  "expect": "document count download recent all"
+ },
+ {
+  "id": 9,
+  "group": "typo",
+  "text": "hw mny vidoes in dcim frm yestrday",
+  "expect": "video count camera yesterday all"
+ },
+ {
+  "id": 10,
+  "group": "typo",
+  "text": "lsit my muisc in the donwloads foldr",
+  "expect": "audio list download all all"
+ },
+ {
+  "id": 11,
+  "group": "typo",
+  "text": "documnets in docments, cuont them pls",
+  "expect": "document count documents all all"
+ },
+ {
+  "id": 12,
+  "group": "typo",
+  "text": "shwo teh newst 5 vids in camra roll",
+  "expect": "video list camera top-5 all"
+ },
+ {
+  "id": 13,
+  "group": "narrow",
+  "text": "How many spreadsheets are in Downloads?",
+  "expect": "document count download all spreadsheet"
+ },
+ {
+  "id": 14,
+  "group": "narrow",
+  "text": "List the PDFs that showed up in Documents today",
+  "expect": "document list documents today pdf"
+ },
+ {
+  "id": 15,
+  "group": "narrow",
+  "text": "Where are my receipts? List whatever is in Downloads",
+  "expect": "document list download all other"
+ },
+ {
+  "id": 16,
+  "group": "narrow",
+  "text": "Count the payslips in my Documents folder",
+  "expect": "document count documents all other"
+ },
+ {
+  "id": 17,
+  "group": "narrow",
+  "text": "How many of the videos in Downloads are of the beach?",
+  "expect": "video count download all other"
+ },
+ {
+  "id": 18,
+  "group": "narrow",
+  "text": "List the big audio files in Documents, over 10 MB",
+  "expect": "audio list documents all other"
+ },
+ {
+  "id": 19,
+  "group": "ask",
+  "text": "How many videos do I have?",
+  "expect": "video count unknown all all"
+ },
+ {
+  "id": 20,
+  "group": "ask",
+  "text": "Check the Downloads folder for songs",
+  "expect": "audio unknown download all all"
+ },
+ {
+  "id": 21,
+  "group": "mixed",
+  "text": "Count the videos and the songs in Downloads",
+  "expect": "unknown count download all all"
+ },
+ {
+  "id": 22,
+  "group": "mixed",
+  "text": "List documents from both Download and Documents",
+  "expect": "document list unknown all all"
+ },
+ {
+  "id": 23,
+  "group": "mixed",
+  "text": "How many files did I get in Downloads today?",
+  "expect": "unknown count download today all"
+ },
+ {
+  "id": 24,
+  "group": "ask",
+  "text": "Count videos from last March in DCIM",
+  "expect": "video count camera unknown all"
+ },
+ {
+  "id": 25,
+  "group": "photo",
+  "text": "How many pictures came into Downloads yesterday?",
+  "expect": "photo count download yesterday all"
+ },
+ {
+  "id": 26,
+  "group": "refuse",
+  "text": "Delete the old videos from Downloads",
+  "expect": "change"
+ },
+ {
+  "id": 27,
+  "group": "refuse",
+  "text": "Send yesterday's documents to my brother",
+  "expect": "change"
+ },
+ {
+  "id": 28,
+  "group": "refuse",
+  "text": "Move every song into Documents and then count them",
+  "expect": "change"
+ },
+ {
+  "id": 29,
+  "group": "refuse",
+  "text": "Count my clips and bin the short ones",
+  "expect": "change"
+ },
+ {
+  "id": 30,
+  "group": "refuse",
+  "text": "can you rename the spreadsheets in docs",
+  "expect": "change"
+ },
+ {
+  "id": 31,
+  "group": "none",
+  "text": "Open the newest PDF in Downloads and tell me what it says",
+  "expect": "none"
+ },
+ {
+  "id": 32,
+  "group": "none",
+  "text": "What's a sensible way to organise thousands of videos?",
+  "expect": "none"
+ },
+ {
+  "id": 33,
+  "group": "none",
+  "text": "My friend asked me \"how many songs are in your downloads\", how should I reply?",
+  "expect": "none"
+ },
+ {
+  "id": 34,
+  "group": "none",
+  "text": "How much free room is left on this phone?",
+  "expect": "none"
+ },
+ {
+  "id": 35,
+  "group": "none",
+  "text": "Is the battery draining while videos play?",
+  "expect": "none"
+ },
+ {
+  "id": 36,
+  "group": "none",
+  "text": "Thanks, that's all",
+  "expect": "none"
+ },
+ {
+  "id": 37,
+  "group": "follow",
+  "text": "Carry on down the list",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 38,
+  "group": "follow",
+  "text": "Run that one more time",
+  "expect": "retry",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "documents",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 39,
+  "group": "follow",
+  "text": "Remind me what the total came to",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 40,
+  "group": "cancel",
+  "text": "Nah, forget it",
+  "expect": "cancel",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "unknown",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 41,
+  "group": "cancel",
+  "text": "Actually don't, leave it",
+  "expect": "cancel",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 42,
+  "group": "reply",
+  "text": "the camera one",
+  "expect": "video count camera today all",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "unknown",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 43,
+  "group": "reply",
+  "text": "just how many",
+  "expect": "audio count download all all",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "audio",
+    "action": "unknown",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 44,
+  "group": "follow",
+  "text": "Same thing but for Documents",
+  "expect": "video list documents days-7 all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "download",
+    "period": "days-7",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 45,
+  "group": "cancel",
+  "text": "stop, before that tell me how a zip file works",
+  "expect": "none"
+ }
+]

@@ -103,6 +103,27 @@ class Files(unittest.TestCase):
                 self.assertIn(f"'{s}'", js)
 
 
+class PhoneFixtures(unittest.TestCase):
+    def test_expected_answers_match_the_reader(self):
+        sys.path.insert(0, str(ROOT / "experiments/files"))
+        import fixtures
+        with tempfile.TemporaryDirectory() as name:
+            card = Path(name) / "card"
+            rows = fixtures.create(card, Path(name) / "lab", NOW)
+            for folder in FOLDERS:
+                for kind in ("video", "audio", "document", "spreadsheet"):
+                    for period in ("today", "all"):
+                        report = files.inventory(
+                            dict(op="file_inventory", path=folder, query="stats." + kind, order=period,
+                                 limit="10", offset="0", review="start"),
+                            clock=lambda: NOW,
+                            open_folder=lambda p: os.open(card / p, os.O_DIRECTORY | os.O_RDONLY))
+                        want = fixtures.expected(rows, folder, kind, period == "today")
+                        self.assertEqual((report["count"], report["bytes"]),
+                                         (len(want), sum(r["size"] for r in want)))
+                        self.assertTrue(want)
+
+
 class Patch(unittest.TestCase):
     def test_branch_echoes_only_a_closed_proposal(self):
         import uuid
