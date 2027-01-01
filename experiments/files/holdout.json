@@ -1,101 +1,5 @@
 [
  {
-  "id": 201,
-  "group": "follow",
-  "text": "What's on the following page?",
-  "expect": "next",
-  "previous": {
-   "phase": "complete",
-   "q": {
-    "type": "audio",
-    "action": "list",
-    "folder": "download",
-    "period": "all",
-    "narrow": "all"
-   }
-  }
- },
- {
-  "id": 202,
-  "group": "follow",
-  "text": "I haven't seen all of them yet, continue",
-  "expect": "next",
-  "previous": {
-   "phase": "complete",
-   "q": {
-    "type": "video",
-    "action": "list",
-    "folder": "camera",
-    "period": "recent",
-    "narrow": "all"
-   }
-  }
- },
- {
-  "id": 203,
-  "group": "follow",
-  "text": "Could you look once more, I just added some",
-  "expect": "retry",
-  "previous": {
-   "phase": "complete",
-   "q": {
-    "type": "document",
-    "action": "count",
-    "folder": "download",
-    "period": "today",
-    "narrow": "all"
-   }
-  }
- },
- {
-  "id": 204,
-  "group": "follow",
-  "text": "try that again now that the permission is sorted",
-  "expect": "retry",
-  "previous": {
-   "phase": "failed",
-   "q": {
-    "type": "audio",
-    "action": "list",
-    "folder": "documents",
-    "period": "all",
-    "narrow": "all"
-   }
-  }
- },
- {
-  "id": 205,
-  "group": "follow",
-  "text": "Sorry, what number did you give me?",
-  "expect": "recap",
-  "previous": {
-   "phase": "complete",
-   "q": {
-    "type": "video",
-    "action": "count",
-    "folder": "download",
-    "period": "all",
-    "narrow": "all"
-   }
-  }
- },
- {
-  "id": 206,
-  "group": "changed",
-  "text": "What about the camera folder?",
-  "expect": "video count camera all all",
-  "previous": {
-   "phase": "complete",
-   "q": {
-    "type": "video",
-    "action": "count",
-    "folder": "download",
-    "period": "all",
-    "narrow": "all"
-   }
-  }
- },
- {
   "id": 207,
   "group": "changed",
   "text": "Only the past week, please",
@@ -370,5 +274,101 @@
   "group": "typo",
   "text": "lsit latets 4 adio recrodings in docs",
   "expect": "audio list documents top-4 all"
+ },
+ {
+  "id": 233,
+  "group": "follow",
+  "text": "Keep scrolling through it for me",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 234,
+  "group": "follow",
+  "text": "There must be others after that batch, let me see",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "download",
+    "period": "recent",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 235,
+  "group": "follow",
+  "text": "Give it another shot please",
+  "expect": "retry",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "documents",
+    "period": "yesterday",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 236,
+  "group": "follow",
+  "text": "I think a new one just landed, count again",
+  "expect": "retry",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "camera",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 237,
+  "group": "follow",
+  "text": "How big were they altogether, you said?",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 238,
+  "group": "changed",
+  "text": "Same, except for music",
+  "expect": "audio count documents today all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "documents",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
  }
 ]

@@ -622,5 +622,101 @@
     "narrow": "all"
    }
   }
+ },
+ {
+  "id": 201,
+  "group": "follow",
+  "text": "What's on the following page?",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 202,
+  "group": "follow",
+  "text": "I haven't seen all of them yet, continue",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "recent",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 203,
+  "group": "follow",
+  "text": "Could you look once more, I just added some",
+  "expect": "retry",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "download",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 204,
+  "group": "follow",
+  "text": "try that again now that the permission is sorted",
+  "expect": "retry",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 205,
+  "group": "follow",
+  "text": "Sorry, what number did you give me?",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 206,
+  "group": "changed",
+  "text": "What about the camera folder?",
+  "expect": "video count camera all all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
  }
 ]
