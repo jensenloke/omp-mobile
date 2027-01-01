@@ -8,7 +8,10 @@ import phoneOutput from '../../src/phone-output.js'
 import {which} from '../../src/pictures.js'
 
 Object.assign(process.env,{OMP_MOBILE_PROFILE:'phone',OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1'})
-const questions=JSON.parse(readFileSync(new URL('./questions.json',import.meta.url),'utf8'))
+// "held-out" as the first argument runs the ten questions no prompt was tuned on.
+const held=process.argv[2]==='held-out'
+if(held)process.argv.splice(2,1)
+const questions=JSON.parse(readFileSync(new URL(held?'./held-out.json':'./questions.json',import.meta.url),'utf8'))
 const keys=['op','path','query','command','order','limit','offset','review']
 const tools=[{type:'function',function:{name:'workbench',parameters:{type:'object',
   properties:Object.fromEntries(keys.map(k=>[k,{type:'string'}]))}}}]
@@ -27,13 +30,13 @@ const traced=async(instruction,query,signal)=>{
   catch(e) { call.failed=e?.name; throw e }
   finally { call.seconds=(Date.now()-at)/1000 }
 }
-let right=0,wrongLooks=0
+let right=0,wrongLooks=0,most=0
 for(const [index,{text,expect}] of part) {
   const hooks={},branch=[],sent=[]
   const api={on:(n,f)=>{(hooks[n]??=[]).push(f)},appendEntry:(customType,data)=>branch.push({customType,data})}
   const ctx={hasUI:true,model:{provider:'phone',id:model},signal:new AbortController().signal,
     sessionManager:{getBranch:()=>branch},ui:{select:async()=>'Cancel',confirm:async()=>false}}
-  const daily=withPictures(wrap=>withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner)),traced),traced,
+  const daily=withPictures((wrap,onPlanned)=>withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner)),traced,{onPlanned}),traced,
     {call:async body=>{sent.push(body);return {ok:false,code:'none'}}})
   phoneOutput(api,daily)
   const fire=async(name,event)=>{
@@ -53,7 +56,8 @@ for(const [index,{text,expect}] of part) {
     got=sent[0]?.source ?? (done?.content?.[0]?.text===which ? 'unclear' : 'no-look')
   } catch {}
   right+=got===expect
+  if(expect!=='no-look')most=Math.max(most,calls.length)
   wrongLooks+=expect==='no-look' && got!=='no-look'
-  console.log(JSON.stringify({case:index,expect,got,...(got!==expect && {said}),seconds:(Date.now()-started)/1000,calls}))
+  console.log(JSON.stringify({case:index,expect,got,...(got!==expect && {said}),seconds:(Date.now()-started)/1000,asked:calls.length,calls}))
 }
-console.log(JSON.stringify({part:'choices',right,of:part.length,wrong_looks:wrongLooks}))
+console.log(JSON.stringify({part:'choices',right,of:part.length,wrong_looks:wrongLooks,most_calls_for_a_picture_question:most}))

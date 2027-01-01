@@ -9,6 +9,7 @@ import phoneOutput from '../src/phone-output.js'
 import workbench from '../src/workbench.js'
 import {makeDaily} from '../src/index.js'
 import {prefix,redacted,picturePrompt,nameIn,which,problem,found} from '../src/pictures.js'
+import {lookPlannerPrompt,filesPlanPrompt,followPrompt} from '../src/file-kinds.js'
 
 Object.assign(process.env,{OMP_MOBILE_PROFILE:'phone',OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1'})
 const model='qwen4-35b-a3b-32k',token='a'.repeat(32)
@@ -254,4 +255,96 @@ test('on by default in the daily phone profile, with one switch to turn it off',
   assert.equal(makeDaily(api,'phone',{OMP_MOBILE_DAILY:'1',OMP_MOBILE_PICTURES:'0'}).pictures,undefined)
   assert.equal(makeDaily(api,'phone',{}).pictures,undefined)
   assert.equal(makeDaily(api,'dgx',{OMP_MOBILE_DAILY:'1'}).pictures,undefined)
+})
+
+// The real file and daily routers around the picture router, as the profile
+// wires them. Every model reply is scripted and every call is recorded.
+async function routed(text,replies,{scores}={}) {
+  const calls=[],branch=[],sent=[],hooks={}
+  const api={on:(n,f)=>{(hooks[n]??=[]).push(f)},appendEntry:(customType,data)=>branch.push({customType,data})}
+  const ctx={hasUI:true,model:{provider:'phone',id:model},signal:new AbortController().signal,
+    sessionManager:{getBranch:()=>branch},ui:{select:async()=>'Cancel',confirm:async()=>false}}
+  const answer=async prompt=>{
+    const kind=prompt===picturePrompt?'picture':prompt===lookPlannerPrompt?'files':
+      prompt===filesPlanPrompt?'daily':prompt===followPrompt?'follow':'other'
+    calls.push(kind)
+    const reply=replies[kind]
+    return typeof reply==='function' ? reply() : reply
+  }
+  const daily=withPictures((wrap,onPlanned)=>withFileKinds(api,planner=>createDaily(api,
+    ()=>({ready:1,source:'abstain'}),wrap(planner),{predictor:()=>scores}),answer,{onPlanned,prepareMs:30,requestMs:30}),
+    answer,{prepareMs:30,requestMs:30,call:async body=>{sent.push(body);return {ok:false,code:'none'}}})
+  phoneOutput(api,daily)
+  const fire=async(name,event)=>{
+    let out
+    for(const f of hooks[name]||[])out=await f(event,ctx)??out
+    return out
+  }
+  const user={role:'user',content:text}
+  branch.push({message:user})
+  await fire('context',{messages:[user]})
+  await fire('before_provider_request',{payload:{model,messages:[user],tools,tool_choice:'auto'}})
+  const done=await fire('assistant_message',{message:{stopReason:'stop',content:[{type:'text',text:'OK'}]}})
+  return {calls,source:sent[0]?.source,name:sent[0]?.name,answer:done?.content?.[0]?.text}
+}
+test('"look" from the file planner goes straight to the picture, in one call',async()=>{
+  const out=await routed('Show me what is in Download/menu.jpg',{picture:'file'})
+  assert.deepEqual([out.calls,out.source,out.name],[['picture'],'file','menu.jpg'])
+  const named=await routed('What is the capital of the last photo',{daily:'["files"]',files:'Look camera.'})
+  assert.deepEqual([named.calls,named.source],[['daily','files'],'camera'])
+})
+
+test('the daily planner path takes two calls and accepts the odd reply forms',async()=>{
+  for(const label of [String.raw`[\"visual\"]`,'[["visual"]]']) {
+    const out=await routed('Is anything red there',{daily:label,picture:'Screenshot.'})
+    assert.deepEqual([out.calls,out.source],[['daily','picture'],'screenshot'],label)
+  }
+  const out=await routed('Is anything red there',{daily:'["visual"]',picture:'Unclear.'})
+  assert.equal(out.answer,which)
+})
+
+test('running out of time says so and never that the request was unclear',async()=>{
+  const out=await routed('Is anything red there',{daily:'["visual"]',picture:()=>new Promise(()=>{})})
+  assert.match(out.answer,/took too long.*No picture was opened/)
+  const planner=await routed('Is anything red there',{daily:()=>new Promise(()=>{})})
+  assert.match(planner.answer,/took too long\. Nothing was opened/)
+})
+
+test('two choices made already: ask which picture, with no third call',async()=>{
+  // Reviewers read it as about files, the file planner says no, the daily planner says visual.
+  const h=harness()
+  let planned
+  const inner={reset(){},inspect(){},begin(){},maybeFiles:()=>false,photoAnswer:()=>false,active:true,
+    present:true,prepare:async()=>{},request:async(p,help,fallback)=>{planned({kind:'delegate',none:true});await wrapped();return fallback()},
+    finish:()=>({content:[{type:'text',text:'inner'}]})}
+  let wrapped
+  const daily=withPictures((wrap,onPlanned)=>{planned=onPlanned;wrapped=wrap(async()=>['visual']);return inner},
+    async()=>assert.fail('a third call'))
+  daily.begin('is it red there',h.ctx)
+  await daily.request({model,tools},'help',()=>'passthrough')
+  assert.equal(daily.finish().content[0].text,which)
+})
+
+test('"not a file check" tries the picture choice before a photo-count reply',async()=>{
+  for(const [word,expected,handed] of [['camera','camera',0],['none',undefined,1]]) {
+    const h=harness(),sent=[],begun=[]
+    let planned
+    const inner={reset(){},begin:(...x)=>begun.push(x[2]),maybeFiles:()=>false,active:true,present:true,
+      prepare:async()=>{planned({kind:'delegate',none:true},{kind:'clarify',answer:'count or list'})},
+      request:async()=>'inner',finish:()=>({content:[{type:'text',text:'count or list'}]})}
+    const daily=withPictures((wrap,onPlanned)=>{planned=onPlanned;return inner},async()=>word,
+      {call:async body=>{sent.push(body);return {ok:false,code:'none'}}})
+    const payload={model,tools}
+    daily.begin('how does the newest one look',h.ctx,{kind:'other'})
+    await daily.prepare(payload)
+    await daily.request(payload,'help',()=>'passthrough')
+    assert.equal(sent[0]?.source,expected)
+    assert.equal(begun.filter(x=>x?.kind==='clarify').length,handed)
+  }
+})
+
+test('finding a named picture is not a look',async()=>{
+  const out=await routed('Find menu.jpg in Download',{picture:'none',daily:'["chat"]'})
+  assert.equal(out.source,undefined)
+  assert.equal(out.calls[0],'picture')
 })

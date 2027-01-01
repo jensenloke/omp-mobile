@@ -68,8 +68,9 @@ function photos(n) {
 export function makeDaily(api,profile,env=process.env) {
   const phoneDaily=profile === "phone" && env.OMP_MOBILE_DAILY === "1";
   // Videos, documents and audio. OMP_MOBILE_FILE_KINDS=0 turns them off.
-  const route=wrap=>fileKindsOn(env) ?
-    withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner))) : createDaily(api,undefined,wrap(plan));
+  const route=(wrap,onPlanned)=>fileKindsOn(env) ?
+    withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner)),undefined,{onPlanned}) :
+    createDaily(api,undefined,wrap(plan));
   // Picture answers are on unless OMP_MOBILE_PICTURES=0. Without the projector
   // and adapter route on the phone, the reply says they aren't installed.
   return phoneDaily && env.OMP_MOBILE_PICTURES !== "0" ? withPictures(route) : route(planner=>planner);

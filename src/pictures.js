@@ -9,7 +9,7 @@ camera = the newest photo the person took
 screenshot = the newest screen capture
 file = a picture file the person names
 unclear = they ask what a picture shows, but not which picture
-none = anything else: counting or listing photos, reading or copying the words in a screenshot, explanations, advice, quoted or imagined requests, other devices
+none = anything else: counting, listing, finding or sending pictures, even a named one, reading or copying the words in a screenshot, explanations, advice, quoted or imagined requests, other devices
 A "Previous:" line means you just asked which picture they meant.
 Examples:
 what is in the last photo I took => camera
@@ -17,6 +17,7 @@ does my latest screen capture show an error box => screenshot
 describe Download/menu.jpg => file
 what can you see in that picture => unclear
 how many photos did I take today => none
+search Documents for logo.png => none
 type out the text from my screenshot => none
 Previous: which picture\\nRequest: "the screen one" => screenshot`
 export const choices=['camera','screenshot','file','unclear','none']

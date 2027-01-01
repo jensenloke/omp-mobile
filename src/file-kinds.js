@@ -2,7 +2,7 @@
 // after that choice is ordinary code: scope, questions, receipts and wording.
 import {folders,requestFor,periodName,verifyPhotos} from './photo-evidence.js'
 import {messageText} from './recovery.js'
-import {planPrompt} from './daily-plan.js'
+import {planPrompt,oneWord,unescapeOnce,unwrap} from './daily-plan.js'
 
 export const taskType='mobile-files-v1'
 export const prefix='File check · '
@@ -24,12 +24,24 @@ list the tax forms in documents => document list documents all other
 bin the old recordings => change
 how do I shrink a video => none`
 
+// With picture answers on, the same call also says which picture to look at,
+// so a picture question does not pay for a second choice.
+export const lookPlannerPrompt=plannerPrompt.replace('\nReply "none" unless',
+  `
+Reply "look SOURCE" if the person wants to know what a picture shows: what or who is in it, its colours, or how it looks. SOURCE is camera (the newest photo), screenshot (the newest screen capture), file (they name a picture file) or unclear (they do not say which picture). Counting, listing, sizing, finding or sending pictures, and reading or copying the words in them, are never "look".
+Reply "none" unless`)+`
+is there a bicycle in the shot I just took => look camera
+what app is on my newest screen grab => look screenshot
+describe the drawing in sketch.png => look file
+search Documents for logo.png => none`
+export const looks=['camera','screenshot','file','unclear']
+
 // The daily planner prompt with one more label. Used only with the switch on.
 export const filesPlanPrompt=planPrompt.replace('\nother = ',
   '\nfiles = count, list, size, delete, move, rename or send videos, documents, spreadsheets or audio files on this phone\nother = ')
 export function picksFiles(raw) {
   try {
-    const value=JSON.parse(raw)
+    const value=unwrap(JSON.parse(unescapeOnce(raw)))
     const list=Array.isArray(value) ? value : value?.labels
     return Array.isArray(list) && list.some(x=>x==='files'||x?.label==='files')
   } catch { return false }
@@ -70,6 +82,8 @@ function tokens(raw,max,wanted) {
 export function parseReply(raw) {
   let parts=tokens(raw,80,5)
   if(parts.length===2 && parts[0]===parts[1])parts=[parts[0]]
+  if(parts.length===2 && parts[0].toLowerCase()==='look' && looks.includes(oneWord(parts[1])))
+    return {word:'look',source:oneWord(parts[1])}
   // Anything that begins by asking for a change is refused, which reads nothing.
   if(parts[0]==='change')return {word:'change'}
   if(parts.length===1 && (parts[0]==='none'||followUps.includes(parts[0])))return {word:parts[0]}
@@ -113,16 +127,19 @@ export function plannerQuery(text,previous) {
   return before+'Request: '+JSON.stringify(text)+'\nReply:'
 }
 // The only model calls of the file planner. Code decides what a reply does.
-export async function askPlanner(text,previous,run,signal) {
+export async function askPlanner(text,previous,run,signal,prompt=plannerPrompt) {
   if(previous) {
-    const [word,...rest]=tokens(await run(followPrompt,plannerQuery(text,previous),signal),40,1)
+    const [first,...rest]=tokens(await run(followPrompt,plannerQuery(text,previous),signal),40,1)
+    const word=oneWord(first)
     if(rest.length)return
     if(followUps.includes(word))return {word}
     if(word==='forbidden')return {word:'change'}
     if(word==='adjust')return parseChanges(await run(changePrompt,plannerQuery(text,previous),signal))
     if(word!=='new')return
   }
-  return parseReply(await run(plannerPrompt,plannerQuery(text),signal))
+  const raw=await run(prompt,plannerQuery(text),signal)
+  // The picture wording also accepts "None." for "none".
+  return parseReply(prompt===plannerPrompt ? raw : oneWord(raw))
 }
 
 const kindOf=q=>q.type==='document' && ['spreadsheet','pdf'].includes(q.narrow) ? q.narrow : q.type
