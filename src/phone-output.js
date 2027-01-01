@@ -302,7 +302,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       const tools=compactCatalog(payload)?.tools;
       const help=(describeMenu(tools)?.replace(" No tool was called.","") || "Phone workspace is available.") +
         "\nTry /phone battery or ask “List yesterday’s camera photos.” I’ll ask you to approve photo metadata or screenshot text first." +
-        "\nThis offline chat has text-only input. I can’t see pictures through this connection.";
+        "\nThe model supports images, but this offline connection is text-only for now. I can’t see your pictures yet.";
       return daily.request(payload,help,()=>normalRequest(payload));
     }
     return normalRequest(payload);

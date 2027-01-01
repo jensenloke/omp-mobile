@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
-import {inspect,interpret,mediaState,approvePhotos,completedMedia} from '../src/conversation.js'
+import {inspect,interpret,mediaState,approvePhotos,completedMedia,visualLimit} from '../src/conversation.js'
 import {periodName,answerFor,requestFor,verifyPhotos} from '../src/photo-evidence.js'
 import workbench from '../src/workbench.js'
 import phoneOutput from '../src/phone-output.js'
@@ -484,4 +484,12 @@ test('the old largest-file request does not become a newest-first list',async()=
       else process.env[key]=value
     }
   }
+})
+
+test('the image limit blames the connection, not the model', () => {
+  assert.match(visualLimit,/model supports images/)
+  assert.match(visualLimit,/connection doesn’t accept them yet/)
+  // The phone release checks look for these two phrases.
+  assert.match(visualLimit,/text-only/)
+  assert.match(visualLimit,/No live reading was taken/)
 })

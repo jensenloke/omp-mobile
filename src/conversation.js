@@ -8,9 +8,9 @@ import {folders,requestFor,periodName,verifyPhotos,totals,prefix,title} from './
 
 const model=fileURLToPath(new URL('./conversation-model.mjs',import.meta.url))
 const bundle='/data/data/com.termux/files/home/router-lab-v1'
-export const visualLimit='This chat has text-only input. The phone connection can’t send images to the model. I can read English text in the newest screenshot if you ask and approve. No live reading was taken.'
+export const visualLimit='The model supports images, but this phone connection doesn’t accept them yet (text-only). I can read English text in the newest screenshot if you ask and approve. No live reading was taken.'
 const attribution='I can check total and available RAM, but I can’t see a reliable breakdown by app here. A single total can’t identify the cause. Check Android Settings → Developer options → Memory for app usage, if available.'
-const explain='This chat has text-only input. With your permission I can count photos or list names, sizes and file modification dates in one folder. I show the folder and date range for you to confirm first. I can’t see image contents here. No lookup ran.'
+const explain='The model supports images, but this connection is text-only for now. With your permission I can count photos or list names, sizes and file modification dates in one folder. I show the folder and date range for you to confirm first. I can’t see image contents here. No lookup ran.'
 const cancelled='Cancelled. No further actions will run.'
 export const declined='Photo search declined. I didn’t read the folder. Ask again to start a new check.'
 const orphan='No active photo request. What should I check, and for which dates?'
