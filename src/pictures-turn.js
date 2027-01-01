@@ -67,7 +67,7 @@ export function withPictures(make,run=classify,
     const before=t.why==='pending' ? 'Previous: which picture\n' : ''
     let word
     try {
-      word=oneWord(await run(picturePrompt,before+'Request: '+JSON.stringify(t.text)+'\nReply:',t.signal))
+      word=oneWord(await run(picturePrompt,before+'Request: '+JSON.stringify(t.text)+' =>',t.signal))
     } catch {}
     // Never undefined: that means time ran out.
     return choices.includes(word) ? word : 'invalid'

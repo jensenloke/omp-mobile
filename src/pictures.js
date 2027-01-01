@@ -4,22 +4,26 @@ import {readFileSync} from 'node:fs'
 
 export const prefix='Picture answer · '
 export const redacted='Picture checked locally. Name and answer omitted.'
-export const picturePrompt=`You choose which picture a request is about. Reply with one word only.
-camera = the newest photo the person took
-screenshot = the newest screen capture
-file = a picture file the person names
-unclear = they ask what a picture shows, but not which picture
-none = anything else: counting, listing, finding or sending pictures, even a named one, reading or copying the words in a screenshot, explanations, advice, quoted or imagined requests, other devices
+export const picturePrompt=`You are a classifier. Reply with ONLY one word from the list. No sentence. You cannot see any picture and never describe one.
+Decide whether the person wants to know what a picture shows, and if so which picture.
+camera = what the newest photo they took shows
+screenshot = what the newest screen capture shows
+file = what a picture file they name shows
+unclear = what a picture shows, but not which picture
+none = anything else, even if a picture file is named: where a file is, whether it exists, its size, date or name, counting, listing, finding, renaming, deleting or sending pictures, reading or copying the words in a screenshot, explanations, advice, quoted or imagined requests, other devices
 A "Previous:" line means you just asked which picture they meant.
 Examples:
-what is in the last photo I took => camera
-does my latest screen capture show an error box => screenshot
-describe Download/menu.jpg => file
-what can you see in that picture => unclear
-how many photos did I take today => none
-search Documents for logo.png => none
-type out the text from my screenshot => none
-Previous: which picture\\nRequest: "the screen one" => screenshot`
+Request: "what is in the last photo I took" => camera
+Request: "does my latest screen capture show an error box" => screenshot
+Request: "describe Download/menu.jpg" => file
+Request: "what can you see in that picture" => unclear
+Request: "how many photos did I take today" => none
+Request: "search Documents for logo.png" => none
+Request: "which folder has trip.png" => none
+Request: "type out the text from my screenshot" => none
+Previous: which picture
+Request: "the screen one" => screenshot
+Reply with ONLY one word: camera, screenshot, file, unclear or none.`
 export const choices=['camera','screenshot','file','unclear','none']
 
 const endings=['.png','.jpg','.jpeg','.webp','.heic','.heif','.avif']
