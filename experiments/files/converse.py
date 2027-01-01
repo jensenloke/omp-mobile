@@ -7,6 +7,7 @@ from phone import DEBIAN, HERE, OUT, cool, exclusive
 import fixtures
 
 GUEST = "/home/jensen/next-files-run"
+PROFILE = None
 MARKERS = (b"review file search", b"review photo search")
 LABELS = (b"read file metadata once", b"read photo metadata once")
 # Makes a disposable copy of the phone launcher that loads this checkout.
@@ -182,7 +183,10 @@ def conversation(plugin, key):
         (run / name).mkdir(parents=True, mode=0o700)
     rows = fixtures.create(run / "card", run / "lab")
     (run / "guard.js").write_bytes((HERE / "guard.js").read_bytes())
-    (run / "agent/models.yml").symlink_to("/home/jensen/.omp/agent/models.yml")
+    if PROFILE:  # A private adapter under test, instead of the installed one.
+        (run / "agent/models.yml").write_text(PROFILE)
+    else:
+        (run / "agent/models.yml").symlink_to("/home/jensen/.omp/agent/models.yml")
     bind = ["--bind", "%s:%s" % (run, GUEST), "--bind", "%s:/sdcard" % (run / "card"),
             "--bind", "%s:/home/jensen/projects/phone-lab" % (run / "lab")]
     subprocess.run([*DEBIAN, *bind, "--", "/usr/bin/python3", "-IB", "-c", LAUNCHER, plugin,
@@ -198,7 +202,11 @@ def conversation(plugin, key):
         while "ready" not in events(run):
             check(time.monotonic() - start < 120 and ui.status is None, "OMP did not start")
             ui.pump(0.5)
-        ui.pump(3)
+        opening = ui.pump(3)
+        # OMP's year-end recap can open over the editor in a fresh session. Enter would play it.
+        if all(label in opening for label in (b"wrapped", b"is ready", b"play", b"not now")):
+            os.write(ui.fd, b"\x1b")
+            ui.pump(1)
         for say, dialog, want in scripts(rows)[key]:
             temp = cool()
             seconds = turn(ui, run, say, dialog, want)
@@ -207,6 +215,8 @@ def conversation(plugin, key):
         result["passed"] = True
     except AssertionError as e:
         result["failure"] = str(e)
+        # Synthetic folders only, so the last screen is safe to keep for a diagnosis.
+        (run / "screen.txt").write_bytes(bytes(ui.data[-20000:]))
         print(key, "FAILED", e, flush=True)
     finally:
         ui.close()
