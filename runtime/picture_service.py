@@ -143,6 +143,10 @@ def look(token, projector, phone, npu, queue_slot, connected):
         raise Problem(exc.code) from None
     except RuntimeError:
         raise Problem("busy") from None
+    except ConnectionAbortedError:
+        raise Problem("cancelled") from None
+    except ValueError:  # The adapter's queue is full or the wait expired.
+        raise Problem("busy") from None
     except OSError:
         raise Problem("unreadable") from None
     return dict(ok=True, answer=tidy(answer) or "No readable answer.")

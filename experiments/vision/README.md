@@ -51,8 +51,7 @@ The 4B does not fit beside a loaded 35B: 3.3 GB of weights against about 4 GB av
 
 ## What is built
 
-- `runtime/vision_look.py`: one named PNG or JPEG, up to 8 MiB, 4096 px a side. Off unless `OMP_MOBILE_VISION_PROJECTOR` names a local file. Private Unix socket, no network address. Cancel and timeout kill the model. A failure is an error, never another reading or provider.
-- It is **not** wired into the plugin or adapter, and the OMP profile still says `input: [text]`. Wire it only if the probe passes.
+Picture questions now use the Qwen 4B path by default in the daily phone profile. See [../pictures/README.md](../pictures/README.md). Ship it only if the `small` probe passes. The 35B is unchanged and its OMP profile still says `input: [text]`.
 
 ## Phone probe
 
