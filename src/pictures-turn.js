@@ -5,7 +5,7 @@ import {classify} from './daily.js'
 import {approvePhotos,visualLimit,explain} from './conversation.js'
 import {messageText} from './recovery.js'
 import {verifiedRead} from './verified-read.js'
-import {prefix,picturePrompt,choices,nameIn,which,problem,found,title,answer,service} from './pictures.js'
+import {prefix,redacted,picturePrompt,choices,nameIn,which,problem,found,title,answer,service} from './pictures.js'
 
 const denied={block:true,reason:'Only the approved picture can be looked at once.'}
 const able='I can look at one picture after you approve it: ask what the newest photo or screenshot shows, or name a picture file. Qwen 4B does the looking and can be wrong. No picture was opened.'
@@ -114,6 +114,7 @@ export function withPictures(make,run=classify,
   }
   return {
     pictures:true,
+    redaction:text=>text.includes(prefix) ? redacted : undefined,
     reset,
     inspect(text,ctx) {
       let base=inner.inspect(text,ctx)

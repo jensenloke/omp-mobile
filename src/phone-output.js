@@ -312,7 +312,9 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       const tools=compactCatalog(payload)?.tools;
       const help=(describeMenu(tools)?.replace(" No tool was called.","") || "Phone workspace is available.") +
         "\nTry /phone battery or ask “List yesterday’s camera photos.” I’ll ask you to approve photo metadata or screenshot text first." +
-        "\nThe model supports images, but this offline connection is text-only for now. I can’t see your pictures yet.";
+        (daily.pictures
+          ? "\nAsk what the newest photo or screenshot shows, or name a picture file. After you approve it, Qwen 4B looks on this phone and can be wrong."
+          : "\nThe model supports images, but this offline connection is text-only for now. I can’t see your pictures yet.");
       return daily.request(payload,help,()=>normalRequest(payload));
     }
     return normalRequest(payload);
@@ -697,7 +699,8 @@ export default function phoneOutput(api, daily=createDaily(api)) {
             catch { return false; }
           })())) {
         changed=true;
-        return {...m,details:undefined,content:[{type:"text",text:"Photo metadata displayed locally. Names and results omitted."}]};
+        return {...m,details:undefined,content:[{type:"text",text:daily.redaction?.(messageText(m)) ??
+          "Photo metadata displayed locally. Names and results omitted."}]};
       }
       // A provider switch or compacted-away call must not expose OCR contents.
       if ((m.role==="assistant" && messageText(m).includes("Offline OCR · latest screenshot")) ||
@@ -720,7 +723,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         }
         for (const c of m.content) {
           if (c.type === "toolCall" && c.name === "workbench" && c.id &&
-              ["find","extract","phone_review","photo_inventory","file_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
+              ["find","extract","phone_review","photo_inventory","file_inventory","picture_look"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);

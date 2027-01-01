@@ -3,8 +3,9 @@
 import {spawnSync} from "node:child_process";
 import {fileURLToPath} from "node:url";
 import {nativeBattery} from "./native-battery.js";
+import {service as pictureService} from "./pictures.js";
 const base = fileURLToPath(new URL("../runtime/", import.meta.url));
-export default function(api, createOnly = () => false, consumeReview = () => false) {
+export default function(api, createOnly = () => false, consumeReview = () => false, picture = pictureService) {
   const versions = new Map();
   const compact = process.env.OMP_COMPACT_TOOLS === "1" && process.env.OMP_MOBILE_PROFILE !== "dgx";
   const files = (compact || process.env.OMP_MOBILE_FILES === "1") && process.env.OMP_MOBILE_PROFILE !== "dgx";
@@ -29,6 +30,12 @@ export default function(api, createOnly = () => false, consumeReview = () => fal
       }
       // The tool_call hook confirms model proposals before execution.
       if (input.review === "confirm" && ["find","extract"].includes(input.op)) delete input.review;
+      if (input.op==="picture_look") {
+        const allowed=files && consumeReview(id,input);
+        if (!allowed) return result("No approved picture.",true);
+        const reply=await picture({action:"look",token:input.review},allowed instanceof AbortSignal ? allowed : undefined);
+        return result(JSON.stringify(reply),reply.ok!==true);
+      }
       if (input.op==="photo_inventory" || input.op==="file_inventory") {
         if (!files || !consumeReview(id,input)) return result("No approved photo lookup.",true);
         const run=spawnSync("/usr/bin/python3",["-IB",base+"/"+input.op+".py"],{

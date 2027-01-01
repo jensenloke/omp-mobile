@@ -1,5 +1,6 @@
 import {createPhoneChecks} from "./phone-checks.js";
-import {createDaily} from "./daily.js";
+import {createDaily,plan} from "./daily.js";
+import {withPictures} from "./pictures-turn.js";
 import {withFileKinds} from "./files-turn.js";
 import {nativeBattery} from "./native-battery.js";
 import {readSummary} from "./verified-read.js";
@@ -64,6 +65,16 @@ function photos(n) {
     "  " + row.bytes + " bytes").join("\n") || "No matching photos";
 }
 
+export function makeDaily(api,profile,env=process.env) {
+  const phoneDaily=profile === "phone" && env.OMP_MOBILE_DAILY === "1";
+  // Videos, documents and audio stay off unless this switch is set.
+  const route=wrap=>phoneDaily && env.OMP_MOBILE_FILE_KINDS === "1" ?
+    withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner))) : createDaily(api,undefined,wrap(plan));
+  // Picture answers are on unless OMP_MOBILE_PICTURES=0. Without the projector
+  // and adapter route on the phone, the reply says they aren't installed.
+  return phoneDaily && env.OMP_MOBILE_PICTURES !== "0" ? withPictures(route) : route(planner=>planner);
+}
+
 export default function mobile(api) {
   const profile = process.env.OMP_MOBILE_PROFILE;
   const active = ["phone", "assistant", "local", "dgx"].includes(profile);
@@ -99,9 +110,7 @@ export default function mobile(api) {
   if (!active) return;
   registerHex(api);
   let createOnly;
-  // Videos, documents and audio stay off unless this switch is set.
-  const daily=profile === "phone" && process.env.OMP_MOBILE_DAILY === "1" &&
-    process.env.OMP_MOBILE_FILE_KINDS === "1" ? withFileKinds(api,planner=>createDaily(api,undefined,planner)) : createDaily(api);
+  const daily=makeDaily(api,profile);
   if (profile !== "dgx") {
     // Retain existing phone/* session IDs on hosts with a managed registry.
     if (profile === "local" || process.env.OMP_MOBILE_USE_EXISTING !== "1") {
