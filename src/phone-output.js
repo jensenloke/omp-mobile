@@ -664,7 +664,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       // when the tool call that introduced them has already been compacted.
       if ((m.role==="assistant" && daily.photoAnswer?.(messageText(m))) ||
           (m.role==="toolResult" && m.toolName==="workbench" && (() => {
-            if (m.details?.photoInventory) return true;
+            if (m.details?.photoInventory || m.details?.fileInventory) return true;
             try { return JSON.parse(messageText(m)).op==="photo_inventory"; }
             catch { return false; }
           })())) {

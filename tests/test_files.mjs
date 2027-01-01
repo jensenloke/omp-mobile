@@ -9,6 +9,7 @@ import {join} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {withFileKinds} from '../src/files-turn.js'
+import phoneOutput from '../src/phone-output.js'
 import {parseReply,decide,argsFor,verifyFiles,refusal} from '../src/file-kinds.js'
 
 const runtime=fileURLToPath(new URL('../runtime',import.meta.url))
@@ -256,4 +257,43 @@ test('a photo answer to the type question opens the photo confirmation',async()=
   await h.start('what is in downloads','unknown count download all all')
   await h.start('photos','photo count download all all')
   assert.match(h.dialogs[0].title,/Review photo search · Download/)
+})
+
+test('real extension hooks: one gated read, then names stay out of later provider context',async()=>{
+  const options={OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1',OMP_MOBILE_PROFILE:'phone'}
+  const saved=Object.fromEntries(Object.keys(options).map(k=>[k,process.env[k]]))
+  Object.assign(process.env,options)
+  try {
+    const h=harness(), hooks={}
+    const ctx={...h.ctx,model:{provider:'phone',id:payload.model}}
+    phoneOutput({appendEntry:()=>{},on:(name,fn)=>{hooks[name]=fn}},h.daily)
+    hooks.session_start()
+    // Wording the older file gate would have kept for itself.
+    const text='Could you list the invoices sitting in Downloads?'
+    h.replies.push('document list download all other')
+    h.branch.push({message:{role:'user',content:text}})
+    hooks.context({messages:[{role:'user',content:text}]},ctx)
+    // The last registered handler is the one that selects the request.
+    const sent=await hooks.before_provider_request({payload})
+    assert.equal(sent.tool_choice,'required')
+    assert.ok((await hooks.tool_call({toolName:'bash',toolCallId:'b',input:{command:'ls'}},ctx)).block)
+    const args=JSON.parse(sent.messages[0].content.split('arguments. ')[1])
+    const call={toolName:'workbench',toolCallId:'one',input:args}
+    assert.deepEqual(await hooks.tool_call(call,ctx),{input:args})
+    assert.equal(h.daily.consume('one',args),true)
+    writeFileSync(join(h.dir,'private-name.pdf'),'x')
+    const message={role:'toolResult',toolName:'workbench',toolCallId:'one',isError:false,
+      content:[{type:'text',text:read(args,h.dir).text}]}
+    const change=hooks.tool_result({...call,...message})
+    const final=hooks.assistant_message({message:{stopReason:'stop',content:[{type:'text',text:'model prose'}]}})
+    assert.match(final.content[0].text,/private-name\.pdf/)
+    const history=[{role:'assistant',content:final.content},{...message,...change},{role:'user',content:'thanks'}]
+    const later=hooks.context({messages:history},{...ctx,model:{provider:'other',id:'x'}})
+    assert.ok(!JSON.stringify(later.messages).includes('private-name'))
+  } finally {
+    for(const [key,value] of Object.entries(saved)) {
+      if(value===undefined)delete process.env[key]
+      else process.env[key]=value
+    }
+  }
 })
