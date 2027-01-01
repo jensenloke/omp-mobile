@@ -92,16 +92,18 @@ def window(period, today):
     return today - timedelta(days=days - 1), today + timedelta(days=1)
 
 
-def records(fd, zone, lo, hi):
+def is_image(name):
+    return matches_query(name, "@images") or name.casefold().endswith(".avif")
+
+
+def records(fd, zone, lo, hi, accept=is_image):
     found = []
     with os.scandir(fd) as stream:
         for i, entry in enumerate(stream):
             if i >= MAX_ENTRIES:
                 raise InventoryError("oversize")
             name = entry.name
-            if name.startswith(".") or not (
-                matches_query(name, "@images") or name.casefold().endswith(".avif")
-            ):
+            if name.startswith(".") or not accept(name):
                 continue
             meta = os.stat(name, dir_fd=fd, follow_symlinks=False)
             if not stat.S_ISREG(meta.st_mode):
@@ -122,14 +124,18 @@ def records(fd, zone, lo, hi):
 
 
 def inventory(req, *, open_folder=root, clock=local_clock):
-    offset = validate(req)
+    return collect(req, validate(req), is_image, open_folder, clock)
+
+
+def collect(req, offset, accept, open_folder, clock, mode=None):
+    """Shared bounded snapshot. The caller has already validated req."""
     now = clock()
     day, zone = now.date(), now.tzinfo
     lo, hi = window(req["order"], day)
     fd = open_folder(req["path"])
     try:
         before = os.fstat(fd)
-        found = records(fd, zone, lo, hi)
+        found = records(fd, zone, lo, hi, accept)
         after = os.fstat(fd)
         if (before.st_mtime_ns, before.st_ctime_ns) != (after.st_mtime_ns, after.st_ctime_ns):
             raise InventoryError("changed")
@@ -148,9 +154,9 @@ def inventory(req, *, open_folder=root, clock=local_clock):
     total = sum(row[2] for row in selected)
     if total > MAX_VALUE:
         raise InventoryError("oversize")
-    page = selected[offset : offset + PAGE] if req["query"] == "list" else []
+    page = selected[offset : offset + PAGE] if (mode or req["query"]) == "list" else []
     return dict(
-        op="photo_inventory",
+        op=req["op"],
         path=req["path"],
         query=req["query"],
         order=req["order"],

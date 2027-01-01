@@ -164,6 +164,16 @@ const fields = ["ro.product.manufacturer", "ro.product.model", "ro.soc.model",
 const summary = 'for key in ' + fields.join(" ") +
     '; do printf "%s = " "$key"; getprop "$key"; done';
 
+const canDo = "I can count or list photos in Camera, Download or Documents, or find files by name or extension in one of those folders. For example: Find .pdf files in Download.";
+const toolKeys = ["op","query","command","path","order","limit","offset","review","i"];
+// A reply that is nothing but workbench arguments is a call that never ran.
+function typedCall(reply) {
+  try {
+    const value = JSON.parse(reply);
+    return typeof value?.op === "string" && Object.keys(value).every(k => toolKeys.includes(k));
+  } catch { return false; }
+}
+
 export default function phoneOutput(api, daily=createDaily(api)) {
   const dailyEnabled = () => process.env.OMP_MOBILE_PROFILE==="phone" &&
     process.env.OMP_MOBILE_DAILY==="1" && typeof api.appendEntry==="function";
@@ -367,14 +377,17 @@ export default function phoneOutput(api, daily=createDaily(api)) {
     const unverified = local && (falseApproval(reply) || rawCommand);
     // session_stop sees the corrected answer, not the original provider text.
     // Preserve only the missed-call signal for its one read-only retry.
-    missedRead = unverified && !lookup && !chatOnly && !history.length;
+    const typed = local && typedCall(reply);
+    missedRead = (unverified || typed) && !lookup && !chatOnly && !history.length;
+    const notRun = (typed || (unverified && daily.fileChat)) && !history.length &&
+      "I couldn’t turn that into a check I can run. Nothing ran. " + canDo;
     const safeAnalysis = fileAnalysis && fileSource !== undefined && message.stopReason === "stop" &&
       reply.trim() && reply.length <= 12000 && !/[\u0000-\u0008\u000b-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/.test(reply) &&
       !/(?:"(?:command|op|tool_calls?)"\s*:|```|\b(?:I (?:ran|executed|deleted|uploaded|sent|modified)|run this command)\b)/i.test(reply);
     const presentedFile = safeAnalysis ? "Model-generated analysis (unverified):\n" + reply : fileReceipt;
     const replacement = followupClarification || clarification || lookup?.report() || presentedFile || (fileCall && "File lookup did not return a verified result.") || completed ||
       (listing && "The model skipped the workspace lookup. No files were changed and no tests ran.") ||
-      (unverified && (menu || approvalStatus(history))) ||
+      notRun || (unverified && (menu || approvalStatus(history))) ||
       (chatOnly && "Offline answer · not verified live\n" + reply);
     if (!replacement) return;
     let shown = false;
@@ -461,8 +474,13 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         return {block:true,reason:fileReceipt};
       })();
     }
-    if (fileTurn && !(event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op)))
+    if (fileTurn && !(event.toolName === "workbench" && ["find", "extract"].includes(event.input?.op))) {
+      // One wrong tool ends the request. Without a receipt the model keeps
+      // proposing blocked commands until the turn fails with no answer.
+      fileCall = event.toolCallId || "blocked";
+      fileReceipt = "I couldn’t do that file check, so I stopped. No file was read. " + canDo;
       return {block:true,reason:"This file request permits only the requested file lookup."};
+    }
     if (process.env.OMP_COMPACT_TOOLS === "1" && event.toolName === "workbench" &&
         ["write","replace","mkdir","test"].includes(event.input?.op))
       return {block:true,reason:"Compact workspace is read-only. Use a normal session for changes."};
@@ -599,6 +617,12 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       if (preview) fileTurn = true;
     }
     history = user ? event.messages.slice(event.messages.lastIndexOf(user)+1) : [];
+    // After one failed or declined call, a file question ends. The model would
+    // otherwise keep proposing new commands or describe its own restrictions.
+    if (!fileCall && daily.fileChat && history.some(m => m.role === "toolResult" && m.isError)) {
+      fileCall = "stopped";
+      fileReceipt = "That check didn’t work, so I stopped instead of trying other commands. " + canDo;
+    }
     clarification = local && user && !history.length && !gate && !retryRead && !continuing
       ? approvalQuestion(event.messages) : undefined;
     chatOnly = local && Boolean(clarification || publicQuestion(requestText));
@@ -632,6 +656,10 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         if (useDaily && plain && !args && !plan && !clarification && !fileTurn && !gate && !retryRead &&
             !followupText && !followupClarification && !startTask(requestText) && !publicQuestion(requestText)) {
           daily.begin(requestText,ctx);
+        } else if (useDaily && plain && fileTurn && !args && !plan && !clarification && !gate && !retryRead &&
+            !followupText && !followupClarification) {
+          // Only present with the file-kinds switch on.
+          daily.beginFileTurn?.(requestText,ctx);
         }
       }
     }
@@ -664,7 +692,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
       // when the tool call that introduced them has already been compacted.
       if ((m.role==="assistant" && daily.photoAnswer?.(messageText(m))) ||
           (m.role==="toolResult" && m.toolName==="workbench" && (() => {
-            if (m.details?.photoInventory) return true;
+            if (m.details?.photoInventory || m.details?.fileInventory) return true;
             try { return JSON.parse(messageText(m)).op==="photo_inventory"; }
             catch { return false; }
           })())) {
@@ -692,7 +720,7 @@ export default function phoneOutput(api, daily=createDaily(api)) {
         }
         for (const c of m.content) {
           if (c.type === "toolCall" && c.name === "workbench" && c.id &&
-              ["find","extract","phone_review","photo_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
+              ["find","extract","phone_review","photo_inventory","file_inventory"].includes(c.arguments?.op)) fileIds.add(c.id);
           if (c.type === "toolCall" && c.name === "bash" && c.id &&
               /^(?:\/system\/bin\/)?getprop$/.test(c.arguments?.command?.trim?.() ?? "")) {
             dumps.add(c.id);

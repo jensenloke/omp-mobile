@@ -710,3 +710,89 @@ test('preparation respects missing permissions and rechecks the final tool choic
   assert.equal(h.state(),undefined)
   assert.ok((await h.daily.call(event(battery),h.ctx)).block)
 })
+
+test('a question about particular files is never answered with a device total',async()=>{
+  const files={intent:[['other',.99]],applicability:[['files',.99]],scopeWords:[['files',.98]]}
+  const run=async(labels,{scores=files,classifier=()=>abstain,asked='SYNTHETIC_REQUEST'}={})=>{
+    const branch=[],controller=new AbortController(),ctx={hasUI:true,model:{provider:'phone',id:model},signal:controller.signal,
+      sessionManager:{getBranch:()=>branch},ui:{confirm:()=>assert.fail('no prompt')}}
+    const daily=createDaily({appendEntry:(customType,data)=>branch.push({customType,data:structuredClone(data)})},classifier,async()=>labels,{predictor:()=>scores})
+    branch.push({message:message('SYNTHETIC_REQUEST')})
+    assert.equal(daily.inspect(asked,ctx),undefined)
+    daily.begin('SYNTHETIC_REQUEST',ctx)
+    const p=await daily.request(payload,'Fixture help',()=>'passthrough')
+    return {p,daily,branch}
+  }
+  for (const labels of [['storage'],['stats'],['storage','battery']]) {
+    const {p,daily,branch}=await run(labels)
+    noTools(p)
+    assert.match(daily.finish().content[0].text,/particular files.*No lookup ran/)
+    assert.equal((await daily.call(event(storage),{})).block,true)
+    assert.deepEqual(branch.at(-1).data.ids,[])
+  }
+  // An unrelated reading, one unsure reviewer, a stale review, or MiniLM
+  // independently naming storage leaves the ordinary route alone.
+  only((await run(['battery'])).p,battery)
+  for (const change of [{scopeWords:[['files',.5]]},{applicability:[['device',.99]]},{scopeWords:undefined},{applicability:[['files',NaN]]},
+    {applicability:[['files',.7]],scopeWords:[['files',.7]]}])
+    only((await run(['storage'],{scores:{...files,...change}})).p,storage)
+  only((await run(['storage'],{asked:'AN_EARLIER_REQUEST'})).p,storage)
+  only((await run(['storage'],{classifier:()=>guess})).p,storage)
+})
+
+test('an open file chat ends after one failed call and never shows an unsent tool request',async()=>{
+  const options={OMP_MOBILE_DAILY:'1',OMP_MOBILE_FILES:'1',OMP_MOBILE_PROFILE:'phone'}
+  const saved=Object.fromEntries(Object.keys(options).map(k=>[k,process.env[k]]))
+  Object.assign(process.env,options)
+  try {
+    const asked='How many voice memos did I make this week?'
+    const open=async(verdict,plan='other')=>{
+      const hooks={},branch=[],scores={intent:[['other',.99]],applicability:[[verdict,.52]],scopeWords:[['device',.4]]}
+      const ctx={hasUI:true,model:{provider:'phone',id:model},signal:new AbortController().signal,
+        sessionManager:{getBranch:()=>branch},ui:{confirm:()=>assert.fail('no prompt')}}
+      const api={appendEntry:(customType,data)=>branch.push({customType,data:structuredClone(data)}),on:(n,f)=>{ hooks[n]=f }}
+      const daily=createDaily(api,()=>abstain,async()=>[plan],{predictor:()=>scores})
+      phoneOutput({...api},daily)
+      hooks.session_start()
+      hooks.context({messages:[message(asked)]},ctx)
+      const first=await hooks.before_provider_request({payload})
+      const say=text=>hooks.assistant_message({message:{stopReason:'stop',content:[{type:'text',text}]}})?.content[0].text
+      const bash={toolName:'bash',toolCallId:'b1',input:{command:'ls /sdcard/Recordings'}}
+      const after=isError=>hooks.context({messages:[message(asked),
+        {role:'assistant',content:[{type:'toolCall',id:'b1',name:'bash',arguments:bash.input}]},
+        {role:'toolResult',toolName:'bash',toolCallId:'b1',isError,content:[{type:'text',text:'x'}]}]},ctx)
+      return {hooks,ctx,first,say,bash,after,daily}
+    }
+    for (const verdict of ['files','outside']) {
+      const t=await open(verdict)
+      assert.equal(t.daily.fileChat,true)
+      // The first proposal still reaches the ordinary approval prompt.
+      assert.equal(await t.hooks.tool_call(t.bash,t.ctx),undefined)
+      t.after(true)
+      noTools(await t.hooks.before_provider_request({payload}))
+      assert.equal((await t.hooks.tool_call({...t.bash,toolCallId:'b2'},t.ctx)).block,true)
+      assert.match(t.say('OK'),/^That check didn’t work, so I stopped/)
+    }
+    // A successful call, or a question about something else, keeps its route.
+    for (const [verdict,failed] of [['files',false],['device',true]]) {
+      const t=await open(verdict)
+      t.after(failed)
+      assert.notEqual((await t.hooks.before_provider_request({payload}))?.max_tokens,12)
+      assert.equal(await t.hooks.tool_call({...t.bash,toolCallId:'b2'},t.ctx),undefined)
+    }
+    const raw=JSON.stringify({op:'photo_inventory',path:'DCIM/Camera',query:'list',order:'top-3',limit:'10',offset:'0',review:'start'})
+    for (const verdict of ['files','explain']) {
+      const shown=(await open(verdict)).say(raw)
+      assert.match(shown,/Nothing ran/)
+      assert.ok(!shown.includes('"op"'))
+    }
+    // JSON the user may have wanted, or an answer that merely contains some, stays.
+    for (const text of ['{"name":"Ada","op":"add"}','[1,2]','Use {"op":"list"} to list files.','Plain answer.'])
+      assert.equal((await open('explain')).say(text),undefined,text)
+  } finally {
+    for (const [key,value] of Object.entries(saved)) {
+      if (value===undefined) delete process.env[key]
+      else process.env[key]=value
+    }
+  }
+})
