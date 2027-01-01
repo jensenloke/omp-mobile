@@ -69,7 +69,11 @@ export function withPictures(make,run=classify,
     if(word===undefined||word==='none') {
       // The reviewers or planner read this as a picture question, so say what works.
       if(t.why==='visual'){t.delegated=false;t.answer=able}
-      else if(t.why==='name')t.delegated=true
+      else if(t.why==='name') {
+        // Give the file check underneath the turn it would have had.
+        t.delegated=true
+        inner.beginFileTurn?.(t.text,t.ctx)
+      }
       else handOver(t)
       return true
     }
@@ -167,6 +171,16 @@ export function withPictures(make,run=classify,
     async request(payload,help,fallback) {
       const t=turn,deadline=Date.now()+requestMs
       const left=()=>Math.max(0,deadline-Date.now())
+      // A file request with no file check underneath goes to the older gate.
+      const toInner=()=>{
+        if(t?.why==='name' && t.delegated && !inner.beginFileTurn){turn=undefined;return fallback()}
+        return inner.request(payload,help,done)
+      }
+      const done=()=>{
+        if(!t||t!==turn||!picked||!eligible(payload))return fallback()
+        t.why='visual';t.delegated=false
+        return mine()
+      }
       async function mine() {
         if(!await route(t,left())) {
           if(t!==turn||t.signal.aborted)return ack(payload)
@@ -174,8 +188,7 @@ export function withPictures(make,run=classify,
           stop(t,'Choosing the picture took too long. No picture was opened.')
         }
         if(t.delegated) {
-          if(t.why==='name'){turn=undefined;return fallback()}
-          return inner.request(payload,help,fallback)
+          return toInner()
         }
         return serve(t,payload)
       }
@@ -183,11 +196,7 @@ export function withPictures(make,run=classify,
         if(!t.routed && !eligible(payload)){reset();return fallback()}
         return mine()
       }
-      return inner.request(payload,help,()=>{
-        if(!t||t!==turn||!picked||!eligible(payload))return fallback()
-        t.why='visual';t.delegated=false
-        return mine()
-      })
+      return toInner()
     },
     async call(event,ctx) {
       const t=turn

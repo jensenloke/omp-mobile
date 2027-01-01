@@ -12,6 +12,7 @@ node tests/test_verified_read.mjs
 node tests/test_daily.mjs
 node tests/test_conversation.mjs
 node tests/test_pictures.mjs
+node tests/test_switches.mjs
 node tests/test_files.mjs
 node tests/test_native.mjs
 node tests/test_daily_model.mjs
