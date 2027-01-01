@@ -543,3 +543,23 @@ test('new, forbidden and unreadable follow-ups',async()=>{
     assert.equal(h.dialogs.length,1)
   }
 })
+
+test('a change that changes nothing opens no confirmation',async()=>{
+  const h=harness()
+  await h.run(await h.start('list clips','video list download all all'))
+  h.replies.push('adjust')
+  noTools(await h.start('hmm','type=video folder=download'))
+  assert.equal(h.answer(),unread)
+  assert.equal(h.dialogs.length,1)
+})
+
+test('the held-out questions are well formed and not in the tuning set',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const load=name=>JSON.parse(readFileSync(new URL('../experiments/files/'+name,import.meta.url)))
+  const held=load('holdout.json'), tuned=load('questions.json')
+  for(const q of held) {
+    assert.ok(parseReply(q.expect),q.expect)
+    assert.ok(!tuned.some(t=>t.id===q.id||t.text.toLowerCase()===q.text.toLowerCase()),q.text)
+    assert.ok(!(filesPlanPrompt+followPrompt+changePrompt).toLowerCase().includes(q.text.toLowerCase()),q.text)
+  }
+})

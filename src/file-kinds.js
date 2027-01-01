@@ -253,6 +253,8 @@ function adjust(changes,previous) {
   const q={...previous.q,...changes}
   // "spreadsheet" or a topic does not carry over to another type.
   if(changes.type && changes.type!==previous.q.type && !changes.narrow)q.narrow='all'
+  // Nothing differs, so this was not a change. Never open a confirmation for it.
+  if(fields.every(key=>q[key]===previous.q[key]))return say(unread,keep(previous))
   return proceed(q)
 }
 function follow(word,previous) {

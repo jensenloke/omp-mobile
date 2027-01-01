@@ -70,7 +70,9 @@ if(input.control) {
     got=outcome(reply)
     result.step2={raw,seconds,calls:raw.length,correct:got===want}
   }
-  result.end={got,correct:got===want,
+  // Would the person be shown a confirmation to approve?
+  const prompted=got.startsWith('read: ') || got==='delegate' && Boolean(base?.args)
+  result.end={got,correct:got===want,prompted,
     wrongRead:got.startsWith('read: ')&&got!==want || Boolean(!first&&base?.args&&want!=='delegate')}
 }
 console.log(JSON.stringify(result))

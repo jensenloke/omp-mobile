@@ -43,6 +43,10 @@ The file planner runs first only after a file check on this branch, when the exi
 
 After a file check, Qwen first says one word: next, retry, recap, cancel, adjust, forbidden or new. Only `adjust` asks what differs, and code keeps the rest. Only `new` runs the five-word prompt. A value outside its list becomes one short question.
 
+## Held-out questions
+
+`holdout.json` is not used for tuning. Run it by id. If a round fails, its questions become tuning questions and the next round needs new ones.
+
 ## Host check of converse.py
 
 `tests/test_converse.py` runs all six conversations against `tests/stub_omp.mjs`: real hooks, wrapper, guard and readers, with scripted planner replies and an imitation picker. It does not run proot, the real OMP screen, the real `omp-phone` launcher, the adapter or the phone models.
