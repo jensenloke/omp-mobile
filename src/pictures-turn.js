@@ -2,12 +2,14 @@
 // else goes to the router underneath, unchanged. Removing this file and its one
 // use in index.js removes the feature.
 import {classify} from './daily.js'
+import {oneWord} from './daily-plan.js'
 import {approvePhotos,visualLimit,explain} from './conversation.js'
 import {messageText} from './recovery.js'
 import {verifiedRead} from './verified-read.js'
 import {prefix,redacted,picturePrompt,choices,nameIn,which,problem,found,title,answer,service} from './pictures.js'
 
 const denied={block:true,reason:'Only the approved picture can be looked at once.'}
+const slow='That took too long, so I stopped. No picture was opened.'
 const able='I can look at one picture after you approve it: ask what the newest photo or screenshot shows, or name a picture file. Qwen 4B does the looking and can be wrong. No picture was opened.'
 const match=(a,b)=>a && b && Object.keys(b).length===Object.keys(a).length && Object.keys(a).every(k=>a[k]===b[k])
 function ack(payload) {
@@ -28,12 +30,26 @@ const users=ctx=>(ctx?.sessionManager?.getBranch?.()||[]).filter(e=>e.message?.r
 export function withPictures(make,run=classify,
     {call:send=service,prepareMs=18500,requestMs=24000,lifetime=18000}={}) {
   let turn,permit,picked=false,waiting,inspected
+  // What the file planner answered. A look is taken here with no second choice.
+  function planned(choice,base) {
+    const t=turn
+    if(!t)return false
+    t.fileAsked=true
+    if(t.why==='name')return false
+    if(choice.kind==='look')Object.assign(t,{why:'look',choice:Promise.resolve(choice.source)})
+    // "Not a file check" must not fall through to a photo count without asking
+    // whether the person meant to look.
+    else if(choice.none && (base?.kind==='clarify'||base?.args))Object.assign(t,{why:'second',base})
+    else return false
+    t.delegated=false
+    return true
+  }
   const inner=make(planner=>async(...args)=>{
     const ids=await planner(...args)
     if(!Array.isArray(ids)||ids.length!==1||ids[0]!=='visual')return ids
     picked=true
     return ['other']
-  })
+  },planned)
   const reset=()=>{turn?.controller.abort();turn=permit=undefined;picked=false;inner.reset()}
   const own=()=>turn && !turn.delegated
   const pending=ctx=>waiting && waiting.branch===ctx?.sessionManager?.getBranch?.() && users(ctx)<=waiting.users+1
@@ -51,22 +67,27 @@ export function withPictures(make,run=classify,
     const before=t.why==='pending' ? 'Previous: which picture\n' : ''
     let word
     try {
-      word=await run(picturePrompt,before+'Request: '+JSON.stringify(t.text)+'\nReply:',t.signal)
+      word=oneWord(await run(picturePrompt,before+'Request: '+JSON.stringify(t.text)+'\nReply:',t.signal))
     } catch {}
-    return choices.includes(word) ? word : undefined
+    // Never undefined: that means time ran out.
+    return choices.includes(word) ? word : 'invalid'
+  }
+  function askWhich(t) {
+    t.answer=which
+    waiting={question:t.text,branch:t.ctx.sessionManager?.getBranch?.(),users:users(t.ctx)}
   }
   // Decide once. No tool, file read or permission happens here.
   async function route(t,ms) {
     const word=await bounded(t.choice??=choose(t),ms)
-    if(t!==turn||t.signal.aborted||t.routed)return Boolean(t.routed)
-    if(word===undefined && t.why==='visual') {
+    if(t!==turn||t.signal.aborted||t.routed||word===undefined)return Boolean(t.routed)
+    if(word==='invalid' && t.why==='visual') {
       t.routed=true;t.delegated=false
       t.answer=able
       return true
     }
     t.routed=true
     const named=nameIn(t.text)
-    if(word===undefined||word==='none') {
+    if(word==='invalid'||word==='none') {
       // The reviewers or planner read this as a picture question, so say what works.
       if(t.why==='visual'){t.delegated=false;t.answer=able}
       else if(t.why==='name') {
@@ -78,12 +99,9 @@ export function withPictures(make,run=classify,
       return true
     }
     t.delegated=false
-    if(named && word!=='screenshot' && word!=='camera')t.want={source:'file',...named}
+    if(named && (word==='file'||word==='unclear'))t.want={source:'file',...named}
     else if(word==='camera'||word==='screenshot')t.want={source:word}
-    else {
-      t.answer=which
-      waiting={question:t.text,branch:t.ctx.sessionManager?.getBranch?.(),users:users(t.ctx)}
-    }
+    else askWhich(t)
     if(t.want) {
       t.question=t.why==='pending' && t.asked ? t.asked+'\n'+t.text : t.text
     }
@@ -147,7 +165,10 @@ export function withPictures(make,run=classify,
       reset()
       waiting=undefined
       if(text.length<=512 && nameIn(text))turn=start(text,ctx,{why:'name',delegated:false})
-      else inner.beginFileTurn?.(text,ctx)
+      else {
+        turn=start(text,ctx,{delegated:true})
+        inner.beginFileTurn?.(text,ctx)
+      }
     },
     maybeFiles:text=>Boolean(inner.maybeFiles?.(text)),
     get fileChat(){return own() ? false : Boolean(inner.fileChat)},
@@ -162,8 +183,8 @@ export function withPictures(make,run=classify,
         return
       }
       await inner.prepare(payload)
-      if(t && t===turn && picked && eligible(payload)) {
-        t.why='visual'
+      if(t && t===turn && eligible(payload) && (!t.delegated || picked && !t.fileAsked)) {
+        if(t.delegated)t.why='visual'
         t.choice??=choose(t)
         await bounded(t.choice,Math.max(0,deadline-Date.now()))
       }
@@ -177,15 +198,19 @@ export function withPictures(make,run=classify,
         return inner.request(payload,help,done)
       }
       const done=()=>{
-        if(!t||t!==turn||!picked||!eligible(payload))return fallback()
+        if(!t||t!==turn||!eligible(payload))return fallback()
+        if(!t.delegated)return mine()
+        if(!picked)return fallback()
         t.why='visual';t.delegated=false
+        // Two choices were already made. Ask, and do not pay for a third.
+        if(t.fileAsked){t.routed=true;askWhich(t)}
         return mine()
       }
       async function mine() {
         if(!await route(t,left())) {
           if(t!==turn||t.signal.aborted)return ack(payload)
           t.controller.abort();t.delegated=false
-          stop(t,'Choosing the picture took too long. No picture was opened.')
+          stop(t,slow)
         }
         if(t.delegated) {
           return toInner()

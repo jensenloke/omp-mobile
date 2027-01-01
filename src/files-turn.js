@@ -8,7 +8,7 @@ import {approvePhotos,declined} from './conversation.js'
 import {messageText} from './recovery.js'
 import {readIntent,verifiedRead} from './verified-read.js'
 import {supportedLevel} from './level.js'
-import {taskType,prefix,filesPlanPrompt,picksFiles,askPlanner,fileState,
+import {taskType,prefix,filesPlanPrompt,lookPlannerPrompt,plannerPrompt,picksFiles,askPlanner,fileState,
   stateFor,decide,title,verifyFiles,totals,answerFor,problemFor} from './file-kinds.js'
 
 export const fileKindsOn=env=>env.OMP_MOBILE_PROFILE==='phone' && env.OMP_MOBILE_DAILY==='1' &&
@@ -43,7 +43,7 @@ const eligible=payload=>payload?.tools?.some(t=>t.function?.name==='workbench') 
   [undefined,'auto'].includes(payload.tool_choice)
 
 // make builds the daily router around the planner given to it.
-export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=24000,lifetime=18000}={}) {
+export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=24000,lifetime=18000,onPlanned}={}) {
   let turn,permit,picked=false
   const daily=make((text,previous,signal)=>plan(text,previous,signal,async(instruction,query,abort)=>{
     if(instruction!==planPrompt)return run(instruction,query,abort)
@@ -73,7 +73,10 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       JSON.stringify({previous:null,request:t.text})+'\nJSON array:',t.signal)))return {kind:'delegate'}
     const previous=fileState(t.ctx)
     let reply
-    try { reply=await askPlanner(t.text,previous,run,t.signal) } catch {}
+    try { reply=await askPlanner(t.text,previous,run,t.signal,onPlanned ? lookPlannerPrompt : plannerPrompt) } catch {}
+    // Only the picture router asks for these two answers.
+    if(onPlanned && reply?.word==='look')return {kind:'look',source:reply.source}
+    if(onPlanned && reply?.word==='none')return {kind:'delegate',none:true}
     return decide(reply,previous,Boolean(t.base?.args))
   }
   // Wait for the choice, then record it once. No tool or permission here.
@@ -81,6 +84,11 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
     const choice=await bounded(t.choice??=choose(t).catch(()=>({kind:'delegate'})),ms)
     if(t!==turn||t.signal.aborted||t.routed||!choice)return Boolean(t.routed)
     t.routed=true
+    // The picture router may take the turn. Nothing here or below then runs.
+    if(onPlanned?.(choice,t.base)) {
+      t.delegated=t.labelOnly=true
+      return true
+    }
     // A turn the daily planner already opened stays open unless it is ours.
     if((t.passed||t.labelOnly) && ['delegate','photos'].includes(choice.kind))t.delegated=true
     else if(choice.kind==='delegate')handOver(t,t.base)
@@ -104,7 +112,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       if(!routed) {
         t.delegated=false
         t.controller.abort()
-        stop(t,'Planning took too long. No lookup ran.')
+        stop(t,'Planning took too long. Nothing was opened and no lookup ran.')
       }
       return t.delegated ? fallback() : serve(t,payload)
     })
@@ -187,7 +195,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
         t.started=true
         const routed=await route(t,requestMs)
         if(t!==turn||t.signal.aborted)return ack(payload)
-        if(!routed){t.controller.abort();stop(t,'Planning took too long. No lookup ran.')}
+        if(!routed){t.controller.abort();stop(t,'Planning took too long. Nothing was opened and no lookup ran.')}
         else if(t.delegated) {
           if(!t.labelOnly)return daySide(t,payload,help,fallback,deadline)
           turn=undefined

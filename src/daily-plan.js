@@ -31,3 +31,17 @@ SPACE = just disk space, including memory for files
 BOTH = both RAM and disk space
 LIVE = read current state of the person's own phone
 OTHER = none of these`;
+
+// A one-word reply may be capitalised or end in one full stop.
+export function oneWord(raw) {
+  if(typeof raw!=='string')return raw
+  let word=raw.trim()
+  if(word.endsWith('.'))word=word.slice(0,-1)
+  return word.includes(' ') ? raw : word.toLowerCase()
+}
+// A label array may arrive with its quotes escaped once.
+export function unescapeOnce(raw) {
+  try { JSON.parse(raw); return raw } catch { return String(raw).split('\\"').join('"') }
+}
+// ...or wrapped in one extra single-item array.
+export const unwrap=value=>Array.isArray(value) && value.length===1 && Array.isArray(value[0]) ? value[0] : value

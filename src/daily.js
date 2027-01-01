@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
-import {planPrompt,scopePrompt} from "./daily-plan.js";
+import {planPrompt,scopePrompt,oneWord,unescapeOnce,unwrap} from "./daily-plan.js";
 import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
 import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
@@ -27,12 +27,14 @@ const match = (expected,input) => expected && input &&
 
 export function parsePlan(raw) {
   if (typeof raw!=="string" || raw.length>1024) return;
+  raw=unescapeOnce(raw);
   let ids;
   try { ids = JSON.parse(raw); } catch { return; }
   // Some models wrap the same array under a single labels key. Check
   // canonical JSON first, so duplicate keys and extra instructions fail.
   const canonical=Array.from(raw).filter(c=>!" \n\r\t".includes(c)).join("");
   if (canonical!==JSON.stringify(ids)) return;
+  ids=unwrap(ids);
   if (!Array.isArray(ids)) {
     if (!Array.isArray(ids?.labels) || Object.keys(ids).length!==1) return;
     ids=ids.labels;
@@ -74,7 +76,8 @@ export async function classify(instruction,query,signal) {
 
 // A topic may be a quoted phrase or a fact in an image. The second pass
 // sees the raw user request, never the first decision or a generated command.
-export function reconcileSource(labels,source) {
+export function reconcileSource(labels,reply) {
+  const source=typeof reply==="string" ? oneWord(reply).toUpperCase() : reply;
   if (source==="PICTURE") return ["visual"];
   if (source==="WORDS") return ["chat"];
   if (source==="STOP") return ["cancel"];
@@ -374,7 +377,7 @@ export function createDaily(api, classifier=propose, planner=plan,
         if (t!==turn || t.signal.aborted || t.halted) return ack(payload);
         if (result===undefined) {
           t.controller.abort();
-          stop(t,"Planning took too long. No lookup ran. Try /phone menu to choose a check directly.");
+          stop(t,"Planning took too long. Nothing was opened and no lookup ran. Try /phone menu to choose a check directly.");
           return ack(payload);
         }
         commit(t,result);

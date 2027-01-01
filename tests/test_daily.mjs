@@ -158,12 +158,17 @@ test('plan grammar rejects unknown actions, arguments, mixed control labels and 
         '{"labels":["new_tool"]}', '{"labels":["battery","battery"]}']) assert.equal(parsePlan(bad),undefined)
   assert.deepEqual(parsePlan('["storage","screenshots"]'),['storage','screenshots'])
   assert.deepEqual(parsePlan('["chat","help"]'),['help'])
+  // Two forms the phone model really sent: escaped quotes and one extra array.
+  assert.deepEqual(parsePlan(String.raw`[\"visual\"]`),['visual'])
+  assert.deepEqual(parsePlan('[["visual"]]'),['visual'])
+  for(const bad of [String.raw`[\\"visual\\"]`,String.raw`[\"visual\"] trailing`,String.raw`[\"new_tool\"]`])
+    assert.equal(parsePlan(bad),undefined)
   assert.deepEqual(parsePlan('[{"label":"cancel"}]'),['cancel'])
   assert.deepEqual(parsePlan('[{"label":"storage"}, {"label":"battery"}]'),['storage','battery'])
   for (const raw of ['[{"label":"cancel","label":"storage"}]', '','null','{}','[]','"battery"','["bash"]','["storage","storage"]',
     '["memory","continue"]','[{"label":"storage","args":{}}]','[{"label":"chat","command":"x"}]',
     '["battery","storage","stats","screen_text","model","memory"]','["storage"] trailing',
-    '[["storage"]]','["other","battery"]','["screen_text","cancel"]']) {
+    '[[["storage"]]]','[["storage"],["battery"]]','["other","battery"]','["screen_text","cancel"]']) {
     assert.equal(parsePlan(raw),undefined)
   }
 })
