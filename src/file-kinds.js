@@ -74,7 +74,9 @@ function value(key,v) {
 // The model sometimes repeats its last word. Nothing else extra is accepted.
 function tokens(raw,max,wanted) {
   if(typeof raw!=='string'||raw.length>max)return []
-  const parts=raw.trim().split(' ')
+  // The five words sometimes come one to a line, or each after its own label.
+  let parts=raw.trim().split('\n').join(' ').split(' ')
+  if(parts.length===10 && fields.every((key,i)=>parts[i*2].toLowerCase()===key+':'))parts=parts.filter((_,i)=>i%2)
   if((wanted===undefined ? parts.length>1 : parts.length===wanted+1) && parts.at(-1)===parts.at(-2))parts.pop()
   return parts
 }

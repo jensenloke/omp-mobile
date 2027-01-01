@@ -503,6 +503,11 @@ test('an invalid value becomes a question and dcim means camera',()=>{
   assert.equal(q('image list camera today all').type,'unknown')
   assert.equal(q('unknown count download all unknown').narrow,'other')
   assert.deepEqual(q('change cancel unknown unknown unknown'),{word:'change'})
+  // Two layouts the phone model really sent.
+  assert.deepEqual(q('TYPE: audio ACTION: count FOLDER: download PERIOD: all NARROW: all'),q('audio count download all all'))
+  assert.deepEqual(q('change\nnone\ndocuments\nall\nall\nother'),{word:'change'})
+  for(const bad of ['ACTION: count TYPE: audio FOLDER: download PERIOD: all NARROW: all','none\nbut I can help','cancel\nvideo count download all all'])
+    assert.equal(q(bad),undefined,bad)
   assert.deepEqual(parseChanges('folder=dcim period=days-90'),{changes:{folder:'camera',period:'unknown'}})
   assert.deepEqual(parseChanges('folder=documents, action=list, period=days-7'),{changes:{folder:'documents',action:'list',period:'days-7'}})
   // A garbled value becomes a question, never a guess.
