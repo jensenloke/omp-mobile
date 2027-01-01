@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {withFileKinds,filesFirst,fileKindsOn,notStarted} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
-import {parseReply,parseChanges,decide,argsFor,verifyFiles,refusal,unread,filesPlanPrompt,picksFiles,askPlanner,followPrompt,changePrompt} from '../src/file-kinds.js'
+import {parseReply,parseChanges,decide,argsFor,verifyFiles,refusal,unread,filesPlanPrompt,picksFiles,askPlanner,followPrompt} from '../src/file-kinds.js'
 import {planPrompt,scopePrompt} from '../src/daily-plan.js'
 import {plan} from '../src/daily.js'
 import {createHash} from 'node:crypto'
@@ -234,7 +234,6 @@ test('one short question for each unknown, then the answer fills only the gap',a
   noTools(await h.start('invoices','document list unknown recent other'))
   assert.match(h.answer(),/Which folder/)
   assert.equal(h.dialogs.length,0)
-  h.replies.push('adjust')
   const sent=await h.start('downloads','folder=download')
   assert.match(h.dialogs[0].title,/documents · modified last 3 calendar days/)
   assert.match(h.dialogs[0].title,/can’t pick files out by topic/)
@@ -280,7 +279,6 @@ test('photo and non-file turns use the daily router with its own dialogue',async
 test('a photo answer to the type question opens the photo confirmation',async()=>{
   const h=harness({choose:async()=>'Cancel'})
   await h.start('what is in downloads','unknown count download all all')
-  h.replies.push('adjust')
   await h.start('photos','type=photo')
   assert.match(h.dialogs[0].title,/Review photo search · Download/)
 })
@@ -513,15 +511,16 @@ test('an invalid value becomes a question and dcim means camera',()=>{
     assert.equal(parseChanges(bad),undefined,String(bad))
 })
 
-test('a recap or next during an open question is an answer, and a cancel never is',async()=>{
+test('one call names a follow-up or the changed parts',async()=>{
   const previous={phase:'ask',q:{type:'audio',action:'unknown',folder:'download',period:'all',narrow:'all'}}
   const ask=async(...replies)=>{
     const prompts=[]
     const reply=await askPlanner('just how many',previous,async prompt=>{prompts.push(prompt);return replies.shift()})
     return {reply,prompts}
   }
-  for(const word of ['recap','next'])
-    assert.deepEqual(await ask(word,'action=count'),{reply:{changes:{action:'count'}},prompts:[followPrompt,changePrompt]})
+  assert.deepEqual(await ask('action=count'),{reply:{changes:{action:'count'}},prompts:[followPrompt]})
+  // Nothing was shown yet, so there is nothing to repeat or continue.
+  for(const word of ['recap','next'])assert.deepEqual(await ask(word),{reply:undefined,prompts:[followPrompt]})
   for(const word of ['cancel','retry'])assert.deepEqual(await ask(word),{reply:{word},prompts:[followPrompt]})
   assert.deepEqual(await ask('forbidden'),{reply:{word:'change'},prompts:[followPrompt]})
 })
@@ -529,10 +528,9 @@ test('a recap or next during an open question is an answer, and a cancel never i
 test('a changed detail keeps the rest, through a fresh confirmation',async()=>{
   const h=harness()
   await h.run(await h.start('list clips','video list download all all'))
-  h.replies.push('adjust')
   const sent=await h.start('and the sound ones','type=audio')
   assert.equal(h.dialogs.length,2)
-  assert.deepEqual(h.prompts.slice(1),[followPrompt,changePrompt])
+  assert.deepEqual(h.prompts.slice(1),[followPrompt])
   assert.equal((await h.run(sent)).args.query,'list.audio')
 })
 
@@ -550,7 +548,7 @@ test('new, forbidden and unreadable follow-ups',async()=>{
   ;({h,sent}=await fresh(['forbidden']))
   noTools(sent)
   assert.equal(h.answer(),refusal)
-  for(const replies of [['maybe'],['next please'],['adjust','whatever']]) {
+  for(const replies of [['maybe'],['next please'],['cancel folder=download'],['folder=download cancel'],['The folder=download one.']]) {
     ;({h,sent}=await fresh(replies))
     noTools(sent)
     assert.equal(h.answer(),unread)
@@ -563,7 +561,6 @@ test('new, forbidden and unreadable follow-ups',async()=>{
 test('a change that changes nothing opens no confirmation',async()=>{
   const h=harness()
   await h.run(await h.start('list clips','video list download all all'))
-  h.replies.push('adjust')
   noTools(await h.start('hmm','type=video folder=download'))
   assert.equal(h.answer(),unread)
   assert.equal(h.dialogs.length,1)
@@ -576,6 +573,6 @@ test('the held-out questions are well formed and not in the tuning set',async()=
   for(const q of held) {
     assert.ok(parseReply(q.expect),q.expect)
     assert.ok(!tuned.some(t=>t.id===q.id||t.text.toLowerCase()===q.text.toLowerCase()),q.text)
-    assert.ok(!(filesPlanPrompt+followPrompt+changePrompt).toLowerCase().includes(q.text.toLowerCase()),q.text)
+    assert.ok(!(filesPlanPrompt+followPrompt).toLowerCase().includes(q.text.toLowerCase()),q.text)
   }
 })

@@ -8,7 +8,7 @@ import {pathToFileURL,fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {withFileKinds} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
-import {filesPlanPrompt,followPrompt,changePrompt} from '../src/file-kinds.js'
+import {filesPlanPrompt,followPrompt} from '../src/file-kinds.js'
 import {requestFor} from '../src/photo-evidence.js'
 
 const run=process.argv[2], agent=process.env.PI_CODING_AGENT_DIR
@@ -27,10 +27,9 @@ const replies=new Map(Object.entries({
   'List the clips in my Documents folder':'video list documents all all'
 }))
 
-// What the short follow-up question and the changed-detail question answer.
-const follow=new Map([['And what are they called?','adjust'],['more please','next'],
-  ['the download one','adjust']])
-const changes=new Map([['And what are they called?','action=list'],['the download one','folder=download']])
+// What the follow-up question answers.
+const follow=new Map([['And what are they called?','action=list'],['more please','next'],
+  ['the download one','folder=download']])
 
 // The real guard, with its two fixed paths pointed at this run.
 const guardPath=join(run,'guard-host.mjs')
@@ -85,7 +84,6 @@ const daily=withFileKinds(api,planner=>{
 },async(prompt)=>{
   const reply=replies.get(current)
   if(prompt===followPrompt)return follow.get(current)??'new'
-  if(prompt===changePrompt)return changes.get(current)
   if(prompt!==filesPlanPrompt)return reply
   return reply==='none' ? '["other"]' : '["files"]'
 },{lifetime:2000})

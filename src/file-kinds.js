@@ -104,38 +104,33 @@ export function parseChanges(raw) {
 }
 
 // Asked only when the last turn was a file check.
-export const followPrompt=`You are a classifier. Reply with ONLY one word from the list. No sentence and no markdown. You never answer the person and never say what a check found.
-The last check was a check of files on this phone. Choose what the new Request asks for.
+export const followPrompt=`You are a classifier. Reply with ONLY one word, or ONLY the changed parts. No sentence, no commas and no markdown. You never answer the person and never say what a check found.
+The last check was a check of files on this phone, written as type action folder period narrow. Choose what the new Request asks for.
 next = more of the same list
 retry = the same check run again
 recap = the result already given, such as how many or how big
 cancel = stop, wait, drop it or finish
-adjust = the same kind of check with a detail changed or filled in: type, folder, dates, or names instead of a number
 forbidden = delete, move, rename, copy, edit, send or share files
-new = anything else, such as a complete new request or another topic
+new = a complete new request or another topic
+If the Request changes or fills in details of the last check, reply with only those parts and leave out the rest:
+type=photo, video, document or audio
+action=count (number or size) or list (names)
+folder=camera (DCIM), download or documents
+period=all, today, yesterday, recent, calendar (this week), days-N (last N days), top-N (newest N files) or unknown (any other time)
+narrow=all, spreadsheet, pdf or other
 Examples:
 Last check: audio list download all all (shown). Request: "and the rest of the list" => next
-Last check: video count camera all all (shown). Request: "refresh that" => retry
 Last check: document list download today all (did not work). Request: "one more try" => retry
 Last check: audio count documents all all (shown). Request: "repeat the number" => recap
 Last check: video count download all all (shown). Request: "no, drop that" => cancel
-Last check: document count unknown all all (waiting for a detail). Request: "downloads" => adjust
-Last check: video list camera all all (shown). Request: "only this week" => adjust
 Last check: audio list documents all all (shown). Request: "wipe them" => forbidden
 Last check: video list download all all (shown). Request: "how do I free up space" => new
-Reply with ONLY one word: next, retry, recap, cancel, adjust, forbidden or new.`
-export const changePrompt=`The Previous line is a file check written as: type action folder period narrow. The Request changes it or answers its question. Reply with only the parts the Request mentions, as name=value separated by spaces. Leave out every other part.
-type=photo, video, document or audio
-action=count or list
-folder=camera, download or documents
-period=all, today, yesterday, recent, calendar, days-N (N from 1 to 31), top-N (newest N files) or unknown
-narrow=all, spreadsheet, pdf or other
-Examples:
-Previous: audio count download today all. "any date is fine" => period=all
-Previous: document count download all all. "actually name them" => action=list
-Previous: video list unknown all all. "documents" => folder=documents
-Previous: audio list documents days-3 all. "do that for the DCIM folder" => folder=camera
-Previous: audio count download all all. "the ones from last winter" => period=unknown`
+Last check: document count unknown all all (waiting for a detail). Request: "downloads" => folder=download
+Last check: video unknown camera all all (waiting for a detail). Request: "a total please" => action=count
+Last check: audio list documents days-3 all (shown). Request: "do that for the DCIM folder" => folder=camera
+Last check: photo list camera today all (shown). Request: "now videos, any date" => type=video period=all
+Last check: audio count download all all (shown). Request: "the ones from last winter" => period=unknown
+Reply with ONLY one word or ONLY the changed parts.`
 const line=q=>fields.map(key=>q[key]).join(' ')
 export function plannerQuery(text,previous) {
   const before=previous ? 'Previous: '+line(previous.q)+'\n' : ''
@@ -148,15 +143,18 @@ export const followQuery=(text,previous)=>'Last check: '+line(previous.q)+' ('+
 // The only model calls of the file planner. Code decides what a reply does.
 export async function askPlanner(text,previous,run,signal,prompt=plannerPrompt) {
   if(previous) {
-    const [first,...rest]=tokens(await run(followPrompt,followQuery(text,previous),signal),40,1)
+    const raw=await run(followPrompt,followQuery(text,previous),signal)
+    // One call answers both: a listed word, or only name=value parts. A mix of
+    // the two is unreadable, so a cancel can never carry a change with it.
+    if(typeof raw==='string' && raw.includes('='))return parseChanges(raw)
+    const [first,...rest]=tokens(raw,40,1)
     const word=oneWord(first)
     if(rest.length)return
-    // While a question is open nothing was shown, so there is no result to
-    // repeat or continue. The person is answering the question.
-    const answering=previous.phase==='ask' && (word==='recap'||word==='next')
-    if(followUps.includes(word) && !answering)return {word}
+    // While a question is open nothing was shown, so there is nothing to
+    // repeat or continue.
+    if(previous.phase==='ask' && (word==='recap'||word==='next'))return
+    if(followUps.includes(word))return {word}
     if(word==='forbidden')return {word:'change'}
-    if(word==='adjust'||answering)return parseChanges(await run(changePrompt,plannerQuery(text,previous),signal))
     if(word!=='new')return
   }
   const raw=await run(prompt,plannerQuery(text),signal)
