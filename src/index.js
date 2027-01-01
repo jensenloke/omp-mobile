@@ -1,7 +1,7 @@
 import {createPhoneChecks} from "./phone-checks.js";
 import {createDaily,plan} from "./daily.js";
 import {withPictures} from "./pictures-turn.js";
-import {withFileKinds} from "./files-turn.js";
+import {withFileKinds,fileKindsOn} from "./files-turn.js";
 import {nativeBattery} from "./native-battery.js";
 import {readSummary} from "./verified-read.js";
 import { readFileSync } from "node:fs";
@@ -67,8 +67,8 @@ function photos(n) {
 
 export function makeDaily(api,profile,env=process.env) {
   const phoneDaily=profile === "phone" && env.OMP_MOBILE_DAILY === "1";
-  // Videos, documents and audio stay off unless this switch is set.
-  const route=wrap=>phoneDaily && env.OMP_MOBILE_FILE_KINDS === "1" ?
+  // Videos, documents and audio. OMP_MOBILE_FILE_KINDS=0 turns them off.
+  const route=wrap=>fileKindsOn(env) ?
     withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner))) : createDaily(api,undefined,wrap(plan));
   // Picture answers are on unless OMP_MOBILE_PICTURES=0. Without the projector
   // and adapter route on the phone, the reply says they aren't installed.

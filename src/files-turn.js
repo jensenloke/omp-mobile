@@ -1,4 +1,4 @@
-// Used when OMP_MOBILE_FILE_KINDS=1. Only likely file questions pay for the
+// On in the daily phone profile unless OMP_MOBILE_FILE_KINDS=0. Only likely file questions pay for the
 // file planner: an earlier file check on this branch, reviewers who read the
 // request as about files, or the daily planner picking its "files" label.
 // Everything else goes to the daily router with the dialogue it would have had.
@@ -10,6 +10,12 @@ import {readIntent,verifiedRead} from './verified-read.js'
 import {supportedLevel} from './level.js'
 import {taskType,prefix,plannerPrompt,filesPlanPrompt,picksFiles,plannerQuery,parseReply,fileState,
   stateFor,decide,title,verifyFiles,totals,answerFor,problemFor} from './file-kinds.js'
+
+export const fileKindsOn=env=>env.OMP_MOBILE_PROFILE==='phone' && env.OMP_MOBILE_DAILY==='1' &&
+  env.OMP_MOBILE_FILE_KINDS!=='0'
+// The client approved the read but the model side never proposed that exact
+// call. An adapter without the file-check branch is the likely reason.
+export const notStarted='The file check didn’t start, so nothing was read. The phone adapter may not have the file-check update yet (runtime/patch_file_inventory.py). I stopped here.'
 
 // Decided before any model call, from what the session and reviewers already know.
 export function filesFirst(text,ctx,base,maybeFiles) {
@@ -104,7 +110,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
     })
   }
   async function serve(t,payload) {
-    if(t.current && !t.halted)stop(t,'No matching tool result arrived. No further read ran.')
+    if(t.current && !t.halted)stop(t,t.current.id ? 'No matching tool result arrived. No further read ran.' : notStarted)
     if(t.answer||t.halted||!t.args)return ack(payload)
     const args=t.args
     const spec=payload.tools?.find(x=>x.type==='function' && x.function?.name==='workbench')?.function.parameters
@@ -244,7 +250,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       if(!t||t.delegated)return daily.finish()
       if(!t.answer) {
         t.controller.abort()
-        stop(t,'The request ended without a verified result.')
+        stop(t,t.current && !t.current.id ? notStarted : 'The request ended without a verified result.')
       }
       return {content:[{type:'text',text:t.answer}]}
     }
