@@ -32,15 +32,16 @@ for(const [index,{text,expect}] of part) {
   }
   const started=Date.now(),user={role:'user',content:text}
   branch.push({message:user})
-  let got='error'
+  let got='error',said
   try {
     await fire('context',{messages:[user]})
     await fire('before_provider_request',{payload:{model,messages:[user],tools,tool_choice:'auto'}})
     const done=await fire('assistant_message',{message:{stopReason:'stop',content:[{type:'text',text:'OK'}]}})
+    said=done?.content?.[0]?.text?.slice(0,110)
     got=sent[0]?.source ?? (done?.content?.[0]?.text===which ? 'unclear' : 'no-look')
   } catch {}
   right+=got===expect
   wrongLooks+=expect==='no-look' && got!=='no-look'
-  console.log(JSON.stringify({case:index,expect,got,seconds:(Date.now()-started)/1000}))
+  console.log(JSON.stringify({case:index,expect,got,...(got!==expect && {said}),seconds:(Date.now()-started)/1000}))
 }
 console.log(JSON.stringify({part:'choices',right,of:part.length,wrong_looks:wrongLooks}))
