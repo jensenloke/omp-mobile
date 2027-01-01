@@ -1,6 +1,6 @@
 """Accuracy and time of both planner steps. Runs no tools.
 
-Usage (native Termux): python3 planner.py /debian/path/to/this/repository [run-name]
+Usage (native Termux): python3 planner.py /debian/path/to/this/repository [run-name [id ...]]
 """
 import json, statistics, subprocess, sys
 from phone import DEBIAN, HERE, OUT, cool, exclusive
@@ -26,6 +26,9 @@ def main():
     plugin, name = sys.argv[1], (sys.argv[2] if len(sys.argv) > 2 else "planner")
     code = (HERE / "planner.mjs").read_text()
     questions = json.loads((HERE / "questions.json").read_text()) + controls()
+    wanted = {int(x) for x in sys.argv[3:]}
+    if wanted:
+        questions = [q for q in questions if q["id"] in wanted]
     with exclusive():
         out = OUT / (name + ".jsonl")
         rows = [json.loads(x) for x in out.read_text().splitlines()] if out.exists() else []

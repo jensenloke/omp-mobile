@@ -8,7 +8,7 @@ import {approvePhotos,declined} from './conversation.js'
 import {messageText} from './recovery.js'
 import {readIntent,verifiedRead} from './verified-read.js'
 import {supportedLevel} from './level.js'
-import {taskType,prefix,plannerPrompt,filesPlanPrompt,picksFiles,plannerQuery,parseReply,fileState,
+import {taskType,prefix,filesPlanPrompt,picksFiles,askPlanner,fileState,
   stateFor,decide,title,verifyFiles,totals,answerFor,problemFor} from './file-kinds.js'
 
 export const fileKindsOn=env=>env.OMP_MOBILE_PROFILE==='phone' && env.OMP_MOBILE_DAILY==='1' &&
@@ -73,7 +73,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       JSON.stringify({previous:null,request:t.text})+'\nJSON array:',t.signal)))return {kind:'delegate'}
     const previous=fileState(t.ctx)
     let reply
-    try { reply=parseReply(await run(plannerPrompt,plannerQuery(t.text,previous),t.signal)) } catch {}
+    try { reply=await askPlanner(t.text,previous,run,t.signal) } catch {}
     return decide(reply,previous,Boolean(t.base?.args))
   }
   // Wait for the choice, then record it once. No tool or permission here.

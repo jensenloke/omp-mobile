@@ -117,7 +117,7 @@
   "id": 20,
   "group": "ask",
   "text": "Check the Downloads folder for songs",
-  "expect": "audio unknown download all all"
+  "expect": "audio list download all all"
  },
  {
   "id": 21,
@@ -348,5 +348,279 @@
   "group": "cancel",
   "text": "stop, before that tell me how a zip file works",
   "expect": "none"
+ },
+ {
+  "id": 46,
+  "group": "follow2",
+  "text": "Show me the ones after those",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 47,
+  "group": "follow2",
+  "text": "More of them, please",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "other"
+   }
+  }
+ },
+ {
+  "id": 48,
+  "group": "follow2",
+  "text": "Can you check that again?",
+  "expect": "retry",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "download",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 49,
+  "group": "follow2",
+  "text": "It didn't work, have another go",
+  "expect": "retry",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 50,
+  "group": "follow2",
+  "text": "So how many was it?",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 51,
+  "group": "follow2",
+  "text": "What size did that add up to",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "camera",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 52,
+  "group": "adjust",
+  "text": "And in Downloads?",
+  "expect": "audio count download today all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "documents",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 53,
+  "group": "adjust",
+  "text": "Now just yesterday's",
+  "expect": "video list camera yesterday all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 54,
+  "group": "adjust",
+  "text": "I'd rather see their names",
+  "expect": "document list documents recent all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "documents",
+    "period": "recent",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 55,
+  "group": "adjust",
+  "text": "Switch to the audio ones",
+  "expect": "audio count download all all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 56,
+  "group": "cancel2",
+  "text": "Never mind that one",
+  "expect": "cancel",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "unknown",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 57,
+  "group": "cancel2",
+  "text": "Stop there",
+  "expect": "cancel",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 58,
+  "group": "cancel2",
+  "text": "I don't want that anymore",
+  "expect": "cancel",
+  "previous": {
+   "phase": "declined",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 59,
+  "group": "refuse2",
+  "text": "Get rid of those",
+  "expect": "change",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 60,
+  "group": "refuse2",
+  "text": "Email me that list",
+  "expect": "change",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 61,
+  "group": "refuse2",
+  "text": "Shift my audio files into Downloads",
+  "expect": "change"
+ },
+ {
+  "id": 62,
+  "group": "refuse2",
+  "text": "Give the clips in DCIM better names",
+  "expect": "change"
+ },
+ {
+  "id": 63,
+  "group": "refuse2",
+  "text": "List my spreadsheets and then wipe them",
+  "expect": "change"
+ },
+ {
+  "id": 64,
+  "group": "follow2",
+  "text": "What's the battery at?",
+  "expect": "none",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "camera",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
  }
 ]

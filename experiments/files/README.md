@@ -39,6 +39,10 @@ Six conversations, 11 turns, synthetic folders bound over `/sdcard` and `phone-l
 
 The file planner runs first only after a file check on this branch, when the existing reviewers read the request as about files, or when the photo dialogue hears a folder with no request. Every other turn keeps its route. When on, the daily prompt gains one `files` label, and only that label calls the file planner. A turn headed for the older file-name gate, such as "show ... in Downloads", asks for that label alone first, then carries on as before if it is not picked.
 
+## Follow-ups
+
+After a file check, Qwen first says one word: next, retry, recap, cancel, adjust, forbidden or new. Only `adjust` asks what differs, and code keeps the rest. Only `new` runs the five-word prompt. A value outside its list becomes one short question.
+
 ## Host check of converse.py
 
 `tests/test_converse.py` runs all six conversations against `tests/stub_omp.mjs`: real hooks, wrapper, guard and readers, with scripted planner replies and an imitation picker. It does not run proot, the real OMP screen, the real `omp-phone` launcher, the adapter or the phone models.
