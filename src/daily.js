@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
-import {planPrompt,scopePrompt,singlePrompt} from "./daily-plan.js";
+import {planPrompt,scopePrompt} from "./daily-plan.js";
 import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
 import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
@@ -82,41 +82,14 @@ export function reconcileSource(labels,source) {
   if (source==="BOTH" && labels.includes("storage") && labels.includes("memory")) return labels;
   if (source==="LIVE" && labels.length===1) return labels;
 }
-export function singleEligible(guess,id,previous) {
-  if(guess?.source!=="active" || guess.ready!==1 || !["battery","storage"].includes(id) ||
-    direct.get(guess.choice)!==id ||
-    !Number.isFinite(guess.risk) || guess.risk<0 || guess.risk>=.8 ||
-    (previous && (previous.inFlight!==false || previous.state!=="complete" ||
-      !Array.isArray(previous.tasks) || !Array.isArray(previous.done) || !Array.isArray(previous.ids) ||
-      previous.tasks.length!==previous.done.length || previous.done.length!==previous.ids.length))) return false;
-  return guess.reviewed===true
-    ? Number.isFinite(guess.approval) && guess.approval>=.8 && guess.approval<=1
-    : guess.reviewed===false && Number.isFinite(guess.direct) && guess.direct>=.9 && guess.direct<=1;
-}
-async function sourceCheck(request,ids,signal,run) {
-  const scope=await run(scopePrompt,"Which source? "+JSON.stringify(request)+
-    "\nSource (PICTURE, WORDS, STOP, SPACE, BOTH, LIVE, OTHER):",signal);
-  return reconcileSource(ids,scope);
-}
-// A shorter first question for an independently selected single reading.
-// X and invalid outputs cannot cause execution. The broad planner must
-// start from the original message. Disagreement and lost source checks stop.
-export async function singlePlan(request,proposed,signal,run=classify) {
-  if(!["battery","storage"].includes(proposed) || signal?.aborted)return {stop:true};
-  const tag=await run(singlePrompt,JSON.stringify(request),signal);
-  if(signal?.aborted)return {stop:true};
-  if(tag==="X")return {full:true};
-  const selected=tag==="B"?"battery":tag==="D"?"storage":undefined;
-  if(selected!==proposed)return {stop:true};
-  const labels=await sourceCheck(request,[selected],signal,run);
-  return signal?.aborted?{stop:true}:{labels};
-}
 export async function plan(request,previous,signal,run=classify) {
   const ids=parsePlan(await run(planPrompt,JSON.stringify({previous,request})+"\nJSON array:",signal));
   if (!ids || !ops.has(ids[0])) return ids;
   const ambiguous=ids.includes("memory") && ids.includes("storage");
   if (!ambiguous && (ids.length>1 || ops.get(ids[0]).op==="phone_review")) return ids;
-  return sourceCheck(request,ids,signal,run);
+  const scope=await run(scopePrompt,"Which source? "+JSON.stringify(request)+
+    "\nSource (PICTURE, WORDS, STOP, SPACE, BOTH, LIVE, OTHER):",signal);
+  return reconcileSource(ids,scope);
 }
 
 const natural = n => Number.isSafeInteger(n) && n>=0;
@@ -233,12 +206,12 @@ async function bounded(promise,ms) {
 const eligible = payload=>payload?.tools?.some(tool=>tool.function?.name==="workbench") &&
   [undefined,"auto"].includes(payload.tool_choice);
 export function createDaily(api, classifier=propose, planner=plan,
-                            {prepareMs=18500,requestMs=24000,shortPlanner=planner===plan?singlePlan:null}={}) {
+                            {prepareMs=18500,requestMs=24000}={}) {
   let turn, permit;
   function reset(){ turn?.controller.abort(); turn=permit=undefined; }
   const save=t=>{
     const {state,tasks,done,source,reviewed,ready,decision,ids}=t;
-    api.appendEntry(taskType,{state,tasks:[...tasks],done:[...done],source,reviewed,ready,decision,ids:[...ids],inFlight:Boolean(t.inFlight),...(t.media?{media:t.media}:{}),...(t.shortCheck?{shortCheck:t.shortCheck}:{})});
+    api.appendEntry(taskType,{state,tasks:[...tasks],done:[...done],source,reviewed,ready,decision,ids:[...ids],inFlight:Boolean(t.inFlight),...(t.media?{media:t.media}:{})});
   };
   function stop(t,message) {
     t.answer=message;
@@ -279,19 +252,7 @@ export function createDaily(api, classifier=propose, planner=plan,
     const prev=previous?.tasks.length ? {state:previous.state,tasks:previous.tasks} : null;
     const fast=directLevel(t.text,guess,previous);
     if (fast) labels=["battery"];
-    else try {
-      if(shortPlanner && singleEligible(guess,id,previous)) {
-        const review=await shortPlanner(t.text,id,t.signal);
-        if(t.signal.aborted)return {};
-        if(review?.full) {
-          t.shortCheck="full";
-          labels=await planner(t.text,prev,t.signal);
-        } else {
-          t.shortCheck=review?.labels?"checked":"withheld";
-          labels=review?.labels;
-        }
-      } else labels=await planner(t.text,prev,t.signal);
-    } catch {}
+    else try { labels=await planner(t.text,prev,t.signal); } catch {}
     return {previous,guess,id,fast,labels:parsePlan(JSON.stringify(labels))};
   }
   function decision(t) {
