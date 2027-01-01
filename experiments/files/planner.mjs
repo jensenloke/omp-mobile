@@ -6,7 +6,7 @@ import {pathToFileURL} from 'node:url'
 const input=JSON.parse(readFileSync(0))
 const {plugin,question:q}=input
 const get=s=>import(pathToFileURL(resolve(plugin,'src',s)).href)
-const {plannerPrompt,filesPlanPrompt,picksFiles,plannerQuery,parseReply,decide,taskType}=await get('file-kinds.js')
+const {filesPlanPrompt,picksFiles,askPlanner,parseReply,decide,taskType}=await get('file-kinds.js')
 const {createDaily,plan,classify}=await get('daily.js')
 const {planPrompt}=await get('daily-plan.js')
 const {filesFirst}=await get('files-turn.js')
@@ -42,9 +42,10 @@ if(input.control) {
     result[arm]={...r,correct:JSON.stringify(r.labels)===JSON.stringify([q.expect])}
   }
 } else {
-  const one=await daily(filesPlanPrompt)
+  // Only ask the daily planner where the real turn would ask it.
+  const one=first||base ? undefined : await daily(filesPlanPrompt)
   const wantFiles=q.expect==='change' || !['none','photo'].includes(q.expect.split(' ')[0])
-  result.step1={...one,correct:q.previous ? null : (one.labels?.[0]==='files')===wantFiles}
+  if(one)result.step1={...one,correct:q.previous ? null : (one.labels?.[0]==='files')===wantFiles}
 
   // Score what the person would experience, not the exact words.
   const outcome=reply=>{
@@ -59,12 +60,19 @@ if(input.control) {
   const want=outcome(parseReply(q.expect))
   let got='delegate'
   // A dialogue from the photo path answers without asking the daily planner.
-  if(first || !base && one.labels?.[0]==='files') {
-    const [raw,seconds]=await timed(()=>classify(plannerPrompt,plannerQuery(q.text,q.previous)))
-    got=outcome(parseReply(raw))
-    result.step2={raw:raw??null,seconds,correct:got===want}
+  if(first || one?.labels?.[0]==='files') {
+    const raw=[]
+    const [reply,seconds]=await timed(()=>askPlanner(q.text,q.previous,async(prompt,query)=>{
+      const answer=await classify(prompt,query)
+      raw.push(answer??null)
+      return answer
+    }))
+    got=outcome(reply)
+    result.step2={raw,seconds,calls:raw.length,correct:got===want}
   }
-  result.end={got,correct:got===want,
+  // Would the person be shown a confirmation to approve?
+  const prompted=got.startsWith('read: ') || got==='delegate' && Boolean(base?.args)
+  result.end={got,correct:got===want,prompted,
     wrongRead:got.startsWith('read: ')&&got!==want || Boolean(!first&&base?.args&&want!=='delegate')}
 }
 console.log(JSON.stringify(result))

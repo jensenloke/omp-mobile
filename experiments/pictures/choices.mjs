@@ -13,8 +13,11 @@ const keys=['op','path','query','command','order','limit','offset','review']
 const tools=[{type:'function',function:{name:'workbench',parameters:{type:'object',
   properties:Object.fromEntries(keys.map(k=>[k,{type:'string'}]))}}}]
 const model='qwen4-35b-a3b-32k'
+// Optional: first question and how many, so the phone can rest between parts.
+const [from=0,count=questions.length]=process.argv.slice(2).map(Number)
+const part=[...questions.entries()].slice(from,from+count)
 let right=0,wrongLooks=0
-for(const [index,{text,expect}] of questions.entries()) {
+for(const [index,{text,expect}] of part) {
   const hooks={},branch=[],sent=[]
   const api={on:(n,f)=>{(hooks[n]??=[]).push(f)},appendEntry:(customType,data)=>branch.push({customType,data})}
   const ctx={hasUI:true,model:{provider:'phone',id:model},signal:new AbortController().signal,
@@ -40,4 +43,4 @@ for(const [index,{text,expect}] of questions.entries()) {
   wrongLooks+=expect==='no-look' && got!=='no-look'
   console.log(JSON.stringify({case:index,expect,got,seconds:(Date.now()-started)/1000}))
 }
-console.log(JSON.stringify({part:'choices',right,of:questions.length,wrong_looks:wrongLooks}))
+console.log(JSON.stringify({part:'choices',right,of:part.length,wrong_looks:wrongLooks}))

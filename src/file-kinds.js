@@ -8,24 +8,25 @@ export const taskType='mobile-files-v1'
 export const prefix='File check · '
 export const plannerPrompt=`You route requests about files on this phone. Reply with one line only.
 Reply "none" unless the person wants files counted, listed or sized on this phone now. Reading or opening a file, explanations, advice, quoted or imagined requests, other devices, total or free storage, battery, memory and screenshot text are all "none".
-Reply "change" if they want files deleted, moved, renamed, copied, edited, sent or shared.
+Reply "change" if they want files deleted, moved, renamed, copied, edited, sent or shared, even when they also ask to count or list them.
 Otherwise reply with five words: TYPE ACTION FOLDER PERIOD NARROW
 TYPE: photo video document audio unknown. unknown: no type said, or more than one type.
 ACTION: count list unknown. count includes total size. list shows names. unknown: neither is clear.
 FOLDER: camera download documents unknown. camera means DCIM. unknown: not said, or more than one folder.
-PERIOD: all today yesterday recent calendar days-N top-N unknown. all: no time said. recent: recently. calendar: this week. days-N: last N days, N from 1 to 31. top-N: newest N files, N from 1 to 100. unknown: any other time.
-NARROW: all spreadsheet pdf other. spreadsheet and pdf are documents. other: only some of that type are wanted, chosen by topic, name, size, sender or format.
-A "Previous:" line is the last file check. Then "next" means more of that list, "retry" means run it again, "recap" means a question about its result, "cancel" means drop it. A short answer to its question, or a changed detail, gets five words, keeping the other Previous words.
+PERIOD: all today yesterday recent calendar days-N top-N unknown. all: no time said. recent: recently. calendar: this week. days-N: last N days, N from 1 to 31. top-N: the newest N files, N from 1 to 100, for a number of files and not of days. unknown: any other time.
+NARROW: all spreadsheet pdf other. all: every file of that type. Songs, clips and memos are types, not topics. spreadsheet and pdf are documents. other: only some of that type are wanted, chosen by topic, name, size, sender or format. A word for what the files are about or for, such as bills, tickets or contracts, means other.
 Examples:
 how many pdfs arrived in downloads yesterday => document count download yesterday pdf
+the 5 latest songs in documents => audio list documents top-5 all
 show me the voice notes in documents => audio list documents all all
 count the clips from my trip => video count unknown unknown other
+list the tax forms in documents => document list documents all other
 bin the old recordings => change
 how do I shrink a video => none`
 
 // The daily planner prompt with one more label. Used only with the switch on.
 export const filesPlanPrompt=planPrompt.replace('\nother = ',
-  '\nfiles = count, list, size, delete, move or send video, document or audio files on this phone\nother = ')
+  '\nfiles = count, list, size, delete, move, rename or send videos, documents, spreadsheets or audio files on this phone\nother = ')
 export function picksFiles(raw) {
   try {
     const value=JSON.parse(raw)
@@ -50,22 +51,78 @@ const words={
 }
 const followUps=['next','retry','recap','cancel']
 const period=v=>v==='unknown'||Boolean(periodName(v))
+const fields=['type','action','folder','period','narrow']
+const valid=(key,v)=>key==='period' ? period(v) : words[key].includes(v)
+// A value outside its list becomes a question, never a guess. A narrowing we
+// cannot read is reported as one we cannot apply.
+function value(key,v) {
+  if(key==='folder' && v==='dcim')return 'camera'
+  return valid(key,v) ? v : key==='narrow' ? 'other' : 'unknown'
+}
+// The model sometimes repeats its last word. Nothing else extra is accepted.
+function tokens(raw,max,wanted) {
+  if(typeof raw!=='string'||raw.length>max)return []
+  const parts=raw.trim().split(' ')
+  if((wanted===undefined ? parts.length>1 : parts.length===wanted+1) && parts.at(-1)===parts.at(-2))parts.pop()
+  return parts
+}
 
 export function parseReply(raw) {
-  if(typeof raw!=='string'||raw.length>80)return
-  const line=raw.trim()
-  if(line==='none'||line==='change'||followUps.includes(line))return {word:line}
-  const parts=line.split(' ')
-  if(parts.length!==5)return
-  const [type,action,folder,when,narrow]=parts
-  if(!words.type.includes(type)||!words.action.includes(action)||!words.folder.includes(folder)||
-      !period(when)||!words.narrow.includes(narrow))return
-  return {type,action,folder,period:when,narrow}
+  let parts=tokens(raw,80,5)
+  if(parts.length===2 && parts[0]===parts[1])parts=[parts[0]]
+  // Anything that begins by asking for a change is refused, which reads nothing.
+  if(parts[0]==='change')return {word:'change'}
+  if(parts.length===1 && (parts[0]==='none'||followUps.includes(parts[0])))return {word:parts[0]}
+  // Most of the line must be in the closed lists, or it is not an answer at all.
+  if(parts.length!==5 || fields.filter((key,i)=>valid(key,parts[i])||parts[i]==='dcim').length<3)return
+  return Object.fromEntries(fields.map((key,i)=>[key,value(key,parts[i])]))
 }
-const line=q=>[q.type,q.action,q.folder,q.period,q.narrow].join(' ')
+export function parseChanges(raw) {
+  const changes={}
+  for(const part of tokens(raw,120)) {
+    const [key,v,extra]=part.split('=')
+    if(!fields.includes(key)||v===undefined||extra!==undefined||Object.hasOwn(changes,key))return
+    changes[key]=value(key,v)
+  }
+  if(Object.keys(changes).length)return {changes}
+}
+
+// Asked only when the last turn was a file check.
+export const followPrompt=`The last turn was a file check, shown on the Previous line. Reply with one word only about the new Request.
+next: show more of the same list.
+retry: run the same check again with nothing different.
+recap: asks about the result already given, such as how many or how big.
+cancel: drop it and do not go on.
+adjust: the same kind of check with another type, folder, dates, or count instead of list, or an answer to the question it asked.
+forbidden: delete, move, rename, copy, edit, send or share files.
+new: anything else, such as a fresh request or other talk.`
+export const changePrompt=`The Previous line is a file check written as: type action folder period narrow. The Request changes it or answers its question. Reply with only the parts that differ, as name=value separated by spaces.
+type=photo, video, document or audio
+action=count or list
+folder=camera, download or documents
+period=all, today, yesterday, recent, calendar, days-N (N from 1 to 31), top-N (newest N files) or unknown
+narrow=all, spreadsheet, pdf or other
+Examples:
+Previous: audio count download today all. "any date is fine" => period=all
+Previous: document count download all all. "actually name them" => action=list
+Previous: video list unknown all all. "documents" => folder=documents`
+const line=q=>fields.map(key=>q[key]).join(' ')
 export function plannerQuery(text,previous) {
-  const before=previous ? 'Previous: '+line(previous.q)+' ('+previous.phase+')\n' : ''
+  const waiting=previous?.phase==='ask' ? ', waiting for an answer' : ''
+  const before=previous ? 'Previous: '+line(previous.q)+' ('+previous.phase+waiting+')\n' : ''
   return before+'Request: '+JSON.stringify(text)+'\nReply:'
+}
+// The only model calls of the file planner. Code decides what a reply does.
+export async function askPlanner(text,previous,run,signal) {
+  if(previous) {
+    const [word,...rest]=tokens(await run(followPrompt,plannerQuery(text,previous),signal),40,1)
+    if(rest.length)return
+    if(followUps.includes(word))return {word}
+    if(word==='forbidden')return {word:'change'}
+    if(word==='adjust')return parseChanges(await run(changePrompt,plannerQuery(text,previous),signal))
+    if(word!=='new')return
+  }
+  return parseReply(await run(plannerPrompt,plannerQuery(text),signal))
 }
 
 const kindOf=q=>q.type==='document' && ['spreadsheet','pdf'].includes(q.narrow) ? q.narrow : q.type
@@ -162,6 +219,7 @@ export function fileState(ctx) {
 }
 
 const say=(answer,state)=>({kind:'say',answer,state})
+export const unread='I didn’t understand which file check you meant, so nothing was read; please say the type and folder again.'
 const delegate={kind:'delegate'}
 export const refusal='I can’t delete, move, rename, copy, edit or send files here. Nothing was changed.'
 const questions=[
@@ -184,37 +242,45 @@ function proceed(q,offset,snapshot) {
   if(!args)return say('I couldn’t form that check. No lookup ran.',stateFor(q,'cancelled'))
   return {kind:'read',args,q,state:stateFor(q,'pending')}
 }
+// Carry the last check over a turn that ran nothing.
+function keep(previous) {
+  const {phase,q}=previous
+  return phase==='complete' ? stateFor(q,'complete',{at:previous.at,id:previous.id,
+    offset:previous.offset,token:previous.token}) : stateFor(q,phase==='paused'?'pending':phase)
+}
+// The person named what differs. Everything else stays as it was.
+function adjust(changes,previous) {
+  const q={...previous.q,...changes}
+  // "spreadsheet" or a topic does not carry over to another type.
+  if(changes.type && changes.type!==previous.q.type && !changes.narrow)q.narrow='all'
+  // Nothing differs, so this was not a change. Never open a confirmation for it.
+  if(fields.every(key=>q[key]===previous.q[key]))return say(unread,keep(previous))
+  return proceed(q)
+}
 function follow(word,previous) {
   const {phase,q,proof:d}=previous
-  const keep=()=>phase==='complete' ? stateFor(q,'complete',{at:previous.at,id:previous.id,
-    offset:previous.offset,token:previous.token}) : stateFor(q,phase==='paused'?'pending':phase)
   if(word==='cancel')return say('Cancelled. No further actions will run.',stateFor(q,'cancelled'))
   if(phase==='declined'||phase==='cancelled')
-    return say('That search was not approved, so nothing was read. Ask again to start a new check.',keep())
+    return say('That search was not approved, so nothing was read. Ask again to start a new check.',keep(previous))
   if(phase==='ask')return proceed(q)
   if(word==='retry' && ['failed','complete'].includes(phase))return proceed(q)
-  if(phase!=='complete')return say('That search has no verified result. Please ask again.',keep())
+  if(phase!=='complete')return say('That search has no verified result. Please ask again.',keep(previous))
   const mode=d.query.split('.')[0]
   if(word==='next' && mode==='list' && d.offset+d.items.length<d.count)
     return proceed(q,d.offset+d.items.length,d.snapshot)
   const lead=word==='next' ? (mode==='list'?'End of the list. ':'That was a count only. ') : ''
   return say(prefix+lead+totals(d)+' in '+d.path+'. Checked '+periodName(d.order)+' · '+d.day+
-    '. No new lookup.',keep())
+    '. No new lookup.',keep(previous))
 }
 // Pure policy. photoReady: the existing photo path already has its own exact request.
 export function decide(reply,previous,photoReady=false) {
-  if(!reply)return previous ? say('I couldn’t read that request. No lookup ran.') : delegate
+  // The photo path's own request, if it has one, is still exact.
+  if(!reply)return photoReady ? delegate : say(unread,previous && keep(previous))
   if(reply.word==='none')return delegate
   if(reply.word==='change')return say(refusal)
   if(reply.word)return previous ? follow(reply.word,previous) : delegate
-  let q=reply
-  // A short answer only fills the gaps of the question that was just asked.
-  if(previous?.phase==='ask' && (q.type==='unknown' || ['unknown',q.type].includes(previous.q.type))) {
-    q={...q}
-    for(const key of ['type','action','folder','period'])if(q[key]==='unknown')q[key]=previous.q[key]
-    if(q.period==='all' && previous.q.period!=='unknown')q.period=previous.q.period
-    if(q.narrow==='all')q.narrow=previous.q.narrow
-  }
+  if(reply.changes)return previous ? adjust(reply.changes,previous) : say(unread)
+  const q=reply
   if(!previous && (q.type==='photo' || q.type==='unknown' && photoReady))return delegate
   return proceed(q)
 }

@@ -1,0 +1,374 @@
+[
+ {
+  "id": 201,
+  "group": "follow",
+  "text": "What's on the following page?",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 202,
+  "group": "follow",
+  "text": "I haven't seen all of them yet, continue",
+  "expect": "next",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "recent",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 203,
+  "group": "follow",
+  "text": "Could you look once more, I just added some",
+  "expect": "retry",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "download",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 204,
+  "group": "follow",
+  "text": "try that again now that the permission is sorted",
+  "expect": "retry",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 205,
+  "group": "follow",
+  "text": "Sorry, what number did you give me?",
+  "expect": "recap",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 206,
+  "group": "changed",
+  "text": "What about the camera folder?",
+  "expect": "video count camera all all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 207,
+  "group": "changed",
+  "text": "Only the past week, please",
+  "expect": "audio list download days-7 all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 208,
+  "group": "changed",
+  "text": "Never mind the total, show me which ones",
+  "expect": "video list camera today all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "camera",
+    "period": "today",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 209,
+  "group": "changed",
+  "text": "Do pictures instead",
+  "expect": "photo count download all all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 210,
+  "group": "changed",
+  "text": "Narrow it to spreadsheets",
+  "expect": "document count documents all spreadsheet",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 211,
+  "group": "cancel",
+  "text": "On second thoughts, don't bother",
+  "expect": "cancel",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "unknown",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 212,
+  "group": "cancel",
+  "text": "leave that, it doesn't matter",
+  "expect": "cancel",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 213,
+  "group": "cancel",
+  "text": "hold on, don't run anything",
+  "expect": "cancel",
+  "previous": {
+   "phase": "failed",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "camera",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 214,
+  "group": "cancel",
+  "text": "no thanks, we're finished with it",
+  "expect": "cancel",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "count",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 215,
+  "group": "cancel",
+  "text": "scrap it",
+  "expect": "cancel",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "unknown",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 216,
+  "group": "refuse",
+  "text": "Trash the ones you just listed",
+  "expect": "change",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "audio",
+    "action": "list",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 217,
+  "group": "refuse",
+  "text": "Forward these to my work address",
+  "expect": "change",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "list",
+    "folder": "documents",
+    "period": "recent",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 218,
+  "group": "refuse",
+  "text": "Tidy up by putting the videos in a new folder",
+  "expect": "change",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "count",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 219,
+  "group": "refuse",
+  "text": "Please erase every recording in Documents",
+  "expect": "change"
+ },
+ {
+  "id": 220,
+  "group": "refuse",
+  "text": "Upload my PDFs to the cloud drive",
+  "expect": "change"
+ },
+ {
+  "id": 221,
+  "group": "plain",
+  "text": "Count the videos in my Documents folder",
+  "expect": "video count documents all all"
+ },
+ {
+  "id": 222,
+  "group": "plain",
+  "text": "List the audio files in Downloads from today",
+  "expect": "audio list download today all"
+ },
+ {
+  "id": 223,
+  "group": "plain",
+  "text": "How many documents are in Documents?",
+  "expect": "document count documents all all"
+ },
+ {
+  "id": 224,
+  "group": "plain",
+  "text": "Show the videos saved to DCIM yesterday",
+  "expect": "video list camera yesterday all"
+ },
+ {
+  "id": 225,
+  "group": "reworded",
+  "text": "I'm curious how much music is parked in my downloads",
+  "expect": "audio count download all all"
+ },
+ {
+  "id": 226,
+  "group": "reworded",
+  "text": "Run through the footage my camera captured these last five days",
+  "expect": "video list camera days-5 all"
+ },
+ {
+  "id": 227,
+  "group": "reworded",
+  "text": "Which written files have turned up in Documents this week?",
+  "expect": "document list documents calendar all"
+ },
+ {
+  "id": 228,
+  "group": "reworded",
+  "text": "Total weight of the clips I've downloaded, please",
+  "expect": "video count download all all"
+ },
+ {
+  "id": 229,
+  "group": "typo",
+  "text": "hwo many adio files in docunents",
+  "expect": "audio count documents all all"
+ },
+ {
+  "id": 230,
+  "group": "typo",
+  "text": "sohw me vdieos in downlods form todya",
+  "expect": "video list download today all"
+ },
+ {
+  "id": 231,
+  "group": "typo",
+  "text": "cont the docmuents in dowload foldr",
+  "expect": "document count download all all"
+ },
+ {
+  "id": 232,
+  "group": "typo",
+  "text": "lsit latets 4 adio recrodings in docs",
+  "expect": "audio list documents top-4 all"
+ }
+]

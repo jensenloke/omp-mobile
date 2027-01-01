@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {withFileKinds,filesFirst,fileKindsOn,notStarted} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
-import {parseReply,decide,argsFor,verifyFiles,refusal,filesPlanPrompt,picksFiles} from '../src/file-kinds.js'
+import {parseReply,parseChanges,decide,argsFor,verifyFiles,refusal,unread,filesPlanPrompt,picksFiles,followPrompt,changePrompt} from '../src/file-kinds.js'
 import {planPrompt,scopePrompt} from '../src/daily-plan.js'
 import {plan} from '../src/daily.js'
 import {createHash} from 'node:crypto'
@@ -49,7 +49,7 @@ except PermissionError: print("access"); sys.exit(1)
 const videos=Array.from({length:12},(_,i)=>'clip'+String(i).padStart(2,'0')+'.mp4')
 
 function harness({dir=folder(videos),branch=[],choose=async()=>'Read file metadata once',options}={}) {
-  const h={dir,branch,replies:[],queries:[],base:[],dialogs:[],n:0}
+  const h={dir,branch,replies:[],queries:[],prompts:[],base:[],dialogs:[],n:0}
   const api={appendEntry(customType,data){branch.push({customType,data:structuredClone(data)})}}
   const ctx={hasUI:true,signal:new AbortController().signal,sessionManager:{getBranch:()=>branch},
     ui:{select:async(title,rows,opts)=>{h.dialogs.push({title,rows,opts});return choose(title,rows,opts)}}}
@@ -69,6 +69,7 @@ function harness({dir=folder(videos),branch=[],choose=async()=>'Read file metada
       return h.label
     }
     h.queries.push(query)
+    h.prompts.push(prompt)
     return h.replies.shift()
   },options)
   h.ctx=ctx
@@ -102,18 +103,21 @@ const ask='video count download today all'
 test('planner grammar accepts only the closed forms',()=>{
   assert.deepEqual(parseReply(' video list camera days-7 all\n'),
     {type:'video',action:'list',folder:'camera',period:'days-7',narrow:'all'})
+  // A repeated last word is the same answer. Any other sixth word is not.
+  assert.deepEqual(parseReply('video count camera calendar all all'),parseReply('video count camera calendar all'))
+  for(const bad of ['video count camera calendar all pdf','video count camera calendar all all all','video count count camera calendar all'])
+    assert.equal(parseReply(bad),undefined,bad)
   for(const word of ['none','change','next','retry','recap','cancel'])assert.deepEqual(parseReply(word),{word})
   for(const bad of [undefined,'','None','video list camera today','video list camera today all extra',
-    'image list camera today all','video delete camera today all','video list /sdcard today all',
-    'video list camera days-32 all','video  list camera today all','{"type":"video"}',
-    'video list camera today all\nchange','x'.repeat(200)])assert.equal(parseReply(bad),undefined,bad)
+    'video  list camera today all','{"type":"video"}','I can help you with that','one two three four five',
+    'x'.repeat(200)])assert.equal(parseReply(bad),undefined,bad)
 })
 
 test('a malformed, missing or failing reply never reads anything',async()=>{
-  for(const reply of ['sure, here you go',null,'video list . today all']) {
+  for(const reply of ['sure, here you go',null,'one two three four five']) {
     const h=harness()
-    assert.equal(await h.start('count things',reply),'passthrough')
-    assert.deepEqual(h.base,['count things'])
+    noTools(await h.start('count things',reply))
+    assert.equal(h.answer(),unread)
     assert.equal(h.dialogs.length,0)
   }
 })
@@ -166,6 +170,7 @@ test('paging needs a fresh confirmation, and changed contents stop it',async()=>
   const second=await h.start('more','next')
   assert.equal(h.dialogs.length,2)
   assert.match(h.queries[1],/^Previous: video list download all all \(complete\)/)
+  assert.equal(h.prompts[1],followPrompt)
   const {args}=await h.run(second)
   assert.equal(args.offset,'10')
   assert.match(h.answer(),/Showing 11–12 of 12/)
@@ -192,6 +197,7 @@ test('cancel, decline and expiry read nothing, and retry does not revive a decli
     noTools(await h.start('retry','retry'))
     assert.match(h.answer(),/nothing was read/)
     assert.equal(h.dialogs.length,1)
+    h.replies.push('new')
     const again=await h.start('clips again',ask)
     assert.equal(h.dialogs.length,2)
     noTools(again)
@@ -228,7 +234,8 @@ test('one short question for each unknown, then the answer fills only the gap',a
   noTools(await h.start('invoices','document list unknown recent other'))
   assert.match(h.answer(),/Which folder/)
   assert.equal(h.dialogs.length,0)
-  const sent=await h.start('downloads','unknown unknown download all all')
+  h.replies.push('adjust')
+  const sent=await h.start('downloads','folder=download')
   assert.match(h.dialogs[0].title,/documents · modified last 3 calendar days/)
   assert.match(h.dialogs[0].title,/can’t pick files out by topic/)
   assert.equal((await h.run(sent)).args.query,'list.document')
@@ -273,7 +280,8 @@ test('photo and non-file turns use the daily router with its own dialogue',async
 test('a photo answer to the type question opens the photo confirmation',async()=>{
   const h=harness({choose:async()=>'Cancel'})
   await h.start('what is in downloads','unknown count download all all')
-  await h.start('photos','photo count download all all')
+  h.replies.push('adjust')
+  await h.start('photos','type=photo')
   assert.match(h.dialogs[0].title,/Review photo search · Download/)
 })
 
@@ -485,5 +493,73 @@ test('an adapter without the new branch gives one plain message and no loop',asy
     assert.equal(h.daily.consume('late',args),false)
     assert.ok((await h.daily.call({toolName:'workbench',toolCallId:'late',input:args},h.ctx)).block)
     assert.equal(h.state().phase,'failed')
+  }
+})
+
+test('an invalid value becomes a question and dcim means camera',()=>{
+  const q=raw=>parseReply(raw)
+  assert.equal(q('video count dcim today all').folder,'camera')
+  assert.equal(q('video count camera days-180 all').period,'unknown')
+  assert.equal(q('video count /sdcard today all').folder,'unknown')
+  assert.equal(q('video delete camera today all').action,'unknown')
+  assert.equal(q('image list camera today all').type,'unknown')
+  assert.equal(q('unknown count download all unknown').narrow,'other')
+  assert.deepEqual(q('change cancel unknown unknown unknown'),{word:'change'})
+  assert.deepEqual(parseChanges('folder=dcim period=days-90'),{changes:{folder:'camera',period:'unknown'}})
+  for(const bad of ['','folder','path=/sdcard','folder=download folder=documents','folder=download please',undefined])
+    assert.equal(parseChanges(bad),undefined,String(bad))
+})
+
+test('a changed detail keeps the rest, through a fresh confirmation',async()=>{
+  const h=harness()
+  await h.run(await h.start('list clips','video list download all all'))
+  h.replies.push('adjust')
+  const sent=await h.start('and the sound ones','type=audio')
+  assert.equal(h.dialogs.length,2)
+  assert.deepEqual(h.prompts.slice(1),[followPrompt,changePrompt])
+  assert.equal((await h.run(sent)).args.query,'list.audio')
+})
+
+test('new, forbidden and unreadable follow-ups',async()=>{
+  const fresh=async(replies)=>{
+    const h=harness()
+    await h.run(await h.start('list clips','video list download all all'))
+    h.replies.push(...replies.slice(0,-1))
+    const sent=await h.start('again',replies.at(-1))
+    return {h,sent}
+  }
+  let {h,sent}=await fresh(['new','audio count documents all all'])
+  assert.equal(sent.tool_choice,'required')
+  assert.ok(!h.queries.at(-1).includes('Previous'))
+  ;({h,sent}=await fresh(['forbidden']))
+  noTools(sent)
+  assert.equal(h.answer(),refusal)
+  for(const replies of [['maybe'],['next please'],['adjust','whatever']]) {
+    ;({h,sent}=await fresh(replies))
+    noTools(sent)
+    assert.equal(h.answer(),unread)
+    // The last check is still there to retry.
+    assert.equal(h.state().phase,'complete')
+    assert.equal(h.dialogs.length,1)
+  }
+})
+
+test('a change that changes nothing opens no confirmation',async()=>{
+  const h=harness()
+  await h.run(await h.start('list clips','video list download all all'))
+  h.replies.push('adjust')
+  noTools(await h.start('hmm','type=video folder=download'))
+  assert.equal(h.answer(),unread)
+  assert.equal(h.dialogs.length,1)
+})
+
+test('the held-out questions are well formed and not in the tuning set',async()=>{
+  const {readFileSync}=await import('node:fs')
+  const load=name=>JSON.parse(readFileSync(new URL('../experiments/files/'+name,import.meta.url)))
+  const held=load('holdout.json'), tuned=load('questions.json')
+  for(const q of held) {
+    assert.ok(parseReply(q.expect),q.expect)
+    assert.ok(!tuned.some(t=>t.id===q.id||t.text.toLowerCase()===q.text.toLowerCase()),q.text)
+    assert.ok(!(filesPlanPrompt+followPrompt+changePrompt).toLowerCase().includes(q.text.toLowerCase()),q.text)
   }
 })
