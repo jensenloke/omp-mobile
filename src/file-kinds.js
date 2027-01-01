@@ -93,7 +93,9 @@ export function parseReply(raw) {
 }
 export function parseChanges(raw) {
   const changes={}
-  for(const part of tokens(raw,120)) {
+  for(const item of tokens(raw,120)) {
+    // The model sometimes puts commas between the parts.
+    const part=item.endsWith(',') ? item.slice(0,-1) : item
     const [key,v,extra]=part.split('=')
     if(!fields.includes(key)||v===undefined||extra!==undefined||Object.hasOwn(changes,key))return
     changes[key]=value(key,v)
@@ -122,7 +124,7 @@ Last check: video list camera all all (shown). Request: "only this week" => adju
 Last check: audio list documents all all (shown). Request: "wipe them" => forbidden
 Last check: video list download all all (shown). Request: "how do I free up space" => new
 Reply with ONLY one word: next, retry, recap, cancel, adjust, forbidden or new.`
-export const changePrompt=`The Previous line is a file check written as: type action folder period narrow. The Request changes it or answers its question. Reply with only the parts that differ, as name=value separated by spaces.
+export const changePrompt=`The Previous line is a file check written as: type action folder period narrow. The Request changes it or answers its question. Reply with only the parts the Request mentions, as name=value separated by spaces. Leave out every other part.
 type=photo, video, document or audio
 action=count or list
 folder=camera, download or documents
@@ -131,7 +133,9 @@ narrow=all, spreadsheet, pdf or other
 Examples:
 Previous: audio count download today all. "any date is fine" => period=all
 Previous: document count download all all. "actually name them" => action=list
-Previous: video list unknown all all. "documents" => folder=documents`
+Previous: video list unknown all all. "documents" => folder=documents
+Previous: audio list documents days-3 all. "do that for the DCIM folder" => folder=camera
+Previous: audio count download all all. "the ones from last winter" => period=unknown`
 const line=q=>fields.map(key=>q[key]).join(' ')
 export function plannerQuery(text,previous) {
   const before=previous ? 'Previous: '+line(previous.q)+'\n' : ''
@@ -147,9 +151,12 @@ export async function askPlanner(text,previous,run,signal,prompt=plannerPrompt) 
     const [first,...rest]=tokens(await run(followPrompt,followQuery(text,previous),signal),40,1)
     const word=oneWord(first)
     if(rest.length)return
-    if(followUps.includes(word))return {word}
+    // While a question is open nothing was shown, so there is no result to
+    // repeat or continue. The person is answering the question.
+    const answering=previous.phase==='ask' && (word==='recap'||word==='next')
+    if(followUps.includes(word) && !answering)return {word}
     if(word==='forbidden')return {word:'change'}
-    if(word==='adjust')return parseChanges(await run(changePrompt,plannerQuery(text,previous),signal))
+    if(word==='adjust'||answering)return parseChanges(await run(changePrompt,plannerQuery(text,previous),signal))
     if(word!=='new')return
   }
   const raw=await run(prompt,plannerQuery(text),signal)

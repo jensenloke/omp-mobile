@@ -10,7 +10,7 @@ import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
 import {withFileKinds,filesFirst,fileKindsOn,notStarted} from '../src/files-turn.js'
 import phoneOutput from '../src/phone-output.js'
-import {parseReply,parseChanges,decide,argsFor,verifyFiles,refusal,unread,filesPlanPrompt,picksFiles,followPrompt,changePrompt} from '../src/file-kinds.js'
+import {parseReply,parseChanges,decide,argsFor,verifyFiles,refusal,unread,filesPlanPrompt,picksFiles,askPlanner,followPrompt,changePrompt} from '../src/file-kinds.js'
 import {planPrompt,scopePrompt} from '../src/daily-plan.js'
 import {plan} from '../src/daily.js'
 import {createHash} from 'node:crypto'
@@ -506,8 +506,24 @@ test('an invalid value becomes a question and dcim means camera',()=>{
   assert.equal(q('unknown count download all unknown').narrow,'other')
   assert.deepEqual(q('change cancel unknown unknown unknown'),{word:'change'})
   assert.deepEqual(parseChanges('folder=dcim period=days-90'),{changes:{folder:'camera',period:'unknown'}})
+  assert.deepEqual(parseChanges('folder=documents, action=list, period=days-7'),{changes:{folder:'documents',action:'list',period:'days-7'}})
+  // A garbled value becomes a question, never a guess.
+  assert.deepEqual(parseChanges('folder=download,, type=audio'),{changes:{folder:'unknown',type:'audio'}})
   for(const bad of ['','folder','path=/sdcard','folder=download folder=documents','folder=download please',undefined])
     assert.equal(parseChanges(bad),undefined,String(bad))
+})
+
+test('a recap or next during an open question is an answer, and a cancel never is',async()=>{
+  const previous={phase:'ask',q:{type:'audio',action:'unknown',folder:'download',period:'all',narrow:'all'}}
+  const ask=async(...replies)=>{
+    const prompts=[]
+    const reply=await askPlanner('just how many',previous,async prompt=>{prompts.push(prompt);return replies.shift()})
+    return {reply,prompts}
+  }
+  for(const word of ['recap','next'])
+    assert.deepEqual(await ask(word,'action=count'),{reply:{changes:{action:'count'}},prompts:[followPrompt,changePrompt]})
+  for(const word of ['cancel','retry'])assert.deepEqual(await ask(word),{reply:{word},prompts:[followPrompt]})
+  assert.deepEqual(await ask('forbidden'),{reply:{word:'change'},prompts:[followPrompt]})
 })
 
 test('a changed detail keeps the rest, through a fresh confirmation',async()=>{

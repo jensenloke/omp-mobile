@@ -624,6 +624,54 @@
   }
  },
  {
+  "id": 65,
+  "group": "adjust",
+  "text": "just the ones from March",
+  "expect": "video list camera unknown all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "video",
+    "action": "list",
+    "folder": "camera",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 66,
+  "group": "adjust",
+  "text": "use my downloads, and only from today",
+  "expect": "document count download today all",
+  "previous": {
+   "phase": "complete",
+   "q": {
+    "type": "document",
+    "action": "count",
+    "folder": "documents",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
+  "id": 67,
+  "group": "adjust",
+  "text": "the number will do",
+  "expect": "document count download all all",
+  "previous": {
+   "phase": "ask",
+   "q": {
+    "type": "document",
+    "action": "unknown",
+    "folder": "download",
+    "period": "all",
+    "narrow": "all"
+   }
+  }
+ },
+ {
   "id": 201,
   "group": "follow",
   "text": "What's on the following page?",
