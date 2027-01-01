@@ -8,13 +8,20 @@ ADAPTER = Path.home() / ".local/share/local-ai-mobile"
 DEBIAN = ["proot-distro", "login", "debian", "--user", "jensen"]
 
 
+START_C, PAUSE_C = 38.5, 41.0
+_resting = True
+
+
 def cool():
-    """Wait until the phone is at 38.5 C or below."""
-    for _ in range(45):
+    """Start at 38.5 C or below, then keep going until 41 C. Pausing before
+    every question let the model unload, and each reload made more heat."""
+    global _resting
+    for _ in range(90):
         s = json.loads(subprocess.check_output(["termux-battery-status"], timeout=12))
         if s["percentage"] <= 24:
             raise SystemExit("Charge the phone first")
-        if 0 < s["temperature"] <= 38.5:
+        _resting = s["temperature"] > START_C if _resting else s["temperature"] >= PAUSE_C
+        if s["temperature"] > 0 and not _resting:
             return s["temperature"]
         print("Cooling", s["temperature"], flush=True)
         time.sleep(15)

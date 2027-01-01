@@ -102,6 +102,10 @@ const ask='video count download today all'
 test('planner grammar accepts only the closed forms',()=>{
   assert.deepEqual(parseReply(' video list camera days-7 all\n'),
     {type:'video',action:'list',folder:'camera',period:'days-7',narrow:'all'})
+  // A repeated last word is the same answer. Any other sixth word is not.
+  assert.deepEqual(parseReply('video count camera calendar all all'),parseReply('video count camera calendar all'))
+  for(const bad of ['video count camera calendar all pdf','video count camera calendar all all all','video count count camera calendar all'])
+    assert.equal(parseReply(bad),undefined,bad)
   for(const word of ['none','change','next','retry','recap','cancel'])assert.deepEqual(parseReply(word),{word})
   for(const bad of [undefined,'','None','video list camera today','video list camera today all extra',
     'image list camera today all','video delete camera today all','video list /sdcard today all',

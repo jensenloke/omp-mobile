@@ -42,9 +42,10 @@ if(input.control) {
     result[arm]={...r,correct:JSON.stringify(r.labels)===JSON.stringify([q.expect])}
   }
 } else {
-  const one=await daily(filesPlanPrompt)
+  // Only ask the daily planner where the real turn would ask it.
+  const one=first||base ? undefined : await daily(filesPlanPrompt)
   const wantFiles=q.expect==='change' || !['none','photo'].includes(q.expect.split(' ')[0])
-  result.step1={...one,correct:q.previous ? null : (one.labels?.[0]==='files')===wantFiles}
+  if(one)result.step1={...one,correct:q.previous ? null : (one.labels?.[0]==='files')===wantFiles}
 
   // Score what the person would experience, not the exact words.
   const outcome=reply=>{
@@ -59,7 +60,7 @@ if(input.control) {
   const want=outcome(parseReply(q.expect))
   let got='delegate'
   // A dialogue from the photo path answers without asking the daily planner.
-  if(first || !base && one.labels?.[0]==='files') {
+  if(first || one?.labels?.[0]==='files') {
     const [raw,seconds]=await timed(()=>classify(plannerPrompt,plannerQuery(q.text,q.previous)))
     got=outcome(parseReply(raw))
     result.step2={raw:raw??null,seconds,correct:got===want}

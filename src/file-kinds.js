@@ -13,11 +13,12 @@ Otherwise reply with five words: TYPE ACTION FOLDER PERIOD NARROW
 TYPE: photo video document audio unknown. unknown: no type said, or more than one type.
 ACTION: count list unknown. count includes total size. list shows names. unknown: neither is clear.
 FOLDER: camera download documents unknown. camera means DCIM. unknown: not said, or more than one folder.
-PERIOD: all today yesterday recent calendar days-N top-N unknown. all: no time said. recent: recently. calendar: this week. days-N: last N days, N from 1 to 31. top-N: newest N files, N from 1 to 100. unknown: any other time.
-NARROW: all spreadsheet pdf other. spreadsheet and pdf are documents. other: only some of that type are wanted, chosen by topic, name, size, sender or format.
+PERIOD: all today yesterday recent calendar days-N top-N unknown. all: no time said. recent: recently. calendar: this week. days-N: last N days, N from 1 to 31. top-N: the newest N files, N from 1 to 100, for a number of files and not of days. unknown: any other time.
+NARROW: all spreadsheet pdf other. all: every file of that type. Songs, clips and memos are types, not topics. spreadsheet and pdf are documents. other: only some of that type are wanted, chosen by topic, name, size, sender or format.
 A "Previous:" line is the last file check. Then "next" means more of that list, "retry" means run it again, "recap" means a question about its result, "cancel" means drop it. A short answer to its question, or a changed detail, gets five words, keeping the other Previous words.
 Examples:
 how many pdfs arrived in downloads yesterday => document count download yesterday pdf
+the 5 latest songs in documents => audio list documents top-5 all
 show me the voice notes in documents => audio list documents all all
 count the clips from my trip => video count unknown unknown other
 bin the old recordings => change
@@ -56,6 +57,8 @@ export function parseReply(raw) {
   const line=raw.trim()
   if(line==='none'||line==='change'||followUps.includes(line))return {word:line}
   const parts=line.split(' ')
+  // The model sometimes repeats its last word. Nothing else extra is accepted.
+  if(parts.length===6 && parts[5]===parts[4])parts.pop()
   if(parts.length!==5)return
   const [type,action,folder,when,narrow]=parts
   if(!words.type.includes(type)||!words.action.includes(action)||!words.folder.includes(folder)||
