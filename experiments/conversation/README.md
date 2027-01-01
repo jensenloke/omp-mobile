@@ -15,7 +15,7 @@ node "$exp/vectorize.mjs" train.json
 cp "$exp/train.py" .
 shasum -a 256 -c "$exp/inputs.sha256"
 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
-mkdir reviewer subject complete purpose period follow act
+mkdir reviewer subject complete purpose period follow act extended speech navigation
 python3 -IB "$exp/applicability.py" train.json "$exp/reviewer-excluded.sha256" > reviewer/train.json
 python3 -IB "$exp/subject.py" reviewer/train.json "$exp/subject-excluded.sha256" > subject/train.json
 python3 -IB "$exp/complete.py" subject/train.json "$exp/complete-excluded.sha256" > complete/train.json
@@ -46,24 +46,22 @@ cp anchors.json "$exp/train.py" period/
   OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
 )
 python3 -IB "$exp/follow.py" train.json "$exp/follow-excluded.sha256" > follow/train.json
-cp anchors.json "$exp/train.py" follow/
-(
-  cd follow
-  node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
-  node "$exp/vectorize.mjs" train.json resume
-  shasum -a 256 -c "$exp/follow-inputs.sha256"
-  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
-)
 python3 -IB "$exp/act.py" follow/train.json complete/train.json "$exp/act-excluded.sha256" > act/train.json
-cp anchors.json "$exp/train.py" act/
-(
-  cd act
-  node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
-  node "$exp/vectorize.mjs" train.json resume
-  shasum -a 256 -c "$exp/act-inputs.sha256"
-  OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
-)
-node "$exp/package.mjs" . conversation-weights.json complete purpose period act follow
+python3 -IB "$exp/turns.py" specialist follow/train.json "$exp/extended-excluded.sha256" > extended/train.json
+python3 -IB "$exp/turns.py" broad act/train.json "$exp/speech-excluded.sha256" > speech/train.json
+python3 -IB "$exp/context.py" extended/train.json train.json complete/train.json "$exp/navigation-excluded.sha256" > navigation/train.json
+for group in speech navigation
+do
+  cp anchors.json "$exp/train.py" "$group/"
+  (
+    cd "$group"
+    node "$exp/embed.mjs" train.json "$OMP_ENCODER" > emb.f32
+    node "$exp/vectorize.mjs" train.json resume
+    shasum -a 256 -c "$exp/$group-inputs.sha256"
+    OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 -IB train.py
+  )
+done
+node "$exp/package.mjs" . conversation-weights.json complete purpose period speech navigation
 shasum -a 256 conversation-weights.json
 ```
 
@@ -77,11 +75,17 @@ The extra date classifier applies only to replies about a previous request. It d
 
 The selected scope reviewer trains on a seeded sample from that pool plus matched variations that change who is asking, the target device, cancellation, file type, date comparison or a filter that would require seeing the image. Its 64,048 rows have SHA-256 685f58db5fa450731e7ca2c74ffd7c91302287b13752515671c11ee65facc671. For a supported scope, both classifiers must agree, each must score at least 0.60 and their average must reach 0.75. These thresholds were selected on development contrasts. They are not calibrated probabilities.
 
-A navigation check distinguishes requests for a new page or retry from cancellations and questions about repeating a search. It uses 14,620 rows with SHA-256 cb3645cebb76c697905661da6978a0ca9de4e91d0677a50799390598ea62d6db. The broader speech act classifier uses these and other examples to recognise direct requests, mere mentions and withdrawals. Its 51,310 rows have SHA-256 94c0567cb9fc8a9575b16d8360cfa4da15359286967fe412483d2d5ed33e2a3c. Both classifiers see the same input and share training examples. Their agreement is a conservative decision rule. It gives no independent estimate of correctness.
+Two checks distinguish requests for another page or a retry from withdrawals and mere mentions. The original continuation pool has 14,620 rows. The broader speech act pool includes those rows, for 51,310 in total. The generators vary direct requests, indirect questions, location corrections and changes of mind. Both classifiers see the same current utterance and share training examples. Agreement is a conservative decision rule. It gives no independent estimate of correctness.
 
-A confident mention or cancellation can block a photo offer. For another page or a retry the original intent and both extra predictions must agree. Both extra scores must reach 0.80 and one must reach 0.90. The specialist can veto a requested continuation even if the broader classifier was sure. On disagreement OMP withholds the proposal. Each fresh read still needs a scoped confirmation.
+| Fit | Rows | Training SHA-256 |
+| --- | ---: | --- |
+| Extended navigation pool | 32,815 | dd1f4affe3d277406e5ee46d6a973584df795f3b6a9b82b3a6f4266b24461fc4 |
+| Speech act | 69,478 | 52ca6e404150b5ea2315ea7434957e408f9972fb2f80c1c8df85f3cc35ea5f7f |
+| Navigation with locations | 48,911 | 8c1d428fcb2eaf1aeb14e1aefed89829b722d9cc5355efc9b0ccb5aa02a11782 |
 
-There are 140,503 distinct normalized strings across the six training sets used for the packaged weights. The 1,580,774-byte package has SHA-256 9ada5e2dcadbe02660e71a4419db8833f61e27258c7463efe47c950fc7f29ea5. This size excludes the shared encoder.
+A confident mention or cancellation can block a photo offer. Any proposal using fields from an earlier search must first pass the withdrawal check. An earlier fit treated some corrections that reject one of two locations as cancellations. Explicit alternatives now include replies specifying a location. For another page or a retry the original intent and both extra predictions must agree. Both extra scores must reach 0.80 and one must reach 0.90. On disagreement OMP withholds the proposal. Each fresh read still needs a scoped confirmation.
+
+There are 176,066 distinct normalized strings across the six training sets used for the packaged weights. The 1,576,112-byte package has SHA-256 fbd42a91ec110346b478e03179b64dfbbec823e26400f974e01fdef68196b514. This size excludes the shared encoder.
 
 The 71-item development comparison is a tuning aid. After five rounds the MiniLM-only, sparse-only and combined intent heads classified 65, 69 and 71 cases correctly. On a separate set of 44 development examples the respective progress and withdrawal classifiers scored 40, 41 and 42. These figures do not measure tool execution, handoff, permission handling, full conversations or real-world accuracy. Test the complete release with a fresh comparison set before rollout. Never train on a user's session or on the held-out evaluation labels.
 

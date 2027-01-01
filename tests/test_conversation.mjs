@@ -341,6 +341,20 @@ test('mentioned and withdrawn checks cannot produce photo offers',()=>{
   }
 })
 
+test('withdrawal also blocks a changed period or folder from borrowing an old search',()=>{
+  const contexts=[initial.media,{...scope.media,phase:'failed'},{...scope.media,phase:'complete',proof}]
+  for(const p of contexts) {
+    for(const change of [s('scope','none','download'),s('scope','none','none','top',[10]),
+                         s('scope','none','none','today'),s('ambiguous')]) {
+      for(const veto of [{navigation:[['cancel',.95]]},{resume:[['cancel',.91]]}]) {
+        const d=interpret({...change,...veto},p)
+        assert.equal(d.kind,'cancel')
+        assert(!d.args && !d.media)
+      }
+    }
+  }
+})
+
 test('a continuation needs agreement on the read and cannot undo a refusal',()=>{
   const d={...proof,items:Array(10),count:15}
   const p={...scope.media,phase:'complete',id:'id1',proof:d,at:Date.now()-60000}
@@ -442,7 +456,7 @@ test('reviewer uses the proposer embedding and has no path to overwrite another 
   assert.throws(()=>decoder({...pack,wordCheck}))
   assert.throws(()=>decoder({...pack,purpose:{...purpose,wordCheck}}))
   assert.throws(()=>decoder({...pack,heads:{...original.heads,scopeWords:wordCheck}}))
-  for(const change of [{weights:'AA=='},{labels:wordCheck.labels.toReversed()}]) {
+  for(const change of [{weights:'AA=='},{labels:[...wordCheck.labels].reverse()}]) {
     assert.throws(()=>decoder({...pack,reviewer:{...reviewer,wordCheck:{...wordCheck,...change}}}))
   }
 })

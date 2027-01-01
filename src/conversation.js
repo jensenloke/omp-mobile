@@ -103,11 +103,7 @@ function reference(kind,p) {
 function followUp(kind,p,scores) {
   if(['declined','paused'].includes(p.phase))return reference('recap',p)
   const [label,score]=scores.resume?.[0]||[]
-  if(label==='cancel' && Number.isFinite(score) && score>=.8 && score<=1)return say('cancel',cancelled)
-  // A specialist can veto a continuation even when the broader speech
-  // classifier is confident. Neither prediction can initiate a read.
   const [nav,weight]=scores.navigation?.[0]||[]
-  if(nav==='cancel' && Number.isFinite(weight) && weight>=.5 && weight<=1)return say('cancel',cancelled)
   const decision=reference(kind,p)
   if(!decision.args)return decision
   // A reference can describe an action without requesting it. Every proposed
@@ -129,6 +125,16 @@ function askAgain(p) {
 // the scope of a pending request, but cannot create one all by itself.
 export function interpret(scores,p) {
   const [k,confidence]=scores.intent[0]
+  // Changing the date or quantity can reuse a previous search just as a
+  // retry can. Check for withdrawal before inheriting any of its fields.
+  if(p && !['declined','paused'].includes(p.phase) &&
+      ['scope','ambiguous','next','retry','recap'].includes(k)) {
+    for(const [group,min] of [[scores.navigation,.5],[scores.resume,.8]]) {
+      const [act,score]=group?.[0]||[]
+      if(act==='cancel' && Number.isFinite(score) && score>=min && score<=1)
+        return say('cancel',cancelled)
+    }
+  }
   if(k==='ambiguous' && p && ['declined','paused'].includes(p.phase))return reference('recap',p)
   if(k==='ambiguous')return p ? plan({...p,folder:null}) :
     say('clarify','I can check one folder at a time. Which folder do you want and what should I look for?')
