@@ -23,6 +23,9 @@ PROJECTOR_ENV = "OMP_MOBILE_VISION_PROJECTOR"
 MAX_BYTES = 16 * 1024 * 1024
 MAX_SIDE = 8192  # A 50 MP camera photo is 8192 x 6144.
 MAX_PIXELS = 51_000_000
+# llama.cpp shrinks a picture to fit this many 32x32 pixel tokens before encoding.
+# Its Qwen default is 2116 (2.2 MP). 1024 (about 1 MP) is the least it recommends.
+MAX_IMAGE_TOKENS = 1024
 MAX_QUESTION = 2000
 
 
@@ -78,7 +81,7 @@ class Local(http.client.HTTPConnection):
 def command(root, projector, host):
     # The installed Qwen3.5 launcher's settings, plus the projector and a small context.
     return [str(root / "bin/llama-server"), "-m", str(root / "qwen3.5-4b-q4_0.gguf"),
-            "--mmproj", str(projector), "--no-mmproj-offload", "-dev", "HTP0", "-ngl", "99",
+            "--mmproj", str(projector), "--no-mmproj-offload", "--image-max-tokens", str(MAX_IMAGE_TOKENS), "-dev", "HTP0", "-ngl", "99",
             "-t", "4", "-c", "4096", "-np", "1", "-b", "128", "-ub", "64", "--fit", "off",
             "--host", host, "--no-webui", "--no-agent", "--jinja", "--no-warmup",
             "--cache-ram", "0", "--no-slots", "--chat-template-kwargs", '{"enable_thinking":false}']

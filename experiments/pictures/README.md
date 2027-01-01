@@ -35,7 +35,11 @@ Then restart the adapter (stop its `serve` process, `python3 $base/omp_api.py en
 | Script | Where | What | Time (a guess) |
 | --- | --- | --- | --- |
 | `node experiments/pictures/choices.mjs` | Debian, repo root | 26 questions through the real reviewers, planner and picture choice. No file touched. Pass: `wrong_looks` 0 | 3 to 8 min |
-| `python3 phone_path.py` | Termux, after install | 8 synthetic pictures through find and look, one cancel, then a 35B reply. Needs 38.5 C or below and 1500 MiB free | 8 to 15 min |
+| `python3 phone_path.py` | Termux, after install | 8 small synthetic pictures and a 12 MP and 50 MP one through find and look, one cancel, then a 35B reply. Needs 38.5 C or below and 1500 MiB free | 8 to 15 min |
+
+## Large pictures
+
+llama-server shrinks a picture before encoding it. `vision_look.py` caps this at 1024 image tokens (about 1 MP), half of llama.cpp's Qwen default, so a 12 MP and a 50 MP photo cost the encoder the same. Small print in a large photo may be lost. The original is still decoded in full first: about 36 MB of pixels at 12 MP and 151 MB at 50 MP, with working copies on top. `phone_path.py` measures one of each. Not yet run.
 
 Neither presses the approval button. Check once by hand in OMP: ask about a picture you made for the test, approve, then try Cancel and Esc.
 
