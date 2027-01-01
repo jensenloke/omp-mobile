@@ -155,7 +155,7 @@ class ProbeTests(unittest.TestCase):
 
 class Limits(unittest.TestCase):
     def test_a_large_picture_is_capped_before_encoding(self):
-        args = vision_look.command(Path("/models"), "/models/mmproj.gguf", "/tmp/s")
+        args = look.command(Path("/models"), "/models/mmproj.gguf", "/tmp/s")
         self.assertEqual(args[args.index("--image-max-tokens") + 1], "1024")
 
 if __name__ == "__main__":
