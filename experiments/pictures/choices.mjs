@@ -1,8 +1,9 @@
 // On the phone, in Debian. The real reviewers, planner and picture choice, with
 // the adapter replaced so no picture or folder is ever touched.
 import {readFileSync} from 'node:fs'
-import {createDaily,plan,classify} from '../../src/daily.js'
+import {createDaily,classify} from '../../src/daily.js'
 import {withPictures} from '../../src/pictures-turn.js'
+import {withFileKinds} from '../../src/files-turn.js'
 import phoneOutput from '../../src/phone-output.js'
 import {which} from '../../src/pictures.js'
 
@@ -18,7 +19,7 @@ for(const [index,{text,expect}] of questions.entries()) {
   const api={on:(n,f)=>{(hooks[n]??=[]).push(f)},appendEntry:(customType,data)=>branch.push({customType,data})}
   const ctx={hasUI:true,model:{provider:'phone',id:model},signal:new AbortController().signal,
     sessionManager:{getBranch:()=>branch},ui:{select:async()=>'Cancel',confirm:async()=>false}}
-  const daily=withPictures(wrap=>createDaily(api,undefined,wrap(plan)),classify,
+  const daily=withPictures(wrap=>withFileKinds(api,planner=>createDaily(api,undefined,wrap(planner))),classify,
     {call:async body=>{sent.push(body);return {ok:false,code:'none'}}})
   phoneOutput(api,daily)
   const fire=async(name,event)=>{
