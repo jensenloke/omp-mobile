@@ -39,7 +39,8 @@ export function withPictures(make,run=classify,
     if(choice.kind==='look')Object.assign(t,{why:'look',choice:Promise.resolve(choice.source)})
     // "Not a file check" must not fall through to a photo count without asking
     // whether the person meant to look.
-    else if(choice.none && (base?.kind==='clarify'||base?.args))Object.assign(t,{why:'second',base})
+    // The same reply already answered that for a request nobody could settle.
+    else if(choice.none && !base?.unsure && (base?.kind==='clarify'||base?.args))Object.assign(t,{why:'second',base})
     else return false
     t.delegated=false
     return true
@@ -147,9 +148,12 @@ export function withPictures(make,run=classify,
       inspected=undefined
       const inside=base?.kind==='file-kinds' ? base.base : base
       if(pending(ctx))return {kind:'pictures',why:'pending',base}
-      if(inside?.kind==='visual')return {kind:'pictures',why:'visual'}
+      if(inside?.kind==='visual' && !inside.unsure)return {kind:'pictures',why:'visual'}
       // Capability questions get the true answer, not the text-only one.
-      if(inside?.answer===explain)base={...base,answer:able}
+      if(inside?.answer===explain||inside?.answer===visualLimit) {
+        const told={...inside,answer:able}
+        return inside===base ? told : {...base,base:told}
+      }
       return base
     },
     begin(text,ctx,dialogue) {
@@ -175,6 +179,7 @@ export function withPictures(make,run=classify,
       }
     },
     maybeFiles:text=>Boolean(inner.maybeFiles?.(text)),
+    maybePhoto:text=>inner.maybePhoto?.(text),
     get fileChat(){return own() ? false : Boolean(inner.fileChat)},
     photoAnswer:text=>Boolean(inner.photoAnswer(text)||text?.includes(prefix)),
     get active(){return own() ? true : inner.active},

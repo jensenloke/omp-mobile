@@ -60,6 +60,7 @@ function harness({dir=folder(videos),branch=[],choose=async()=>'Read file metada
     const daily=createDaily(api,()=>({ready:1,source:'abstain'}),planner)
     daily.inspect=()=>h.dialogue
     daily.maybeFiles=()=>h.maybe
+    daily.maybePhoto=()=>h.photo
     return daily
   }
   h.daily=withFileKinds(api,make,async(prompt,query)=>{
@@ -526,7 +527,7 @@ test('an invalid value becomes a question and dcim means camera',()=>{
   assert.equal(q('video count camera days-180 all').period,'unknown')
   assert.equal(q('video count /sdcard today all').folder,'unknown')
   assert.equal(q('video delete camera today all').action,'unknown')
-  assert.equal(q('image list camera today all').type,'unknown')
+  assert.equal(q('thing list camera today all').type,'unknown')
   assert.equal(q('unknown count download all unknown').narrow,'other')
   assert.deepEqual(q('change cancel unknown unknown unknown'),{word:'change'})
   // Two layouts the phone model really sent.
@@ -633,4 +634,89 @@ test('planning and the approval end before OMP drops the step at 30 seconds',asy
   noTools(await slow.daily.request(payload,'help',()=>'passthrough',Date.now()+10030))
   assert.equal(slow.dialogs.length,0)
   assert.match(slow.answer(),/Planning took too long/)
+})
+
+// A photo request whose reviewers could not settle. Qwen reads it once more.
+const doubt={kind:'clarify',answer:'I couldn’t verify that you wanted a photo check.',unsure:true}
+const unsureTurn=(reply,more={})=>{
+  const h=harness({choose:async(_,rows)=>rows[1],...more})
+  h.maybe=false
+  h.dialogue=more.base||doubt
+  return {h,out:h.start('latest four pics off my camera roll',reply)}
+}
+test('an unsure photo request is read once more and still needs its own approval',async()=>{
+  const {h,out}=unsureTurn('photo list camera top-4 all')
+  const sent=await out
+  assert.equal(h.prompts.length,1)
+  assert.equal(h.base.length,0)
+  assert.equal(h.dialogs.length,1)
+  assert.deepEqual(h.dialogs[0].rows,['Cancel','Read photo metadata once'])
+  assert.match(h.dialogs[0].title,/DCIM\/Camera\nList names, dates and sizes · modified newest 4/)
+  const args=JSON.parse(sent.messages[0].content.split('arguments. ')[1])
+  assert.deepEqual([args.op,args.path,args.query,args.order],['photo_inventory','DCIM/Camera','list','top-4'])
+  const no=unsureTurn('photo list camera top-4 all',{choose:async()=>'Cancel'})
+  noTools(await no.out)
+  assert.match(no.h.answer(),/declined/)
+})
+test('a second reading that settles nothing leaves the first answer and reads nothing',async()=>{
+  for(const reply of ['none','nonsense',undefined,'photo count camera all other','photo list camera top-3 pdf']) {
+    const {h,out}=unsureTurn(reply)
+    noTools(await out)
+    assert.equal(h.dialogs.length,0,String(reply))
+    assert.equal(h.answer(),doubt.answer,String(reply))
+  }
+  const {h,out}=unsureTurn('change')
+  noTools(await out)
+  assert.equal(h.answer(),refusal)
+})
+test('a missing detail is asked, and the next turn fills only that',async()=>{
+  const when={kind:'when',answer:'Which period?',unsure:true}
+  const {h,out}=unsureTurn('photo list unknown top-3 all',{base:when})
+  noTools(await out)
+  assert.match(h.answer(),/^Which folder/)
+  h.dialogue=undefined
+  const sent=await h.start('Downloads please','folder=download')
+  const args=JSON.parse(sent.messages[0].content.split('arguments. ')[1])
+  assert.deepEqual([args.op,args.path,args.query,args.order],['photo_inventory','Download','list','top-3'])
+  assert.equal(h.dialogs.length,1)
+})
+test('a photo answer changes nothing unless the photo check was unsure',()=>{
+  const q={type:'photo',action:'list',folder:'camera',period:'all',narrow:'all'}
+  assert.equal(decide(q).kind,'delegate')
+  assert.equal(decide(q,undefined,true).kind,'delegate')
+  assert.equal(decide(q,undefined,false,true).kind,'photos')
+  assert.equal(decide({...q,narrow:'other'},undefined,false,true).kind,'delegate')
+  assert.equal(filesFirst('x',{},{kind:'clarify'},false),false)
+  assert.equal(filesFirst('x',{},doubt,false),true)
+})
+test('with no reply from the small model, Qwen decides, and otherwise the daily router runs',async()=>{
+  const h=harness({choose:async(_,rows)=>rows[1]})
+  h.maybe=false
+  h.photo={photo:false,folder:'documents'}
+  const sent=await h.start('Count up the pictures I saved to Documents','photo count documents all all')
+  assert.equal(JSON.parse(sent.messages[0].content.split('arguments. ')[1]).query,'stats')
+  const g=harness()
+  g.maybe=false
+  g.photo={photo:false,folder:undefined}
+  assert.equal(await g.start('again please','none'),'passthrough')
+  assert.deepEqual(g.base,['again please'])
+  // The exact, faster paths come first.
+  assert.equal(filesFirst('How much battery do I have?',{},undefined,false,true),false)
+})
+test('Qwen cannot add a folder or a type that the small model did not hear',()=>{
+  const q={type:'photo',action:'count',folder:'camera',period:'today',narrow:'all'}
+  const of=(reply,hint)=>decide(reply,undefined,false,hint)
+  // No folder was named, so a guessed one becomes the question.
+  assert.match(of(q,{photo:true,folder:undefined}).answer,/^Which folder/)
+  assert.match(of(q,{photo:true,folder:'download'}).answer,/^Which folder/)
+  assert.equal(of(q,{photo:true,folder:'camera'}).dialogue.args.path,'DCIM/Camera')
+  assert.equal(of({...q,folder:'unknown'},{photo:true,folder:'download'}).dialogue.args.path,'Download')
+  // "camera roll stats" came back as video.
+  assert.equal(of({...q,type:'video'},{photo:true,folder:'camera'}).dialogue.args.op,'photo_inventory')
+  assert.equal(of({...q,type:'video'},{photo:false,folder:'camera'}).args.op,'file_inventory')
+  assert.equal(of({...q,type:'document',narrow:'pdf'},{photo:true,folder:'camera'}).kind,'delegate')
+  // A follow-up on an earlier file check is not touched.
+  assert.equal(decide({...q,type:'video'},{phase:'complete',q},false,{photo:true}).args.op,'file_inventory')
+  // Qwen's own word for a photo.
+  assert.equal(parseReply('image list download top-10 all').type,'photo')
 })

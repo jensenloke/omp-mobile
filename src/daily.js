@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
 import {planPrompt,scopePrompt,oneWord,unescapeOnce,unwrap,labelled} from "./daily-plan.js";
-import {inspect,approvePhotos,completedMedia,declined,visualLimit,hostMs} from "./conversation.js";
+import {inspect,approvePhotos,completedMedia,photoProgress,declined,visualLimit,hostMs} from "./conversation.js";
 import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
 
@@ -43,6 +43,8 @@ export function parsePlan(raw) {
   if (Array.isArray(ids) && ids.length===2 && ids.includes("chat") && ids.includes("help")) return ["help"];
   if (!Array.isArray(ids) || ids.length < 1 || ids.length > 5 || new Set(ids).size !== ids.length) return;
   if (ids.length===1 && controls.has(ids[0])) return ids;
+  // A value shown in a picture is about the picture. The live reading is dropped, never added.
+  if (ids.includes("visual") && ids.every(k=>k==="visual" || ops.has(k))) return ["visual"];
   if (!ids.every(k=>ops.has(k))) return;
   return ids;
 }
@@ -319,6 +321,9 @@ export function createDaily(api, classifier=propose, planner=plan,
     if (k==="visual") {
       t.answer=visualLimit;
     } else if (k==="progress" || k==="continue") {
+      // A photo check keeps its own record, with its own wording for a decline.
+      const photo=previous?.tasks.length ? undefined : photoProgress(t.ctx);
+      if (photo) return commit(t,{dialogue:photo,consulted:true});
       Object.assign(t,previous || {});
       // Only unfinished, unissued reads can resume. A lost receipt, a denial
       // or any OCR step needs a fresh user request and, for OCR, fresh consent.
@@ -341,7 +346,7 @@ export function createDaily(api, classifier=propose, planner=plan,
     reset,
     inspect(text,ctx) {
       seen=undefined;
-      return inspect(text,ctx,predictor,(files,lookup)=>{ seen={text,files,lookup}; });
+      return inspect(text,ctx,predictor,(files,lookup,photo)=>{ seen={text,files,lookup,photo}; });
     },
     photoAnswer(text) { return text?.includes(photoPrefix); },
     begin(text,ctx,dialogue) {
@@ -356,6 +361,8 @@ export function createDaily(api, classifier=propose, planner=plan,
     },
     // The reviewers' looser view of the request just inspected, before begin().
     maybeFiles(text) { return seen?.text===text && seen.lookup===true; },
+    // What it was sure of in a photo request it could not settle.
+    maybePhoto(text) { return seen?.text===text ? seen.photo : undefined; },
     // An open chat turn that the reviewers read as being about files.
     get fileChat() { return Boolean(turn?.pass && turn.lookup); },
     get active(){return Boolean(turn && !turn.pass);},

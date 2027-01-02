@@ -366,3 +366,39 @@ test('with no time left to approve, no picture is offered or opened',async()=>{
   assert.equal(fine.h.dialogs.length,1)
   assert.equal(fine.out.tool_choice,'required')
 })
+
+// Small-model scores as measured for the requests in the comments.
+const scored=(intent,check,words=check,more={})=>({intent,applicability:[check],scopeWords:[words],
+  mode:[['list',.98]],folder:[['none',.97]],period:[['top',.98]],amounts:[7],...more})
+test('a picture question that the small model half reads as a photo list reaches the picture choice',async()=>{
+  // "What's in my latest photo?"
+  const out=await routed('What is in my latest photo?',{picture:'camera'},
+    {scores:scored([['photo',.65],['visual',.34]],['supported',.99])})
+  assert.deepEqual([out.calls,out.source],[['picture'],'camera'])
+})
+test('a weak "visual" verdict on a photo request is settled in one call, either way',async()=>{
+  // "get me my last 7 photos with how big each of them is"
+  const scores=scored([['photo',.95],['question',.03]],['visual',.77],['visual',.81])
+  const list=await routed('get me my last 7 photos',{files:'photo list unknown top-7 all'},{scores})
+  assert.deepEqual(list.calls,['files'])
+  assert.match(list.answer,/^Which folder/)
+  const look=await routed('how do my last photos look',{files:'look camera'},{scores})
+  assert.deepEqual([look.calls,look.source],[['files'],'camera'])
+  const none=await routed('What did the count of my photos mean?',{files:'none'},{scores})
+  assert.deepEqual(none.calls,['files'])
+  assert.match(none.answer,/I can look at one picture after you approve it/)
+  assert(!none.answer.includes('text-only'))
+  // A firm verdict never pays for the file planner.
+  const firm=await routed('is there a dog',{picture:'camera'},{scores:scored([['photo',.5],['visual',.4]],['visual',.99])})
+  assert.deepEqual(firm.calls,['picture'])
+})
+test('a photo request the two reviews could not settle gets the photo approval, in one call',async()=>{
+  // "Get me the latest four pics off my camera roll with their sizes"
+  const scores=scored([['photo',.93],['scope',.06]],['supported',.74],['supported',.52],{folder:[['camera',.97]],amounts:[4]})
+  const out=await routed('latest four pics off my camera roll',{files:'photo list camera top-4 all'},{scores})
+  assert.deepEqual(out.calls,['files'])
+  assert.match(out.answer,/^Photo search declined/)
+  const none=await routed('latest four pics off my camera roll',{files:'none'},{scores})
+  assert.deepEqual(none.calls,['files'])
+  assert.match(none.answer,/couldn’t verify that you wanted a photo check/)
+})

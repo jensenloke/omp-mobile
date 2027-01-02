@@ -18,12 +18,13 @@ export const fileKindsOn=env=>env.OMP_MOBILE_PROFILE==='phone' && env.OMP_MOBILE
 export const notStarted='The file check didn’t start, so nothing was read. The phone adapter may not have the file-check update yet (runtime/patch_file_inventory.py). I stopped here.'
 
 // Decided before any model call, from what the session and reviewers already know.
-export function filesFirst(text,ctx,base,maybeFiles) {
+export function filesFirst(text,ctx,base,maybeFiles,maybePhoto) {
   if(text.length>512||supportedLevel(text))return false
   // Keep the exact, faster paths that already exist.
   if(!base && (readIntent(text,true)||text.includes('phone-lab')))return false
   // "orphan" is the photo dialogue hearing a folder with no request to attach it to.
-  return Boolean(fileState(ctx)||maybeFiles||base?.kind==='orphan')
+  // "unsure" is a photo request the small model could not settle.
+  return Boolean(fileState(ctx)||maybeFiles||base?.kind==='orphan'||base?.unsure||maybePhoto)
 }
 
 const denied={block:true,reason:'Only the current confirmed phone lookup is permitted once.'}
@@ -77,7 +78,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
     // Only the picture router asks for these two answers.
     if(onPlanned && reply?.word==='look')return {kind:'look',source:reply.source}
     if(onPlanned && reply?.word==='none')return {kind:'delegate',none:true}
-    return decide(reply,previous,Boolean(t.base?.args))
+    return decide(reply,previous,Boolean(t.base?.args),t.unsure)
   }
   // Wait for the choice, then record it once. No tool or permission here.
   async function route(t,ms) {
@@ -145,7 +146,9 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
     reset,
     inspect(text,ctx) {
       const base=daily.inspect(text,ctx)
-      return filesFirst(text,ctx,base,daily.maybeFiles(text)) ? {kind:'file-kinds',base} : base
+      const photo=daily.maybePhoto(text)
+      return filesFirst(text,ctx,base,daily.maybeFiles(text),photo) ?
+        {kind:'file-kinds',base,unsure:photo||base?.unsure} : base
     },
     begin(text,ctx,dialogue) {
       reset()
@@ -153,7 +156,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       if(!text?.trim()||text.length>2048)return daily.begin(text,ctx,first?dialogue.base:dialogue)
       const controller=new AbortController()
       const signal=ctx.signal ? AbortSignal.any([ctx.signal,controller.signal]) : controller.signal
-      turn={text,ctx,base:first?dialogue.base:dialogue,delegated:!first,controller,signal}
+      turn={text,ctx,base:first?dialogue.base:dialogue,unsure:first ? dialogue.unsure : undefined,delegated:!first,controller,signal}
       if(!first)daily.begin(text,ctx,dialogue)
     },
     // Anything that is not ours leaves the older file gate exactly as it was.
@@ -165,6 +168,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
       turn={text,ctx,controller,signal,labelOnly:true}
     },
     maybeFiles:text=>daily.maybeFiles(text),
+    maybePhoto:text=>daily.maybePhoto(text),
     get fileChat(){return own() ? false : daily.fileChat},
     photoAnswer:text=>Boolean(daily.photoAnswer(text)||text?.includes(prefix)),
     get active(){return own() ? true : daily.active},

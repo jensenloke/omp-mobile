@@ -10,7 +10,7 @@ export const plannerPrompt=`You route requests about files on this phone. Reply 
 Reply "none" unless the person wants files counted, listed or sized on this phone now. Reading or opening a file, explanations, advice, quoted or imagined requests, other devices, total or free storage, battery, memory and screenshot text are all "none".
 Reply "change" if they want files deleted, moved, renamed, copied, edited, sent or shared, even when they also ask to count or list them.
 Otherwise reply with five words: TYPE ACTION FOLDER PERIOD NARROW
-TYPE: photo video document audio unknown. unknown: no type said, or more than one type.
+TYPE: photo video document audio unknown. photo: pictures, images, pics, snaps, shots and the camera roll, in any folder. unknown: no type said, or more than one type.
 ACTION: count list unknown. count includes total size. list shows names. unknown: neither is clear.
 FOLDER: camera download documents unknown. camera means DCIM. unknown: not said, or more than one folder.
 PERIOD: all today yesterday recent calendar days-N top-N unknown. all: no time said. recent: recently. calendar: this week. days-N: last N days, N from 1 to 31. top-N: the newest N files, N from 1 to 100, for a number of files and not of days. unknown: any other time.
@@ -19,6 +19,7 @@ Examples:
 how many pdfs arrived in downloads yesterday => document count download yesterday pdf
 the 5 latest songs in documents => audio list documents top-5 all
 show me the voice notes in documents => audio list documents all all
+total of the snaps kept in documents => photo count documents all all
 count the clips from my trip => video count unknown unknown other
 list the tax forms in documents => document list documents all other
 bin the old recordings => change
@@ -70,6 +71,7 @@ const valid=(key,v)=>key==='period' ? period(v) : words[key].includes(v)
 // cannot read is reported as one we cannot apply.
 function value(key,v) {
   if(key==='folder' && v==='dcim')return 'camera'
+  if(key==='type' && ['image','images','picture','pictures','photos'].includes(v))return 'photo'
   return valid(key,v) ? v : key==='narrow' ? 'other' : 'unknown'
 }
 // The model sometimes repeats its last word. Nothing else extra is accepted.
@@ -336,14 +338,25 @@ function follow(word,previous) {
     '. No new lookup.',keep(previous))
 }
 // Pure policy. photoReady: the existing photo path already has its own exact request.
-export function decide(reply,previous,photoReady=false) {
-  // The photo path's own request, if it has one, is still exact.
-  if(!reply)return photoReady ? delegate : say(unread,previous && keep(previous))
+// unsure: it has only a question or an apology, which a readable photo answer replaces.
+// It is the small model's hint, or true when there is none.
+function fit(q,hint) {
+  const out={...q}
+  if(hint.photo===true)out.type='photo'
+  if(out.type==='photo' && 'folder' in hint)
+    out.folder=hint.folder && [hint.folder,'unknown'].includes(q.folder) ? hint.folder : 'unknown'
+  return out
+}
+export function decide(reply,previous,photoReady=false,unsure) {
+  // The photo path's own request or wording, if it has one, still stands.
+  if(!reply)return photoReady || unsure && !previous ? delegate : say(unread,previous && keep(previous))
   if(reply.word==='none')return delegate
   if(reply.word==='change')return say(refusal)
   if(reply.word)return previous ? follow(reply.word,previous) : delegate
   if(reply.changes)return previous ? adjust(reply.changes,previous) : say(unread)
-  const q=reply
+  const q=unsure?.photo!==undefined && !previous ? fit(reply,unsure) : reply
+  // Photos picked by topic, name or size cannot be told apart, so that is not offered.
+  if(!previous && q.type==='photo' && unsure && q.narrow==='all')return proceed(q)
   if(!previous && (q.type==='photo' || q.type==='unknown' && photoReady))return delegate
   return proceed(q)
 }

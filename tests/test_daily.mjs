@@ -806,3 +806,9 @@ test('an open file chat ends after one failed call and never shows an unsent too
     }
   }
 })
+
+test('a live reading named together with a picture is left out',()=>{
+  assert.deepEqual(parsePlan('["battery","visual"]'),['visual'])
+  assert.deepEqual(parsePlan('["visual","screen_text"]'),['visual'])
+  for(const bad of ['["visual","cancel"]','["visual","delete"]','["battery","chat"]'])assert.equal(parsePlan(bad),undefined)
+})

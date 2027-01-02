@@ -57,6 +57,9 @@ export function completedMedia(p,d,id,at=Date.now()) {
   return asState(p,'complete',{at,id,offset:d.offset,token:d.offset?d.snapshot:'start'})
 }
 const say=(kind,answer,media)=>({kind,answer,media})
+// A photo request the small model could not settle. Qwen may read it once more
+// from closed lists. If that settles nothing, this answer stands.
+const unsure=d=>({...d,unsure:true})
 function plan(p) {
   if(!p.mode) {
     const detail=[folders.get(p.folder),periodName(p.period)].filter(Boolean).join(' · ')
@@ -114,6 +117,15 @@ function followUp(kind,p,scores) {
   return say('clarify','No new search ran. Say “next page” to continue a list, “retry” to repeat a check, or “cancel” to stop.',media)
 }
 
+// What happened to the last photo request, when the planner hears a question about
+// progress. It never carries a request, so it cannot start or approve a read.
+export function photoProgress(ctx) {
+  const p=mediaState(ctx)
+  if(!p)return
+  const d=reference('recap',p)
+  if(!d.args)return {...d,media:d.media||asState(p,p.phase)}
+}
+
 function askAgain(p) {
   // Preserve only the unsatisfied request. Never replay a previous call or
   // treat an uncertain answer as a location, an approval or a new date.
@@ -149,27 +161,29 @@ export function interpret(scores,p) {
     if(check==='withdraw')return say('cancel',cancelled)
     const [purpose,probability]=scores.control?.[0]||[]
     if(purpose==='withdraw' && probability>=.85)return say('cancel',cancelled)
-    if(check==='visual')return say('visual',visualLimit)
-    if(check==='explain')return say('question',explain)
-    if(check==='files')return say('clarify',noPhoto)
-    if(check==='device')return say('clarify',chooseCheck)
-    if(check==='past')return say('past','I took that as a comment about an earlier check. No new search ran. Ask for a fresh photo check if you need one.')
+    // A firm verdict stands. A weak one against a photo request is not the last word.
+    const weigh=(d,firm=.8)=>k==='photo' && !(certainty>=firm) ? unsure(d) : d
+    if(check==='visual')return weigh(say('visual',visualLimit))
+    if(check==='explain')return weigh(say('question',explain))
+    if(check==='files')return weigh(say('clarify',noPhoto),2)
+    if(check==='device')return weigh(say('clarify',chooseCheck))
+    if(check==='past')return weigh(say('past','I took that as a comment about an earlier check. No new search ran. Ask for a fresh photo check if you need one.'))
     const [act,strength]=scores.resume?.[0]||[]
     if(Number.isFinite(strength) && strength>=.8 && strength<=1) {
       if(act==='cancel')return say('cancel',cancelled)
       if(act==='mention')return say('clarify','I didn’t take that as a request to search. No lookup ran. To start one, ask for a photo count or a list of names.')
     }
-    if(check==='outside')return say('clarify',oneFolder)
-    if(check==='multiple')return say('clarify','I can do one photo check at a time. Which part would you like first? No lookup ran.')
+    if(check==='outside')return weigh(say('clarify',oneFolder))
+    if(check==='multiple')return weigh(say('clarify','I can do one photo check at a time. Which part would you like first? No lookup ran.'))
     if((scores.applicability || scores.scopeWords) &&
        (!['order','time','supported'].includes(check) || !Number.isFinite(certainty) || certainty<.55 || certainty>1))
-      return say('clarify',uncertain)
+      return weigh(say('clarify',uncertain),2)
     // Both views of the scope must agree. Their average score is a
     // development threshold for abstention, never authorization to read.
     if(scores.scopeWords) {
       const [wordScope,w]=scores.scopeWords[0]||[]
       if(check==='supported' && (wordScope!=='supported' || ![w,certainty].every(x=>Number.isFinite(x)&&x>=.6&&x<=1)
-          || (w+certainty)/2<.75))return say('clarify',noPhoto)
+          || (w+certainty)/2<.75))return weigh(say('clarify',noPhoto),2)
     }
   }
   if(check==='order' && (k==='photo'||k==='scope'||(k==='visual' && certainty>=.90)))
@@ -195,7 +209,8 @@ export function interpret(scores,p) {
   }
   if(k==='photo' && confidence<.73) {
     const alternative=scores.intent[1]?.[0]
-    if(alternative==='visual'||alternative==='question')return say('question',explain)
+    if(alternative==='visual')return say('visual',visualLimit)
+    if(alternative==='question')return unsure(say('question',explain))
     if(p || alternative==='cancel')return say('clarify',uncertain)
     return
   }
@@ -227,7 +242,23 @@ export function interpret(scores,p) {
   const time=check==='time'?null:period==='none'&&!scores.amounts?.length?(prior?prior.period:'all'):
     tc>=.54?periodOf(period,scores.amounts):null
   if(prior && folder==='none' && period==='none' && mode==='none')return askAgain(p)
-  return plan({mode:['list','stats'].includes(output)?output:null,folder:place,period:time})
+  const next=plan({mode:['list','stats'].includes(output)?output:null,folder:place,period:time})
+  // A date that no check covers stays a question. Only an unread detail is asked of Qwen.
+  return ['when','what'].includes(next.kind) && k==='photo' && check!=='time' ? unsure(next) : next
+}
+// The small model formed no reply at all, yet the request may be about photos: a
+// weak photo reading, or a weak reference to a result when there is none.
+export function maybePhoto(scores,p) {
+  const [k,confidence]=scores?.intent?.[0]||[]
+  return !p && (k==='photo' || ['next','recap','retry'].includes(k) && !(confidence>=.75))
+}
+// What the small model is sure of even then. Qwen's reading must fit it: a folder
+// counts only when both heard it, and a sure photo request is not about videos.
+export function photoHint(scores) {
+  const [k,p]=scores?.intent?.[0]||[]
+  const [folder,f]=scores?.folder?.[0]||[]
+  const files=[scores?.applicability,scores?.scopeWords].some(x=>x?.[0]?.[0]==='files')
+  return {photo:k==='photo' && p>=.8 && !files,folder:folders.has(folder) && f>=.9 ? folder : undefined}
 }
 // Both reviewers must read the request as being about particular files.
 // This can only withhold a device total. It never selects or permits a read.
@@ -249,8 +280,9 @@ export function inspect(text,ctx,predictor=predict,observe) {
   try {
     const scores=predictor(text)
     if(scores) {
-      observe?.(aboutFiles(scores),maybeFiles(scores))
       const dialogue=interpret(scores,previous)
+      observe?.(aboutFiles(scores),maybeFiles(scores),
+        (dialogue ? dialogue.unsure : maybePhoto(scores,previous)) ? photoHint(scores) : undefined)
       if(!previous && ['cancel','help','question'].includes(dialogue?.kind) && scores.control?.[0])
         return {...dialogue,control:scores.control[0]}
       return dialogue

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {spawnSync} from 'node:child_process'
 import {fileURLToPath} from 'node:url'
 import {createDaily} from '../src/daily.js'
-import {inspect,interpret,mediaState,approvePhotos,completedMedia,visualLimit} from '../src/conversation.js'
+import {inspect,interpret,maybePhoto,photoHint,mediaState,approvePhotos,completedMedia,visualLimit} from '../src/conversation.js'
 import {periodName,answerFor,requestFor,verifyPhotos} from '../src/photo-evidence.js'
 import workbench from '../src/workbench.js'
 import phoneOutput from '../src/phone-output.js'
@@ -492,4 +492,71 @@ test('the image limit blames the connection, not the model', () => {
   // The phone release checks look for these two phrases.
   assert.match(visualLimit,/text-only/)
   assert.match(visualLimit,/No live reading was taken/)
+})
+test('only an unsettled photo request asks for a second reading',()=>{
+  const weak={...s('photo','list','camera','top',[4]),applicability:[['supported',.74]],scopeWords:[['supported',.52]]}
+  assert.equal(interpret(weak).unsure,true)
+  assert.equal(interpret({...weak,applicability:[['supported',.40]]}).unsure,true)
+  assert.equal(interpret({...weak,applicability:[['files',.90]]}).unsure,true)
+  // Two numbers in one request: the date was not read, so it may be read again.
+  const two={...s('photo','list','none','top',[3,1]),applicability:[['supported',.98]],scopeWords:[['supported',.93]]}
+  assert.equal(interpret(two).kind,'when')
+  assert.equal(interpret(two).unsure,true)
+  // A clear verdict keeps its own answer. None of these is asked again.
+  for(const check of ['withdraw','visual','explain','device','past','outside','multiple','order','time'])
+    assert.equal(interpret({...two,applicability:[[check,.98]]}).unsure,undefined,check)
+  assert.equal(interpret({...weak,resume:[['mention',.95]]}).unsure,undefined)
+  assert.equal(interpret({...weak,intent:[['scope',.98]]}).unsure,undefined)
+  // The same verdicts, when weak, are not the last word on a photo request.
+  for(const check of ['visual','explain','device','past','outside','multiple'])
+    assert.equal(interpret({...two,applicability:[[check,.6]]}).unsure,true,check)
+  for(const check of ['withdraw','order','time'])
+    assert.equal(interpret({...two,applicability:[[check,.6]]}).unsure,undefined,check)
+  // Names or a count: asked of Qwen only for a fresh photo request.
+  assert.equal(interpret({...two,amounts:[3],mode:[['list',.55],['stats',.45]]}).kind,'what')
+  assert.equal(interpret({...two,amounts:[3],mode:[['list',.55],['stats',.45]]}).unsure,true)
+  // Nor is a confident request.
+  assert.equal(interpret({...weak,applicability:[['supported',.97]],scopeWords:[['supported',.97]]}).unsure,undefined)
+})
+test('a question about progress after a declined photo check says it was declined',async()=>{
+  for(const label of ['progress','continue']) {
+    const branch=[],ctx={sessionManager:{getBranch:()=>branch},signal:new AbortController().signal,hasUI:true,
+      ui:{select:async(_,rows)=>rows[0]}}
+    const daily=createDaily({appendEntry:(customType,data)=>branch.push({customType,data:structuredClone(data)})},
+      ()=>({ready:1,source:'abstain'}),async()=>[label])
+    branch.push(entry(user))
+    daily.begin('fixture',ctx,scope)
+    await daily.request(payload,'help',()=>'passthrough')
+    assert(daily.finish().content[0].text.includes('declined'))
+    for(const again of [1,2]) {
+      branch.push(entry(user))
+      daily.begin('do you have it yet',ctx,undefined)
+      const sent=await daily.request(payload,'help',()=>'passthrough')
+      assert.equal(sent.tools,undefined)
+      assert(daily.finish().content[0].text.includes('declined'),label+again)
+      assert.equal(mediaState(ctx).phase,'declined')
+    }
+  }
+})
+
+test('a weak photo reading with no reply is passed on, and a picture question reaches the picture choice',()=>{
+  const row=(intent,p)=>({...s('photo','stats','documents'),intent})
+  assert.equal(interpret(row([['photo',.44],['other',.25]])),undefined)
+  assert.equal(maybePhoto(row([['photo',.44],['other',.25]])),true)
+  assert.equal(maybePhoto(row([['recap',.53],['other',.35]])),true)
+  assert.equal(maybePhoto(row([['recap',.91]])),false)
+  assert.equal(maybePhoto(row([['other',.96]])),false)
+  // With an earlier photo check there is something to repeat.
+  assert.equal(maybePhoto(row([['recap',.53]]),{phase:'complete'}),false)
+  assert.equal(maybePhoto(undefined),false)
+  assert.equal(interpret(row([['photo',.65],['visual',.34]])).kind,'visual')
+  assert.equal(interpret(row([['photo',.65],['question',.34]])).unsure,true)
+  const seen=[]
+  inspect('x',{},()=>row([['photo',.44],['other',.25]]),(...a)=>seen.push(a))
+  inspect('x',{},()=>row([['photo',.99]]),(...a)=>seen.push(a))
+  assert.deepEqual(seen.map(a=>a[2]),[{photo:false,folder:'documents'},undefined])
+  // Only what it was sure of. Other files heard by either review leave the type open.
+  assert.deepEqual(photoHint(s('photo','list','camera')),{photo:true,folder:'camera'})
+  assert.deepEqual(photoHint(s('photo','list','none')),{photo:true,folder:undefined})
+  assert.deepEqual(photoHint({...s('photo','list','camera'),folder:[['camera',.6]],scopeWords:[['files',.5]]}),{photo:false,folder:undefined})
 })
