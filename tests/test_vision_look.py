@@ -1,5 +1,7 @@
 import base64
+import subprocess
 import json
+import subprocess
 import os
 import signal
 import sys
@@ -17,7 +19,6 @@ import vision_look as look
 FAKE = """
 import json, os, socketserver, sys, time
 from http.server import BaseHTTPRequestHandler
-open({pid!r}, "w").write(str(os.getpid()))
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -46,6 +47,14 @@ class VisionLookTests(unittest.TestCase):
         scratch = tempfile.TemporaryDirectory()
         self.addCleanup(scratch.cleanup)
         self.dir = Path(scratch.name).resolve()
+        self.started, start = [], subprocess.Popen
+
+        def recorded(*args, **kw):
+            self.started.append(start(*args, **kw))
+            return self.started[-1]
+        record = patch.object(look.subprocess, "Popen", recorded)
+        record.start()
+        self.addCleanup(record.stop)
         (self.dir / "bin").mkdir()
         self.projector = self.dir / "mmproj.gguf"
         self.projector.write_bytes(b"x")
@@ -56,7 +65,7 @@ class VisionLookTests(unittest.TestCase):
     def model(self, reply="echo", hang=False):
         """A stand-in llama-server on the requested Unix socket. It echoes what it was given."""
         binary = self.dir / "bin/llama-server"
-        binary.write_text(f"#!{sys.executable}\n" + FAKE.format(pid=str(self.dir / "pid"), reply=reply, hang=hang))
+        binary.write_text(f"#!{sys.executable}\n" + FAKE.format(reply=reply, hang=hang))
         binary.chmod(0o700)
 
     def ask(self, **kw):
@@ -64,8 +73,11 @@ class VisionLookTests(unittest.TestCase):
         return look.look(self.dir, kw.pop("path", self.picture), "What is this?", **kw)
 
     def assert_model_gone(self):
-        with self.assertRaises(ProcessLookupError):
-            os.kill(int((self.dir / "pid").read_text()), 0)
+        # The process itself, not a file it writes: a slow start may be stopped before that.
+        self.assertTrue(self.started)
+        for process in self.started:
+            with self.assertRaises(ProcessLookupError):
+                os.kill(process.pid, 0)
 
     def test_off_by_default_and_never_starts_a_process(self):
         with patch.object(look.subprocess, "Popen", side_effect=AssertionError):

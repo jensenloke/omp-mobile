@@ -3,7 +3,7 @@
 // use in index.js removes the feature.
 import {classify} from './daily.js'
 import {oneWord} from './daily-plan.js'
-import {approvePhotos,visualLimit,explain} from './conversation.js'
+import {approvePhotos,visualLimit,explain,hostMs,approvalMs} from './conversation.js'
 import {messageText} from './recovery.js'
 import {verifiedRead} from './verified-read.js'
 import {prefix,redacted,picturePrompt,choices,nameIn,which,problem,found,title,answer,service} from './pictures.js'
@@ -107,7 +107,7 @@ export function withPictures(make,run=classify,
     }
     return true
   }
-  async function serve(t,payload) {
+  async function serve(t,payload,until) {
     if(t.current && !t.halted)stop(t,'No matching tool result arrived. I did not retry.')
     if(t.answer||t.halted||!t.want||t.reviewing)return ack(payload)
     t.reviewing=true
@@ -124,7 +124,11 @@ export function withPictures(make,run=classify,
       return ack(payload)
     }
     const args=Object.freeze({op:'picture_look',review:file.token})
-    const approved=await approvePhotos(t.ctx,args,t.signal,lifetime,title(file),'Look once')
+    if(until-Date.now()<approvalMs/2) {
+      stop(t,slow)
+      return ack(payload)
+    }
+    const approved=await approvePhotos(t.ctx,args,t.signal,Math.min(lifetime,until-Date.now()),title(file),'Look once')
     if(t!==turn||t.signal.aborted||t.halted)return ack(payload)
     if(!approved) {
       stop(t,'Not approved. The picture was not opened.')
@@ -189,13 +193,14 @@ export function withPictures(make,run=classify,
         await bounded(t.choice,Math.max(0,deadline-Date.now()))
       }
     },
-    async request(payload,help,fallback) {
-      const t=turn,deadline=Date.now()+requestMs
+    async request(payload,help,fallback,until=Date.now()+hostMs) {
+      // Leave time for the approval that may follow in this same callback.
+      const t=turn,deadline=Math.min(Date.now()+requestMs,until-approvalMs)
       const left=()=>Math.max(0,deadline-Date.now())
       // A file request with no file check underneath goes to the older gate.
       const toInner=()=>{
         if(t?.why==='name' && t.delegated && !inner.beginFileTurn){turn=undefined;return fallback()}
-        return inner.request(payload,help,done)
+        return inner.request(payload,help,done,until)
       }
       const done=()=>{
         if(!t||t!==turn||!eligible(payload))return fallback()
@@ -215,7 +220,7 @@ export function withPictures(make,run=classify,
         if(t.delegated) {
           return toInner()
         }
-        return serve(t,payload)
+        return serve(t,payload,until)
       }
       if(t && !t.delegated) {
         if(!t.routed && !eligible(payload)){reset();return fallback()}

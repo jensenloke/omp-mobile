@@ -6,7 +6,7 @@ import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
 import {planPrompt,scopePrompt,oneWord,unescapeOnce,unwrap,labelled} from "./daily-plan.js";
-import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
+import {inspect,approvePhotos,completedMedia,declined,visualLimit,hostMs} from "./conversation.js";
 import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
 
@@ -366,13 +366,13 @@ export function createDaily(api, classifier=propose, planner=plan,
       if (!t || t.started || t.planning || t.signal.aborted || !eligible(payload)) return;
       await bounded(decision(t),prepareMs);
     },
-    async request(payload,help,fallback) {
+    async request(payload,help,fallback,until=Date.now()+hostMs) {
       const t=turn;
       if (!t.started) {
         if (!eligible(payload)) { reset(); return fallback(); }
         t.help=help || "Phone workspace is available.";
         t.started=true;
-        const result=await bounded(decision(t),requestMs);
+        const result=await bounded(decision(t),Math.max(0,Math.min(requestMs,until-Date.now())));
         if (t!==turn || t.signal.aborted || t.halted) return ack(payload);
         if (result===undefined) {
           t.controller.abort();
@@ -399,7 +399,7 @@ export function createDaily(api, classifier=propose, planner=plan,
       if (key==="photos") {
         if (t.reviewing) return ack(payload);
         t.reviewing=true;
-        const approved=await approvePhotos(t.ctx,args,t.signal);
+        const approved=await approvePhotos(t.ctx,args,t.signal,Math.max(0,Math.min(18000,until-Date.now())));
         if (t!==turn || t.signal.aborted || t.halted) return ack(payload);
         if (!approved) {
           t.media={...t.media,phase:"declined"};

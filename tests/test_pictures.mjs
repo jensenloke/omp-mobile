@@ -348,3 +348,21 @@ test('finding a named picture is not a look',async()=>{
   assert.equal(out.source,undefined)
   assert.equal(out.calls[0],'picture')
 })
+
+test('with no time left to approve, no picture is offered or opened',async()=>{
+  const payload={model,messages:[],tools,tool_choice:'auto'}
+  const go=async ms=>{
+    const h=harness()
+    h.daily.begin('what is in my newest photo',h.ctx,{kind:'pictures',why:'visual'})
+    const out=await h.daily.request(payload,'help',()=>'passthrough',Date.now()+ms)
+    return {h,out}
+  }
+  const late=await go(4000)
+  assert.equal(late.out.tools,undefined)
+  assert.equal(late.h.dialogs.length,0)
+  assert.deepEqual(late.h.sent.map(x=>x.action),['find'])
+  assert.match(late.h.daily.finish().content[0].text,/took too long.*No picture was opened/)
+  const fine=await go(29000)
+  assert.equal(fine.h.dialogs.length,1)
+  assert.equal(fine.out.tool_choice,'required')
+})

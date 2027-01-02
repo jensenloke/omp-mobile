@@ -261,6 +261,11 @@ export function inspect(text,ctx,predictor=predict,observe) {
 
 // No built-in picker timeout. It accepts the highlighted row in OMP.
 // Abort instead, including late replies after sleep or a cancelled turn.
+// OMP drops an extension callback after 30 seconds and sends the request on as it
+// was. Planning and the approval share one callback, so they share one end time.
+export const hostMs=29000
+// The least time worth giving a person to read and approve one check.
+export const approvalMs=10000
 export async function approvePhotos(ctx,args,signal,lifetime=18000,
     heading,label='Read photo metadata once') {
   if(!ctx?.hasUI||signal.aborted||typeof ctx.ui?.select!=='function')return false

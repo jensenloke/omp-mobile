@@ -4,7 +4,7 @@
 // Everything else goes to the daily router with the dialogue it would have had.
 import {classify,plan} from './daily.js'
 import {planPrompt} from './daily-plan.js'
-import {approvePhotos,declined} from './conversation.js'
+import {approvePhotos,declined,hostMs,approvalMs} from './conversation.js'
 import {messageText} from './recovery.js'
 import {readIntent,verifiedRead} from './verified-read.js'
 import {supportedLevel} from './level.js'
@@ -103,7 +103,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
   }
   const wantsTurn=t=>picked && !t.routed && !t.signal.aborted
   // The daily router, with the takeover for its "files" label.
-  function daySide(t,payload,help,fallback,deadline) {
+  function daySide(t,payload,help,fallback,deadline,until) {
     return daily.request(payload,help,async()=>{
       if(!t||t!==turn||!eligible(payload)||!wantsTurn(t))return fallback()
       t.passed=t.started=true
@@ -114,10 +114,10 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
         t.controller.abort()
         stop(t,'Planning took too long. Nothing was opened and no lookup ran.')
       }
-      return t.delegated ? fallback() : serve(t,payload)
-    })
+      return t.delegated ? fallback() : serve(t,payload,until)
+    },until)
   }
-  async function serve(t,payload) {
+  async function serve(t,payload,until) {
     if(t.current && !t.halted)stop(t,t.current.id ? 'No matching tool result arrived. No further read ran.' : notStarted)
     if(t.answer||t.halted||!t.args)return ack(payload)
     const args=t.args
@@ -131,7 +131,7 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
     }
     if(t.reviewing)return ack(payload)
     t.reviewing=true
-    const approved=await approvePhotos(t.ctx,args,t.signal,lifetime,title(args,t.q),'Read file metadata once')
+    const approved=await approvePhotos(t.ctx,args,t.signal,Math.max(0,Math.min(lifetime,until-Date.now())),title(args,t.q),'Read file metadata once')
     if(t!==turn||t.signal.aborted||t.halted)return ack(payload)
     if(!approved) {
       stop(t,declined.replace('Photo','File'),'declined')
@@ -185,24 +185,25 @@ export function withFileKinds(api,make,run=classify,{prepareMs=18500,requestMs=2
         await bounded(t.choice,left())
       }
     },
-    async request(payload,help,fallback) {
+    async request(payload,help,fallback,until=Date.now()+hostMs) {
       const t=turn
-      const deadline=Date.now()+requestMs
+      // Leave time for the approval that may follow in this same callback.
+      const deadline=Math.min(Date.now()+requestMs,until-approvalMs)
       if(t?.labelOnly && t.delegated){turn=undefined;return fallback()}
-      if(!t||t.delegated)return daySide(t,payload,help,fallback,deadline)
+      if(!t||t.delegated)return daySide(t,payload,help,fallback,deadline,until)
       if(!t.started) {
         if(!eligible(payload)){reset();return fallback()}
         t.started=true
-        const routed=await route(t,requestMs)
+        const routed=await route(t,Math.max(0,deadline-Date.now()))
         if(t!==turn||t.signal.aborted)return ack(payload)
         if(!routed){t.controller.abort();stop(t,'Planning took too long. Nothing was opened and no lookup ran.')}
         else if(t.delegated) {
-          if(!t.labelOnly)return daySide(t,payload,help,fallback,deadline)
+          if(!t.labelOnly)return daySide(t,payload,help,fallback,deadline,until)
           turn=undefined
           return fallback()
         }
       }
-      return serve(t,payload)
+      return serve(t,payload,until)
     },
     async call(event,ctx) {
       const t=turn

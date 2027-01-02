@@ -616,3 +616,21 @@ test('the held-out questions are well formed and not in the tuning set',async()=
     assert.ok(!(filesPlanPrompt+followPrompt).toLowerCase().includes(q.text.toLowerCase()),q.text)
   }
 })
+
+test('planning and the approval end before OMP drops the step at 30 seconds',async()=>{
+  // The person never answers. The approval closes at the shared end time.
+  const waits=(_,__,{signal})=>new Promise(resolve=>signal.addEventListener('abort',()=>resolve(undefined)))
+  const h=harness({choose:waits})
+  h.replies.push(ask);h.daily.begin('clips',h.ctx,h.daily.inspect('clips',h.ctx))
+  const start=Date.now()
+  noTools(await h.daily.request(payload,'help',()=>'passthrough',start+120))
+  assert.equal(h.dialogs.length,1)
+  assert.ok(Date.now()-start<2000)
+  assert.match(h.answer(),/declined/)
+  // A choice that leaves no time to approve says so. It never falls through to a command.
+  const slow=harness()
+  slow.replies.push(new Promise(()=>{}));slow.daily.begin('clips',slow.ctx,slow.daily.inspect('clips',slow.ctx))
+  noTools(await slow.daily.request(payload,'help',()=>'passthrough',Date.now()+10030))
+  assert.equal(slow.dialogs.length,0)
+  assert.match(slow.answer(),/Planning took too long/)
+})
