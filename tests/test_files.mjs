@@ -532,8 +532,15 @@ test('an invalid value becomes a question and dcim means camera',()=>{
   // Two layouts the phone model really sent.
   assert.deepEqual(q('TYPE: audio ACTION: count FOLDER: download PERIOD: all NARROW: all'),q('audio count download all all'))
   assert.deepEqual(q('change\nnone\ndocuments\nall\nall\nother'),{word:'change'})
-  for(const bad of ['ACTION: count TYPE: audio FOLDER: download PERIOD: all NARROW: all','none\nbut I can help','cancel\nvideo count download all all'])
+  for(const bad of ['ACTION: count TYPE: audio FOLDER: download PERIOD: all NARROW: all','cancel\nvideo count download all all',
+    'I would say\nvideo delete camera today all','So maybe\nvideo count camera today','x'.repeat(2100)+'\nvideo count camera today all'])
     assert.equal(q(bad),undefined,bad)
+  // Three more that the phone sent. Each held the right answer.
+  assert.deepEqual(q('TYPE: document\nACTION: count\nFOLDER: documents\nPERIOD: recent\nNARROW: spreadsheet'),q('document count documents recent spreadsheet'))
+  assert.deepEqual(q('none\nThe system cannot total the storage used by camera apps.'),{word:'none'})
+  assert.deepEqual(q('The request is asking to count spreadsheet files.\n\nSo the reply should be:\n\n`spreadsheet count download all all`'),
+    q('document count download all spreadsheet'))
+  assert.equal(q('pdf list download all other').narrow,'other')
   assert.deepEqual(parseChanges('folder=dcim period=days-90'),{changes:{folder:'camera',period:'unknown'}})
   assert.deepEqual(parseChanges('folder=documents, action=list, period=days-7'),{changes:{folder:'documents',action:'list',period:'days-7'}})
   // A garbled value becomes a question, never a guess.
@@ -554,6 +561,8 @@ test('one call names a follow-up or the changed parts',async()=>{
   for(const word of ['recap','next'])assert.deepEqual(await ask(word),{reply:undefined,prompts:[followPrompt]})
   for(const word of ['cancel','retry'])assert.deepEqual(await ask(word),{reply:{word},prompts:[followPrompt]})
   assert.deepEqual(await ask('forbidden'),{reply:{word:'change'},prompts:[followPrompt]})
+  assert.deepEqual(await ask('cancel\nThe person wants to stop.'),{reply:{word:'cancel'},prompts:[followPrompt]})
+  assert.deepEqual(await ask('cancel\nfolder=download'),{reply:undefined,prompts:[followPrompt]})
 })
 
 test('a changed detail keeps the rest, through a fresh confirmation',async()=>{

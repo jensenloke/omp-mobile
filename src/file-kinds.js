@@ -62,6 +62,7 @@ const words={
   folder:['camera','download','documents','unknown'],narrow:['all','spreadsheet','pdf','other']
 }
 const followUps=['next','retry','recap','cancel']
+const forms=['spreadsheet','pdf']
 const period=v=>v==='unknown'||Boolean(periodName(v))
 const fields=['type','action','folder','period','narrow']
 const valid=(key,v)=>key==='period' ? period(v) : words[key].includes(v)
@@ -81,14 +82,32 @@ function tokens(raw,max,wanted) {
   return parts
 }
 
+// The line that holds the answer when Qwen adds an explanation around it.
+function answerLine(raw) {
+  if(typeof raw!=='string'||raw.length>2000)return raw
+  const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean)
+  if(lines.length<2)return raw
+  // Both of these read nothing, whatever the explanation says.
+  const first=oneWord(lines[0])
+  if(first==='none'||first==='change')return first
+  // A cancel or repeat never carries a second answer with it.
+  if(followUps.includes(first))return raw
+  // After thinking aloud, only a last line made of listed words counts.
+  const last=lines.at(-1).split('`').join('').trim()
+  const parts=last.split(' ')
+  return parts.length===5 && fields.every((key,i)=>valid(key,parts[i])||i===0 && forms.includes(parts[i])) ? last : raw
+}
 export function parseReply(raw) {
-  let parts=tokens(raw,80,5)
+  let parts=tokens(answerLine(raw),120,5)
   if(parts.length===2 && parts[0]===parts[1])parts=[parts[0]]
   if(parts.length===2 && parts[0].toLowerCase()==='look' && looks.includes(oneWord(parts[1])))
     return {word:'look',source:oneWord(parts[1])}
   // Anything that begins by asking for a change is refused, which reads nothing.
   if(parts[0]==='change')return {word:'change'}
   if(parts.length===1 && (parts[0]==='none'||followUps.includes(parts[0])))return {word:parts[0]}
+  // A spreadsheet or PDF named as the type is a document of that form.
+  if(parts.length===5 && forms.includes(parts[0]))
+    parts=['document',...parts.slice(1,4),['all',parts[0]].includes(parts[4]) ? parts[0] : 'other']
   // Most of the line must be in the closed lists, or it is not an answer at all.
   if(parts.length!==5 || fields.filter((key,i)=>valid(key,parts[i])||parts[i]==='dcim').length<3)return
   return Object.fromEntries(fields.map((key,i)=>[key,value(key,parts[i])]))
@@ -149,7 +168,9 @@ export async function askPlanner(text,previous,run,signal,prompt=plannerPrompt) 
     // One call answers both: a listed word, or only name=value parts. A mix of
     // the two is unreadable, so a cancel can never carry a change with it.
     if(typeof raw==='string' && raw.includes('='))return parseChanges(raw)
-    const [first,...rest]=tokens(raw,40,1)
+    // A listed word alone on the first line counts, with any explanation after it.
+    const lead=typeof raw==='string' && raw.length<=2000 ? oneWord(raw.split('\n')[0].trim()) : ''
+    const [first,...rest]=tokens([...followUps,'forbidden','new'].includes(lead) ? lead : raw,40,1)
     const word=oneWord(first)
     if(rest.length)return
     // While a question is open nothing was shown, so there is nothing to
