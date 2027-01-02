@@ -45,3 +45,9 @@ export function unescapeOnce(raw) {
 }
 // ...or wrapped in one extra single-item array.
 export const unwrap=value=>Array.isArray(value) && value.length===1 && Array.isArray(value[0]) ? value[0] : value
+// A label may also arrive as {"label":"x"} or {"intent":"x"}. Any other shape stays as it is,
+// and the closed label list still decides what is accepted.
+export function labelled(item) {
+  const keys=item && typeof item==='object' ? Object.keys(item) : []
+  return keys.length===1 && ['label','intent'].includes(keys[0]) && typeof item[keys[0]]==='string' ? item[keys[0]] : undefined
+}

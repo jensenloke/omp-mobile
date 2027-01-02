@@ -43,7 +43,7 @@ export function picksFiles(raw) {
   try {
     const value=unwrap(JSON.parse(unescapeOnce(raw)))
     const list=Array.isArray(value) ? value : value?.labels
-    return Array.isArray(list) && list.some(x=>x==='files'||x?.label==='files')
+    return Array.isArray(list) && list.some(x=>x==='files'||x?.label==='files'||x?.intent==='files')
   } catch { return false }
 }
 

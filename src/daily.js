@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {fileURLToPath} from "node:url";
 import {readSummary, verifiedRead, storageFields} from "./verified-read.js";
 import {messageText} from "./recovery.js";
-import {planPrompt,scopePrompt,oneWord,unescapeOnce,unwrap} from "./daily-plan.js";
+import {planPrompt,scopePrompt,oneWord,unescapeOnce,unwrap,labelled} from "./daily-plan.js";
 import {inspect,approvePhotos,completedMedia,declined,visualLimit} from "./conversation.js";
 import {prefix as photoPrefix,totals,answerFor,problemFor,verifyPhotos} from "./photo-evidence.js";
 import {directLevel} from "./level.js";
@@ -39,8 +39,7 @@ export function parsePlan(raw) {
     if (!Array.isArray(ids?.labels) || Object.keys(ids).length!==1) return;
     ids=ids.labels;
   }
-  if (ids.length && ids.every(item=>typeof item?.label==="string" && Object.keys(item).length===1))
-    ids=ids.map(item=>item.label);
+  if (ids.length && ids.every(item=>labelled(item)!==undefined)) ids=ids.map(labelled);
   if (Array.isArray(ids) && ids.length===2 && ids.includes("chat") && ids.includes("help")) return ["help"];
   if (!Array.isArray(ids) || ids.length < 1 || ids.length > 5 || new Set(ids).size !== ids.length) return;
   if (ids.length===1 && controls.has(ids[0])) return ids;

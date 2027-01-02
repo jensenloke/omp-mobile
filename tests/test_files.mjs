@@ -379,7 +379,8 @@ test('plain turns pay one daily planner call and never the file planner',async()
 })
 
 test('the files label hands the turn to the file planner, through one confirmation',async()=>{
-  for(const label of ['["files"]','{"labels":["storage","files"]}','[{"label":"files"}]']) {
+  for(const label of ['["files"]','{"labels":["storage","files"]}','[{"label":"files"}]','[{"intent":"files"}]',
+    '[{"label":"files","intent":"count, list or size"},{"label":"storage","intent":"disk space"}]']) {
     assert.ok(picksFiles(label))
     const h=harness()
     h.maybe=false

@@ -164,6 +164,11 @@ test('plan grammar rejects unknown actions, arguments, mixed control labels and 
   for(const bad of [String.raw`[\\"visual\\"]`,String.raw`[\"visual\"] trailing`,String.raw`[\"new_tool\"]`])
     assert.equal(parsePlan(bad),undefined)
   assert.deepEqual(parsePlan('[{"label":"cancel"}]'),['cancel'])
+  // Seen on the phone once the planner prompt also offered "files".
+  assert.deepEqual(parsePlan('[{"intent":"continue"}]'),['continue'])
+  for(const bad of ['[{"intent":"delete"}]','[{"intent":"continue","label":"battery"}]','[{"not":"battery"}]',
+    '[{"intent":["continue"]}]','[{"intent":"continue"},"battery"]','[null]','[{}]'])
+    assert.equal(parsePlan(bad),undefined)
   assert.deepEqual(parsePlan('[{"label":"storage"}, {"label":"battery"}]'),['storage','battery'])
   for (const raw of ['[{"label":"cancel","label":"storage"}]', '','null','{}','[]','"battery"','["bash"]','["storage","storage"]',
     '["memory","continue"]','[{"label":"storage","args":{}}]','[{"label":"chat","command":"x"}]',
