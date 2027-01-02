@@ -541,6 +541,24 @@ test('an invalid value becomes a question and dcim means camera',()=>{
   assert.deepEqual(q('none\nThe system cannot total the storage used by camera apps.'),{word:'none'})
   assert.deepEqual(q('The request is asking to count spreadsheet files.\n\nSo the reply should be:\n\n`spreadsheet count download all all`'),
     q('document count download all spreadsheet'))
+  // Five more from the phone: a full answer first, then extra words, or labels without colons.
+  assert.deepEqual(q('photo count camera today all all\nnone'),q('photo count camera today all'))
+  const labelled=(...v)=>['TYPE','ACTION','FOLDER','PERIOD','NARROW'].map((k,i)=>k+': '+v[i]).join('\n')
+  assert.deepEqual(q(labelled('audio','count','documents','all','all')+'\n\nThe voice memos in your Documents folder add up to a total size in megabytes.'),q('audio count documents all all'))
+  assert.deepEqual(q(labelled('unknown','list','download','all','all')+'\n\nThe request asks to list all files, with no type.'),q('unknown list download all all'))
+  assert.deepEqual(q(labelled('photo','list','camera','all','all')+'\n\nThis is about the photo edited last.'),q('photo list camera all all'))
+  assert.deepEqual(q('TYPE unknown ACTION count FOLDER download PERIOD all NARROW all'),q('unknown count download all all'))
+  assert.deepEqual(q('`photo list camera top-4 all`\nThat shows the newest four.'),q('photo list camera top-4 all'))
+  assert.deepEqual(q('look camera\nThe newest photo shows it.'),{word:'look',source:'camera'})
+  assert.equal(q('look camera\nphoto list camera top-1 all'),undefined)
+  // A second, different answer or a control word after it is not one answer. Nor is a near miss.
+  for(const bad of ['photo count camera today all\nphoto count download today all','photo count camera today all\ncancel',
+    'photo count camera today all\nchange','photo count camera today all\nNext.',
+    labelled('photo','list','camera','all','all')+'\n\nvideo list camera all all',
+    labelled('photo','list','camera','all','all')+'\n\n'+labelled('video','list','camera','all','all'),
+    'photo delete camera today all\nThat removes them.','photo count camera today\nall\nSo that is the answer.',
+    'photo count camera today all extra\nThat is the answer.','video count camera today all '+'x'.repeat(2100)])
+    assert.equal(q(bad),undefined,bad)
   assert.equal(q('pdf list download all other').narrow,'other')
   assert.deepEqual(parseChanges('folder=dcim period=days-90'),{changes:{folder:'camera',period:'unknown'}})
   assert.deepEqual(parseChanges('folder=documents, action=list, period=days-7'),{changes:{folder:'documents',action:'list',period:'days-7'}})

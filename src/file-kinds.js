@@ -79,12 +79,22 @@ function tokens(raw,max,wanted) {
   if(typeof raw!=='string'||raw.length>max)return []
   // The five words sometimes come one to a line, or each after its own label.
   let parts=raw.trim().split('\n').join(' ').split(' ')
-  if(parts.length===10 && fields.every((key,i)=>parts[i*2].toLowerCase()===key+':'))parts=parts.filter((_,i)=>i%2)
+  if(parts.length===10 && fields.every((key,i)=>[key,key+':'].includes(parts[i*2].toLowerCase())))parts=parts.filter((_,i)=>i%2)
   if((wanted===undefined ? parts.length>1 : parts.length===wanted+1) && parts.at(-1)===parts.at(-2))parts.pop()
   return parts
 }
 
-// The line that holds the answer when Qwen adds an explanation around it.
+// Five words that are all in the lists, whichever way they were laid out.
+const listed=(key,v,i)=>valid(key,v)||value(key,v)!==(key==='narrow' ? 'other' : 'unknown')||i===0 && forms.includes(v)
+function full(text) {
+  const parts=tokens(text.split('`').join(''),120,5)
+  return parts.length===5 && fields.every((key,i)=>listed(key,parts[i],i)) ? parts.join(' ') : ''
+}
+const look=text=>{
+  const [word,source,extra]=text.split('`').join('').split(' ')
+  return word.toLowerCase()==='look' && extra===undefined && looks.includes(oneWord(source)) ? 'look '+oneWord(source) : ''
+}
+// The answer inside a reply when Qwen adds an explanation around it.
 function answerLine(raw) {
   if(typeof raw!=='string'||raw.length>2000)return raw
   const lines=raw.split('\n').map(x=>x.trim()).filter(Boolean)
@@ -94,10 +104,16 @@ function answerLine(raw) {
   if(first==='none'||first==='change')return first
   // A cancel or repeat never carries a second answer with it.
   if(followUps.includes(first))return raw
+  const at=i=>full(lines[i])||look(lines[i])||full(lines.slice(i,i+5).join('\n'))
+  const lead=at(0)
+  if(lead) {
+    // Extra words after a complete answer are ignored, but a different answer
+    // or a word that refuses or stops makes the whole reply unreadable.
+    const mixed=lines.some((text,i)=>i && (['change',...followUps].includes(oneWord(text)) || at(i) && at(i)!==lead))
+    return mixed ? undefined : lead
+  }
   // After thinking aloud, only a last line made of listed words counts.
-  const last=lines.at(-1).split('`').join('').trim()
-  const parts=last.split(' ')
-  return parts.length===5 && fields.every((key,i)=>valid(key,parts[i])||i===0 && forms.includes(parts[i])) ? last : raw
+  return full(lines.at(-1))||raw
 }
 export function parseReply(raw) {
   let parts=tokens(answerLine(raw),120,5)
